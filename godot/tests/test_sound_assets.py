@@ -1,4 +1,4 @@
-"""PCM checks for generated effects; timbre still needs listening/player review."""
+"""PCM checks for imported music and generated effects; timbre needs listening review."""
 from pathlib import Path
 import array
 import hashlib
@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1] / 'assets/audio'
 
 
 class SoundAssets(unittest.TestCase):
-    def test_score_is_stereo_distinct_and_loop_safe(self):
+    def test_score_is_playable_stereo_and_distinct(self):
         names = ['menu', 'hangar', 'boss', 'belt'] + [f'sector_{i}' for i in range(6)]
         hashes = set()
         for name in names:
@@ -17,10 +17,13 @@ class SoundAssets(unittest.TestCase):
             hashes.add(hashlib.sha256(path.read_bytes()).hexdigest())
             with self.subTest(name=name), wave.open(str(path)) as wav:
                 self.assertEqual((wav.getnchannels(), wav.getsampwidth()), (2, 2))
+                self.assertIn(wav.getframerate(), (22050, 44100, 48000))
+                self.assertEqual(wav.getcomptype(), 'NONE')
                 self.assertGreater(wav.getnframes() / wav.getframerate(), 24)
                 pcm = array.array('h', wav.readframes(wav.getnframes()))
                 self.assertLess(max(map(abs, pcm)), 30000)
-                self.assertEqual((pcm[0], pcm[1], pcm[-2], pcm[-1]), (0, 0, 0, 0))
+                # Imported recordings need not start/end at exact digital zero.
+                # Exact zero edges remain required for our synthesized one-shot FX.
         self.assertEqual(len(hashes), len(names))
 
     def test_variants_are_stereo_pcm_with_headroom_and_clean_edges(self):

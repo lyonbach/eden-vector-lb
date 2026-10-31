@@ -1,0 +1,59 @@
+{
+  "source_branch": "lb/music",
+  "source_commit": "d0a7040acff626ea1db43e608d5da61e850f77c3",
+  "sample_rate": 48000,
+  "channels": 2,
+  "bits_per_sample": 16,
+  "tracks": [
+    {
+      "file": "belt.wav",
+      "git_blob_sha": "044daa6d1f77cce2e36eb88582744cb3f1a4af5a",
+      "bytes": 12977680
+    },
+    {
+      "file": "boss.wav",
+      "git_blob_sha": "71188018eb2f698a483fddb743f862ab41f4c2ef",
+      "bytes": 34266640
+    },
+    {
+      "file": "hangar.wav",
+      "git_blob_sha": "ed3bc3c408c819afbd04c419de8ee211d6d6c142",
+      "bytes": 20611600
+    },
+    {
+      "file": "menu.wav",
+      "git_blob_sha": "9af120708dc3152e840e662b7e9ec0f7dd158334",
+      "bytes": 10550800
+    },
+    {
+      "file": "sector_0.wav",
+      "git_blob_sha": "22bb1c2476f03a5258e6285c57a2bea97e1025a1",
+      "bytes": 29121040
+    },
+    {
+      "file": "sector_1.wav",
+      "git_blob_sha": "f349de53c2d5833d5107096868f7a93ebd4e2d1d",
+      "bytes": 16065040
+    },
+    {
+      "file": "sector_2.wav",
+      "git_blob_sha": "00b1c35a2f6b19d2143ba3d59434cfa6f23afbf5",
+      "bytes": 12916240
+    },
+    {
+      "file": "sector_3.wav",
+      "git_blob_sha": "1a75f5ceec3d427598ccc8d59db4637d5b4eda96",
+      "bytes": 32646160
+    },
+    {
+      "file": "sector_4.wav",
+      "git_blob_sha": "395f13b47bd6fc52679c954df3c557c23bc20a2e",
+      "bytes": 39028240
+    },
+    {
+      "file": "sector_5.wav",
+      "git_blob_sha": "95897630b28d6cc7dc0ca853958df646bcfa5293",
+      "bytes": 36033040
+    }
+  ]
+}

@@ -6,7 +6,7 @@
 
 Yeni sefer, yıl 17.813’te geçen üç resimli bölümle açılır: Dünya’nın kaybı (%97 nüfus), son kaynaklarla Galaxy Miner filosu ve yeni yurt arayışı. Devam/atla seçenekleri vardır. Menüden hikâye yeniden izlenebilir; aktif kayıt değiştirilmez. Galaksi kuşağından sonra Dünya mesajı, keşif raporu veya bölge uyarısı resim ve kısa metinle gösterilir.
 
-Özgün stereo skor: 128 BPM menü teması, 112 BPM hangar, 134–144 BPM altı uçuş düzenlemesi, 152 BPM boss ve 148 BPM kuşak. Ortak ana motif farklı armoni, bas, arpej, davul ve stereo gecikmeyle yeniden düzenlenir. Uçuş teması galaksi/stage/rota konumuyla değişir. Toplam on parça, yaklaşık 25–34 saniyelik döngülerdir; 100 ayrı galaksi albümü değildir. `tools/build_music.py` dış kayıt veya paket kullanmadan yeniden üretir.
+Güncel müzikler `lb/music` dalındaki `d0a7040` commitinden alındı: menü, hangar, altı uçuş, boss ve kuşak için on ayrı parça. Dosyalar 48 kHz / 16 bit stereo, yaklaşık 55–203 saniyedir. Uçuş teması galaksi/stage/rota konumuyla değişir. `assets/audio/music_sources.json` orijinal dosya kimliklerini saklar; varlık üreticisi bu kayıt varken daha önceki sentezleri bu parçaların üzerine yazmaz.
 
 Katmanlı yıldız akışı, hareket eden gezegen, galaksiye bağlı altı kozmik çevre düzeni ve kademeli ton değişimleri ilerleme hissini güçlendirir. Hareket ivmelenir; bırakınca kısa sürede frenler. Yakındaki mineraller gemi çevresine hafif renk ışığı verir.
 

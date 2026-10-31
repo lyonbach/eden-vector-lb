@@ -103,6 +103,9 @@ def weapon_effects():
 
 def build():
     weapon_effects()
+    if (ROOT / 'music_sources.json').exists():
+        print('Imported music preserved; synthesized score generation skipped.', flush=True)
+        return
     build_track('menu', 128, 45, 0)
     build_track('hangar', 112, 45, 3, True)
     for variant, key in enumerate([45, 42, 47, 40, 44, 48]): build_track(f'sector_{variant}', 134 + variant * 2, key, variant)

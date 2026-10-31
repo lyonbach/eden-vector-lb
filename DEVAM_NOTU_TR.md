@@ -1,13 +1,13 @@
 # Galaxy Miner — Devam notu
 
-1 Kasım 2026. Godot **0.6 / Yeni Ufuk**, hedef iPhone. Ana proje `godot`; web prototipi karşılaştırma için korunur. Kullanıcı yaratıcı müdahaleleri yetkilendirdi; tekrar tekrar izin sorulmasından hoşlanmıyor.
+1 Kasım 2026. Godot **0.6 / Yeni Ufuk**, hedef iPhone. `lb/music` dalındaki `d0a7040` commitinin 10 müzik parçası mevcut dala birleştirildi. Ana proje `godot`; web prototipi karşılaştırma için korunur. Kullanıcı yaratıcı müdahaleleri yetkilendirdi; tekrar tekrar izin sorulmasından hoşlanmıyor.
 
 ## Son istek ve uygulama
 
 Kullanıcının ayrıntılı 0.5 geri bildirimi 0.6’ya uygulandı. Güncel kapsam/kurallar: `godot/REVISION_06_TR.md`. Çalıştırma: `godot/README_TR.md`. Kaynaklar: `godot/ASTEROIDS_TR.md`; denge: `godot/BALANCE_TR.md`.
 
 - Resimli üç giriş ve galaksi sonrası mesajlar. `story.gd`; PNG’ler `assets/story`; yerleşik imagegen tam istemleri `GENERATED_ASSETS.md`.
-- On özgün stereo müzik: menü/hangar, altı uçuş, boss/kuşak. `tools/build_music.py`; 25–34 sn döngüler, 112–152 BPM. Oyun `SoundSystem.set_track` ile döndürür.
+- On stereo müzik `lb/music` kaynağından: menü/hangar, altı uçuş, boss/kuşak. 48 kHz / 16 bit / iki kanal; 54,88–203,2 sn. Kaynak SHA’ları `assets/audio/music_sources.json`. `tools/build_music.py` bu kayıt varken eski sentez parçalarını üzerine yazmaz; silah efektlerini üretmeye devam eder. Oyun `SoundSystem.set_track` ile döndürür.
 - Pulse/Laser/Plasma/Magma/Microwave/Prizma; 30 güç / 24 hız. `armory.gd`; üçlü G23’te. Silah seçimi seviyeyi korur; Prizma banka anahtarı gövde kimliğidir. Yan Pulse/Laser/Plasma ve güdümlü füze üçer kademe.
 - Kobalt dördüncü mineral. Farklı tarifler, güçlü kademelerde nadir kaynak.
 - Uçuş tamiri kit + FE + KR harcar, 12 sn soğuma; max30 veya %25 kapasite. Hangar tamiri eksik gövde ve arızaya göre maliyetli. Bedava boss/durak iyileşmesi kaldırıldı.
