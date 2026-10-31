@@ -16,5 +16,5 @@ func spread(level: int) -> Array[float]:
 	var count: int = rays[clampi(level - 1, 0, rays.size() - 1)]
 	var angles: Array[float] = []
 	for i in count:
-		angles.append((float(i) - float(count - 1) * 0.5) * (0.105 if id == "pulse" else 0.12))
+		angles.append((float(i) - float(count - 1) * 0.5) * 0.085)
 	return angles

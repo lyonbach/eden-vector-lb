@@ -8,7 +8,8 @@ const SHIPS = {
 }
 const WEAPONS = {
 	"pulse": preload("res://data/weapons/pulse.tres"),
-	"laser": preload("res://data/weapons/laser.tres")
+	"laser": preload("res://data/weapons/laser.tres"),
+	"hybrid": preload("res://data/weapons/hybrid.tres")
 }
 const SIDE_WEAPONS = {
 	"pulse": preload("res://data/weapons/side_pulse.tres"),
@@ -20,11 +21,35 @@ const MINERALS = {
 	"iridium": {"title": "İRİDYUM", "symbol": "IR", "color": Color("bba5ff"), "shape": "hexagon"}
 }
 const ROMAN = ["", "I", "II", "III", "IV", "V"]
-const ROUTES = [
-	{"title": "ÖLÜ YÖRÜNGE", "station": "YANKI İSTASYONU", "duration": 60.0, "color": Color("79edcb"), "objective": "YANKI İSTASYONU’NA ULAŞ", "subtitle": "Asteroidlerden maden topla. İlk koridoru aç."},
-	{"title": "KIRIK FİLO", "station": "ATLAS BAKIM GEMİSİ", "duration": 65.0, "color": Color("bba5ff"), "objective": "TERK EDİLMİŞ FİLOYU AŞ", "subtitle": "Savunma dronları etkin. Manevra alanını koru."},
-	{"title": "MUHAFIZ GEÇİDİ", "station": "", "duration": 42.0, "color": Color("eeb482"), "objective": "GEÇİDİ GÜVENCE ALTINA AL", "subtitle": "Keşif filosu sinyalini bekliyor. Son engeli aş."}
-]
+static var ship_cache: Dictionary = {}
+
+static func valid_ship(id: String) -> bool:
+	if SHIPS.has(id): return true
+	if not id.begins_with("relic_"): return false
+	var suffix = id.trim_prefix("relic_")
+	return suffix.is_valid_int() and suffix.length() == 3 and int(suffix) >= 1 and int(suffix) <= 100
+
+static func ship_spec(id: String) -> ShipSpec:
+	if SHIPS.has(id): return SHIPS[id]
+	if not valid_ship(id): return SHIPS.kestrel
+	if ship_cache.has(id): return ship_cache[id]
+	var generation = int(id.trim_prefix("relic_"))
+	var base: ShipSpec = SHIPS.values()[(generation - 1) % 3]
+	var spec: ShipSpec = base.duplicate()
+	spec.id = id; spec.generation = generation
+	spec.title = "%s–%03d" % [["AURORA", "BASTION", "PRİZMA", "SEREN", "ANKA"][(generation - 1) % 5], generation]
+	spec.role = "GALAKSİ KRUVAZÖRÜ"
+	spec.description = "Galaksi %d ganimeti. Prizma silah yuvası ve gelişmiş reaktör." % generation
+	spec.hull = roundf(base.hull * (1.0 + generation * 0.015))
+	spec.shield = roundf(base.shield * (1.0 + generation * 0.015))
+	spec.weapon_power = 1.0 + generation * 0.065
+	spec.speed = minf(560, base.speed + generation * 0.3)
+	spec.magnet = base.magnet + generation * 0.3
+	spec.accent = Color.from_hsv(fposmod(0.43 + generation * 0.087, 1), 0.40, 0.96)
+	spec.art = load("res://assets/ships/%s.svg" % id)
+	if ship_cache.size() >= 12: ship_cache.erase(ship_cache.keys()[0])
+	ship_cache[id] = spec
+	return spec
 
 static func inventory() -> Dictionary:
 	return {"ferrite": 0, "crystal": 0, "iridium": 0}
@@ -35,3 +60,13 @@ static func cost_text(cost: Dictionary) -> String:
 		if cost.get(key, 0) > 0:
 			parts.append("%d %s" % [cost[key], MINERALS[key].symbol])
 	return " + ".join(parts)
+
+static func amount_text(value: int) -> String:
+	if value >= 1000000: return "%.1fM" % (value / 1000000.0)
+	if value >= 10000: return "%.1fk" % (value / 1000.0)
+	return str(value)
+
+static func time_text(seconds: float) -> String:
+	var total = int(seconds)
+	if total >= 3600: return "%d:%02d:%02d" % [total / 3600, (total / 60) % 60, total % 60]
+	return "%d:%02d" % [total / 60, total % 60]

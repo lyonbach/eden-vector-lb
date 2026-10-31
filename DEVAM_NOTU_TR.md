@@ -1,45 +1,38 @@
 # Galaxy Miner — Devam Notu
 
-Son durum: 31 Ekim 2026. Godot 0.4 ve tarayıcı prototipi aynı proje deposunda korunuyor. İlk hedef cihaz **iPhone** olarak seçildi.
+Son durum: 31 Ekim 2026. Godot **0.5**; ilk hedef cihaz **iPhone**. Web prototipi karşılaştırma için korunuyor.
+
+## Kullanıcının son talebi
+
+Kullanıcı 0.4'ü oynadı ve çalışmasını beğendi. Patlama sesleri teneke gibi, Pulse sesi daha iyi olmalı dedi. 100 galaksi, her galakside 10 stage, her stage'de üç bakım durağı istedi. Aynı boss ilk dokuz stage'de kaçar, onuncuda ölür; yeni gemi açılır ve galaksi geçişinde seçilebilir. Eski gemileri de geliştirerek ilerleme, yeni gövdelerde karışık silahlar, dengeli güç eğrisi, Amiga/PC arcade hissi ve magnet geliştirmesi istendi. Yaratıcı düzenlemeleri açıkça yetkilendirdi.
 
 ## Çalışan sürüm
 
-- Ana proje: `godot/project.godot`, Godot 4.7.2 / GDScript / Compatibility renderer.
-- Mac başlatıcısı: kökte `play-godot.command`. Godot'u Applications, Desktop veya Downloads içinde bulur.
-- Düzenleyicide çalıştırma: Mac'te Cmd+B veya üstteki ▶ düğmesi.
-- Yerel 0.4 sürümü: üç gemi, üç sektör, iki bakım durağı, muhafız, beş seviyeli Pulse/Laser, üç seviyeli güdümlü füze, Side Pulse/Side Laser, madencilik, tamir, kalkan, Nova, kayıt ve yeniden deneme.
-- `preview-iphone.command`: ayrı kayıtlarla telefon hangarını açar. `tools/preview_phone.gd` önizlemesi gerçek oyuncu kayıtlarına dokunmaz.
-- Mobil arayüz: güvenli alan, büyük düğmeler, telefon menüsü/HUD'u ve Silahlar/Füze Sistemi/Bakım sekmeleri. Bir parmakla uçarken diğer parmakla Nova/tamir; bırakma, iptal ve duraklatmada hareket temizliği.
-- Ayrıntılı çalışma/denge bilgileri: `godot/README_TR.md`.
-- Tarayıcı prototipi karşılaştırma için korundu; Godot değişiklikleri tarayıcı sürümüne otomatik uygulanmıyor.
+- `godot/project.godot`, Godot 4.7.2 / GDScript / Compatibility.
+- `play-godot.command`: asıl kampanya. `preview-iphone.command`: ayrı telefon hangarı. `boss-deneme.command`: ayrı kayıtta galaksi sonu boss'u.
+- **100 × 10 stage**; stage başına üç bakım ve dördüncü kısa boss yaklaşımı. Her galaksi sonunda ödül gövdesi ve mevcut/yeni gemi seçimi. 100. galaksi sonunda gerçek bitiş.
+- `campaign.gd`: sabit tohumlu karşılaşmalar, 100 boss kimliği, beş saldırı ailesi, replikler, doğrusal/bantlı zorluk. `campaign_profile.gd`: tek seferlik gövde açılımı.
+- Üç başlangıç gemisi + 100 parametrik SVG ödül gövdesi. Son 12 dinamik gövde önbellekte tutulur. Filo ekranından açılanlar seçilir.
+- Pulse/Laser beşer, yan silahlar ve füze üçer kademe. Ödül gövdelerinde **Prizma**: gerçek Plasma + Laser atışı. Bağımsız Magma/Microwave/Plasma aileleri henüz yok.
+- **Magnet** beş kademe (+35 alan/kademe, toplam üst sınır 420); reaktör temel hasara +0,06/kademe; gövde refiti +5 kapasite. Galaksiye bağlı refit sınırları.
+- İlk upgrade güç sıçraması azaltıldı. Pulse II tek atış, yaklaşık 47,6 hasar/sn; Pulse V yaklaşık 115. Laser IV/V yaklaşık 76/110. Ana III/IV/V için 2/4/6 tamamlanan **stage**; füze I/II/III için 0/2/5 stage. Side eşikleri de stage üzerinden.
+- Stereo 44,1 kHz Pulse/patlama varyantları, daha baslı Nova ve impact; ayrı ses havuzları + master limiter. `tools/build_sound_fx.py` tekrar üretir.
+- imagegen ile gerçek alfa içeren alev dokusu `assets/fx/fireball-v1.png`; tam istem/provenans `assets/fx/GENERATED_ASSET.md`. Parçalar/duman/halkalar kodla canlandırılır; patlama 14 ve parçacık 450 sınırı vardır.
+- Yeni sefer aktif kaydı değiştirmeden onay ister. 0.3/0.4 ödenmiş donanım ve madenleri korunur; eski kısa zafer sonraki stage'e taşınır.
 
-## Kullanıcının korunacak tercihleri
+## Doğrulama
 
-- Telefon yatay; arcade aksiyon ve hafif kaynak stratejisi.
-- Laser uzun, aralıklı ışınlarla ve ayrı “ciuv” sesiyle ateş eder.
-- Laser aşırı güçlüydü ve çok erken üçlü oluyordu. Yerel sürümde hasar azaltıldı; I–III tek, IV çift, V üçlü ışın. III/IV/V için 2/4/6 toplam sektör ve yükselen maden maliyetleri gerekir. Bu ilk denge geçişidir.
-- Madenler düşman atışlarından şekil, boyut, renk, halka ve FE/KR/IR etiketleriyle ayrılır. Düşman atışları küçük ve kırmızı izlidir.
-- Yeni ana silah aileleri, Side Plasma, yeni gemiler, çok uzun ama sonu olan hikâye ve sırayla iki kişilik mod ileride korunacak hedeflerdir.
-- Füze artık eklendi. Magma/Plasma için Kor taşı gibi yeni madenler, ilgili mekanikleriyle birlikte eklenecek.
-- Yan silahlar ayrı yuva kullanır; ana silah ve füze ile birlikte çalışır. Side Pulse I/II/III için 0/1/3 sektör; Side Laser için 2/4/6 sektör. Değişimde yüzde 50 yatırım iadesi ve boş yuvadan yeniden kurulum vardır. Reaktör bütçesi henüz yok.
+- Çekirdek: `tests/test_runner.gd` **43** kontrol.
+- Kampanya: `tests/test_campaign.gd` **50** kontrol. 1.000 konum geçişi, 100 gövde, 4.000 benzersiz tohum, boss kaçışı/ödül/son, tekrar ödül üretilememe, magnet çekimi, bütçeler ve eski kayıt geçişi.
+- Donanım/arayüz: `tests/test_mobile.gd` **97** kontrol; masaüstü ve `--phone-preview` ile beş oran.
+- Ses: `python3 godot/tests/test_sound_assets.py`, üç test; PCM, baş/son geçişleri, headroom ve varyant farklılığı.
+- PCK veri paketi oluşturuldu ve son gövde/Prizma/patlama kaynakları paketten yüklendi. Bu bir iPhone uygulaması derlemesi değildir.
+- Modelde nominal boss süresi 22,9–34,4 sn; bütün atışların isabeti ve edinilmiş donanım varsayılır. Gerçek oynanmış 1.000 bölüm sonucu değildir. `BALANCE_TR.md` ve tekrar üretilen `tests/.tmp/campaign/balance.csv`.
+- Native Godot penceresinde boss/kaçış/ödül/Prizma/hangar/filo görüntüleri üretildi. `artifacts/godot-05-*.png`; telefon sürümleri `*-phone.png`. Ses özeti `artifacts/galaxy-miner-05-ses-denemesi.wav`.
+- Test/önizleme kayıtları yalnızca `godot/tests/.tmp` içinde. Asıl kayıtlar `user://galaxy_miner`; silinmemeli.
 
-## Doğrulananlar
+## Dürüst kapsam ve sonraki adımlar
 
-- Godot test çalıştırıcısında **41 kontrol geçti**, çıkış kodu 0; kapanış kaynak uyarıları giderildi.
-- `tests/test_mobile.gd`: yan silah ekonomisi/hasarı/kayıt uyumu, gerçek viewport üzerinden çoklu dokunma ve beş ekran oranındaki düğme sınırları için **72 kontrol**. Telefon ve masaüstü yerleşiminde çalıştırılır.
-- Testler: seviye kilitleri/maliyetler, ücretsiz geliştirmeden maden üretilememe, delici atışın hedef başına tek hasarı ve hedef sınırı, füze hedef değiştirme, dünya kaydı, hangar, zafer, yenilgi ve kontrol noktasına dönüş.
-- Mac penceresinde menü, gemi seçimi, gerçek uçuş, klavye hareketi, ilk istasyon, alışveriş, Laser II/III kilidi ve güdümlü füze görüldü.
-- Mac başlatıcısı hem Finder'dan gerçek pencereyle hem görüntüsüz komut satırında doğrulandı.
-- Önizlemeler: `artifacts/godot-menu.jpg`, `artifacts/godot-hangar.jpg`, `artifacts/godot-flight.jpg`.
-- 0.4 önizlemeleri: `artifacts/godot-04-phone-menu.png`, `artifacts/godot-04-phone-weapons.png`, `artifacts/godot-04-phone-flight.png`.
-- Test komutu: `Godot --headless --path godot --script res://tests/test_runner.gd` (Mac'te Godot uygulamasının içindeki yürütülebilir dosya kullanılır).
-- Testler `godot/tests/.tmp` içine yazar. Gerçek kayıtlar Godot'un `user://galaxy_miner` klasöründedir; silinmemelidir. Web kayıtları ayrıdır.
+100 galaksilik **kurallarla üretilen akış** çalışıyor. Beş boss ailesi ve parametrik gövdeler kullanılıyor; 100 galaksiye ayrı el yapımı sanat, senaryo veya 1.000 ayrı müzik üretilmedi. İçerik çeşitliliği, kaynak geliri ve gerçek oyuncu dengesi ilerleyecek. Reaktör güç geliştirmesi var; yuva/enerji bütçesi henüz yok. İki kişilik mod ve bağımsız diğer ana silah aileleri bekliyor.
 
-## Bir sonraki çalışma
-
-1. iPhone dışa aktarma şablonlarını kur ve Apple imzalama seçimini hesap sahibiyle tamamla. Xcode 27.1 ve iOS SDK kurulu; Godot 4.7.2 şablonları henüz yok. `export_presets.cfg` Xcode projesi üretmek için eklendi; gerçek dışa aktarma henüz denenmedi.
-2. Gerçek iPhone'da iki parmak kontrolü, güvenli alan, metin/düğme boyutu, ses ve performansı değerlendir. Mac telefon önizlemesi cihaz testinin yerine geçmez.
-3. Asteroid dayanıklılığı, kaynak geliri, ana/yan silahlar ve füzenin gücünü birlikte dengele.
-4. Ardından diğer ana silah aileleri, yeni bölgeler ve uzun kampanya. İki kişilik mod daha sonra.
-
-Android/iPhone paketleri, gerçek telefon doğrulaması ve uzun kampanya henüz tamamlanmadı. iPhone ayrıntıları `godot/IOS_BUILD_TR.md` içinde.
+Öncelik 0.5 oyuncu geri bildirimi, maden ekonomisi, gerçek iPhone kontrol/ses/performance turu ve yeni karşılaşma aileleri. Xcode 27.1/iOS SDK kurulu, Godot iOS şablonları/Apple imzalama ve fiziksel cihaz testi bekliyor. Ayrıntılar `CAMPAIGN_TR.md`, `BALANCE_TR.md`, `IOS_BUILD_TR.md`.

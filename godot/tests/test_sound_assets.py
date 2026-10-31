@@ -1,0 +1,34 @@
+"""PCM checks for generated effects; timbre still needs listening/player review."""
+from pathlib import Path
+import array
+import hashlib
+import unittest
+import wave
+
+ROOT = Path(__file__).resolve().parents[1] / 'assets/audio'
+
+
+class SoundAssets(unittest.TestCase):
+    def test_variants_are_stereo_pcm_with_headroom_and_clean_edges(self):
+        names = [f'pulse_{i}' for i in range(1, 4)]
+        names += [f'explosion_{kind}_{i}' for kind, count in [('small', 3), ('medium', 3), ('large', 2), ('boss', 2)] for i in range(1, count + 1)]
+        for name in names:
+            with self.subTest(name=name), wave.open(str(ROOT / f'{name}.wav')) as wav:
+                self.assertEqual((wav.getnchannels(), wav.getsampwidth(), wav.getframerate()), (2, 2, 44100))
+                pcm = array.array('h', wav.readframes(wav.getnframes()))
+                self.assertGreater(max(map(abs, pcm)), 1000)
+                self.assertLessEqual(max(map(abs, pcm)), int(.85 * 32767))
+                self.assertEqual((pcm[0], pcm[1], pcm[-2], pcm[-1]), (0, 0, 0, 0))
+
+    def test_repeated_events_have_distinct_variants(self):
+        for kind, count in [('pulse', 3), ('explosion_small', 3), ('explosion_medium', 3), ('explosion_large', 2), ('explosion_boss', 2)]:
+            hashes = {hashlib.sha256((ROOT / f'{kind}_{i}.wav').read_bytes()).hexdigest() for i in range(1, count + 1)}
+            self.assertEqual(len(hashes), count)
+
+    def test_boss_blast_has_a_longer_tail_than_small_debris(self):
+        with wave.open(str(ROOT / 'explosion_small_1.wav')) as small, wave.open(str(ROOT / 'explosion_boss_1.wav')) as boss:
+            self.assertGreater(boss.getnframes(), small.getnframes() * 2)
+
+
+if __name__ == '__main__':
+    unittest.main()

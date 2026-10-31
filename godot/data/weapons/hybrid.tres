@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponSpec" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/data/weapon_spec.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = "hybrid"
+title = "PRİZMA"
+description = "Plasma küresi ve delici Laser birlikte ateşlenir. Galaksi gemilerinin prizma reaktörünü kullanır."
+damage = PackedFloat32Array(44, 54, 62, 42, 48)
+intervals = PackedFloat32Array(0.62, 0.64, 0.66, 0.72, 0.72)
+rays = PackedInt32Array(1, 1, 1, 2, 2)
+pierce = PackedInt32Array(1, 1, 2, 2, 3)
+lengths = PackedFloat32Array(150, 175, 200, 225, 250)
+costs = Array[Dictionary]([{"ferrite": 24, "crystal": 22, "iridium": 5}, {"ferrite": 38, "crystal": 34, "iridium": 10}, {"ferrite": 60, "crystal": 48, "iridium": 16}, {"ferrite": 88, "crystal": 66, "iridium": 24}])
+milestones = PackedInt32Array(10, 12, 15, 18)

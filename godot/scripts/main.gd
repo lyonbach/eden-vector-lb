@@ -10,6 +10,10 @@ var selected_ship: String = "kestrel"
 var profile: Dictionary = {}
 var autosave: float = 0.0
 var hud_timer: float = 0.0
+var outcome_left: float = 0.0
+var fleet_index: int = 0
+var window_focused: bool = true
+var quitting: bool = false
 
 func _ready() -> void:
 	if OS.get_cmdline_user_args().has("--test-session"):
@@ -17,8 +21,7 @@ func _ready() -> void:
 	if OS.get_cmdline_user_args().has("--phone-preview"):
 		get_window().size = Vector2i(1280, 590)
 	get_tree().auto_accept_quit = false
-	profile = SaveStore.read("profile")
-	if profile.is_empty(): profile = {"routes": 0, "wins": 0, "best_score": 0, "bank": Catalog.inventory()}
+	profile = CampaignProfile.normalize(SaveStore.read("profile"))
 	world = FlightWorld.new(); add_child(world)
 	painter = SpacePainter.new(); painter.world = world; add_child(painter)
 	audio = SoundSystem.new(); add_child(audio)
@@ -29,16 +32,18 @@ func _ready() -> void:
 	world.defeat.connect(_on_defeat)
 	world.sound.connect(audio.effect)
 	world.notice.connect(_on_notice)
+	world.comms.connect(_on_comms)
 	ui.select_ship(selected_ship)
 	set_phase("menu")
 
 func set_phase(next: String) -> void:
 	phase = next
 	world.active = next == "flight"
+	world.effects_paused = next in ["paused", "menu"]
 	if not world.active: world.cancel_drag()
 	painter.mode = next
-	ui.set_phase("result" if next in ["victory", "defeat"] else next)
-	audio.suspend(next == "paused")
+	ui.set_phase("result" if next in ["victory", "defeat", "stage_clear"] else next)
+	audio.suspend(next == "paused" or not window_focused)
 	if next == "menu":
 		painter.selected_ship = selected_ship
 		audio.set_track("menu")
@@ -47,9 +52,11 @@ func set_phase(next: String) -> void:
 	elif next == "hangar":
 		audio.set_track("hangar"); ui.update_hangar(run)
 	elif next == "flight":
-		audio.set_track("boss" if world.boss_spawned else "sector_%d" % run.route)
+		audio.set_track("boss" if world.boss_spawned else "sector_%d" % ((run.galaxy + run.stage + run.route) % 3))
 	elif next in ["victory", "defeat"]:
 		audio.set_track("menu"); ui.show_result(next == "victory", run)
+	elif next in ["stage_clear", "galaxy_clear"]:
+		audio.set_track("hangar"); ui.show_clear(run)
 	if run != null: ui.update_hud(run, world)
 
 func start_run() -> void:
@@ -61,7 +68,8 @@ func start_run() -> void:
 	show_route_banner()
 
 func show_route_banner() -> void:
-	ui.banner("İLK GALAKSİ / 0%d" % (run.route + 1), Catalog.ROUTES[run.route].title, Catalog.ROUTES[run.route].subtitle)
+	ui.clear_comms()
+	ui.banner(Campaign.position_text(run.galaxy, run.stage), Campaign.stage_name(run.stage), run.route_spec().subtitle)
 
 func save_game(checkpoint: bool = false) -> void:
 	if run == null or phase == "menu": return
@@ -72,14 +80,21 @@ func save_game(checkpoint: bool = false) -> void:
 
 func load_game(slot: String = "active") -> bool:
 	var data = SaveStore.read(slot)
-	if data.is_empty() or not data.get("run") is Dictionary or not data.get("world") is Dictionary:
-		return false
+	if data.is_empty() or not data.get("run") is Dictionary or not data.get("world") is Dictionary: return false
 	var loaded = RunState.restore(data.run)
 	if loaded == null: return false
 	run = loaded; selected_ship = run.ship_id
+	var saved_phase = str(data.get("phase", "flight"))
+	var legacy = int(data.run.get("schema", 1)) < 2
+	if legacy and bool(data.world.get("boss_spawned", false)): run.route = Campaign.LEGS - 1
 	world.restore(run, data.world)
-	var saved_phase = data.get("phase", "flight")
+	if legacy and saved_phase == "victory":
+		run.stage = 1; run.route = 0; run.route_time = 0; run.cleared_stages = maxi(1, run.cleared_stages)
+		world.reset_field(); saved_phase = "hangar"
+	if not saved_phase in ["flight", "paused", "hangar", "boss_exit", "stage_clear", "galaxy_clear", "victory", "defeat"]: saved_phase = "flight"
+	if saved_phase == "boss_exit": outcome_left = 2.5
 	set_phase("paused" if saved_phase == "flight" else saved_phase)
+	if legacy: ui.toast("ÖNCEKİ SEFER KORUNDU · UZUN KAMPANYAYA DEVAM")
 	return true
 
 func pause_game() -> void:
@@ -92,21 +107,52 @@ func resume_game() -> void:
 	set_phase("flight")
 
 func _on_route_finished() -> void:
+	if phase != "flight" or run.route >= Campaign.STOPS: return
 	run.cleared_routes += 1
-	profile.routes = maxi(int(profile.get("routes", 0)), run.total_progress())
+	profile.routes = maxi(int(profile.get("routes", 0)), run.cleared_routes)
 	SaveStore.write("profile", profile)
-	run.route += 1; run.route_time = 0.0; run.shield = run.max_shield()
+	run.route += 1; run.route_time = 0; run.shield = run.max_shield()
 	world.reset_field()
 	set_phase("hangar"); save_game(true); audio.effect("upgrade")
 
 func _on_victory() -> void:
+	if phase != "flight" or run.stage_resolved: return
+	run.stage_resolved = true
+	run.cleared_stages = maxi(run.cleared_stages, run.galaxy * Campaign.STAGES + run.stage + 1)
 	run.cleared_routes += 1
-	profile.routes = maxi(int(profile.get("routes", 0)), run.total_progress())
-	profile.wins = int(profile.get("wins", 0)) + 1
-	profile.best_score = maxi(int(profile.get("best_score", 0)), run.score)
-	profile.bank = run.cargo.duplicate()
+	run.collect("ferrite", 16 * run.mineral_yield())
+	run.collect("crystal", 8 * run.mineral_yield())
+	run.collect("iridium", 2 * run.mineral_yield())
+	run.hull = minf(run.max_hull(), run.hull + run.max_hull() * 0.15)
+	run.shield = run.max_shield(); run.kits = mini(4, run.kits + 1)
+	run.campaign_complete = run.galaxy == Campaign.GALAXIES - 1 and run.stage == Campaign.STAGES - 1
+	profile.routes = maxi(int(profile.get("routes", 0)), run.cleared_routes)
+	CampaignProfile.claim(profile, run)
 	SaveStore.write("profile", profile)
-	set_phase("victory"); save_game(); audio.effect("upgrade")
+	outcome_left = 2.8
+	set_phase("boss_exit"); save_game(true)
+
+func finish_boss_exit() -> void:
+	if phase != "boss_exit" or not run.stage_resolved: return
+	set_phase("victory" if run.campaign_complete else "galaxy_clear" if run.stage == Campaign.STAGES - 1 else "stage_clear")
+	save_game(true)
+
+func next_stage() -> void:
+	if phase != "stage_clear" or not run.advance_stage(): return
+	world.reset_field(); set_phase("flight"); save_game(true); show_route_banner()
+
+func next_galaxy(choice: String) -> void:
+	if phase != "galaxy_clear" or not run.stage_resolved: return
+	var reward = Campaign.reward_id(run.galaxy)
+	if not run.advance_galaxy(): return
+	if choice == "reward" and profile.ships.has(reward): run.equip_ship(reward); selected_ship = reward
+	run.hull = run.max_hull(); run.shield = run.max_shield()
+	run.novas = maxi(1, run.novas); run.kits = maxi(2, run.kits)
+	world.reset_field(); set_phase("flight"); save_game(true); show_route_banner()
+
+func _on_comms(speaker: String, line: String) -> void:
+	ui.show_comms(Campaign.boss(run.galaxy), speaker, line)
+	audio.effect("radio")
 
 func _on_defeat() -> void:
 	set_phase("defeat"); save_game(); audio.effect("explosion")
@@ -126,23 +172,43 @@ func purchase(command: String) -> void:
 		"repair_hull": success = run.repair(); message = "GÖVDE TAMAMEN ONARILDI"
 		"buy_kit": success = run.buy_kit(); message = "TAMİR KİTİ HAZIR"
 		"upgrade_missile": success = run.upgrade_missile(); message = "GÜDÜMLÜ FÜZE SİSTEMİ HAZIR"
+		"upgrade_magnet": success = run.upgrade_magnet(); message = "MAGNET ALANI GENİŞLETİLDİ"
+		"upgrade_reactor": success = run.upgrade_reactor(); message = "REAKTÖR KALİBRASYONU TAMAM"
+		"upgrade_refit": success = run.upgrade_refit(); message = "GÖVDE REFİTİ TAMAMLANDI"
 		"upgrade_side": success = run.upgrade_side(); message = "%s / %s HAZIR" % [run.side_weapon().title, Catalog.ROMAN[run.side_level]]
 		"switch_side":
 			run.switch_side_weapon(); success = true; message = "%s SEÇİLDİ · TAKMAK İÇİN MADEN KULLAN" % run.side_weapon().title
 		"switch_weapon":
 			run.switch_weapon(); success = true; message = "%s TAKILDI / SEVİYE I / %%50 YATIRIM İADESİ" % run.weapon().title
 	if not success:
-		var lock = run.upgrade_lock() if command == "upgrade_weapon" else run.side_lock() if command == "upgrade_side" else ""
+		var lock = run.upgrade_lock() if command == "upgrade_weapon" else run.side_lock() if command == "upgrade_side" else run.magnet_lock() if command == "upgrade_magnet" else run.missile_lock() if command == "upgrade_missile" else ""
+		if (command == "upgrade_reactor" and run.reactor_level >= run.reactor_limit()) or (command == "upgrade_refit" and run.hull_refit >= 3 + run.galaxy): lock = "BU GALAKSİ İÇİN SINIRA ULAŞILDI"
 		ui.toast(lock if not lock.is_empty() else "YETERLİ MADEN YOK")
 		return
 	audio.effect("upgrade"); ui.toast(message)
 	ui.update_hangar(run); ui.update_hud(run, world); save_game(true)
 
 func _on_action(command: String, argument: String) -> void:
+	if quitting: return
 	match command:
 		"ship":
+			if not profile.ships.has(argument): return
 			selected_ship = argument; painter.selected_ship = argument; ui.select_ship(argument)
-		"start": start_run()
+		"start":
+			if SaveStore.read("active").is_empty(): start_run()
+			else: ui.screens.confirm_new.show()
+		"confirm_start": start_run()
+		"cancel_start": ui.screens.confirm_new.hide()
+		"next_stage": next_stage()
+		"next_galaxy": next_galaxy(argument)
+		"fleet":
+			fleet_index = maxi(0, profile.ships.find(selected_ship)); ui.show_fleet(profile.ships, fleet_index)
+		"fleet_shift":
+			fleet_index = posmod(fleet_index + int(argument), profile.ships.size()); ui.show_fleet(profile.ships, fleet_index)
+		"fleet_select":
+			if phase != "menu": return
+			selected_ship = profile.ships[fleet_index]; painter.selected_ship = selected_ship; ui.select_ship(selected_ship); ui.screens.fleet.hide()
+		"fleet_close": ui.screens.fleet.hide()
 		"continue":
 			if not load_game(): ui.toast("KAYIT OKUNAMADI")
 		"pause": pause_game()
@@ -150,16 +216,19 @@ func _on_action(command: String, argument: String) -> void:
 		"menu":
 			save_game(); set_phase("menu")
 		"depart":
+			if phase != "hangar": return
 			set_phase("flight"); save_game(); show_route_banner()
 		"repair_kit": world.repair_kit(); save_game()
 		"nova": world.nova(); save_game()
-		"upgrade_weapon", "upgrade_shield", "repair_hull", "buy_kit", "switch_weapon", "upgrade_missile", "upgrade_side", "switch_side": purchase(command)
+		"upgrade_weapon", "upgrade_shield", "repair_hull", "buy_kit", "switch_weapon", "upgrade_missile", "upgrade_side", "switch_side", "upgrade_magnet", "upgrade_reactor", "upgrade_refit": purchase(command)
 		"hangar_tab": ui.select_hangar_tab(argument)
-		"retry":
-			if phase == "victory": start_run()
-			elif load_game("checkpoint"):
-				if phase == "paused": resume_game()
-			else: start_run()
+		"retry", "result_continue":
+			if phase == "stage_clear": next_stage()
+			elif phase == "victory": start_run()
+			elif phase == "defeat":
+				if load_game("checkpoint"):
+					if phase == "paused": resume_game()
+				else: start_run()
 		"help": ui.screens.help.show()
 		"close_help": ui.screens.help.hide()
 		"sound": ui.widgets.sound.text = "SES AÇIK" if audio.toggle() else "SES KAPALI"
@@ -170,9 +239,13 @@ func _on_action(command: String, argument: String) -> void:
 				ui.update_hud(run, world)
 				if phase == "hangar": ui.update_hangar(run)
 				if phase in ["victory", "defeat"]: ui.show_result(phase == "victory", run)
+				if phase in ["stage_clear", "galaxy_clear"]: ui.show_clear(run)
 
 func _process(dt: float) -> void:
-	if run == null: return
+	if run == null or quitting: return
+	if phase == "boss_exit":
+		outcome_left -= dt
+		if outcome_left <= 0: finish_boss_exit()
 	hud_timer += dt
 	if hud_timer > 0.10:
 		hud_timer = 0; ui.update_hud(run, world)
@@ -188,6 +261,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	match key:
 		KEY_ESCAPE, KEY_P:
 			if ui.screens.help.visible: ui.screens.help.hide()
+			elif ui.screens.fleet.visible: ui.screens.fleet.hide()
+			elif ui.screens.confirm_new.visible: ui.screens.confirm_new.hide()
 			elif phase == "flight": pause_game()
 			elif phase == "paused": resume_game()
 		KEY_N, KEY_SPACE:
@@ -208,7 +283,21 @@ func capture() -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_instance_valid(world):
-		pause_game()
+		window_focused = false; pause_game(); audio.suspend(true)
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN and is_instance_valid(audio):
+		window_focused = true; audio.suspend(phase == "paused")
 	elif what == NOTIFICATION_WM_CLOSE_REQUEST:
-		if is_instance_valid(world): save_game()
-		get_tree().quit()
+		request_quit()
+
+func request_quit() -> void:
+	if quitting: return
+	quitting = true
+	if is_instance_valid(world): save_game()
+	if is_instance_valid(world): world.active = false; world.effects_paused = true; world.cancel_drag()
+	if is_instance_valid(audio): audio.stop_all()
+	# Allow the audio mixer to retire queued WAV playbacks before its driver exits.
+	await get_tree().create_timer(0.15).timeout
+	get_tree().quit()
+
+func _exit_tree() -> void:
+	Catalog.ship_cache.clear()

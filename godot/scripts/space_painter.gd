@@ -9,6 +9,7 @@ var stars: Array = []
 var light: GradientTexture2D
 var shade: GradientTexture2D
 var planet = preload("res://assets/planet.svg")
+var fireball = preload("res://assets/fx/fireball-v1.png")
 var font: Font
 
 func _ready() -> void:
@@ -47,7 +48,8 @@ func _draw() -> void:
 	var size = get_viewport_rect().size
 	draw_rect(Rect2(Vector2.ZERO, size), Color("060d16"))
 	var route = world.run.route if world != null and world.run != null and mode != "menu" else 0
-	var tint = [Color("2d7681"), Color("4c426f"), Color("7f5944")][route]
+	var galaxy = world.run.galaxy if world != null and world.run != null and mode != "menu" else 0
+	var tint: Color = Campaign.COLORS[(galaxy + route) % Campaign.COLORS.size()].darkened(0.48)
 	draw_texture_rect(light, Rect2(Vector2(size.x * 0.30, -size.y * 0.25), Vector2(size.x, size.y * 1.8)), false, Color(tint, 0.3))
 	for star in stars:
 		var speed = 0.0008 if mode == "menu" else 0.009
@@ -69,6 +71,15 @@ func _draw() -> void:
 		if entity.kind == "asteroid": asteroid(entity)
 		elif entity.kind == "boss": boss(entity)
 		else: drone(entity)
+	if not world.escape_actor.is_empty():
+		boss(world.escape_actor)
+		glow(world.escape_actor.p + Vector2(-110, 0), 100, Color("ffb56f"), 0.8)
+	for blast in world.explosions:
+		draw_explosion(blast)
+	if world.run.magnet_level > 0 and not world.minerals.is_empty():
+		for i in 8:
+			var angle = clock * 0.12 + i * TAU / 8
+			draw_arc(world.player, world.run.magnet_radius(), angle, angle + 0.30, 10, Color("79d8c916"), 1, true)
 	for ore in world.minerals:
 		if not ore.dead: mineral(ore)
 	for missile in world.missiles:
@@ -82,6 +93,11 @@ func _draw() -> void:
 		var length = minf(shot.length, shot.travel)
 		var tail = shot.p - shot.v.normalized() * length
 		var color = shot.get("color", Color("b5f5ff") if shot.kind == "laser" else Color("8df8d4"))
+		if shot.kind == "plasma":
+			glow(shot.p, shot.width * 3.5, Color("bd9aff"), 0.85)
+			draw_line(tail, shot.p, Color("9b6aff88"), shot.width * 1.6, true)
+			draw_circle(shot.p, shot.width * 0.7, Color("f2d9ff"))
+			continue
 		if shot.kind == "laser":
 			draw_line(tail, shot.p, Color(color, 0.10), shot.width * 5, true)
 			draw_line(tail, shot.p, Color(color, 0.25), shot.width * 2.2, true)
@@ -107,7 +123,12 @@ func _draw() -> void:
 		if world.shield_delay > 4.5 and world.run.shield > 0:
 			draw_arc(world.player, 65, -1.3, 1.3, 40, Color("79edcb88"), 2, true)
 	for particle in world.particles:
-		draw_rect(Rect2(particle.p, Vector2.ONE * particle.size), Color(particle.color, minf(1, particle.life * 2)))
+		var opacity = clampf(particle.life / particle.get("total", 1.0), 0, 1)
+		if particle.get("spark", false):
+			var tail: Vector2 = particle.p - particle.v.normalized() * particle.size * (2.0 + opacity * 4.0)
+			draw_line(tail, particle.p, Color(particle.color, opacity), maxf(1, particle.size * 0.5), true)
+			draw_circle(particle.p, particle.size * 0.4, Color(Color("fff4d4"), opacity))
+		else: draw_rect(Rect2(particle.p, Vector2.ONE * particle.size), Color(particle.color, opacity))
 	for floater in world.floaters:
 		draw_string(font, floater.p, floater.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(floater.color, minf(1, floater.life * 2)))
 	if world.shock >= 0:
@@ -119,10 +140,10 @@ func _draw() -> void:
 		draw_circle(knob, 17, Color("79edcb33"))
 		draw_arc(knob, 17, 0, TAU, 32, Color("b8ffdd66"), 1, true)
 	if world.flash > 0:
-		draw_rect(Rect2(Vector2.ZERO, size), Color(0.6, 1, 0.85, world.flash))
+		draw_rect(Rect2(Vector2.ZERO, size), Color(world.flash_color, world.flash))
 
 func ship(id: String, at: Vector2, scale_factor: float, rotation: float, alpha: float = 1.0) -> void:
-	var spec: ShipSpec = Catalog.SHIPS[id]
+	var spec: ShipSpec = Catalog.ship_spec(id)
 	draw_set_transform(at, rotation, Vector2.ONE * scale_factor)
 	for side in [-1, 1]:
 		var y = side * 27.0
@@ -131,6 +152,33 @@ func ship(id: String, at: Vector2, scale_factor: float, rotation: float, alpha: 
 		poly([Vector2(-104, y - 2.5), Vector2(-128, y), Vector2(-104, y + 2.5)], Color("e9fff1"))
 	draw_texture_rect(spec.art, Rect2(-160, -100, 330, 200), false, Color(1, 1, 1, alpha))
 	draw_set_transform(Vector2.ZERO)
+
+func draw_explosion(blast: Dictionary) -> void:
+	var age: float = blast.age
+	var progress = age / blast.duration
+	var radius: float = blast.r
+	var at: Vector2 = blast.p
+	var spread = 0.20 + (1 - exp(-age * 13)) * 0.85
+	# Smoke is behind fire and bullets; it never covers incoming projectiles.
+	if age > 0.06:
+		for i in 5:
+			var direction = Vector2.from_angle(blast.rotation + i * TAU / 5)
+			var center = at + direction * radius * progress * 0.65 + Vector2(0, -age * 18)
+			glow(center, radius * (0.30 + progress * 0.42), Color("1b2430"), minf(0.75, age * 8) * (1 - progress))
+	var fire_alpha = exp(-age * (5 if blast.heavy else 8))
+	glow(at, radius * spread * 1.8, Color("ff7c35"), fire_alpha * 0.7)
+	var sprite_radius = radius * (0.35 + spread * 1.05)
+	var sprite_alpha = clampf(1 - age / (0.9 if blast.heavy else 0.65), 0, 1)
+	draw_set_transform(at, blast.rotation + age * 0.08)
+	draw_texture_rect(fireball, Rect2(-Vector2.ONE * sprite_radius, Vector2.ONE * sprite_radius * 2), false, Color(1, 1, 1, sprite_alpha))
+	draw_set_transform(Vector2.ZERO)
+	for i in 7:
+		var direction = Vector2.from_angle(blast.rotation + i * TAU / 7)
+		var center = at + direction * radius * spread * 0.42
+		glow(center, radius * (0.30 + sin(i * 3.1) * 0.07) * spread, Color("ffac52"), fire_alpha)
+	glow(at, radius * 0.45 * spread, Color("fff1c0"), exp(-age * 20))
+	if age < 0.45:
+		draw_arc(at, radius * (0.25 + age * 3.4), 0, TAU, 48, Color(1, 0.76, 0.42, maxf(0, 0.5 - age * 1.2)), 2.0, true)
 
 func asteroid(entity: Dictionary) -> void:
 	draw_set_transform(entity.p, entity.angle)
@@ -188,23 +236,26 @@ func drone(entity: Dictionary) -> void:
 	draw_set_transform(Vector2.ZERO)
 
 func boss(entity: Dictionary) -> void:
+	var accent: Color = entity.get("color", Color("ee9d69"))
+	var type = int(entity.get("archetype", 0))
+	var arms = [8, 6, 10, 6, 4][type]
 	draw_set_transform(entity.p)
-	glow(Vector2.ZERO, 240, Color("ee9d69"), 0.25)
-	for i in 8:
-		draw_set_transform(entity.p, i * TAU / 8 + sin(clock * 0.3) * 0.08)
+	glow(Vector2.ZERO, 240, accent, 0.25)
+	for i in arms:
+		draw_set_transform(entity.p, i * TAU / arms + sin(clock * 0.3) * 0.08)
 		poly([Vector2(-21, -86), Vector2(-28, -142), Vector2(-12, -157), Vector2(20, -147), Vector2(26, -89)], Color("263c4c"), Color("8fa2a688"), 1.5)
-		draw_rect(Rect2(-10, -136, 20, 8), Color("ba9275"))
+		draw_rect(Rect2(-10, -136, 20, 8), accent.darkened(0.25))
 	draw_set_transform(entity.p)
 	draw_circle(Vector2.ZERO, 98, Color("0d202d"))
 	draw_arc(Vector2.ZERO, 98, 0, TAU, 96, Color("667d87"), 12, true)
 	for i in 12:
 		var angle = clock * 0.3 + i * TAU / 12
-		draw_arc(Vector2.ZERO, 78, angle, angle + 0.3, 12, Color("dca36f"), 3, true)
+		draw_arc(Vector2.ZERO, 78, angle, angle + 0.3, 12, accent, 3, true)
 	for i in 3:
 		var at = Vector2.from_angle(i * TAU / 3 + clock * 0.35) * 52
-		glow(at, 27, Color("ffc080"), 0.9); draw_circle(at, 7, Color("ffd5a1"))
+		glow(at, 27, accent, 0.9); draw_circle(at, 7, accent.lightened(0.45))
 	draw_circle(Vector2.ZERO, 14, Color("d5e9dd"))
-	if entity.cooldown < 0.45:
-		draw_arc(Vector2.ZERO, 125, 2.0, 4.3, 40, Color("ff657c88"), 3, true)
+	if entity.cooldown < 0.70:
+		draw_arc(Vector2.ZERO, 125, 2.0, 4.3, 40, Color(1, 0.35, 0.40, 0.4 + sin(clock * 25) * 0.25), 3, true)
 	if entity.hit > 0: draw_circle(Vector2.ZERO, 91, Color(1, 0.95, 0.7, entity.hit))
 	draw_set_transform(Vector2.ZERO)

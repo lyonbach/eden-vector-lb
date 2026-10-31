@@ -6,6 +6,7 @@ signal victory
 signal defeat
 signal notice(message: String)
 signal sound(name: String)
+signal comms(speaker: String, line: String)
 
 var run: RunState
 var active: bool = false
@@ -20,10 +21,14 @@ var minerals: Array = []
 var missiles: Array = []
 var particles: Array = []
 var floaters: Array = []
+var explosions: Array = []
+var escape_actor: Dictionary = {}
+var effects_paused: bool = false
 var shock: float = -1.0
 var shock_origin: Vector2
 var shake: float = 0.0
 var flash: float = 0.0
+var flash_color: Color = Color("79edcb")
 var next_id: int = 1
 var fire_timer: float = 0.0
 var missile_timer: float = 1.0
@@ -49,7 +54,7 @@ func bounds() -> Vector2:
 
 func begin(state: RunState) -> void:
 	run = state
-	rng.seed = 17813
+	rng.seed = Campaign.encounter_seed(state.galaxy, state.stage, state.route)
 	next_id = 1
 	reset_field()
 	for i in 5:
@@ -58,7 +63,8 @@ func begin(state: RunState) -> void:
 
 func reset_field() -> void:
 	entities.clear(); shots.clear(); enemy_shots.clear(); minerals.clear(); missiles.clear()
-	particles.clear(); floaters.clear()
+	particles.clear(); floaters.clear(); explosions.clear(); escape_actor.clear()
+	rng.seed = Campaign.encounter_seed(run.galaxy, run.stage, run.route)
 	player = Vector2(285, bounds().y * 0.5)
 	cancel_drag()
 	invulnerable = 2.0
@@ -66,7 +72,7 @@ func reset_field() -> void:
 	missile_timer = 1.0
 	side_timer = 0.5
 	spawn_timer = 1.0
-	drone_timer = 22.0 if run.route == 0 else 6.0
+	drone_timer = 22.0 if run.galaxy == 0 and run.stage == 0 and run.route == 0 else 7.0
 	shield_delay = 0.0
 	boss_spawned = false
 	shock = -1.0; flash = 0.0; shake = 0.0
@@ -113,28 +119,33 @@ func spawn_asteroid(x: float = -1.0, extra: Dictionary = {}) -> void:
 	for i in 10:
 		shape.append(rng.randf_range(0.78, 1.12))
 	var y = extra.get("y", rng.randf_range(150 + radius, maxf(150 + radius, bounds().y - 145 - radius)))
+	var health = radius * (0.85 + run.route * 0.08) * Campaign.pressure(run.galaxy, run.stage, run.route)
 	entities.append({"id": next_id, "kind": "asteroid", "p": Vector2(x if x >= 0 else bounds().x + 100, y),
-		"v": Vector2(-rng.randf_range(115, 205) * (1.0 + run.route * 0.09), extra.get("vy", rng.randf_range(-12, 12))),
-		"r": radius, "hp": radius * (0.85 + run.route * 0.13), "max_hp": radius, "angle": rng.randf() * TAU,
+		"v": Vector2(-rng.randf_range(115, 205) * (1.0 + minf(0.35, run.stage * 0.018 + run.galaxy * 0.004)), extra.get("vy", rng.randf_range(-12, 12))),
+		"r": radius, "hp": health, "max_hp": health, "angle": rng.randf() * TAU,
 		"spin": rng.randf_range(-0.45, 0.45), "ore": ore, "shape": shape, "hit": 0.0, "dead": false, "split": extra.get("split", false)})
 	next_id += 1
 
 func spawn_drone() -> void:
 	var y = rng.randf_range(170, bounds().y - 170)
-	var heavy = run.route > 0 and rng.randf() < 0.28
-	var health = 100.0 if heavy else 45.0 + run.route * 12
-	entities.append({"id": next_id, "kind": "carrier" if heavy else "drone", "p": Vector2(bounds().x + 90, y), "base_y": y,
+	var heavy = (run.route > 0 or run.stage > 0) and rng.randf() < 0.22 + minf(0.14, run.stage * 0.012)
+	var interceptor = not heavy and (run.stage > 1 or run.galaxy > 0) and rng.randf() < 0.35
+	var health = (85.0 + run.stage * 8 if heavy else 35.0 if interceptor else 45.0) * Campaign.pressure(run.galaxy, run.stage, run.route)
+	entities.append({"id": next_id, "kind": "carrier" if heavy else "interceptor" if interceptor else "drone", "p": Vector2(bounds().x + 90, y), "base_y": y,
 		"r": 39.0 if heavy else 27.0, "hp": health, "max_hp": health, "age": 0.0, "phase": rng.randf() * TAU,
 		"cooldown": 2.4, "hit": 0.0, "dead": false})
 	next_id += 1
 
 func spawn_boss() -> void:
 	entities.clear(); enemy_shots.clear()
+	var spec = Campaign.boss(run.galaxy)
+	var health = Campaign.boss_health(run.galaxy, run.stage)
 	entities.append({"id": next_id, "kind": "boss", "p": Vector2(bounds().x + 180, bounds().y * 0.5), "r": 108.0,
-		"hp": 2600.0, "max_hp": 2600.0, "age": 0.0, "cooldown": 4.0, "hit": 0.0, "dead": false})
+		"hp": health, "max_hp": health, "age": 0.0, "cooldown": 3.5, "hit": 0.0, "dead": false,
+		"archetype": spec.archetype, "color": spec.color})
 	next_id += 1; boss_spawned = true
 	sound.emit("warning")
-	notice.emit("BÜYÜK TEHDİT · MADENCİLİK MUHAFIZI")
+	comms.emit(spec.name, Campaign.THREATS[run.stage])
 
 func get_boss() -> Dictionary:
 	for entity in entities:
@@ -144,12 +155,20 @@ func get_boss() -> Dictionary:
 
 func burst(at: Vector2, color: Color, count: int = 18, speed: float = 180.0) -> void:
 	for i in count:
-		if particles.size() > 450:
+		if particles.size() >= 450:
 			break
-		particles.append({"p": at, "v": Vector2.from_angle(fx.randf() * TAU) * fx.randf_range(20, speed), "life": fx.randf_range(0.2, 0.8), "color": color, "size": fx.randf_range(1.5, 4.0)})
+		var life = fx.randf_range(0.25, 1.0)
+		particles.append({"p": at, "v": Vector2.from_angle(fx.randf() * TAU) * fx.randf_range(20, speed), "life": life, "total": life, "spark": count > 8, "color": color, "size": fx.randf_range(1.5, 4.0)})
+
+func explosion(at: Vector2, radius: float, heavy: bool = false) -> void:
+	if explosions.size() >= 14: explosions.pop_front()
+	explosions.append({"p": at, "r": radius, "age": 0.0, "duration": 1.25 if heavy else 0.8,
+		"rotation": fx.randf() * TAU, "heavy": heavy})
+	burst(at, Color("ffd59c"), 42 if heavy else 20, 320 if heavy else 210)
+	shake = maxf(shake, minf(7.0, radius * 0.045))
 
 func loot(at: Vector2, type: String, value: int) -> void:
-	minerals.append({"p": at + Vector2(rng.randf_range(-15, 15), rng.randf_range(-15, 15)), "v": Vector2(rng.randf_range(-110, -45), rng.randf_range(-45, 45)), "type": type, "value": value, "age": 0.0, "spin": rng.randf() * TAU, "dead": false})
+	minerals.append({"p": at + Vector2(rng.randf_range(-15, 15), rng.randf_range(-15, 15)), "v": Vector2(rng.randf_range(-110, -45), rng.randf_range(-45, 45)), "type": type, "value": value * run.mineral_yield(), "age": 0.0, "spin": rng.randf() * TAU, "dead": false})
 
 func destroy(entity: Dictionary, split: bool = true) -> void:
 	if entity.dead:
@@ -158,14 +177,21 @@ func destroy(entity: Dictionary, split: bool = true) -> void:
 	run.kills += 1
 	if entity.kind == "boss":
 		run.score += 4000
-		burst(entity.p, Color("ffd09b"), 100, 400)
+		var spec = Campaign.boss(run.galaxy)
+		if run.stage < Campaign.STAGES - 1:
+			escape_actor = entity.duplicate(true); escape_actor.dead = false; escape_actor.age = 0.0
+			explosion(entity.p + Vector2(-50, 20), 80, true)
+			sound.emit("explosion_large"); comms.emit(spec.name, Campaign.ESCAPES[run.stage])
+		else:
+			explosion(entity.p, 190, true)
+			sound.emit("explosion_boss"); comms.emit(spec.name, "Bu... mümkün değil. Koridor... artık sizin...")
 		active = false
 		victory.emit()
 		return
-	sound.emit("explosion")
+	sound.emit("explosion_large" if entity.kind == "carrier" else "explosion_medium" if entity.r > 40 else "explosion_small")
+	explosion(entity.p, entity.r * 1.4, entity.kind == "carrier")
 	if entity.kind == "asteroid":
 		run.score += int(entity.r * 3)
-		burst(entity.p, Catalog.MINERALS[entity.ore].color)
 		for i in (3 if entity.r > 45 else 2):
 			loot(entity.p, entity.ore, 2 if entity.r > 45 else 1)
 		if split and entity.r > 55 and not entity.split:
@@ -176,7 +202,6 @@ func destroy(entity: Dictionary, split: bool = true) -> void:
 			notice.emit("NADİR NOVA ÇEKİRDEĞİ · +1 NOVA")
 	else:
 		run.score += 350 if entity.kind == "carrier" else 200
-		burst(entity.p, Color("eeac7c"), 25)
 		loot(entity.p, "iridium", 2 if entity.kind == "carrier" else 1)
 		loot(entity.p, "ferrite", 2)
 
@@ -191,6 +216,7 @@ func hurt(amount: float) -> void:
 	if invulnerable > 0 or not active:
 		return
 	invulnerable = 0.85; shield_delay = 5.0; shake = 8.0; flash = 0.13
+	flash_color = Color("ff7966")
 	sound.emit("impact"); burst(player, Color("79edcb") if run.shield > 0 else Color("ff9479"), 12)
 	if run.take_damage(amount):
 		active = false
@@ -200,10 +226,11 @@ func nova() -> void:
 	if not active or run.novas <= 0:
 		return
 	run.novas -= 1; shock = 0.0; shock_origin = player; shake = 11.0; flash = 0.2
+	flash_color = Color("79edcb")
 	enemy_shots.clear()
 	for entity in entities.duplicate():
 		if entity.kind == "boss":
-			hit(entity, entity.max_hp * 0.20)
+			hit(entity, entity.max_hp * 0.12)
 		else:
 			destroy(entity, false)
 	sound.emit("nova"); notice.emit("NOVA ATEŞLENDİ · KORİDOR TEMİZ")
@@ -221,11 +248,16 @@ func repair_kit() -> void:
 func fire_weapon() -> void:
 	var weapon = run.weapon()
 	for angle in weapon.spread(run.level):
-		var speed = 2050.0 if run.weapon_id == "laser" else 1300.0
+		var speed = 2050.0 if run.weapon_id in ["laser", "hybrid"] else 1300.0
 		shots.append({"p": player + Vector2(48, 0), "previous": player + Vector2(48, 0), "v": Vector2.from_angle(angle) * speed,
-			"kind": run.weapon_id, "damage": weapon.damage[run.level - 1], "width": 2.0 + run.level * 0.5,
+			"kind": "laser" if run.weapon_id == "hybrid" else run.weapon_id, "damage": weapon.damage[run.level - 1] * run.damage_power() * (0.55 if run.weapon_id == "hybrid" else 1.0), "width": 2.0 + run.level * 0.5,
 			"length": weapon.lengths[run.level - 1], "travel": 0.0, "previous_travel": 0.0,
 			"remaining": weapon.pierce[run.level - 1], "hits": [], "life": 1.7, "dead": false})
+		if run.weapon_id == "hybrid":
+			var origin = player + Vector2(42, 0)
+			shots.append({"p": origin, "previous": origin, "v": Vector2.from_angle(angle) * 1100,
+				"kind": "plasma", "damage": weapon.damage[run.level - 1] * run.damage_power() * 0.45, "width": 6.0 + run.level,
+				"length": 30.0, "travel": 0.0, "previous_travel": 0.0, "remaining": 1, "hits": [], "life": 1.7, "dead": false})
 	sound.emit(run.weapon_id)
 
 func fire_side_weapons() -> void:
@@ -236,7 +268,7 @@ func fire_side_weapons() -> void:
 	for side in [-1, 1]:
 		var origin = player + Vector2(-7, side * 30)
 		shots.append({"p": origin, "previous": origin, "v": Vector2.from_angle(side * spec.angle) * (1600 if spec.id == "laser" else 1050),
-			"kind": spec.id, "source": "side", "color": spec.color, "damage": spec.damage[tier], "width": 2.0 + run.side_level * 0.65,
+			"kind": spec.id, "source": "side", "color": spec.color, "damage": spec.damage[tier] * run.damage_power(), "width": 2.0 + run.side_level * 0.65,
 			"length": spec.lengths[tier], "travel": 0.0, "previous_travel": 0.0,
 			"remaining": spec.pierce[tier], "hits": [], "life": 1.2, "dead": false})
 	sound.emit("side_" + spec.id)
@@ -256,23 +288,77 @@ func fire_missiles() -> void:
 	var target = nearest_target(player)
 	if target.is_empty():
 		return
-	for i in (2 if run.missile_level >= 2 else 1):
+	for i in run.missile_stats().count:
 		var direction = -0.35 if i == 0 else 0.35
 		missiles.append({"p": player + Vector2(3, -25 if i == 0 else 25), "angle": direction, "target": target.id, "life": 6.0, "dead": false, "trail": []})
 	sound.emit("missile")
-	missile_timer = 2.8 - run.missile_level * 0.23
+	missile_timer = run.missile_stats().interval
 
 func _physics_process(dt: float) -> void:
 	if not active or run == null:
 		return
 	tick(dt)
 
+func _process(dt: float) -> void:
+	if not effects_paused: tick_effects(minf(dt, 0.05))
+
+func tick_effects(dt: float) -> void:
+	for particle in particles:
+		particle.p += particle.v * dt; particle.v *= exp(-dt * 1.8); particle.life -= dt
+	particles = particles.filter(func(p): return p.life > 0)
+	for blast in explosions: blast.age += dt
+	explosions = explosions.filter(func(e): return e.age < e.duration)
+	for floater in floaters: floater.p.y -= dt * 35; floater.life -= dt
+	floaters = floaters.filter(func(f): return f.life > 0)
+	if not escape_actor.is_empty():
+		escape_actor.age += dt
+		escape_actor.p.x += (110 + escape_actor.age * 700) * dt
+		if escape_actor.p.x > bounds().x + 300: escape_actor.clear()
+	if shock >= 0: shock += dt
+	if shock > 1.4: shock = -1.0
+	shake = maxf(0.0, shake - 25 * dt); flash = maxf(0.0, flash - dt)
+
+func enemy_attack(entity: Dictionary) -> void:
+	var aim = (player - entity.p).angle()
+	var angles: Array[float] = []
+	var speed = 275.0
+	if entity.kind != "boss":
+		var count = 3 if entity.kind == "carrier" else 1
+		for i in count: angles.append(aim + (i - (count - 1) * 0.5) * 0.13)
+		entity.cooldown = 2.5
+	else:
+		var type = int(entity.get("archetype", 0))
+		var enraged = entity.hp < entity.max_hp * 0.45
+		var count = mini(11, 5 + Campaign.threat(run.galaxy, run.stage) / 2 + (2 if enraged else 0))
+		match type:
+			0:
+				for i in count: angles.append(aim + (i - (count - 1) * 0.5) * 0.18)
+			1:
+				for i in count: angles.append(PI + sin(entity.age * 0.85) * 0.65 + (i - (count - 1) * 0.5) * 0.11)
+			2:
+				for i in 14:
+					if i % 7 in [2, 3]: continue
+					angles.append(entity.age * 0.24 + float(i) * TAU / 14)
+				speed = 225
+			3:
+				for sign_value in [-1, 1]:
+					for i in 3: angles.append(aim + sign_value * (0.23 + i * 0.10))
+				speed = 230
+			4:
+				for i in count: angles.append(aim + sin(entity.age) * 0.32 + (i - (count - 1) * 0.5) * 0.14)
+				speed = 315
+		entity.cooldown = maxf(1.2, 2.7 - Campaign.threat(run.galaxy, run.stage) * 0.08 - (0.25 if enraged else 0))
+	var factor = Campaign.damage_scale(run.galaxy, run.stage)
+	for angle in angles:
+		enemy_shots.append({"p": entity.p + Vector2(-entity.r, 0), "v": Vector2.from_angle(angle) * speed,
+			"r": 7.0 if entity.kind == "boss" else 6.0, "damage": 14.0 * factor, "life": 9.0, "dead": false})
+
 func tick(dt: float) -> void:
 	var area = bounds()
 	run.time += dt; run.route_time += dt
 	invulnerable = maxf(0.0, invulnerable - dt); shield_delay = maxf(0.0, shield_delay - dt)
 	if shield_delay == 0.0:
-		run.shield = minf(run.max_shield(), run.shield + 6.0 * dt)
+		run.shield = minf(run.max_shield(), run.shield + 6.0 * (1 + run.ship().generation * 0.01) * dt)
 	var movement = Vector2(float(Input.is_physical_key_pressed(KEY_D) or Input.is_physical_key_pressed(KEY_RIGHT)) - float(Input.is_physical_key_pressed(KEY_A) or Input.is_physical_key_pressed(KEY_LEFT)), float(Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN)) - float(Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_UP)))
 	if dragging:
 		movement = (drag_origin + (drag_current - drag_start) * 1.35 - player) / 30.0
@@ -290,9 +376,11 @@ func tick(dt: float) -> void:
 	spawn_timer -= dt; drone_timer -= dt
 	if not boss_spawned:
 		if spawn_timer <= 0:
-			spawn_asteroid(); spawn_timer = maxf(0.62, 1.15 - run.route * 0.12 - run.route_time * 0.003)
+			spawn_asteroid(); spawn_timer = maxf(0.60, 1.25 - run.route * 0.08 - run.stage * 0.022 - minf(0.18, run.galaxy * 0.004))
 		if drone_timer <= 0:
-			spawn_drone(); drone_timer = 10.0 if run.route == 0 else 6.8 if run.route == 1 else 6.0
+			spawn_drone(); drone_timer = maxf(3.8, 11.0 - run.route * 1.0 - Campaign.threat(run.galaxy, run.stage) * 0.4 - minf(2.0, run.galaxy * 0.04))
+	elif (run.stage >= 4 or run.galaxy > 0) and drone_timer <= 0 and entities.size() < 8:
+		spawn_drone(); drone_timer = 10.0
 	for entity in entities.duplicate():
 		if entity.dead:
 			continue
@@ -302,18 +390,13 @@ func tick(dt: float) -> void:
 		else:
 			entity.age += dt; entity.cooldown -= dt
 			if entity.kind == "boss":
-				entity.p = Vector2(lerpf(entity.p.x, area.x - 230, minf(1.0, dt * 1.6)), area.y * 0.5 + sin(entity.age * 0.65) * 120)
+				entity.p = Vector2(lerpf(entity.p.x, area.x - 230, minf(1.0, dt * 1.6)), area.y * 0.5 + sin(entity.age * (0.55 + entity.get("archetype", 0) * 0.07)) * 120)
 			else:
-				entity.p = Vector2(entity.p.x - (85 if entity.kind == "carrier" else 120) * dt, entity.base_y + sin(entity.age * 1.6 + entity.phase) * 45)
+				entity.p = Vector2(entity.p.x - (85 if entity.kind == "carrier" else 180 if entity.kind == "interceptor" else 120) * dt, entity.base_y + sin(entity.age * 1.6 + entity.phase) * (75 if entity.kind == "interceptor" else 45))
 			if entity.cooldown <= 0 and entity.p.x > player.x + 75 and entity.p.x < area.x:
-				var count = (9 if entity.hp < entity.max_hp * 0.5 else 7) if entity.kind == "boss" else 3 if entity.kind == "carrier" else 1
-				var aim = (player - entity.p).angle()
-				for i in count:
-					var angle = aim + (i - (count - 1) * 0.5) * (0.17 if entity.kind == "boss" else 0.12)
-					enemy_shots.append({"p": entity.p + Vector2(-entity.r, 0), "v": Vector2.from_angle(angle) * (245 if entity.kind == "boss" else 285), "r": 7.0 if entity.kind == "boss" else 6.0, "life": 9.0, "dead": false})
-				entity.cooldown = 1.9 if entity.kind == "boss" else 2.3
+				enemy_attack(entity)
 		if player.distance_to(entity.p) < entity.r * 0.84 + 17:
-			hurt(28 if entity.kind == "boss" else 23 if entity.r > 45 else 17)
+			hurt((28 if entity.kind == "boss" else 23 if entity.r > 45 else 17) * Campaign.damage_scale(run.galaxy, run.stage))
 			if entity.kind != "boss":
 				entity.dead = true
 		if not active:
@@ -353,14 +436,14 @@ func tick(dt: float) -> void:
 		var previous = missile.p
 		missile.p += Vector2.from_angle(missile.angle) * (570 + run.missile_level * 35) * dt
 		if not target.is_empty() and Geometry2D.get_closest_point_to_segment(target.p, previous, missile.p).distance_to(target.p) < target.r + 8:
-			hit(target, 22 + run.missile_level * 12); missile.dead = true
-			burst(missile.p, Color("baf4e8"), 15); sound.emit("explosion")
+			hit(target, run.missile_stats().damage * run.damage_power()); missile.dead = true
+			if not target.dead: explosion(missile.p, 24); sound.emit("impact")
 		if not active:
 			return
 	for ore in minerals:
 		ore.age += dt; ore.spin += dt * 0.5
 		var distance = player.distance_to(ore.p)
-		if distance < run.ship().magnet:
+		if distance < run.magnet_radius():
 			ore.v += (player - ore.p).normalized() * dt * 1450
 		ore.p += ore.v * dt; ore.v.y *= maxf(0.0, 1.0 - dt * 0.5)
 		if distance < 31:
@@ -372,7 +455,7 @@ func tick(dt: float) -> void:
 	for shot in enemy_shots:
 		shot.p += shot.v * dt; shot.life -= dt
 		if player.distance_to(shot.p) < shot.r + 16:
-			hurt(14); shot.dead = true
+			hurt(shot.get("damage", 14.0)); shot.dead = true
 		if not active:
 			return
 	entities = entities.filter(func(e): return not e.dead and e.p.x > -150 and e.p.y > -150 and e.p.y < area.y + 150)
@@ -380,17 +463,8 @@ func tick(dt: float) -> void:
 	enemy_shots = enemy_shots.filter(func(s): return not s.dead and s.life > 0 and s.p.x > -50 and s.p.x < area.x + 100 and s.p.y > -50 and s.p.y < area.y + 50)
 	minerals = minerals.filter(func(m): return not m.dead and m.age < 16 and m.p.x > -70)
 	missiles = missiles.filter(func(m): return not m.dead and m.life > 0)
-	for particle in particles:
-		particle.p += particle.v * dt; particle.life -= dt
-	particles = particles.filter(func(p): return p.life > 0)
-	for floater in floaters:
-		floater.p.y -= dt * 35; floater.life -= dt
-	floaters = floaters.filter(func(f): return f.life > 0)
-	if shock >= 0: shock += dt
-	if shock > 1.4: shock = -1.0
-	shake = maxf(0.0, shake - 30 * dt); flash = maxf(0.0, flash - dt)
-	if run.route_time >= Catalog.ROUTES[run.route].duration and not boss_spawned:
-		if run.route == 2:
+	if run.route_time >= run.route_spec().duration and not boss_spawned:
+		if run.route == Campaign.LEGS - 1:
 			spawn_boss()
 		else:
 			for ore in minerals:
@@ -403,7 +477,7 @@ func snapshot() -> Dictionary:
 		"entities": entities.duplicate(true), "shots": shots.duplicate(true), "enemy_shots": enemy_shots.duplicate(true),
 		"minerals": minerals.duplicate(true), "missiles": missiles.duplicate(true), "next_id": next_id,
 		"fire_timer": fire_timer, "missile_timer": missile_timer, "side_timer": side_timer, "spawn_timer": spawn_timer, "drone_timer": drone_timer,
-		"boss_spawned": boss_spawned, "rng_state": rng.state}
+		"boss_spawned": boss_spawned, "rng_state": rng.state, "escape_actor": escape_actor.duplicate(true)}
 
 func restore(state: RunState, data: Dictionary) -> void:
 	run = state
@@ -415,7 +489,8 @@ func restore(state: RunState, data: Dictionary) -> void:
 	side_timer = data.get("side_timer", 0.5)
 	spawn_timer = data.get("spawn_timer", 1.0); drone_timer = data.get("drone_timer", 10.0); boss_spawned = data.get("boss_spawned", false)
 	rng.state = data.get("rng_state", 17813)
-	particles.clear(); floaters.clear(); cancel_drag(); active = false; shock = -1; flash = 0; shake = 0
+	escape_actor = data.get("escape_actor", {}).duplicate(true)
+	particles.clear(); floaters.clear(); explosions.clear(); cancel_drag(); active = false; shock = -1; flash = 0; shake = 0
 
 func valid_list(value) -> Array:
 	if not value is Array:

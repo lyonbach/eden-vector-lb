@@ -16,6 +16,7 @@ func _initialize() -> void:
 
 func run_tests() -> void:
 	SaveStore.directory_override = "res://tests/.tmp/unit"
+	SaveStore.write("profile", {})
 	for id in Catalog.SHIPS:
 		var ship = RunState.create(id)
 		check(ship.hull == ship.ship().hull and ship.shield == ship.ship().shield, "Ship initial health: " + id)
@@ -30,14 +31,14 @@ func run_tests() -> void:
 	check(state.level == 1 and state.cargo == balance, "Free starting level cannot be recycled")
 	state.cargo = {"ferrite": 1000, "crystal": 1000, "iridium": 1000}
 	check(state.upgrade_weapon() and state.level == 2, "Laser reaches level II normally")
-	check(not state.upgrade_weapon() and state.level == 2, "Laser III requires sector progress")
-	state.cleared_routes = 2
+	check(not state.upgrade_weapon() and state.level == 2, "Laser III requires completed stages")
+	state.cleared_stages = 2
 	check(state.upgrade_weapon() and state.weapon().rays[state.level - 1] == 1, "Laser III remains a single ray")
-	check(not state.upgrade_weapon(), "Laser IV requires four sectors")
-	state.cleared_routes = 4
+	check(not state.upgrade_weapon(), "Laser IV requires four stages")
+	state.cleared_stages = 4
 	check(state.upgrade_weapon() and state.weapon().rays[state.level - 1] == 2, "Laser IV has two rays")
-	state.cleared_routes = 6
-	check(state.upgrade_weapon() and state.level == 5 and state.weapon().rays[4] == 3, "Triple laser only at level V after six sectors")
+	state.cleared_stages = 6
+	check(state.upgrade_weapon() and state.level == 5 and state.weapon().rays[4] == 3, "Triple laser only at level V after six stages")
 	check(not state.upgrade_weapon(), "Weapon maximum level enforced")
 	check(Catalog.WEAPONS.laser.damage[0] / Catalog.WEAPONS.laser.intervals[0] < 42, "Laser starting DPS reduced from browser prototype")
 	check(Catalog.WEAPONS.laser.pierce[0] == 2 and Catalog.WEAPONS.laser.pierce[4] == 4, "Laser piercing has a finite progression")
@@ -89,7 +90,7 @@ func run_tests() -> void:
 	await process_frame
 	main.start_run()
 	check(main.phase == "flight" and main.world.active, "Native scene starts an actual flight")
-	main.run.route_time = Catalog.ROUTES[0].duration
+	main.run.route_time = main.run.route_spec().duration
 	main.world.tick(0.016)
 	check(main.phase == "hangar" and main.run.route == 1, "Route completion opens the first hangar")
 	main.run.cargo = {"ferrite": 200, "crystal": 100, "iridium": 50}
@@ -112,15 +113,21 @@ func run_tests() -> void:
 	var score = main.run.score
 	check(main.load_game() and main.phase == "paused" and main.run.score == score and main.world.missiles.size() > 0, "In-flight save restores active missiles without resetting the run")
 	main.resume_game()
-	main.run.route_time = Catalog.ROUTES[1].duration
+	main.run.route_time = main.run.route_spec().duration
 	main.world.tick(0.016)
 	check(main.phase == "hangar" and main.run.route == 2, "Second sector opens the next safe stop")
 	main._on_action("depart", "")
-	main.run.route_time = Catalog.ROUTES[2].duration
+	main.run.route_time = main.run.route_spec().duration
 	main.world.tick(0.016)
-	check(main.world.boss_spawned and not main.world.get_boss().is_empty(), "Final sector spawns the guardian")
+	check(main.phase == "hangar" and main.run.route == 3, "Third flight opens the third maintenance stop")
+	main._on_action("depart", "")
+	main.run.route_time = main.run.route_spec().duration
+	main.world.tick(0.016)
+	check(main.world.boss_spawned and not main.world.get_boss().is_empty(), "Boss arrives after the third maintenance stop")
 	main.world.hit(main.world.get_boss(), 10000)
-	check(main.phase == "victory" and main.profile.wins > 0, "Defeating guardian records victory and profile progress")
+	check(main.phase == "boss_exit" and main.run.stage_resolved, "Defeating an early stage boss starts its escape")
+	main.finish_boss_exit()
+	check(main.phase == "stage_clear" and main.profile.stages > 0, "Early boss victory records a stage without ending the campaign")
 	main.start_run()
 	main.world.invulnerable = 0
 	main.world.hurt(10000)

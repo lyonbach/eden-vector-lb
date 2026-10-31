@@ -1,0 +1,7 @@
+# Fireball texture
+
+File: `fireball-v1.png`. Created with the built-in image_gen tool on 31 October 2026, with `transparent_background=true`. Original generated raster retained with its alpha; the project animates scale, opacity, light, smoke and debris in `space_painter.gd`. No external reference artwork or recordings were used.
+
+## Exact prompt
+
+Use case: stylized-concept. Asset type: one transparent RGBA fireball texture for a top-down 2D space arcade shooter, consumed as an animated game VFX sprite. Create a single original compact spacecraft explosion at peak expansion: an intensely luminous white-gold center, thick irregular rolling orange flame lobes with detailed turbulent tongues, and dark charcoal smoke billows along the outer rim. Convincing hot volumetric combustion with a painterly rendered game-sprite finish inspired by high-quality classic PC/Amiga arcade effects, crisp at small on-screen size. Front-facing, no perspective ground plane, centered circular-ish burst with asymmetrical silhouette. Entire effect fully inside the image with generous transparent margins on all four sides. True transparent background, with soft semitransparent smoke and glow edges. Only one explosion. No stars, spacecraft, scenery, debris objects, sparks stretched to the canvas edge, floor, text, border, grid, or watermark. The fireball should occupy about 65 percent of the square canvas. Strong substantial flame mass, not thin fireworks or a uniform radial gradient.

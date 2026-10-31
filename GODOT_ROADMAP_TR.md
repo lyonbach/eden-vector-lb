@@ -1,6 +1,6 @@
 # Galaxy Miner — Godot'a Geçiş Önerisi
 
-Godot 4.7.2 kuruldu. Yerel oyun `godot/project.godot` altında çalışıyor. 0.4 sürümünde üç sektör, beş seviyeli ana silahlar, güdümlü füze, Side Pulse/Side Laser ve telefon yerleşimi mevcut. İlk hedef cihaz iPhone. Güncel çalıştırma ve denge bilgileri [yerel oyun rehberinde](./godot/README_TR.md), cihaz kurulumu [iPhone hazırlık rehberinde](./godot/IOS_BUILD_TR.md). Tarayıcı prototipi karşılaştırma sürümü olarak korunuyor.
+Godot 4.7.2 kuruldu. Yerel oyun `godot/project.godot` altında çalışıyor. 0.5 sürümünde 100 × 10 stage kampanya akışı, üç bakım durağı/stage, tekrarlanan bosslar, gövde ödülleri, Prizma ve magnet/refit mevcut. İlk hedef cihaz iPhone. Güncel çalıştırma ve denge bilgileri [yerel oyun rehberinde](./godot/README_TR.md), cihaz kurulumu [iPhone hazırlık rehberinde](./godot/IOS_BUILD_TR.md). Tarayıcı prototipi karşılaştırma sürümü olarak korunuyor.
 
 ## Başlangıç
 
@@ -24,7 +24,7 @@ JavaScript kodu ve Canvas çizimleri GDScript ve Godot çizim/sahne sistemlerine
 ## Kullanıcı geri bildirimiyle kesinleşen silah/görsel yönü
 
 - Laser, kesintisiz bir çizgi yerine aralıklı uzun ışınlar ateşler. Her atış ayrı bir “ciuv” sesi çıkarır, sıralı hedefleri deler ve aynı hedefe bir kez hasar verir. Üst seviyede üçlü açı korunur.
-- Güç ve ilerleme geri bildirimi: Godot 0.3'te Laser başlangıç hasarı azaltıldı. I–III tek ışın, IV iki ışın, V üç ışın kullanır. III/IV/V sırasıyla 2/4/6 tamamlanmış sektör ister; maliyetler de kademeli yükselir.
+- Güç ve ilerleme geri bildirimi: Godot 0.3'te Laser başlangıç hasarı azaltıldı. I–III tek ışın, IV iki ışın, V üç ışın kullanır. III/IV/V sırasıyla 2/4/6 tamamlanmış stage ister; maliyetler de kademeli yükselir.
 - Madenler iri, kesimli ve halkalı toplanabilir objelerdir. Her türün kendi silueti ve kısa etiketi vardır.
 - Düşman mermileri daha küçük, sıcak kırmızı ve yönlü izli görünür. Kaynakların okunurluğu yalnızca renk farkına dayanmaz.
 
@@ -39,4 +39,8 @@ Yeni bir maden ancak farklı bir karar yarattığında etkin ganimete eklenir. K
 
 ## Yerel cihaz doğrulaması
 
-İlk Godot seferi gerçek telefonda hareket hissi, parmak altında görünürlük, ekran oranları, ses gecikmesi, kayıt/devam ve yoğun çatışmada akıcılık üzerinden değerlendirilir. Kampanya ve iki kişilik mod, bu temel deneyim oturduktan sonra büyütülür.
+İlk Godot seferi gerçek telefonda hareket hissi, parmak altında görünürlük, ekran oranları, ses gecikmesi, kayıt/devam ve yoğun çatışmada akıcılık üzerinden değerlendirilir. Kampanya akışı eklendi; özgün içerik çeşitliliği ve denge cihaz testleriyle büyütülür. İki kişilik mod sonraki aşamadır.
+
+## 0.5 sonrası
+
+Öncelik gerçek oyuncu ve iPhone testi, kaynak gelirinin değerlendirilmesi, yeni boss/çevre aileleri ve diğer ana silahlardır. Kampanya üretim kuralları [kampanya rehberinde](./godot/CAMPAIGN_TR.md).

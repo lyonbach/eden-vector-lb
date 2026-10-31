@@ -32,6 +32,7 @@ func check_buttons(ui: GameUI, label: String) -> void:
 
 func run_tests() -> void:
 	SaveStore.directory_override = "res://tests/.tmp/mobile"
+	SaveStore.write("profile", {})
 	check(ProjectSettings.get_setting("display/window/handheld/orientation") == DisplayServer.SCREEN_SENSOR_LANDSCAPE, "Phone rotation stays in landscape")
 	check(not Input.emulate_mouse_from_touch, "Touch events cannot create duplicate mouse purchases")
 	var state = RunState.create()
@@ -44,9 +45,9 @@ func run_tests() -> void:
 	check(not state.upgrade_side() and state.serialize() == before, "Side installation without minerals is atomic")
 	state.cargo = {"ferrite": 1000, "crystal": 1000, "iridium": 1000}
 	check(state.upgrade_side() and state.side_level == 1 and state.cargo.ferrite == 982, "Side Pulse installation pays its complete cost")
-	check(not state.upgrade_side() and state.side_level == 1, "Side Pulse II requires a completed sector")
-	state.cleared_routes = 1
-	check(state.upgrade_side() and not state.upgrade_side(), "Side Pulse III requires three completed sectors")
+	check(not state.upgrade_side() and state.side_level == 1, "Side Pulse II requires a completed stage")
+	state.cleared_stages = 1
+	check(state.upgrade_side() and not state.upgrade_side(), "Side Pulse III requires three completed stages")
 	var investment = state.side_spent.duplicate()
 	var refund = state.switch_side_weapon()
 	check(state.side_id == "laser" and state.side_level == 0 and refund.ferrite == int(investment.ferrite * 0.5), "Changing side family unequips it and refunds half the paid investment")
@@ -54,12 +55,12 @@ func run_tests() -> void:
 	state.switch_side_weapon(); state.switch_side_weapon()
 	check(state.cargo == balance, "Changing empty side slots cannot generate minerals")
 	before = state.serialize()
-	check(not state.upgrade_side() and state.serialize() == before, "Side Laser is locked before two sectors without charging minerals")
-	state.cleared_routes = 2
-	check(state.upgrade_side() and state.side_level == 1, "Side Laser installs after two sectors")
-	check(not state.upgrade_side(), "Side Laser II requires four sectors")
-	state.cleared_routes = 6
-	check(state.upgrade_side() and state.upgrade_side() and not state.upgrade_side(), "Side Laser reaches III after six sectors and stops there")
+	check(not state.upgrade_side() and state.serialize() == before, "Side Laser is locked before two stages without charging minerals")
+	state.cleared_stages = 2
+	check(state.upgrade_side() and state.side_level == 1, "Side Laser installs after two stages")
+	check(not state.upgrade_side(), "Side Laser II requires four stages")
+	state.cleared_stages = 6
+	check(state.upgrade_side() and state.upgrade_side() and not state.upgrade_side(), "Side Laser reaches III after six stages and stops there")
 	check(RunState.restore(state.serialize()).serialize() == state.serialize(), "Side tier and paid investment survive a save round trip")
 	var arena = FlightWorld.new(); root.add_child(arena)
 	state = RunState.create(); state.side_level = 1
@@ -103,7 +104,7 @@ func run_tests() -> void:
 	check(not main.world.dragging, "Canceled iOS touches cannot leave movement stuck")
 	touch(0, true, at); main.pause_game()
 	check(not main.world.dragging and main.world.drag_index == -1, "Pausing clears the owned finger")
-	main.run.route = 1; main.run.cleared_routes = 1; main.run.cargo = {"ferrite": 1000, "crystal": 1000, "iridium": 1000}
+	main.run.route = 1; main.run.cleared_stages = 1; main.run.cargo = {"ferrite": 1000, "crystal": 1000, "iridium": 1000}
 	main.set_phase("hangar"); main.ui.select_hangar_tab("weapons")
 	tap(main.ui.widgets.upgrade_side)
 	check(main.run.side_level == 1, "Touch hangar purchase installs the actual side module once")
@@ -114,13 +115,16 @@ func run_tests() -> void:
 	for size in [Vector2i(1280, 720), Vector2i(1280, 590), Vector2i(844, 390), Vector2i(667, 375), Vector2i(1024, 768)]:
 		root.size = size
 		await process_frame; await process_frame
-		for phase in ["menu", "flight", "paused", "victory", "defeat", "hangar"]:
+		for phase in ["menu", "flight", "paused", "victory", "defeat", "hangar", "stage_clear", "galaxy_clear"]:
+			main.run.stage = 9 if phase == "galaxy_clear" else 0
 			main.set_phase(phase)
 			if phase == "hangar":
 				for tab in main.ui.hangar_pages:
 					main.ui.select_hangar_tab(tab); check_buttons(main.ui, "%s %s %s" % [size, phase, tab])
 			else: check_buttons(main.ui, "%s %s" % [size, phase])
 		main.set_phase("menu"); main.ui.screens.help.show(); check_buttons(main.ui, "%s help" % size)
+		main.ui.screens.help.hide(); main.ui.show_fleet(["kestrel", "relic_100"], 1); check_buttons(main.ui, "%s fleet" % size)
+		main.ui.screens.fleet.hide(); main.ui.screens.confirm_new.show(); check_buttons(main.ui, "%s new-campaign confirmation" % size)
 	main.queue_free(); await process_frame
 	print("MOBILE/EQUIPMENT TESTS: %d passed, %d failed" % [passed, failed])
 	call_deferred("finish")

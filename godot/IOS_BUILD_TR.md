@@ -1,6 +1,6 @@
 # Galaxy Miner — iPhone hazırlığı
 
-İlk hedef iPhone. 0.4 sürümünde yatay kullanım, çentik/home göstergesi için güvenli alan, telefon arayüzü ve iki parmak kontrolü eklendi. Bunlar masaüstü Godot penceresinde ve girdi testlerinde doğrulandı; fiziksel iPhone'da çalıştırılmış bir paket henüz yok.
+İlk hedef iPhone. Güncel sürüm 0.5. Telefon altyapısı 0.4 sürümünde yatay kullanım, çentik/home göstergesi için güvenli alan, telefon arayüzü ve iki parmak kontrolü eklendi. Bunlar masaüstü Godot penceresinde ve girdi testlerinde doğrulandı; fiziksel iPhone'da çalıştırılmış bir paket henüz yok.
 
 ## Mac'te hemen dene
 
@@ -33,3 +33,5 @@ Ayarlar Godot'un [iOS dışa aktarma rehberine](https://docs.godotengine.org/en/
 - Kaydet/devam, müziğin arka planda durması, ses gecikmesi ve yoğun çatışma performansını cihazda değerlendir.
 
 Bu geri bildirimler alınmadan iPhone kontrolünün veya performansının tamamlandığı varsayılmaz.
+
+0.5 kaynakları bir PCK veri paketine aktarılıp son ödül gövdesi, Prizma ve patlama kaynaklarının paketten yüklenmesi doğrulandı. Bu veri paketi doğrulaması bir iPhone uygulaması derlemesi değildir; imzalı iOS/Xcode dışa aktarma ve gerçek cihaz testi hâlâ bekliyor.

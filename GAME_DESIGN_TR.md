@@ -1,8 +1,8 @@
 # Galaxy Miner — Oyun Tasarım Taslağı
 
-Sürüm: 0.1 · Tarih: 31 Ekim 2026
+Sürüm: 0.2 · Tarih: 31 Ekim 2026
 
-Durum: Kullanıcının fikirlerini birleştiren tasarım önerisi. Ana geliştirme Godot 4.7.2 projesine taşındı. Yerel 0.3 sürümünde üç sektör, iki bakım durağı, beş seviyeli Pulse/Laser, güdümlü füze ve yerel kayıt akışı var; çalıştırma ve gerçek denge değerleri [Godot rehberinde](./godot/README_TR.md). Tarayıcı prototipi karşılaştırma için korunuyor. Aşağıdaki uzun kampanya tasarımı tamamlanmış oyun kapsamı değildir; isimler ve sayılar testlerle değişebilir.
+Durum: Ana geliştirme Godot 4.7.2 projesinde. Yerel 0.5'te 100 galaksi × 10 stage, stage başına üç bakım durağı, tekrarlanan bosslar, gövde ödülleri, magnet/refit ve Prizma ilk sürümü var. Kurallarla üretilen içerik ve denge ayrıntıları [kampanya rehberinde](./godot/CAMPAIGN_TR.md). Aşağıdaki henüz uygulanmamış özellikler tasarım hedefidir; bütün oyun içeriklerinin tamamlandığı anlamına gelmez. Tarayıcı prototipi karşılaştırma için korunuyor.
 
 ## 1. Oyunun özü
 
@@ -43,7 +43,7 @@ Oyuncu, bir keşif gemisi ve ona eşlik eden gemi yapay zekâsıyla göreve çı
 
 **Hangar → gemi ve donanım seçimi → rota seçimi → uçuş ve çatışma → maden toplama → güvenli durak → tamir/geliştirme → yeni görev.**
 
-Bir görev için başlangıç hedefi yaklaşık 6–10 dakikadır. Bu süre bir tasarım hipotezidir; telefon üzerindeki denemelerle ayarlanır. Uzun hikâye çok sayıda kısa, kaydedilebilir görevden oluşur.
+Bir stage için başlangıç hedefi bakım seçimleriyle yaklaşık 3–5 dakikadır. Bu süre bir tasarım hipotezidir; telefon üzerindeki denemelerle ayarlanır. Uzun hikâye çok sayıda kısa, kaydedilebilir görevden oluşur.
 
 Bir görev içindeki ritim:
 
@@ -54,7 +54,7 @@ Bir görev içindeki ritim:
 - Göreve bağlı olarak büyük asteroid, mini boss veya çıkış savunması.
 - Kaynakların bankalandığı güvenli bölge.
 
-Her görev boss ile bitmez. Madencilik, enkaz kurtarma, geçit açma ve kısa savunma görevleri çeşitlilik sağlar. Zamanlı refakat gibi ek türler ancak temel uçuş eğlenceli olduktan sonra değerlendirilir.
+Her stage üç bakım döngüsünün ardından boss ile biter. Madencilik, enkaz kurtarma, geçit açma ve kısa savunma olayları uçuş ayaklarında çeşitlilik sağlar. Zamanlı refakat gibi ek türler ancak temel uçuş eğlenceli olduktan sonra değerlendirilir.
 
 ## 5. Mobil kontrol ve arayüz
 
@@ -175,7 +175,7 @@ Hikâye boyunca gemi değişimi yalnızca uygun hangarlarda yapılır. Gemiye ö
 
 ## 12. Bölümler ve zorluk eğrisi
 
-Oyuncuya gösterilen büyük sefer bölümleri galaksi olarak adlandırılabilir. Her galakside farklı yıldız sistemleri ve kısa görevler bulunur. İlk kampanya için sekiz bölge bir içerik planlama önerisidir:
+Kampanya **100 galaksi × 10 stage** olarak düzenlenir. Her stage'de üç bakım durağı vardır. Aynı boss dokuz kez kaçar; onuncuda yok olur ve yeni gemi açılır. Galaksi geçişinde mevcut/yeni gemi seçilir. Aşağıdaki sekiz tema gelecekte 100 galaksiye dağıtılabilecek içerik aileleri olarak korunur; tamamı uygulanmış değildir:
 
 1. **Dünya'nın Mezarlığı:** Enkaz, küçük asteroidler, kontrol ve kaynak öğrenimi.
 2. **Demir Kuşağı:** Büyük maden damarları ve endüstriyel tehlikeler.
@@ -186,13 +186,13 @@ Oyuncuya gösterilen büyük sefer bölümleri galaksi olarak adlandırılabilir
 7. **Muhafız Kapısı:** Düzenli düşman filoları ve çok aşamalı çatışmalar.
 8. **Yeni Şafak:** Gezegen doğrulama, son geçit ve göç filosunun gelişi.
 
-Her galaksi bitişinde yeni bir gemi tasarımı açılması korunabilir. Yeni gemiler öncekilerin doğrudan daha güçlüsü yerine farklı görev rolleri sunar. İlk prototipte bu kadar gemi yapılmaz.
+Her galaksi sonunda yeni bir gövde açılır. Kalite artışı ve rol farkları birlikte kullanılır; ilk gemiler de reaktör/gövde refitiyle ilerletilebilir. Galaksi gövdelerinde Prizma gibi yeni silah seçenekleri açılır.
 
 **Zorluk artışı:** Önce tekil tehlike öğrenilir, sonra bilinen tehlikeler birleştirilir. Can ve hasar artışının yanında hareket düzenleri, konumlanma, rota baskısı ve yeni düşman davranışları kullanılır. Aynı anda her değeri yükselterek ani duvar oluşturulmaz.
 
 Tehlikeler için çıkış yolu bulunur. Hızlı bir saldırı sağdan girecekse görsel/sesli uyarı verir. Büyük boss saldırıları belirgin hazırlık hareketleriyle okunur. Oyuncu neden hasar aldığını anlayabilmelidir.
 
-Uzunluk için ilk yaratıcı hedef **20–30 saatlik, kısa oturumlara bölünen bir hikâye** olabilir. Bu bir teslim süresi veya ölçülmüş içerik süresi değildir. Gerçek süre ilk tamamlanmış galaksinin oynanış testlerinden sonra belirlenir. Hikâyeden sonra sonsuz keşif açılır; bitiş ekranı ve kazanma duygusu korunur.
+100 × 10 yapısı uzun ve kaydedilebilir bir sefer hedefler. 0.5 kurallarındaki uçuş ayakları toplam 43,8 saattir; boss ve bakım süreleri buna eklenir. Bu değerler oyun testleriyle değişebilir. 100. galaksinin 10. stage'inde hikâye bitişi vardır. Sonsuz keşif ayrıca değerlendirilecek bir hedeftir.
 
 ## 13. Kayıt, canlar ve başarısızlık
 

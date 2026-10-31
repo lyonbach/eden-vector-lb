@@ -1,4 +1,4 @@
-# Galaxy Miner — Godot 0.4
+# Galaxy Miner — Godot 0.5
 
 Godot 4.7.2 ve GDScript ile çalışan ilk yerel oyun sürümü. Tarayıcı veya yerel web sunucusu gerektirmez.
 
@@ -23,25 +23,24 @@ Düzenleyicide çalışmak için Godot proje yöneticisinden bu klasördeki `pro
 
 ## Bu kilometre taşı
 
-- Üç farklı başlangıç gemisi; her biri için özgün vektör görseli ve farklı uçuş değerleri.
-- Üç sektör: Ölü Yörünge, Kırık Filo, Muhafız Geçidi.
-- İki güvenli bakım durağı; kaynak harcama, silah değiştirme, geliştirme ve onarım.
-- Pulse ve darbeli Laser için beş seviye.
-- Üç seviyeli güdümlü füze modülü: hedef bulma, dönüş/takip ve hasar/adet gelişimi.
-- Ayrı yan silah yuvasında üçer seviyeli Side Pulse ve Side Laser; iki kanattan açılı atış, görünür silah portları, ayrı sesler ve yüzde 50 yatırım iadesiyle aile değişimi.
-- Telefon için yeniden düzenlenmiş menü, uçuş göstergeleri ve sekmeli hangar. Çentik/home göstergesi için sistem güvenli alanı; yatay yönde sensör dönüşü.
-- Ayrı parmak sahipliği: manevra sürerken ikinci parmakla Nova/tamir. İptal edilen dokunma ve duraklatmada hareket temizliği.
-- Asteroid parçalanması, üç maden türü, normal dronlar, ağır dronlar ve çok aşamalı muhafız saldırıları.
-- Yerel otomatik kayıt, güvenli kontrol noktası, yenilgi/yeniden deneme, zafer ve kalıcı sektör ilerlemesi.
-- Menü, hangar, her sektör ve boss için ayrı özgün sentez müzikleri; on iki ayrı efekt.
+- **100 galaksi × 10 stage**; her stage'de üç bakım durağı ve ardından boss.
+- Galaksinin aynı boss karakteri ilk dokuz karşılaşmada kaçar, onuncuda yok edilir. Tehdit/kaçış replikleri, portre ve beş saldırı ailesi vardır.
+- Her galaksi sonunda bir gövde açılır. Mevcut veya yeni gemiyle devam seçimi, menüde filo hangarı ve 100. galakside bitiş ekranı.
+- Üç başlangıç gemisi ve 100 parametrik ödül gövdesi. Pulse/Laser/Prizma beşer, Side Pulse/Side Laser ve füze üçer seviye.
+- Magnet için beş kademe; reaktör ve gövde refiti için galaksi ilerlemesine bağlı kademeler.
+- **Silahlar / Destek / Bakım / Refit** sekmeli hangar; tamir, kalkan, kitler ve Nova.
+- Çoklu dokunma, telefon güvenli alanı, yerel kayıt/checkpoint ve önceki sürüm kayıtlarına geçiş.
+- Katmanlı stereo Pulse/patlama sesleri, farklı patlama boyutları, ses havuzları ve çıkış sınırlayıcısı. Yeni alev dokusu, duman, şok halkası ve parça animasyonları.
 
-Bu sürüm ilk galaksinin kısa oynanışını kurar. Uzun hikâye kampanyası, bütün silah aileleri ve iki kişilik mod henüz tamamlanmadı. iOS dışa aktarma ayarı eklendi; şablon kurulumu, Apple imzalama seçimi ve gerçek iPhone doğrulaması sonraki aşamadadır.
+Kampanya kurallarla üretilen karşılaşmalar kullanır; henüz 100 galaksinin tamamı için ayrı el yapımı içerik veya müzik üretilmedi. Magma, Microwave, bağımsız Plasma, Side Plasma ve iki kişilik mod sonraki içeriktir. Fiziksel iPhone testi henüz yapılmadı. [Kampanya rehberi](./CAMPAIGN_TR.md) ve [denge hesabı](./BALANCE_TR.md) kapsamı ayrıntılandırır.
+
+Hızlı boss/gemi denemesi için kökteki **`boss-deneme.command`** ilk galaksinin son boss'unu ayrı bir kayıtta açar. Asıl kampanyaya ödül taşımaz.
 
 ## Yan silahlar
 
 Ana silah, yan silah ve füze ayrı yuvalardır; birlikte çalışabilir. Yan atışlar kanatlara açılı gider ve öndeki ana silahın görevini devralmaz.
 
-| Sistem | I / II / III için sektör eşiği | I / II / III atış hasarı | Atış aralığı |
+| Sistem | I / II / III için stage eşiği | I / II / III atış hasarı | Atış aralığı |
 |---|---|---|---|
 | Side Pulse | 0 / 1 / 3 | 6 / 8 / 10 | 0,95 / 0,88 / 0,82 sn |
 | Side Laser | 2 / 4 / 6 | 10 / 13 / 16 | 1,40 / 1,32 / 1,25 sn |
@@ -52,26 +51,28 @@ Her atışta iki kanattan birer mermi çıkar. Side Laser I–II bir, III iki he
 
 | Seviye | Işın sayısı | Delebileceği hedef | Tek ışının atış hasarı | Atış aralığı |
 |---|---:|---:|---:|---:|
-| I | 1 | 2 | 20 | 0,52 sn |
-| II | 1 | 2 | 24 | 0,52 sn |
-| III | 1 | 3 | 29 | 0,50 sn |
-| IV | 2 | 3 | 31 | 0,50 sn |
-| V | 3 | 4 | 34 | 0,48 sn |
+| I | 1 | 2 | 20 | 0,56 sn |
+| II | 1 | 2 | 23 | 0,55 sn |
+| III | 1 | 3 | 27 | 0,53 sn |
+| IV | 2 | 3 | 25 | 0,66 sn |
+| V | 3 | 4 | 25 | 0,68 sn |
 
-Başlangıç tek hedef hasarı önceki tarayıcı sürümündeki yaklaşık 85/sn'den yaklaşık 38/sn'ye indirildi. III/IV/V için sırasıyla 2/4/6 toplam sektör tamamlama gerekir; geliştirme maliyetleri de artar. Böylece ilk hangarda doğrudan üçlü Laser alınamaz. Sektör ilerlemesi profilde korunur. Bu değerler ilk denge geçişidir; oyuncu ve cihaz testleriyle ayarlanır.
+III/IV/V için 2/4/6 **tamamlanmış stage** gerekir. Üç bakım durağına ulaşmak bir stage bitirmek değildir. Pulse ve füze gelişimindeki ani güç sıçraması da azaltıldı. Nihai değerler oyuncu ve cihaz testleriyle ayarlanır; [denge notu](./BALANCE_TR.md).
 
 ## Kayıt
 
 Godot'un `user://galaxy_miner` klasöründe aktif sefer, kontrol noktası ve profil tutulur. Dosyalar önce geçici dosyaya yazılır ve önceki kaydın yedeği korunur. Dünya kaydı; madenler, düşmanlar, atışlar, güdümlü füzeler ve rastgele üreticinin durumunu birlikte saklar.
 
-0.3 kayıtları açılırken yan silah yuvası boş başlar. 0.4 kayıtları yan silah seviyesini, yatırımını, mevcut atışları ve ateşleme sayacını korur.
+0.3/0.4 kayıtları madenleri ve ödenmiş donanımı koruyarak yeni kampanyaya geçer. Eski kısa galaksi zaferi sonraki stage'e aktarılır. 0.5; galaksi/stage konumu, boss çıkışı, magnet/reaktör/refit ve açılan gövdeleri saklar.
 
-Tarayıcı kayıtları ayrı kalır. Henüz web kaydını Godot'a aktarma aracı yoktur. Zaferde elde kalan kaynaklar yeni seferin başlangıç bankasına, tamamlanan sektörler kalıcı açılım ilerlemesine eklenir.
+Tarayıcı kayıtları ayrı kalır. Henüz web kaydını Godot'a aktarma aracı yoktur. Galaksi zaferinde filo ve başlangıç bankası güncellenir; tamamlanan stage eşikleri profilde korunur. Yeni sefer aktif kaydı değiştirmeden önce onay ister.
 
 ## Proje düzeni
 
 - `scenes/main.tscn`: Başlangıç sahnesi.
-- `scripts/main.gd`: Menü/uçuş/hangar/kayıt akışı.
+- `scripts/main.gd`: Menü/uçuş/hangar/kayıt ve kampanya geçişleri.
+- `scripts/campaign.gd`: 100 galaksi, stage, rota, boss kimliği ve zorluk kuralları.
+- `scripts/campaign_profile.gd`: Kalıcı açılımlar ve ödülün bir kez verilmesi.
 - `scripts/flight_world.gd`: Hareket, savaş, madencilik, füze takibi ve karşılaşmalar.
 - `scripts/space_painter.gd`: Uzay, gemi, maden ve savaş çizimleri.
 - `scripts/game_ui.gd`: Yerel Godot arayüzü.
@@ -79,7 +80,7 @@ Tarayıcı kayıtları ayrı kalır. Henüz web kaydını Godot'a aktarma aracı
 - `scripts/touch_action_button.gd`: Çoklu dokunmada bağımsız düğme sahipliği.
 - `scripts/run_state.gd`: Kaynak hesabı, hasar, geliştirme ve seviye kuralları.
 - `data/ships`, `data/weapons`: Düzenleyicide değiştirilebilen `.tres` tanımları.
-- `tools/build_assets.py`: Özgün SVG ve WAV varlıklarını standart Python ile yeniden üretir.
+- `tools/build_assets.py`: Kodla üretilen SVG/WAV varlıklarını yeniden üretir. Yeni alev PNG'sinin üretim kaydı `assets/fx/GENERATED_ASSET.md` içindedir.
 
 ## Doğrulama
 
@@ -88,6 +89,8 @@ Godot komut satırı ile önce varlıkları içe aktar, sonra yerel testleri ça
 ```sh
 godot --headless --editor --path godot --import --quit
 godot --headless --path godot --script res://tests/test_runner.gd
+godot --headless --path godot --script res://tests/test_campaign.gd
+python3 godot/tests/test_sound_assets.py
 godot --headless --path godot --script res://tests/test_mobile.gd
 godot --headless --path godot --script res://tests/test_mobile.gd -- --phone-preview
 ```
