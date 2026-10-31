@@ -1,0 +1,391 @@
+class_name FlightWorld
+extends Node2D
+
+signal route_finished
+signal victory
+signal defeat
+signal notice(message: String)
+signal sound(name: String)
+
+var run: RunState
+var active: bool = false
+var player: Vector2 = Vector2(285, 450)
+var bank: float = 0.0
+var invulnerable: float = 0.0
+var shield_delay: float = 0.0
+var entities: Array = []
+var shots: Array = []
+var enemy_shots: Array = []
+var minerals: Array = []
+var missiles: Array = []
+var particles: Array = []
+var floaters: Array = []
+var shock: float = -1.0
+var shock_origin: Vector2
+var shake: float = 0.0
+var flash: float = 0.0
+var next_id: int = 1
+var fire_timer: float = 0.0
+var missile_timer: float = 1.0
+var spawn_timer: float = 1.0
+var drone_timer: float = 22.0
+var pickup_sound_timer: float = 0.0
+var boss_spawned: bool = false
+var rng = RandomNumberGenerator.new()
+var fx = RandomNumberGenerator.new()
+var dragging: bool = false
+var drag_index: int = -1
+var drag_start: Vector2
+var drag_current: Vector2
+var drag_origin: Vector2
+
+func _ready() -> void:
+	rng.seed = 17813
+	fx.seed = 7813
+
+func bounds() -> Vector2:
+	return get_viewport_rect().size
+
+func begin(state: RunState) -> void:
+	run = state
+	rng.seed = 17813
+	next_id = 1
+	reset_field()
+	for i in 5:
+		spawn_asteroid(900.0 + i * 190.0)
+	active = true
+
+func reset_field() -> void:
+	entities.clear(); shots.clear(); enemy_shots.clear(); minerals.clear(); missiles.clear()
+	particles.clear(); floaters.clear()
+	player = Vector2(285, bounds().y * 0.5)
+	dragging = false
+	invulnerable = 2.0
+	fire_timer = 0.0
+	missile_timer = 1.0
+	spawn_timer = 1.0
+	drone_timer = 22.0 if run.route == 0 else 6.0
+	shield_delay = 0.0
+	boss_spawned = false
+	shock = -1.0; flash = 0.0; shake = 0.0
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not active:
+		return
+	if event is InputEventScreenTouch:
+		if event.pressed and event.position.x < bounds().x * 0.72 and not dragging:
+			start_drag(event.index, event.position)
+		elif not event.pressed and event.index == drag_index:
+			dragging = false
+	elif event is InputEventScreenDrag and event.index == drag_index:
+		drag_current = event.position
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed and event.position.x < bounds().x * 0.72:
+			start_drag(-1, event.position)
+		elif not event.pressed:
+			dragging = false
+	elif event is InputEventMouseMotion and dragging and drag_index == -1:
+		drag_current = event.position
+
+func start_drag(index: int, at: Vector2) -> void:
+	dragging = true; drag_index = index; drag_start = at; drag_current = at; drag_origin = player
+
+func spawn_asteroid(x: float = -1.0, extra: Dictionary = {}) -> void:
+	var radius = float(extra.get("r", rng.randf_range(25, 65)))
+	var roll = rng.randf()
+	var ore = extra.get("ore", "ferrite" if roll < 0.51 else "crystal" if roll < 0.87 else "iridium")
+	var shape = PackedFloat32Array()
+	for i in 10:
+		shape.append(rng.randf_range(0.78, 1.12))
+	var y = extra.get("y", rng.randf_range(150 + radius, maxf(150 + radius, bounds().y - 145 - radius)))
+	entities.append({"id": next_id, "kind": "asteroid", "p": Vector2(x if x >= 0 else bounds().x + 100, y),
+		"v": Vector2(-rng.randf_range(115, 205) * (1.0 + run.route * 0.09), extra.get("vy", rng.randf_range(-12, 12))),
+		"r": radius, "hp": radius * (0.85 + run.route * 0.13), "max_hp": radius, "angle": rng.randf() * TAU,
+		"spin": rng.randf_range(-0.45, 0.45), "ore": ore, "shape": shape, "hit": 0.0, "dead": false, "split": extra.get("split", false)})
+	next_id += 1
+
+func spawn_drone() -> void:
+	var y = rng.randf_range(170, bounds().y - 170)
+	var heavy = run.route > 0 and rng.randf() < 0.28
+	var health = 100.0 if heavy else 45.0 + run.route * 12
+	entities.append({"id": next_id, "kind": "carrier" if heavy else "drone", "p": Vector2(bounds().x + 90, y), "base_y": y,
+		"r": 39.0 if heavy else 27.0, "hp": health, "max_hp": health, "age": 0.0, "phase": rng.randf() * TAU,
+		"cooldown": 2.4, "hit": 0.0, "dead": false})
+	next_id += 1
+
+func spawn_boss() -> void:
+	entities.clear(); enemy_shots.clear()
+	entities.append({"id": next_id, "kind": "boss", "p": Vector2(bounds().x + 180, bounds().y * 0.5), "r": 108.0,
+		"hp": 2600.0, "max_hp": 2600.0, "age": 0.0, "cooldown": 4.0, "hit": 0.0, "dead": false})
+	next_id += 1; boss_spawned = true
+	sound.emit("warning")
+	notice.emit("BÜYÜK TEHDİT · MADENCİLİK MUHAFIZI")
+
+func get_boss() -> Dictionary:
+	for entity in entities:
+		if entity.kind == "boss" and not entity.dead:
+			return entity
+	return {}
+
+func burst(at: Vector2, color: Color, count: int = 18, speed: float = 180.0) -> void:
+	for i in count:
+		if particles.size() > 450:
+			break
+		particles.append({"p": at, "v": Vector2.from_angle(fx.randf() * TAU) * fx.randf_range(20, speed), "life": fx.randf_range(0.2, 0.8), "color": color, "size": fx.randf_range(1.5, 4.0)})
+
+func loot(at: Vector2, type: String, value: int) -> void:
+	minerals.append({"p": at + Vector2(rng.randf_range(-15, 15), rng.randf_range(-15, 15)), "v": Vector2(rng.randf_range(-110, -45), rng.randf_range(-45, 45)), "type": type, "value": value, "age": 0.0, "spin": rng.randf() * TAU, "dead": false})
+
+func destroy(entity: Dictionary, split: bool = true) -> void:
+	if entity.dead:
+		return
+	entity.dead = true
+	run.kills += 1
+	if entity.kind == "boss":
+		run.score += 4000
+		burst(entity.p, Color("ffd09b"), 100, 400)
+		active = false
+		victory.emit()
+		return
+	sound.emit("explosion")
+	if entity.kind == "asteroid":
+		run.score += int(entity.r * 3)
+		burst(entity.p, Catalog.MINERALS[entity.ore].color)
+		for i in (3 if entity.r > 45 else 2):
+			loot(entity.p, entity.ore, 2 if entity.r > 45 else 1)
+		if split and entity.r > 55 and not entity.split:
+			for side in [-1, 1]:
+				spawn_asteroid(entity.p.x + 20, {"r": entity.r * 0.37, "y": entity.p.y + side * entity.r * 0.45, "vy": side * 45, "ore": entity.ore, "split": true})
+		if entity.r > 45 and run.novas < 2 and rng.randf() < 0.007:
+			run.novas += 1
+			notice.emit("NADİR NOVA ÇEKİRDEĞİ · +1 NOVA")
+	else:
+		run.score += 350 if entity.kind == "carrier" else 200
+		burst(entity.p, Color("eeac7c"), 25)
+		loot(entity.p, "iridium", 2 if entity.kind == "carrier" else 1)
+		loot(entity.p, "ferrite", 2)
+
+func hit(entity: Dictionary, amount: float) -> void:
+	if entity.dead:
+		return
+	entity.hp -= amount; entity.hit = 0.16
+	if entity.hp <= 0:
+		destroy(entity)
+
+func hurt(amount: float) -> void:
+	if invulnerable > 0 or not active:
+		return
+	invulnerable = 0.85; shield_delay = 5.0; shake = 8.0; flash = 0.13
+	sound.emit("impact"); burst(player, Color("79edcb") if run.shield > 0 else Color("ff9479"), 12)
+	if run.take_damage(amount):
+		active = false
+		defeat.emit()
+
+func nova() -> void:
+	if not active or run.novas <= 0:
+		return
+	run.novas -= 1; shock = 0.0; shock_origin = player; shake = 11.0; flash = 0.2
+	enemy_shots.clear()
+	for entity in entities.duplicate():
+		if entity.kind == "boss":
+			hit(entity, entity.max_hp * 0.20)
+		else:
+			destroy(entity, false)
+	sound.emit("nova"); notice.emit("NOVA ATEŞLENDİ · KORİDOR TEMİZ")
+
+func repair_kit() -> void:
+	if not active:
+		return
+	var repaired = run.use_kit()
+	if repaired <= 0:
+		notice.emit("GÖVDE SAĞLAM" if run.hull >= run.max_hull() else "TAMİR KİTİ KALMADI")
+		return
+	sound.emit("repair"); burst(player, Color("79edcb"), 20, 80)
+	notice.emit("TAMİR TAMAMLANDI · +%d GÖVDE" % int(repaired))
+
+func fire_weapon() -> void:
+	var weapon = run.weapon()
+	for angle in weapon.spread(run.level):
+		var speed = 2050.0 if run.weapon_id == "laser" else 1300.0
+		shots.append({"p": player + Vector2(48, 0), "previous": player + Vector2(48, 0), "v": Vector2.from_angle(angle) * speed,
+			"kind": run.weapon_id, "damage": weapon.damage[run.level - 1], "width": 2.0 + run.level * 0.5,
+			"length": weapon.lengths[run.level - 1], "travel": 0.0, "previous_travel": 0.0,
+			"remaining": weapon.pierce[run.level - 1], "hits": [], "life": 1.7, "dead": false})
+	sound.emit(run.weapon_id)
+
+func nearest_target(at: Vector2) -> Dictionary:
+	var closest: Dictionary = {}
+	var distance = INF
+	for entity in entities:
+		if entity.dead or entity.p.x > bounds().x + 20:
+			continue
+		var candidate = at.distance_squared_to(entity.p)
+		if candidate < distance:
+			distance = candidate; closest = entity
+	return closest
+
+func fire_missiles() -> void:
+	var target = nearest_target(player)
+	if target.is_empty():
+		return
+	for i in (2 if run.missile_level >= 2 else 1):
+		var direction = -0.35 if i == 0 else 0.35
+		missiles.append({"p": player + Vector2(3, -25 if i == 0 else 25), "angle": direction, "target": target.id, "life": 6.0, "dead": false, "trail": []})
+	sound.emit("missile")
+	missile_timer = 2.8 - run.missile_level * 0.23
+
+func _physics_process(dt: float) -> void:
+	if not active or run == null:
+		return
+	tick(dt)
+
+func tick(dt: float) -> void:
+	var area = bounds()
+	run.time += dt; run.route_time += dt
+	invulnerable = maxf(0.0, invulnerable - dt); shield_delay = maxf(0.0, shield_delay - dt)
+	if shield_delay == 0.0:
+		run.shield = minf(run.max_shield(), run.shield + 6.0 * dt)
+	var movement = Vector2(float(Input.is_physical_key_pressed(KEY_D) or Input.is_physical_key_pressed(KEY_RIGHT)) - float(Input.is_physical_key_pressed(KEY_A) or Input.is_physical_key_pressed(KEY_LEFT)), float(Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN)) - float(Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_UP)))
+	if dragging:
+		movement = (drag_origin + (drag_current - drag_start) * 1.35 - player) / 30.0
+	player += movement.limit_length(1.0) * run.ship().speed * dt
+	player = player.clamp(Vector2(95, 145), Vector2(area.x - 175, area.y - 135))
+	bank = lerpf(bank, clampf(movement.y, -1, 1) * 0.11, minf(1.0, dt * 9))
+	fire_timer -= dt; missile_timer -= dt; pickup_sound_timer -= dt
+	if fire_timer <= 0:
+		fire_weapon(); fire_timer += run.weapon().intervals[run.level - 1]
+	if run.missile_level > 0 and missile_timer <= 0:
+		fire_missiles()
+	spawn_timer -= dt; drone_timer -= dt
+	if not boss_spawned:
+		if spawn_timer <= 0:
+			spawn_asteroid(); spawn_timer = maxf(0.62, 1.15 - run.route * 0.12 - run.route_time * 0.003)
+		if drone_timer <= 0:
+			spawn_drone(); drone_timer = 10.0 if run.route == 0 else 6.8 if run.route == 1 else 6.0
+	for entity in entities.duplicate():
+		if entity.dead:
+			continue
+		entity.hit = maxf(0.0, entity.hit - dt)
+		if entity.kind == "asteroid":
+			entity.p += entity.v * dt; entity.angle += entity.spin * dt
+		else:
+			entity.age += dt; entity.cooldown -= dt
+			if entity.kind == "boss":
+				entity.p = Vector2(lerpf(entity.p.x, area.x - 230, minf(1.0, dt * 1.6)), area.y * 0.5 + sin(entity.age * 0.65) * 120)
+			else:
+				entity.p = Vector2(entity.p.x - (85 if entity.kind == "carrier" else 120) * dt, entity.base_y + sin(entity.age * 1.6 + entity.phase) * 45)
+			if entity.cooldown <= 0 and entity.p.x > player.x + 75 and entity.p.x < area.x:
+				var count = (9 if entity.hp < entity.max_hp * 0.5 else 7) if entity.kind == "boss" else 3 if entity.kind == "carrier" else 1
+				var aim = (player - entity.p).angle()
+				for i in count:
+					var angle = aim + (i - (count - 1) * 0.5) * (0.17 if entity.kind == "boss" else 0.12)
+					enemy_shots.append({"p": entity.p + Vector2(-entity.r, 0), "v": Vector2.from_angle(angle) * (245 if entity.kind == "boss" else 285), "r": 7.0 if entity.kind == "boss" else 6.0, "life": 9.0, "dead": false})
+				entity.cooldown = 1.9 if entity.kind == "boss" else 2.3
+		if player.distance_to(entity.p) < entity.r * 0.84 + 17:
+			hurt(28 if entity.kind == "boss" else 23 if entity.r > 45 else 17)
+			if entity.kind != "boss":
+				entity.dead = true
+		if not active:
+			return
+	for shot in shots:
+		shot.previous = shot.p; shot.previous_travel = shot.travel
+		shot.p += shot.v * dt; shot.travel += shot.v.length() * dt; shot.life -= dt
+		var tail = shot.previous
+		if shot.kind == "laser":
+			tail -= shot.v.normalized() * minf(shot.length, shot.previous_travel)
+		var candidates: Array = []
+		for entity in entities:
+			if entity.dead or shot.hits.has(entity.id):
+				continue
+			if Geometry2D.get_closest_point_to_segment(entity.p, tail, shot.p).distance_to(entity.p) < entity.r + shot.width:
+				candidates.append(entity)
+		candidates.sort_custom(func(a, b): return shot.previous.distance_squared_to(a.p) < shot.previous.distance_squared_to(b.p))
+		for entity in candidates:
+			shot.hits.append(entity.id); hit(entity, shot.damage); shot.remaining -= 1
+			if not active:
+				return
+			if shot.remaining <= 0:
+				shot.dead = true; break
+	for missile in missiles:
+		missile.life -= dt
+		var target: Dictionary = {}
+		for entity in entities:
+			if entity.id == missile.target and not entity.dead:
+				target = entity; break
+		if target.is_empty():
+			target = nearest_target(missile.p)
+			if not target.is_empty(): missile.target = target.id
+		if not target.is_empty():
+			missile.angle = rotate_toward(missile.angle, (target.p - missile.p).angle(), dt * (2.8 + run.missile_level * 0.4))
+		missile.trail.push_front(missile.p)
+		if missile.trail.size() > 14: missile.trail.pop_back()
+		var previous = missile.p
+		missile.p += Vector2.from_angle(missile.angle) * (570 + run.missile_level * 35) * dt
+		if not target.is_empty() and Geometry2D.get_closest_point_to_segment(target.p, previous, missile.p).distance_to(target.p) < target.r + 8:
+			hit(target, 22 + run.missile_level * 12); missile.dead = true
+			burst(missile.p, Color("baf4e8"), 15); sound.emit("explosion")
+		if not active:
+			return
+	for ore in minerals:
+		ore.age += dt; ore.spin += dt * 0.5
+		var distance = player.distance_to(ore.p)
+		if distance < run.ship().magnet:
+			ore.v += (player - ore.p).normalized() * dt * 1450
+		ore.p += ore.v * dt; ore.v.y *= maxf(0.0, 1.0 - dt * 0.5)
+		if distance < 31:
+			run.collect(ore.type, ore.value); ore.dead = true
+			floaters.append({"p": ore.p, "text": "+%d %s" % [ore.value, Catalog.MINERALS[ore.type].symbol], "color": Catalog.MINERALS[ore.type].color, "life": 0.8})
+			burst(ore.p, Catalog.MINERALS[ore.type].color, 4, 50)
+			if pickup_sound_timer <= 0:
+				sound.emit("pickup"); pickup_sound_timer = 0.09
+	for shot in enemy_shots:
+		shot.p += shot.v * dt; shot.life -= dt
+		if player.distance_to(shot.p) < shot.r + 16:
+			hurt(14); shot.dead = true
+		if not active:
+			return
+	entities = entities.filter(func(e): return not e.dead and e.p.x > -150 and e.p.y > -150 and e.p.y < area.y + 150)
+	shots = shots.filter(func(s): return not s.dead and s.life > 0 and s.p.x - s.length < area.x + 50 and s.p.y > -400 and s.p.y < area.y + 400)
+	enemy_shots = enemy_shots.filter(func(s): return not s.dead and s.life > 0 and s.p.x > -50 and s.p.x < area.x + 100 and s.p.y > -50 and s.p.y < area.y + 50)
+	minerals = minerals.filter(func(m): return not m.dead and m.age < 16 and m.p.x > -70)
+	missiles = missiles.filter(func(m): return not m.dead and m.life > 0)
+	for particle in particles:
+		particle.p += particle.v * dt; particle.life -= dt
+	particles = particles.filter(func(p): return p.life > 0)
+	for floater in floaters:
+		floater.p.y -= dt * 35; floater.life -= dt
+	floaters = floaters.filter(func(f): return f.life > 0)
+	if shock >= 0: shock += dt
+	if shock > 1.4: shock = -1.0
+	shake = maxf(0.0, shake - 30 * dt); flash = maxf(0.0, flash - dt)
+	if run.route_time >= Catalog.ROUTES[run.route].duration and not boss_spawned:
+		if run.route == 2:
+			spawn_boss()
+		else:
+			for ore in minerals:
+				run.collect(ore.type, ore.value)
+			active = false; dragging = false
+			route_finished.emit()
+
+func snapshot() -> Dictionary:
+	return {"player": player, "bank": bank, "invulnerable": invulnerable, "shield_delay": shield_delay,
+		"entities": entities.duplicate(true), "shots": shots.duplicate(true), "enemy_shots": enemy_shots.duplicate(true),
+		"minerals": minerals.duplicate(true), "missiles": missiles.duplicate(true), "next_id": next_id,
+		"fire_timer": fire_timer, "missile_timer": missile_timer, "spawn_timer": spawn_timer, "drone_timer": drone_timer,
+		"boss_spawned": boss_spawned, "rng_state": rng.state}
+
+func restore(state: RunState, data: Dictionary) -> void:
+	run = state
+	player = data.get("player", Vector2(285, bounds().y * 0.5))
+	bank = data.get("bank", 0.0); invulnerable = data.get("invulnerable", 1.0); shield_delay = data.get("shield_delay", 0.0)
+	entities = valid_list(data.get("entities", [])); shots = valid_list(data.get("shots", []))
+	enemy_shots = valid_list(data.get("enemy_shots", [])); minerals = valid_list(data.get("minerals", [])); missiles = valid_list(data.get("missiles", []))
+	next_id = data.get("next_id", 1); fire_timer = data.get("fire_timer", 0.0); missile_timer = data.get("missile_timer", 1.0)
+	spawn_timer = data.get("spawn_timer", 1.0); drone_timer = data.get("drone_timer", 10.0); boss_spawned = data.get("boss_spawned", false)
+	rng.state = data.get("rng_state", 17813)
+	particles.clear(); floaters.clear(); dragging = false; active = false; shock = -1; flash = 0; shake = 0
+
+func valid_list(value) -> Array:
+	if not value is Array:
+		return []
+	return value.filter(func(entry): return entry is Dictionary and entry.get("p") is Vector2).slice(0, 450)

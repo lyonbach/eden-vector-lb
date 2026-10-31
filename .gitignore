@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+artifacts/
+godot/.godot/
+godot/tests/.tmp/
+godot/exports/

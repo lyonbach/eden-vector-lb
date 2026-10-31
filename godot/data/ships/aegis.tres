@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ShipSpec" load_steps=3 format=3]
+[ext_resource type="Script" path="res://scripts/data/ship_spec.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ships/aegis.svg" id="2"]
+[resource]
+script = ExtResource("1")
+id = "aegis"
+title = "AEGIS"
+role = "MUHAFIZ"
+description = "Güçlü kalkan. Hataları affeden ağır gövde."
+hull = 145.0
+shield = 125.0
+speed = 390.0
+magnet = 155.0
+starting_level = 1
+accent = Color(0.65, 0.77, 0.94, 1)
+ratings = PackedInt32Array(2, 5, 3)
+art = ExtResource("2")

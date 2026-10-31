@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ShipSpec" load_steps=3 format=3]
+[ext_resource type="Script" path="res://scripts/data/ship_spec.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ships/ravager.svg" id="2"]
+[resource]
+script = ExtResource("1")
+id = "ravager"
+title = "RAVAGER"
+role = "TAARRUZ"
+description = "Yüksek ilk ateş gücü. Hassas savunma."
+hull = 85.0
+shield = 50.0
+speed = 460.0
+magnet = 165.0
+starting_level = 2
+accent = Color(0.925, 0.698, 0.518, 1)
+ratings = PackedInt32Array(3, 2, 5)
+art = ExtResource("2")

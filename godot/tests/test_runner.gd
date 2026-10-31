@@ -1,0 +1,136 @@
+extends SceneTree
+
+var passed: int = 0
+var failed: int = 0
+
+func check(condition: bool, message: String) -> void:
+	if condition:
+		passed += 1
+		print("PASS ", message)
+	else:
+		failed += 1
+		push_error("FAIL " + message)
+
+func _initialize() -> void:
+	call_deferred("run_tests")
+
+func run_tests() -> void:
+	SaveStore.directory_override = "res://tests/.tmp/unit"
+	for id in Catalog.SHIPS:
+		var ship = RunState.create(id)
+		check(ship.hull == ship.ship().hull and ship.shield == ship.ship().shield, "Ship initial health: " + id)
+		check(RunState.restore(ship.serialize()).serialize() == ship.serialize(), "Save round trip: " + id)
+	var state = RunState.create()
+	state.cargo = {"ferrite": 0, "crystal": 0, "iridium": 0}
+	var before = state.serialize()
+	check(not state.upgrade_weapon() and state.serialize() == before, "Unaffordable upgrade is atomic")
+	state = RunState.create("ravager")
+	var balance = state.cargo.duplicate()
+	state.switch_weapon()
+	check(state.level == 1 and state.cargo == balance, "Free starting level cannot be recycled")
+	state.cargo = {"ferrite": 1000, "crystal": 1000, "iridium": 1000}
+	check(state.upgrade_weapon() and state.level == 2, "Laser reaches level II normally")
+	check(not state.upgrade_weapon() and state.level == 2, "Laser III requires sector progress")
+	state.cleared_routes = 2
+	check(state.upgrade_weapon() and state.weapon().rays[state.level - 1] == 1, "Laser III remains a single ray")
+	check(not state.upgrade_weapon(), "Laser IV requires four sectors")
+	state.cleared_routes = 4
+	check(state.upgrade_weapon() and state.weapon().rays[state.level - 1] == 2, "Laser IV has two rays")
+	state.cleared_routes = 6
+	check(state.upgrade_weapon() and state.level == 5 and state.weapon().rays[4] == 3, "Triple laser only at level V after six sectors")
+	check(not state.upgrade_weapon(), "Weapon maximum level enforced")
+	check(Catalog.WEAPONS.laser.damage[0] / Catalog.WEAPONS.laser.intervals[0] < 42, "Laser starting DPS reduced from browser prototype")
+	check(Catalog.WEAPONS.laser.pierce[0] == 2 and Catalog.WEAPONS.laser.pierce[4] == 4, "Laser piercing has a finite progression")
+	state = RunState.create()
+	state.cargo = {"ferrite": 100, "crystal": 100, "iridium": 100}
+	state.upgrade_weapon()
+	var paid = state.spent.duplicate()
+	var refund = state.switch_weapon()
+	check(refund.ferrite == int(paid.ferrite * 0.5), "Only half of paid investment is refunded")
+	balance = state.cargo.duplicate(); state.switch_weapon(); state.switch_weapon()
+	check(balance == state.cargo, "Repeated weapon switching cannot create resources")
+	state = RunState.create()
+	check(not state.take_damage(75) and state.shield == 0 and state.hull == 80, "Shield absorbs damage before hull")
+	check(state.use_kit() == 10 and state.hull == 90 and state.kits == 1, "Repair kits cap at maximum hull")
+	check(state.use_kit() == 0 and state.kits == 1, "Repair kits not consumed on a healthy ship")
+	state.cargo = {"ferrite": 100, "crystal": 100, "iridium": 100}
+	check(state.upgrade_missile() and state.missile_level == 1 and state.cargo.iridium == 96, "Missile installation uses ferrite and iridium")
+	state.collect("iridium", 3)
+	check(state.cargo.iridium == 99 and state.mined == 3, "Mineral collection updates inventory")
+	check(SaveStore.write("roundtrip", {"run": state.serialize(), "position": Vector2(400, 300)}), "Atomic native save writes")
+	var restored = SaveStore.read("roundtrip")
+	check(restored.position == Vector2(400, 300) and restored.run == state.serialize(), "Native save retains vectors and state")
+	check(RunState.restore({}) == null, "Invalid save state rejected")
+	# Exercise the actual swept projectile logic with aligned targets and a saved bolt.
+	var arena = FlightWorld.new()
+	root.add_child(arena)
+	var laser_state = RunState.create()
+	laser_state.weapon_id = "laser"
+	arena.begin(laser_state)
+	arena.entities.clear()
+	arena.spawn_timer = 100; arena.drone_timer = 100; arena.fire_timer = 100
+	for x in [500, 620, 740]:
+		arena.spawn_asteroid(x, {"r": 20, "y": arena.player.y, "ore": "ferrite"})
+		arena.entities[-1].hp = 200.0; arena.entities[-1].v = Vector2.ZERO
+	arena.fire_weapon()
+	arena.tick(0.05); arena.tick(0.05)
+	check(arena.entities[0].hp == 180 and arena.entities[1].hp == 200, "Fast laser bolts hit the first target without skipping")
+	SaveStore.write("laser", {"run": laser_state.serialize(), "world": arena.snapshot()})
+	var bolt_save = SaveStore.read("laser")
+	arena.restore(RunState.restore(bolt_save.run), bolt_save.world)
+	arena.active = true
+	arena.tick(0.05); arena.tick(0.05)
+	check(arena.entities[0].hp == 180, "Restored long bolt cannot damage the same target twice")
+	check(arena.entities[1].hp == 180 and arena.entities[2].hp == 200, "Level I laser pierces exactly two targets")
+	arena.queue_free()
+	# Run the real scene and exercise controller transitions, not a second implementation.
+	var main = load("res://scenes/main.tscn").instantiate()
+	root.add_child(main)
+	await process_frame
+	main.start_run()
+	check(main.phase == "flight" and main.world.active, "Native scene starts an actual flight")
+	main.run.route_time = Catalog.ROUTES[0].duration
+	main.world.tick(0.016)
+	check(main.phase == "hangar" and main.run.route == 1, "Route completion opens the first hangar")
+	main.run.cargo = {"ferrite": 200, "crystal": 100, "iridium": 50}
+	main.purchase("upgrade_missile")
+	check(main.run.missile_level == 1, "Hangar controller installs missile module")
+	main._on_action("depart", "")
+	main.world.missile_timer = 0
+	main.world.spawn_drone()
+	main.world.entities[-1].p = Vector2(700, 400)
+	main.world.tick(0.016)
+	check(main.world.missiles.size() > 0, "Missiles acquire a live target in flight")
+	var old_target = main.world.missiles[0].target
+	for entity in main.world.entities:
+		if entity.id == old_target: entity.dead = true
+	main.world.spawn_drone(); main.world.entities[-1].p = Vector2(650, 330)
+	var replacement = main.world.entities[-1].id
+	main.world.tick(0.016)
+	check(main.world.missiles[0].target == replacement, "Homing missile reacquires a target when its first target is destroyed")
+	main.pause_game(); main.save_game()
+	var score = main.run.score
+	check(main.load_game() and main.phase == "paused" and main.run.score == score and main.world.missiles.size() > 0, "In-flight save restores active missiles without resetting the run")
+	main.resume_game()
+	main.run.route_time = Catalog.ROUTES[1].duration
+	main.world.tick(0.016)
+	check(main.phase == "hangar" and main.run.route == 2, "Second sector opens the next safe stop")
+	main._on_action("depart", "")
+	main.run.route_time = Catalog.ROUTES[2].duration
+	main.world.tick(0.016)
+	check(main.world.boss_spawned and not main.world.get_boss().is_empty(), "Final sector spawns the guardian")
+	main.world.hit(main.world.get_boss(), 10000)
+	check(main.phase == "victory" and main.profile.wins > 0, "Defeating guardian records victory and profile progress")
+	main.start_run()
+	main.world.invulnerable = 0
+	main.world.hurt(10000)
+	check(main.phase == "defeat", "Destroyed ship opens defeat screen")
+	main._on_action("retry", "")
+	check(main.phase == "flight" and main.run.hull > 0, "Retry restores a safe checkpoint")
+	main.queue_free()
+	await process_frame
+	print("NATIVE TESTS: %d passed, %d failed" % [passed, failed])
+	call_deferred("finish")
+
+func finish() -> void:
+	quit(1 if failed > 0 else 0)

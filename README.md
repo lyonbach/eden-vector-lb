@@ -1,2 +1,71 @@
-# Galaxy-Miner
-Galaxy Miner — uzay keşfi, madencilik ve gemi geliştirme oyunu. Godot ve tarayıcı prototipleri.
+# Galaxy Miner · İlk Sefer
+
+**Ana geliştirme artık Godot projesinde:** [yerel oyun rehberi](./godot/README_TR.md). Mac'te `play-godot.command` ile oyunu açabilir veya Godot'ta `godot/project.godot` dosyasını içe aktarabilirsin. Godot 0.3; üç sektör, iki bakım durağı, kademeli Laser gelişimi ve güdümlü füze modülünü içerir.
+
+Aşağıdaki bölüm karşılaştırma için korunan tarayıcı prototipini anlatır.
+
+Galaxy Miner'ın kurulumsuz, yaklaşık üç dakikalık ilk oynanabilir **tarayıcı prototipi**. HTML Canvas, JavaScript ve Web Audio kullanır. Harici paket, görsel, font veya ses servisi gerektirmez. Bu sürüm Godot projesi veya mağazaya yüklenebilir mobil uygulama değildir; oyun hissini ve kaynak/geliştirme döngüsünü test etmek için hazırlanmıştır.
+
+## Çalıştır
+
+Proje klasöründe:
+
+```sh
+python3 dev_server.py
+```
+
+Ardından [http://127.0.0.1:8765](http://127.0.0.1:8765) adresini aç. Mac'te `start.command` dosyası da sunucuyu başlatır. Python 3 yeterlidir. Oyun ES modülleri kullandığı için dosyayı doğrudan çift tıklayarak açmak yerine yerel sunucu kullan.
+
+## Oyna
+
+| Eylem | Kontrol |
+|---|---|
+| Manevra | WASD / yön tuşları veya oyun alanının sol bölümünde sürükleme |
+| Ana silah | Otomatik ateş |
+| Nova | N / boşluk veya sağ alt düğme |
+| Tamir kiti | R veya sağ alt düğme |
+| Duraklat / devam | ESC / P veya duraklat düğmesi |
+
+Telefon yatay kullanılır. Dokunmatik sürükleme kontrolü ve büyük yetenek düğmeleri bulunur. Gerçek telefon performansı ve dokunma hissi ayrıca cihaz üzerinde değerlendirilmelidir. Yerel sunucu varsayılan olarak yalnızca bilgisayardan erişilebilir; bu prototip henüz internette yayımlanmadı.
+
+## Bu sürümde
+
+- Farklı hareket, gövde, kalkan ve başlangıç silah seviyesine sahip üç gemi.
+- Pulse ve uzun ışın darbeleriyle ateş eden delici Laser; üç görsel/işlevsel geliştirme seviyesi. Laser her atışta ayrı bir ses çıkarır; Seviye III üçlü atış açar.
+- Maden damarları görülen ve büyükken parçalara ayrılan asteroidler.
+- Farklı kesim, boyut ve toplama halkalarıyla ayırt edilen Ferrit, Kristal ve İridyum; yakın mesafeden kaynak çekme. Küçük, kırmızı izli düşman atışları kaynaklardan ayrı bir görünüm kullanır.
+- Gövde/kalkan, kalkan yenilenmesi, sınırlı tamir kitleri ve Nova.
+- İlk uçuşun ardından güvenli istasyon: silah/kalkan geliştirme, gövde tamiri, kit hazırlama.
+- Silah değişiminde seviye I'e dönüş ve **sadece ödenen yatırımın** yarısının geri alınması.
+- İkinci rota, saldıran dronlar, çok yönlü saldırıları olan bir bölüm sonu muhafızı ve kazanma ekranı.
+- Prosedürel çizilmiş gemiler, çevre ve efektler; özgün sentezlenen müzik ve silah sesleri.
+- Yerel otomatik kayıt; duraklatma, menüye dönme ve arka plana geçişte kaydetme.
+- Ölümde son güvenli noktaya dönüş. İstasyondaki alışverişler kontrol noktasında korunur.
+
+## Kayıt
+
+Tarayıcı `localStorage` alanında bir aktif sefer ve bir güvenli kontrol noktası bulunur. Kayıt o tarayıcıya ve açılan adrese özeldir. Yeni sefer mevcut aktif seferin yerine geçer. Uçuş kaydı; madenler, düşmanlar, mermiler ve rastgele üreticinin durumunu birlikte saklar. Böylece aynı kaynakların yeniden yüklemede çoğaltılması önlenir. Tarayıcı saklama alanı kullanılamazsa oyun uyarı gösterir ve mevcut oturum içinde devam eder. Bulut kayıt yoktur.
+
+## Doğrulama
+
+Node.js 18 veya sonrası ile:
+
+```sh
+node --test tests/*.test.mjs
+```
+
+Testler satın almanın atomikliği, silah değişimiyle maden çoğaltılamaması, ücretsiz gemi seviyesinin sökülememesi, kalkan/gövde hasarı, tamir tüketimi, seviye sınırları, kayıt verisi ve rastgele dizinin devamlılığını denetler. Laser testleri delici atışın her hedefe bir kez hasar vermesini, hızlı atışların küçük hedefleri atlamamasını ve kayıt yüklenince aynı hedefe yeniden hasar yazılmamasını kapsar.
+
+## Silah ve maden geliştirme planı
+
+Kaynak tanımları `src/resources.js` içinde tutulur. Envanter ve kayıt yükleme bu listedeki etkin kaynakları kullanır; eski kayıtta bulunmayan bir kaynak sıfırla başlar. Kor taşı ve Nova çekirdeği parçaları şimdilik tasarım listesinde tutulur, rastgele ganimete eklenmez.
+
+Güdümlü füzeler sonraki silah adımıdır: Ferrit gövde/başlık, İridyum yönlendirme geliştirmelerinde kullanılabilir. Magma ve Plasma ile Kor taşı; Microwave ile Kristal/İridyum ekonomisi genişletilecek. Yeni bir maden, ayrı bir karar veya silah davranışı gerektirdiğinde eklenir. Her silah için yeni para birimi üretmek hedef değildir.
+
+Nihai mobil sürüm için Godot 4 ve GDScript öneriliyor. Bu tarayıcı uygulamasının sahneleri ve oyun kodu Godot'a uyarlanacak; otomatik bir dönüştürme yapılmış değildir. Prototip, kontrol ve silah hissi için karşılaştırma sürümü olarak korunur.
+
+Motor kurulumu, ilk yerel sefer ve sonraki füze/silah adımları [Godot'a geçiş önerisinde](./GODOT_ROADMAP_TR.md) kayıtlıdır.
+
+## Sonraki kapsam
+
+Bu ilk sürümde Magma, Microwave, Plasma, yan silahlar, güdümlü füzeler, uzun kampanya, gemi açılımları ve iki kişilik rekabet yoktur. Bunlar [tasarım taslağında](./GAME_DESIGN_TR.md) yer alan sonraki aşamalardır. Öncelik gerçek telefonda kontrol hissini ve ilk döngünün eğlencesini değerlendirmektir.

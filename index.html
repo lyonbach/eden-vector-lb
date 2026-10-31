@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060d14">
+  <meta name="description" content="İnsanlığın son umudu. Yatay uzay, madencilik ve gemi geliştirme oyunu Galaxy Miner'ın oynanabilir prototipi.">
+  <title>Galaxy Miner · İlk Sefer</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <canvas id="space" aria-label="Galaxy Miner uzay oyun alanı"></canvas>
+  <div class="screen-grain" aria-hidden="true"></div>
+
+  <header id="header" class="header">
+    <a class="brand" href="./" aria-label="Galaxy Miner ana menü"><img src="./assets/mark.svg" alt=""><span>GALAXY<span class="brand-light">MINER</span></span></a>
+    <div class="header-center"><span class="status-dot"></span> GALAXY MINER PROJECT <span class="muted">/</span> 17.813</div>
+    <div class="header-actions"><button id="guide-button" class="text-button">UÇUŞ REHBERİ <span>↗</span></button><button id="sound-button" class="sound-button" aria-label="Sesi kapat" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM17 8c2 2 2 6 0 8M20 5c4 4 4 10 0 14"/></svg></button></div>
+  </header>
+
+  <main id="menu" class="menu">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="line"></span> İNSANLIĞIN SON KEŞİF GÖREVİ</div>
+      <h1>KARANLIĞIN<br>ÖTESİNDE<br><span>BİR GELECEK.</span></h1>
+      <p>Dünya geride kaldı. Umut, henüz keşfedilmedi.<br>Gemini seç. Kaynakları topla. Yeni bir yol aç.</p>
+      <div class="launch-actions"><button id="launch-button" class="primary-button">SEFERE BAŞLA <span>→</span></button><button id="continue-button" class="secondary-button" hidden>KAYITTAN DEVAM <span>↗</span></button></div>
+      <div class="menu-hint"><span class="keycap">W A S D</span> HAREKET <span class="hint-separator">/</span> OTOMATİK ATEŞ</div>
+    </div>
+    <div class="ship-annotation" aria-hidden="true"><span class="annotation-line"></span><span id="hero-ship-code">GM–01 / KESTREL</span><small>KEŞİF SINIFI · UÇUŞA HAZIR</small></div>
+    <div class="orbit-label" aria-hidden="true"><span>SEKTÖR 001</span><b>DÜNYA'NIN MEZARLIĞI</b><small>38° 42′ N &nbsp; / &nbsp; SİNYAL: STABİL</small></div>
+    <section class="fleet-selection" aria-label="Başlangıç gemisi seçimi">
+      <div class="fleet-label"><span><span class="status-dot"></span> GEMİNİ SEÇ</span><span class="muted">01 — 03 / BAŞLANGIÇ FİLOSU</span></div>
+      <div id="ship-cards" class="ship-cards"></div>
+    </section>
+    <footer class="menu-footer"><span>İLK SEFER <span class="muted">/ OYNANABİLİR PROTOTİP</span></span><span>SES AÇIKKEN DAHA İYİ <span class="tiny-equalizer">▁▃▆▃▁</span></span><span>V.00.2</span></footer>
+  </main>
+
+  <section id="hud" class="hud" hidden aria-label="Uçuş göstergeleri">
+    <div class="hud-top">
+      <div class="hud-mission"><img src="./assets/mark.svg" alt=""><div><span id="sector-label" class="eyebrow">01 / ÖLÜ YÖRÜNGE</span><strong id="mission-label">YANKI İSTASYONU'NA ULAŞ</strong></div></div>
+      <div class="resources"><span title="Ferrit"><i class="ore-icon ferrite"></i><b data-resource="ferrite">0</b><small>FE</small></span><span title="Kristal"><i class="ore-icon crystal"></i><b data-resource="crystal">0</b><small>KR</small></span><span title="İridyum"><i class="ore-icon iridium"></i><b data-resource="iridium">0</b><small>IR</small></span></div>
+      <div class="hud-actions"><span id="score-label">000000</span><button id="pause-button" class="square-button" aria-label="Oyunu duraklat">Ⅱ</button></div>
+    </div>
+    <div class="status-bars"><div class="bar-row"><span>KALKAN</span><div class="meter"><i id="shield-fill"></i></div><b id="shield-value">60</b></div><div class="bar-row hull-row"><span>GÖVDE</span><div class="meter"><i id="hull-fill"></i></div><b id="hull-value">90</b></div></div>
+    <div id="boss-hud" class="boss-hud" hidden><span>BOZULMUŞ MADENCİLİK MUHAFIZI</span><div class="meter"><i id="boss-fill"></i></div></div>
+    <div class="flight-bottom"><div class="weapon-display"><small>ANA SİLAH</small><b id="weapon-label">PULSE <span>I</span></b><div id="weapon-pips" class="weapon-pips"></div></div><div class="route-progress"><div><span id="route-label">GÜVENLİ DURAĞA İLERLENİYOR</span><b id="route-percent">0%</b></div><div class="route-track"><i id="route-fill"></i></div></div><div class="ability-buttons"><button id="repair-button" class="ability-button" aria-label="Tamir kiti kullan"><span class="ability-symbol">✚</span><span>TAMİR <b id="kit-count">2</b></span><kbd>R</kbd></button><button id="nova-button" class="ability-button nova-button" aria-label="Nova bombası kullan"><span class="ability-symbol">✧</span><span>NOVA <b id="nova-count">1</b></span><kbd>N</kbd></button></div></div>
+    <div id="touch-pad" class="touch-pad" aria-hidden="true"><span></span><i></i></div>
+  </section>
+
+  <section id="hangar" class="overlay hangar" hidden aria-labelledby="hangar-title">
+    <div class="hangar-panel panel">
+      <div class="panel-heading"><div><div class="eyebrow"><span class="status-dot"></span> GÜVENLİ BÖLGE / 01</div><h2 id="hangar-title">YANKI İSTASYONU</h2><p>Motorları dinlendir. Bir sonraki adıma hazırlan.</p></div><span class="station-stamp">DOCK<br><b>07</b></span></div>
+      <div class="hangar-resources resources"><span><i class="ore-icon ferrite"></i><b data-resource="ferrite">0</b> FERRİT</span><span><i class="ore-icon crystal"></i><b data-resource="crystal">0</b> KRİSTAL</span><span><i class="ore-icon iridium"></i><b data-resource="iridium">0</b> İRİDYUM</span></div>
+      <div class="upgrade-grid">
+        <article class="upgrade-card"><span class="upgrade-number">01 / SİLAH SİSTEMLERİ</span><h3 id="hangar-weapon">PULSE · SEVİYE I</h3><p id="weapon-description">Hızlı enerji mermileri. Daha geniş ateş düzeni için geliştir.</p><button id="upgrade-weapon" class="upgrade-button">GELİŞTİR <span></span></button><button id="switch-weapon" class="switch-button"></button></article>
+        <article class="upgrade-card"><span class="upgrade-number">02 / SAVUNMA SİSTEMLERİ</span><h3>KALKAN MATRİSİ</h3><p id="shield-description">Kalkan kapasitesini artır. Darbeler arasında kendini yeniler.</p><button id="upgrade-shield" class="upgrade-button">GELİŞTİR <span></span></button><div class="card-footnote">+25 MAKSİMUM KALKAN / TAM DOLUM</div></article>
+        <article class="upgrade-card"><span class="upgrade-number">03 / GÖVDE BAKIMI</span><h3 id="hull-description">GÖVDE DURUMU</h3><p>Topladığın ferritle gövdeyi onar veya uçuş için bir tamir kiti hazırla.</p><button id="repair-hull" class="upgrade-button">TAM ONARIM <span></span></button><button id="buy-kit" class="switch-button">TAMİR KİTİ HAZIRLA · 12 FE</button></article>
+      </div>
+      <div class="hangar-bottom"><p><span class="status-dot"></span> SEFER KAYDEDİLDİ <small>Sonraki rota: Muhafız geçidi. Saldırı sinyalleri alınıyor.</small></p><button id="depart-button" class="primary-button">GEÇİDE İLERLE <span>→</span></button></div>
+    </div>
+  </section>
+
+  <section id="pause" class="overlay" hidden aria-labelledby="pause-title"><div class="panel compact-panel"><div class="eyebrow">SİNYAL KORUNUYOR</div><h2 id="pause-title">UÇUŞ DURAKLATILDI.</h2><p>Gemin ve kaynakların güvende.<br>Hazır olduğunda yoluna devam et.</p><button id="resume-button" class="primary-button">UÇUŞA DÖN <span>→</span></button><button id="menu-button" class="secondary-button">KAYDET VE MENÜYE DÖN</button><div class="controls-note">WASD / OKLAR: HAREKET · N / BOŞLUK: NOVA · R: TAMİR · ESC: DURAKLAT</div></div></section>
+
+  <section id="result" class="overlay" hidden aria-labelledby="result-title"><div class="panel compact-panel"><div id="result-eyebrow" class="eyebrow"></div><h2 id="result-title"></h2><p id="result-description"></p><div id="result-stats" class="result-stats"></div><button id="retry-button" class="primary-button"></button><button id="result-menu-button" class="secondary-button">ANA MENÜYE DÖN</button></div></section>
+
+  <section id="guide" class="overlay" hidden aria-labelledby="guide-title"><div class="panel guide-panel"><button id="close-guide" class="close-button" aria-label="Rehberi kapat">×</button><div class="eyebrow">PİLOT BRİFİNGİ</div><h2 id="guide-title">İLK SEFERİN.</h2><p>Asteroidleri parçala, içlerindeki madenleri topla ve Yankı İstasyonu'na ulaş. Gemini geliştirip geçidi koruyan muhafızı etkisiz hâle getir.</p><div class="guide-rows"><div><b>01</b><span><strong>HAREKET ET</strong>WASD veya yön tuşları. Telefonda sol bölgede parmağını sürükle. Ana silah otomatik ateş eder.</span></div><div><b>02</b><span><strong>TOPLA VE GELİŞTİR</strong>Madenlere yaklaşarak topla. İstasyonda silahını ve kalkanını geliştir, gövdeni tamir et.</span></div><div><b>03</b><span><strong>DOĞRU ANI BEKLE</strong>N veya boşluk: Nova. R: tamir kiti. ESC: duraklat. Dokunmatik düğmeler sağ altta.</span></div></div><p class="guide-note">Yaklaşık 3 dakikalık prototip · Yerel otomatik kayıt · Ses için ilk düğmeye dokun · Yatay ekran</p><button id="guide-ready" class="primary-button">ANLAŞILDI <span>→</span></button></div></section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="stage-banner" class="stage-banner" aria-hidden="true"><small id="banner-kicker"></small><strong id="banner-title"></strong><span id="banner-subtitle"></span></div>
+  <div id="storage-warning" class="storage-warning" hidden>Tarayıcı kaydı kullanılamıyor. Bu oturum açık kaldığı sürece oynayabilirsin.</div>
+  <div class="rotate-screen"><img src="./assets/mark.svg" alt=""><div class="rotate-icon">↻</div><h2>UFUK ÇİZGİNİ GENİŞLET.</h2><p>Uçuş için telefonunu yatay çevir.</p><span>GALAXY MINER / İLK SEFER</span></div>
+  <script type="module" src="./src/game.js"></script>
+</body>
+</html>
