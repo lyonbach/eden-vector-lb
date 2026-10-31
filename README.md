@@ -1,6 +1,8 @@
 # Galaxy Miner · İlk Sefer
 
-**Ana geliştirme artık Godot projesinde:** [yerel oyun rehberi](./godot/README_TR.md). Mac'te `play-godot.command` ile oyunu açabilir veya Godot'ta `godot/project.godot` dosyasını içe aktarabilirsin. Godot 0.3; üç sektör, iki bakım durağı, kademeli Laser gelişimi ve güdümlü füze modülünü içerir.
+**Ana geliştirme artık Godot projesinde:** [yerel oyun rehberi](./godot/README_TR.md). Mac'te `play-godot.command` ile oyunu açabilir veya Godot'ta `godot/project.godot` dosyasını içe aktarabilirsin. Godot 0.4; üç sektör, kademeli Laser, güdümlü füze, Side Pulse/Side Laser ve telefon için sekmeli hangar içerir.
+
+**iPhone önizlemesi:** `preview-iphone.command` ayrı kayıtlarla örnek hangarı açar. Gerçek cihaz kurulumu için [iPhone hazırlık rehberi](./godot/IOS_BUILD_TR.md). iPhone paketi henüz üretilmedi.
 
 Aşağıdaki bölüm karşılaştırma için korunan tarayıcı prototipini anlatır.
 

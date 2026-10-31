@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SideWeaponSpec" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/data/side_weapon_spec.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = "pulse"
+title = "SIDE PULSE"
+description = "Üst ve alt kanadı koruyan hızlı, açılı enerji mermileri. Ana silahı destekler."
+damage = PackedFloat32Array(6, 8, 10)
+intervals = PackedFloat32Array(0.95, 0.88, 0.82)
+lengths = PackedFloat32Array(20, 26, 32)
+pierce = PackedInt32Array(1, 1, 1)
+milestones = PackedInt32Array(0, 1, 3)
+costs = Array[Dictionary]([{"ferrite": 18, "crystal": 8}, {"ferrite": 28, "crystal": 14}, {"ferrite": 42, "crystal": 22, "iridium": 4}])
+angle = 1.15
+color = Color(0.576, 0.729, 1, 1)

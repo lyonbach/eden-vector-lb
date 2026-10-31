@@ -6,6 +6,9 @@ var weapon_id: String = "pulse"
 var level: int = 1
 var shield_level: int = 0
 var missile_level: int = 0
+var side_id: String = "pulse"
+var side_level: int = 0
+var side_spent: Dictionary = Catalog.inventory()
 var hull: float = 90.0
 var shield: float = 65.0
 var cargo: Dictionary = Catalog.inventory()
@@ -136,6 +139,38 @@ func upgrade_missile() -> bool:
 	missile_level += 1
 	return true
 
+func side_weapon() -> SideWeaponSpec:
+	return Catalog.SIDE_WEAPONS[side_id]
+
+func side_cost() -> Dictionary:
+	return side_weapon().costs[side_level] if side_level < 3 else {}
+
+func side_lock() -> String:
+	if side_level >= 3:
+		return "EN YÜKSEK SEVİYE"
+	var required = side_weapon().milestones[side_level]
+	return "%d SEKTÖR GEREKİR (%d/%d)" % [required, total_progress(), required] if total_progress() < required else ""
+
+func upgrade_side() -> bool:
+	if not side_lock().is_empty() or not affordable(side_cost()):
+		return false
+	var cost = side_cost()
+	pay(cost)
+	for key in side_spent:
+		side_spent[key] += cost.get(key, 0)
+	side_level += 1
+	return true
+
+func switch_side_weapon() -> Dictionary:
+	var refund = Catalog.inventory()
+	for key in side_spent:
+		refund[key] = int(side_spent[key] * 0.5)
+		cargo[key] += refund[key]
+		side_spent[key] = 0
+	side_id = "laser" if side_id == "pulse" else "pulse"
+	side_level = 0
+	return refund
+
 func take_damage(amount: float) -> bool:
 	var incoming = maxf(amount, 0.0)
 	var absorbed = minf(shield, incoming)
@@ -152,7 +187,8 @@ func collect(type: String, amount: int) -> void:
 
 func serialize() -> Dictionary:
 	return {"ship_id": ship_id, "weapon_id": weapon_id, "level": level, "shield_level": shield_level,
-		"missile_level": missile_level, "hull": hull, "shield": shield, "cargo": cargo.duplicate(), "spent": spent.duplicate(),
+		"missile_level": missile_level, "side_id": side_id, "side_level": side_level, "side_spent": side_spent.duplicate(),
+		"hull": hull, "shield": shield, "cargo": cargo.duplicate(), "spent": spent.duplicate(),
 		"kits": kits, "novas": novas, "route": route, "route_time": route_time, "time": time, "score": score,
 		"mined": mined, "kills": kills, "cleared_routes": cleared_routes, "milestone_base": milestone_base}
 
@@ -164,11 +200,14 @@ static func restore(data: Dictionary) -> RunState:
 	state.level = clampi(int(data.get("level", 1)), 1, 5)
 	state.shield_level = clampi(int(data.get("shield_level", 0)), 0, 3)
 	state.missile_level = clampi(int(data.get("missile_level", 0)), 0, 3)
+	state.side_id = data.get("side_id", "pulse") if Catalog.SIDE_WEAPONS.has(data.get("side_id", "pulse")) else "pulse"
+	state.side_level = clampi(int(data.get("side_level", 0)), 0, 3)
 	state.hull = clampf(float(data.get("hull", state.max_hull())), 0.0, state.max_hull())
 	state.shield = clampf(float(data.get("shield", state.max_shield())), 0.0, state.max_shield())
 	for key in Catalog.MINERALS:
 		state.cargo[key] = clampi(int(data.get("cargo", {}).get(key, 0)), 0, 100000)
 		state.spent[key] = clampi(int(data.get("spent", {}).get(key, 0)), 0, 100000)
+		state.side_spent[key] = clampi(int(data.get("side_spent", {}).get(key, 0)), 0, 100000)
 	state.kits = clampi(int(data.get("kits", 0)), 0, 4)
 	state.novas = clampi(int(data.get("novas", 0)), 0, 2)
 	state.route = clampi(int(data.get("route", 0)), 0, Catalog.ROUTES.size() - 1)

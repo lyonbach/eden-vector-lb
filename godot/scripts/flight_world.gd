@@ -27,6 +27,7 @@ var flash: float = 0.0
 var next_id: int = 1
 var fire_timer: float = 0.0
 var missile_timer: float = 1.0
+var side_timer: float = 0.5
 var spawn_timer: float = 1.0
 var drone_timer: float = 22.0
 var pickup_sound_timer: float = 0.0
@@ -59,31 +60,45 @@ func reset_field() -> void:
 	entities.clear(); shots.clear(); enemy_shots.clear(); minerals.clear(); missiles.clear()
 	particles.clear(); floaters.clear()
 	player = Vector2(285, bounds().y * 0.5)
-	dragging = false
+	cancel_drag()
 	invulnerable = 2.0
 	fire_timer = 0.0
 	missile_timer = 1.0
+	side_timer = 0.5
 	spawn_timer = 1.0
 	drone_timer = 22.0 if run.route == 0 else 6.0
 	shield_delay = 0.0
 	boss_spawned = false
 	shock = -1.0; flash = 0.0; shake = 0.0
 
+func cancel_drag() -> void:
+	dragging = false
+	drag_index = -1
+
+func _input(event: InputEvent) -> void:
+	# Release even when a finger ends over a GUI button instead of the flight area.
+	if event is InputEventScreenTouch and event.index == drag_index and (not event.pressed or event.canceled):
+		cancel_drag()
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed and drag_index == -1:
+		cancel_drag()
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not active:
 		return
 	if event is InputEventScreenTouch:
-		if event.pressed and event.position.x < bounds().x * 0.72 and not dragging:
+		if event.pressed and not event.canceled and event.position.x < bounds().x * 0.72 and not dragging:
 			start_drag(event.index, event.position)
 		elif not event.pressed and event.index == drag_index:
-			dragging = false
+			cancel_drag()
 	elif event is InputEventScreenDrag and event.index == drag_index:
 		drag_current = event.position
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed and event.position.x < bounds().x * 0.72:
+		if event.device == InputEvent.DEVICE_ID_EMULATION:
+			return
+		if event.pressed and event.position.x < bounds().x * 0.72 and not dragging:
 			start_drag(-1, event.position)
-		elif not event.pressed:
-			dragging = false
+		elif not event.pressed and drag_index == -1:
+			cancel_drag()
 	elif event is InputEventMouseMotion and dragging and drag_index == -1:
 		drag_current = event.position
 
@@ -213,6 +228,19 @@ func fire_weapon() -> void:
 			"remaining": weapon.pierce[run.level - 1], "hits": [], "life": 1.7, "dead": false})
 	sound.emit(run.weapon_id)
 
+func fire_side_weapons() -> void:
+	if run.side_level <= 0:
+		return
+	var spec = run.side_weapon()
+	var tier = run.side_level - 1
+	for side in [-1, 1]:
+		var origin = player + Vector2(-7, side * 30)
+		shots.append({"p": origin, "previous": origin, "v": Vector2.from_angle(side * spec.angle) * (1600 if spec.id == "laser" else 1050),
+			"kind": spec.id, "source": "side", "color": spec.color, "damage": spec.damage[tier], "width": 2.0 + run.side_level * 0.65,
+			"length": spec.lengths[tier], "travel": 0.0, "previous_travel": 0.0,
+			"remaining": spec.pierce[tier], "hits": [], "life": 1.2, "dead": false})
+	sound.emit("side_" + spec.id)
+
 func nearest_target(at: Vector2) -> Dictionary:
 	var closest: Dictionary = {}
 	var distance = INF
@@ -249,13 +277,16 @@ func tick(dt: float) -> void:
 	if dragging:
 		movement = (drag_origin + (drag_current - drag_start) * 1.35 - player) / 30.0
 	player += movement.limit_length(1.0) * run.ship().speed * dt
-	player = player.clamp(Vector2(95, 145), Vector2(area.x - 175, area.y - 135))
+	var flight_area = ViewportLayout.flight_rect(get_viewport())
+	player = player.clamp(flight_area.position, flight_area.end)
 	bank = lerpf(bank, clampf(movement.y, -1, 1) * 0.11, minf(1.0, dt * 9))
-	fire_timer -= dt; missile_timer -= dt; pickup_sound_timer -= dt
+	fire_timer -= dt; missile_timer -= dt; side_timer -= dt; pickup_sound_timer -= dt
 	if fire_timer <= 0:
 		fire_weapon(); fire_timer += run.weapon().intervals[run.level - 1]
 	if run.missile_level > 0 and missile_timer <= 0:
 		fire_missiles()
+	if run.side_level > 0 and side_timer <= 0:
+		fire_side_weapons(); side_timer = run.side_weapon().intervals[run.side_level - 1]
 	spawn_timer -= dt; drone_timer -= dt
 	if not boss_spawned:
 		if spawn_timer <= 0:
@@ -371,7 +402,7 @@ func snapshot() -> Dictionary:
 	return {"player": player, "bank": bank, "invulnerable": invulnerable, "shield_delay": shield_delay,
 		"entities": entities.duplicate(true), "shots": shots.duplicate(true), "enemy_shots": enemy_shots.duplicate(true),
 		"minerals": minerals.duplicate(true), "missiles": missiles.duplicate(true), "next_id": next_id,
-		"fire_timer": fire_timer, "missile_timer": missile_timer, "spawn_timer": spawn_timer, "drone_timer": drone_timer,
+		"fire_timer": fire_timer, "missile_timer": missile_timer, "side_timer": side_timer, "spawn_timer": spawn_timer, "drone_timer": drone_timer,
 		"boss_spawned": boss_spawned, "rng_state": rng.state}
 
 func restore(state: RunState, data: Dictionary) -> void:
@@ -381,9 +412,10 @@ func restore(state: RunState, data: Dictionary) -> void:
 	entities = valid_list(data.get("entities", [])); shots = valid_list(data.get("shots", []))
 	enemy_shots = valid_list(data.get("enemy_shots", [])); minerals = valid_list(data.get("minerals", [])); missiles = valid_list(data.get("missiles", []))
 	next_id = data.get("next_id", 1); fire_timer = data.get("fire_timer", 0.0); missile_timer = data.get("missile_timer", 1.0)
+	side_timer = data.get("side_timer", 0.5)
 	spawn_timer = data.get("spawn_timer", 1.0); drone_timer = data.get("drone_timer", 10.0); boss_spawned = data.get("boss_spawned", false)
 	rng.state = data.get("rng_state", 17813)
-	particles.clear(); floaters.clear(); dragging = false; active = false; shock = -1; flash = 0; shake = 0
+	particles.clear(); floaters.clear(); cancel_drag(); active = false; shock = -1; flash = 0; shake = 0
 
 func valid_list(value) -> Array:
 	if not value is Array:

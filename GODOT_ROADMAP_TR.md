@@ -1,6 +1,6 @@
 # Galaxy Miner — Godot'a Geçiş Önerisi
 
-Godot 4.7.2 kuruldu. İlk yerel oyun projesi `godot/project.godot` altında oluşturuldu ve çalıştırıldı. Üç sektör, iki bakım durağı, beş seviyeli ana silahlar, güdümlü füze ve kayıt akışı mevcut. Güncel çalıştırma ve denge bilgileri [yerel oyun rehberinde](./godot/README_TR.md). Tarayıcı prototipi karşılaştırma sürümü olarak korunuyor.
+Godot 4.7.2 kuruldu. Yerel oyun `godot/project.godot` altında çalışıyor. 0.4 sürümünde üç sektör, beş seviyeli ana silahlar, güdümlü füze, Side Pulse/Side Laser ve telefon yerleşimi mevcut. İlk hedef cihaz iPhone. Güncel çalıştırma ve denge bilgileri [yerel oyun rehberinde](./godot/README_TR.md), cihaz kurulumu [iPhone hazırlık rehberinde](./godot/IOS_BUILD_TR.md). Tarayıcı prototipi karşılaştırma sürümü olarak korunuyor.
 
 ## Başlangıç
 
@@ -31,7 +31,7 @@ JavaScript kodu ve Canvas çizimleri GDScript ve Godot çizim/sahne sistemlerine
 ## Sonraki silah ve kaynak sırası
 
 1. **Güdümlü füze — ilk sürümü eklendi:** Yardımcı silah yuvası, hedef seçimi, dönüş kabiliyeti, füze adedi ve hasar gelişimi. Ferrit gövde/başlık, İridyum yönlendirmede kullanılıyor. Gerçek telefon ve oyun dengesi testleri sürüyor.
-2. **Yan silahlar:** Side Pulse / Side Laser / Side Plasma; reaktör ve yuva sınırlarıyla seçim yaratır.
+2. **Yan silahlar — 0.4'te ilk sürüm eklendi:** Side Pulse / Side Laser, üçer kademe ve ayrı bir yan yuva. Ana silah ve füze birlikte kalır. Silah ailesi değişiminde yatırımın yarısı geri verilir ve yeniden takma gerekir. Side Plasma ve reaktör bütçesi sonraki aşamadadır; henüz uygulanmadı.
 3. **Magma, Microwave, Plasma:** Davranışları birbirinden ayrılır. Magma ve Plasma ile Kor taşı; Microwave ile Kristal/İridyum ekonomisi genişler.
 4. **Nova üretimi:** Nadir çekirdek parçaları ve taşıma sınırı.
 

@@ -73,11 +73,15 @@ def hiss(dst, at, duration, gain, seed=17813):
 
 
 def effects():
-    for name, duration in [('pulse', .12), ('laser', .28), ('pickup', .14), ('impact', .25), ('explosion', .38), ('upgrade', .65), ('nova', 1.2), ('missile', .4), ('repair', .6), ('warning', .6)]:
+    for name, duration in [('pulse', .12), ('laser', .28), ('side_pulse', .18), ('side_laser', .24), ('pickup', .14), ('impact', .25), ('explosion', .38), ('upgrade', .65), ('nova', 1.2), ('missile', .4), ('repair', .6), ('warning', .6)]:
         a = [0.0] * int(RATE * duration)
         if name == 'pulse': tone(a, 0, 460, .10, .26, 130, 'triangle')
         elif name == 'laser':
             tone(a, 0, 1900, .25, .5, 180, 'triangle'); tone(a, 0, 740, .2, .11, 100, 'saw')
+        elif name == 'side_pulse':
+            tone(a, 0, 680, .10, .23, 240, 'triangle'); tone(a, .045, 860, .10, .17, 330, 'triangle')
+        elif name == 'side_laser':
+            tone(a, 0, 2400, .21, .31, 440, 'triangle'); tone(a, .025, 1200, .18, .10, 260)
         elif name == 'pickup': tone(a, 0, 1046, .12, .25, 1760)
         elif name == 'impact': hiss(a, 0, .18, .6); tone(a, 0, 110, .23, .55, 36)
         elif name == 'explosion': hiss(a, 0, .36, .85); tone(a, 0, 100, .3, .65, 24)
@@ -113,4 +117,4 @@ if __name__ == '__main__':
     ships(); effects()
     for args in [('menu', 78, [55, 43.65, 65.4, 49], False), ('hangar', 74, [55, 65.4, 43.65, 49], False), ('sector_0', 94, [55, 55, 65.4, 49], True), ('sector_1', 102, [49, 58.27, 43.65, 55], True), ('sector_2', 106, [41.2, 49, 55, 43.65], True), ('boss', 112, [55, 51.91, 43.65, 49], True)]:
         music(*args)
-    print('Original ship vectors and 16 WAV assets generated.')
+    print('Original ship vectors and 18 WAV assets generated.')

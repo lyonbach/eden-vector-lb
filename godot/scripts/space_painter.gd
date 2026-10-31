@@ -81,7 +81,7 @@ func _draw() -> void:
 	for shot in world.shots:
 		var length = minf(shot.length, shot.travel)
 		var tail = shot.p - shot.v.normalized() * length
-		var color = Color("b5f5ff") if shot.kind == "laser" else Color("8df8d4")
+		var color = shot.get("color", Color("b5f5ff") if shot.kind == "laser" else Color("8df8d4"))
 		if shot.kind == "laser":
 			draw_line(tail, shot.p, Color(color, 0.10), shot.width * 5, true)
 			draw_line(tail, shot.p, Color(color, 0.25), shot.width * 2.2, true)
@@ -97,6 +97,13 @@ func _draw() -> void:
 	if mode != "defeat":
 		ship(world.run.ship_id, world.player + displacement, 0.43, world.bank, 0.5 if world.invulnerable > 0 and sin(clock * 32) > 0 else 1.0)
 		draw_set_transform(displacement)
+		if world.run.side_level > 0:
+			for side in [-1, 1]:
+				draw_set_transform(world.player + displacement + Vector2(-7, side * 30), side * world.run.side_weapon().angle)
+				poly([Vector2(-8, -4), Vector2(12, -3), Vector2(16, 0), Vector2(12, 3), Vector2(-8, 4)], Color("466175"), Color("b4cbd2"))
+				glow(Vector2(13, 0), 12 + world.run.side_level * 2, world.run.side_weapon().color, 0.6)
+				draw_line(Vector2(4, 0), Vector2(14, 0), world.run.side_weapon().color, 2, true)
+			draw_set_transform(displacement)
 		if world.shield_delay > 4.5 and world.run.shield > 0:
 			draw_arc(world.player, 65, -1.3, 1.3, 40, Color("79edcb88"), 2, true)
 	for particle in world.particles:
@@ -106,6 +113,11 @@ func _draw() -> void:
 	if world.shock >= 0:
 		draw_arc(world.shock_origin, maxf(1, world.shock * 1450), 0, TAU, 180, Color(0.6, 1, 0.84, maxf(0, 1 - world.shock / 1.4)), 4, true)
 	draw_set_transform(Vector2.ZERO)
+	if mode == "flight" and world.dragging:
+		var knob = world.drag_start + (world.drag_current - world.drag_start).limit_length(55)
+		draw_arc(world.drag_start, 65, 0, TAU, 48, Color("79edcb33"), 2, true)
+		draw_circle(knob, 17, Color("79edcb33"))
+		draw_arc(knob, 17, 0, TAU, 32, Color("b8ffdd66"), 1, true)
 	if world.flash > 0:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.6, 1, 0.85, world.flash))
 

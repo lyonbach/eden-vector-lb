@@ -10,6 +10,10 @@ const WEAPONS = {
 	"pulse": preload("res://data/weapons/pulse.tres"),
 	"laser": preload("res://data/weapons/laser.tres")
 }
+const SIDE_WEAPONS = {
+	"pulse": preload("res://data/weapons/side_pulse.tres"),
+	"laser": preload("res://data/weapons/side_laser.tres")
+}
 const MINERALS = {
 	"ferrite": {"title": "FERRİT", "symbol": "FE", "color": Color("edc382"), "shape": "cluster"},
 	"crystal": {"title": "KRİSTAL", "symbol": "KR", "color": Color("80f1d2"), "shape": "shards"},

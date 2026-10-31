@@ -21,7 +21,7 @@ func _ready() -> void:
 		voice.volume_db = -12.0
 		add_child(voice)
 		voices.append(voice)
-	for key in ["pulse", "laser", "pickup", "impact", "explosion", "upgrade", "nova", "missile", "repair", "warning"]:
+	for key in ["pulse", "laser", "side_pulse", "side_laser", "pickup", "impact", "explosion", "upgrade", "nova", "missile", "repair", "warning"]:
 		sounds[key] = load("res://assets/audio/%s.wav" % key)
 	set_track("menu")
 
@@ -41,7 +41,7 @@ func effect(name: String) -> void:
 	var voice = voices[voice_index % voices.size()]
 	voice_index += 1
 	voice.stream = sounds[name]
-	voice.volume_db = -22.0 if name == "pulse" else -16.0 if name == "pickup" else -12.0
+	voice.volume_db = -22.0 if name in ["pulse", "side_pulse", "side_laser"] else -16.0 if name == "pickup" else -12.0
 	voice.play()
 
 func toggle() -> bool:

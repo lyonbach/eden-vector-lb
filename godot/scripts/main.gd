@@ -14,6 +14,8 @@ var hud_timer: float = 0.0
 func _ready() -> void:
 	if OS.get_cmdline_user_args().has("--test-session"):
 		SaveStore.directory_override = "res://tests/.tmp/session"
+	if OS.get_cmdline_user_args().has("--phone-preview"):
+		get_window().size = Vector2i(1280, 590)
 	get_tree().auto_accept_quit = false
 	profile = SaveStore.read("profile")
 	if profile.is_empty(): profile = {"routes": 0, "wins": 0, "best_score": 0, "bank": Catalog.inventory()}
@@ -33,7 +35,7 @@ func _ready() -> void:
 func set_phase(next: String) -> void:
 	phase = next
 	world.active = next == "flight"
-	if not world.active: world.dragging = false
+	if not world.active: world.cancel_drag()
 	painter.mode = next
 	ui.set_phase("result" if next in ["victory", "defeat"] else next)
 	audio.suspend(next == "paused")
@@ -124,10 +126,14 @@ func purchase(command: String) -> void:
 		"repair_hull": success = run.repair(); message = "GÖVDE TAMAMEN ONARILDI"
 		"buy_kit": success = run.buy_kit(); message = "TAMİR KİTİ HAZIR"
 		"upgrade_missile": success = run.upgrade_missile(); message = "GÜDÜMLÜ FÜZE SİSTEMİ HAZIR"
+		"upgrade_side": success = run.upgrade_side(); message = "%s / %s HAZIR" % [run.side_weapon().title, Catalog.ROMAN[run.side_level]]
+		"switch_side":
+			run.switch_side_weapon(); success = true; message = "%s SEÇİLDİ · TAKMAK İÇİN MADEN KULLAN" % run.side_weapon().title
 		"switch_weapon":
 			run.switch_weapon(); success = true; message = "%s TAKILDI / SEVİYE I / %%50 YATIRIM İADESİ" % run.weapon().title
 	if not success:
-		ui.toast(run.upgrade_lock() if command == "upgrade_weapon" and not run.upgrade_lock().is_empty() else "YETERLİ MADEN YOK")
+		var lock = run.upgrade_lock() if command == "upgrade_weapon" else run.side_lock() if command == "upgrade_side" else ""
+		ui.toast(lock if not lock.is_empty() else "YETERLİ MADEN YOK")
 		return
 	audio.effect("upgrade"); ui.toast(message)
 	ui.update_hangar(run); ui.update_hud(run, world); save_game(true)
@@ -147,7 +153,8 @@ func _on_action(command: String, argument: String) -> void:
 			set_phase("flight"); save_game(); show_route_banner()
 		"repair_kit": world.repair_kit(); save_game()
 		"nova": world.nova(); save_game()
-		"upgrade_weapon", "upgrade_shield", "repair_hull", "buy_kit", "switch_weapon", "upgrade_missile": purchase(command)
+		"upgrade_weapon", "upgrade_shield", "repair_hull", "buy_kit", "switch_weapon", "upgrade_missile", "upgrade_side", "switch_side": purchase(command)
+		"hangar_tab": ui.select_hangar_tab(argument)
 		"retry":
 			if phase == "victory": start_run()
 			elif load_game("checkpoint"):
