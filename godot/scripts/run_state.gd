@@ -4,6 +4,14 @@ extends RefCounted
 var ship_id: String = "kestrel"
 var weapon_id: String = "pulse"
 var level: int = 1
+var speed_level: int = 1
+var weapon_fault: int = 0
+var damage_wear: float = 0.0
+var weapon_bank: Dictionary = {}
+var side_bank: Dictionary = {}
+var in_belt: bool = false
+var belt_completed: bool = false
+var discoveries: Array = []
 var shield_level: int = 0
 var missile_level: int = 0
 var magnet_level: int = 0
@@ -16,7 +24,7 @@ var hull: float = 90.0
 var shield: float = 65.0
 var cargo: Dictionary = Catalog.inventory()
 var spent: Dictionary = Catalog.inventory()
-var kits: int = 2
+var kits: int = 1
 var novas: int = 1
 var route: int = 0
 var galaxy: int = 0
@@ -57,16 +65,17 @@ func max_hull() -> float:
 	return ship().hull + hull_refit * 5.0
 
 func max_shield() -> float:
-	return ship().shield + shield_level * 25.0
+	return ship().shield * 0.45 + shield_level * 8.0
 
 func total_progress() -> int:
 	return maxi(milestone_base, cleared_stages)
 
 func route_spec() -> Dictionary:
+	if in_belt: return {"title": "GEÇİT KUŞAĞI", "duration": 32.0 + minf(12, galaxy * 0.4), "color": Color("ff9a7d"), "station": "GEÇİT HANGARI", "objective": "ATEŞ KAPALI · SADECE MANEVRA", "subtitle": "Silahlar güvenlik kilidinde. Boş koridorları izle; kuşağı geçince hangarda bakım yap."}
 	return Campaign.route(galaxy, stage, route)
 
 func damage_power() -> float:
-	return ship().weapon_power + reactor_level * 0.06
+	return ship().weapon_power + reactor_level * 0.025
 
 func magnet_radius() -> float:
 	return minf(420, ship().magnet + magnet_level * 35)
@@ -75,7 +84,7 @@ func mineral_yield() -> int:
 	return 1 + galaxy / 16
 
 func next_weapon_id() -> String:
-	var available = ["pulse", "laser", "hybrid"] if ship().generation > 0 else ["pulse", "laser"]
+	var available = available_weapons()
 	return available[(available.find(weapon_id) + 1) % available.size()]
 
 func advance_stage() -> bool:
@@ -85,15 +94,19 @@ func advance_stage() -> bool:
 
 func advance_galaxy() -> bool:
 	if not stage_resolved or stage != Campaign.STAGES - 1 or galaxy >= Campaign.GALAXIES - 1 or campaign_complete: return false
-	galaxy += 1; stage = 0; route = 0; route_time = 0; stage_resolved = false
+	galaxy += 1; stage = 0; route = 0; route_time = 0; stage_resolved = false; belt_completed = false
 	return true
 
 func equip_ship(id: String) -> bool:
 	if not Catalog.valid_ship(id): return false
+	store_weapon()
+	var hull_ratio = hull / max_hull()
+	var shield_ratio = shield / max_shield()
 	ship_id = id
 	if weapon_id == "hybrid" and ship().generation == 0:
-		weapon_id = "pulse"; level = 1; spent = Catalog.inventory()
-	hull = max_hull(); shield = max_shield()
+		weapon_id = "pulse"
+	load_weapon()
+	hull = maxf(1, max_hull() * hull_ratio); shield = max_shield() * shield_ratio
 	return true
 
 func affordable(cost: Dictionary) -> bool:
@@ -110,33 +123,25 @@ func pay(cost: Dictionary) -> bool:
 	return true
 
 func weapon_cost() -> Dictionary:
-	return weapon().costs[level - 1] if level < 5 else {}
+	return Armory.cost(self)
 
 func upgrade_lock() -> String:
-	if level >= 5:
-		return "EN YÜKSEK SEVİYE"
-	var required = weapon().milestones[level - 1]
-	if total_progress() < required:
-		return "%d STAGE GEREKİR (%d/%d)" % [required, total_progress(), required]
-	return ""
+	return Armory.lock(self)
 
 func upgrade_weapon() -> bool:
 	if not upgrade_lock().is_empty() or not pay(weapon_cost()):
 		return false
-	for key in spent:
-		spent[key] += weapon_cost().get(key, 0)
+	var cost = weapon_cost()
+	for key in cost: spent[key] = spent.get(key, 0) + cost[key]
 	level += 1
+	store_weapon()
 	return true
 
 func switch_weapon() -> Dictionary:
-	var refund = Catalog.inventory()
-	for key in spent:
-		refund[key] = int(spent[key] * 0.5)
-		cargo[key] += refund[key]
-		spent[key] = 0
+	store_weapon()
 	weapon_id = next_weapon_id()
-	level = 1
-	return refund
+	load_weapon()
+	return Catalog.inventory()
 
 func shield_cost() -> Dictionary:
 	return {"ferrite": 8 + 6 * shield_level, "crystal": 9 + 5 * shield_level} if shield_level < 3 else {}
@@ -145,16 +150,17 @@ func upgrade_shield() -> bool:
 	if shield_level >= 3 or not pay(shield_cost()):
 		return false
 	shield_level += 1
-	shield = max_shield()
+	shield = minf(max_shield(), shield + 8)
 	return true
 
 func repair_cost() -> Dictionary:
-	return {"ferrite": ceili(maxf(0.0, max_hull() - hull) / 4.0)}
+	return {"ferrite": ceili(maxf(0.0, max_hull() - hull) * 0.6) + weapon_fault * 6, "crystal": weapon_fault * 3}
 
 func repair() -> bool:
-	if hull >= max_hull() or not pay(repair_cost()):
+	if (hull >= max_hull() and weapon_fault == 0) or not pay(repair_cost()):
 		return false
 	hull = max_hull()
+	weapon_fault = 0; damage_wear = 0
 	return true
 
 func buy_kit() -> bool:
@@ -164,10 +170,10 @@ func buy_kit() -> bool:
 	return true
 
 func use_kit() -> float:
-	if kits <= 0 or hull >= max_hull():
+	if in_belt or kits <= 0 or hull >= max_hull() or not pay(field_repair_cost()):
 		return 0.0
 	var before = hull
-	hull = minf(hull + maxf(45, max_hull() * 0.3), max_hull())
+	hull = minf(hull + minf(30, max_hull() * 0.25), max_hull())
 	kits -= 1
 	return hull - before
 
@@ -213,14 +219,12 @@ func upgrade_side() -> bool:
 	return true
 
 func switch_side_weapon() -> Dictionary:
-	var refund = Catalog.inventory()
-	for key in side_spent:
-		refund[key] = int(side_spent[key] * 0.5)
-		cargo[key] += refund[key]
-		side_spent[key] = 0
-	side_id = "laser" if side_id == "pulse" else "pulse"
-	side_level = 0
-	return refund
+	side_bank[side_id] = {"level": side_level, "spent": side_spent.duplicate()}
+	var order = ["pulse", "laser", "plasma"]
+	side_id = order[(order.find(side_id) + 1) % order.size()]
+	var record = side_bank.get(side_id, {})
+	side_level = int(record.get("level", 0)); side_spent = record.get("spent", Catalog.inventory()).duplicate()
+	return Catalog.inventory()
 
 func kit_cost() -> Dictionary:
 	return {"ferrite": 12 + galaxy * 2}
@@ -263,6 +267,9 @@ func take_damage(amount: float) -> bool:
 	var absorbed = minf(shield, incoming)
 	shield -= absorbed
 	hull = maxf(0.0, hull - incoming + absorbed)
+	damage_wear += incoming - absorbed
+	if damage_wear >= max_hull() * 0.4:
+		weapon_fault = mini(3, weapon_fault + 1); damage_wear = 0.0
 	return hull <= 0.0
 
 func collect(type: String, amount: int) -> void:
@@ -273,7 +280,11 @@ func collect(type: String, amount: int) -> void:
 	score += amount * 15
 
 func serialize() -> Dictionary:
-	return {"schema": 2, "galaxy": galaxy, "stage": stage, "stage_resolved": stage_resolved, "campaign_complete": campaign_complete,
+	store_weapon()
+	return {"schema": 3, "speed_level": speed_level, "weapon_fault": weapon_fault, "damage_wear": damage_wear,
+		"weapon_bank": weapon_bank.duplicate(true), "side_bank": side_bank.duplicate(true), "in_belt": in_belt,
+		"belt_completed": belt_completed, "discoveries": discoveries.duplicate(),
+		"galaxy": galaxy, "stage": stage, "stage_resolved": stage_resolved, "campaign_complete": campaign_complete,
 		"cleared_stages": cleared_stages, "magnet_level": magnet_level, "reactor_level": reactor_level, "hull_refit": hull_refit,
 		"ship_id": ship_id, "weapon_id": weapon_id, "level": level, "shield_level": shield_level,
 		"missile_level": missile_level, "side_id": side_id, "side_level": side_level, "side_spent": side_spent.duplicate(),
@@ -286,7 +297,14 @@ static func restore(data: Dictionary) -> RunState:
 		return null
 	var state = create(data.ship_id)
 	state.weapon_id = data.weapon_id
-	state.level = clampi(int(data.get("level", 1)), 1, 5)
+	state.level = clampi(int(data.get("level", 1)), 1, Armory.MAX_POWER)
+	state.speed_level = clampi(int(data.get("speed_level", 1)), 1, Armory.MAX_SPEED)
+	state.weapon_fault = clampi(int(data.get("weapon_fault", 0)), 0, 3)
+	state.damage_wear = maxf(0, float(data.get("damage_wear", 0)))
+	state.weapon_bank = data.get("weapon_bank", {}).duplicate(true)
+	state.side_bank = data.get("side_bank", {}).duplicate(true)
+	state.in_belt = bool(data.get("in_belt", false)); state.belt_completed = bool(data.get("belt_completed", false))
+	state.discoveries = data.get("discoveries", []).duplicate()
 	state.shield_level = clampi(int(data.get("shield_level", 0)), 0, 3)
 	state.missile_level = clampi(int(data.get("missile_level", 0)), 0, 3)
 	state.galaxy = clampi(int(data.get("galaxy", 0)), 0, Campaign.GALAXIES - 1)
@@ -316,3 +334,44 @@ static func restore(data: Dictionary) -> RunState:
 	state.cleared_routes = maxi(int(data.get("cleared_routes", 0)), 0)
 	state.milestone_base = maxi(int(data.get("milestone_base", 0)) / (3 if int(data.get("schema", 1)) < 2 else 1), 0)
 	return state
+
+func available_weapons() -> Array:
+	var result = Armory.ORDER.duplicate()
+	if ship().generation == 0: result.erase("hybrid")
+	return result
+
+func weapon_key() -> String:
+	return ship_id + ":hybrid" if weapon_id == "hybrid" else weapon_id
+
+func store_weapon() -> void:
+	weapon_bank[weapon_key()] = {"power": level, "speed": speed_level, "spent": spent.duplicate()}
+
+func load_weapon() -> void:
+	var record = weapon_bank.get(weapon_key(), {})
+	level = clampi(int(record.get("power", 1)), 1, Armory.MAX_POWER)
+	speed_level = clampi(int(record.get("speed", 1)), 1, Armory.MAX_SPEED)
+	spent = record.get("spent", Catalog.inventory()).duplicate()
+
+func weapon_stats() -> Dictionary:
+	return Armory.stats(self)
+
+func speed_cost() -> Dictionary:
+	return Armory.cost(self, true)
+
+func speed_lock() -> String:
+	return Armory.lock(self, true)
+
+func upgrade_speed() -> bool:
+	if not speed_lock().is_empty() or not pay(speed_cost()): return false
+	speed_level += 1; store_weapon(); return true
+
+func field_repair_cost() -> Dictionary:
+	var amount = minf(minf(30, max_hull() * 0.25), max_hull() - hull)
+	return {"ferrite": maxi(4, ceili(amount * 0.7)), "crystal": 2}
+
+func recharge_cost() -> Dictionary:
+	return {"crystal": maxi(1, ceili((max_shield() - shield) * 0.25))}
+
+func recharge() -> bool:
+	if shield >= max_shield() or not pay(recharge_cost()): return false
+	shield = max_shield(); return true

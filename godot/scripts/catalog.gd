@@ -9,16 +9,21 @@ const SHIPS = {
 const WEAPONS = {
 	"pulse": preload("res://data/weapons/pulse.tres"),
 	"laser": preload("res://data/weapons/laser.tres"),
+	"magma": preload("res://data/weapons/magma.tres"),
+	"plasma": preload("res://data/weapons/plasma.tres"),
+	"microwave": preload("res://data/weapons/microwave.tres"),
 	"hybrid": preload("res://data/weapons/hybrid.tres")
 }
 const SIDE_WEAPONS = {
 	"pulse": preload("res://data/weapons/side_pulse.tres"),
-	"laser": preload("res://data/weapons/side_laser.tres")
+	"laser": preload("res://data/weapons/side_laser.tres"),
+	"plasma": preload("res://data/weapons/side_plasma.tres")
 }
 const MINERALS = {
 	"ferrite": {"title": "FERRİT", "symbol": "FE", "color": Color("edc382"), "shape": "cluster"},
 	"crystal": {"title": "KRİSTAL", "symbol": "KR", "color": Color("80f1d2"), "shape": "shards"},
-	"iridium": {"title": "İRİDYUM", "symbol": "IR", "color": Color("bba5ff"), "shape": "hexagon"}
+	"iridium": {"title": "İRİDYUM", "symbol": "IR", "color": Color("bba5ff"), "shape": "hexagon"},
+	"cobalt": {"title": "KOBALT", "symbol": "CO", "color": Color("ff8bc8"), "shape": "diamond"}
 }
 const ROMAN = ["", "I", "II", "III", "IV", "V"]
 static var ship_cache: Dictionary = {}
@@ -42,7 +47,7 @@ static func ship_spec(id: String) -> ShipSpec:
 	spec.description = "Galaksi %d ganimeti. Prizma silah yuvası ve gelişmiş reaktör." % generation
 	spec.hull = roundf(base.hull * (1.0 + generation * 0.015))
 	spec.shield = roundf(base.shield * (1.0 + generation * 0.015))
-	spec.weapon_power = 1.0 + generation * 0.065
+	spec.weapon_power = 1.0 + generation * 0.02
 	spec.speed = minf(560, base.speed + generation * 0.3)
 	spec.magnet = base.magnet + generation * 0.3
 	spec.accent = Color.from_hsv(fposmod(0.43 + generation * 0.087, 1), 0.40, 0.96)
@@ -52,7 +57,7 @@ static func ship_spec(id: String) -> ShipSpec:
 	return spec
 
 static func inventory() -> Dictionary:
-	return {"ferrite": 0, "crystal": 0, "iridium": 0}
+	return {"ferrite": 0, "crystal": 0, "iridium": 0, "cobalt": 0}
 
 static func cost_text(cost: Dictionary) -> String:
 	var parts: PackedStringArray = []

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WeaponSpec" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/data/weapon_spec.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = "magma"
+title = "MAGMA"
+description = "Yavaş, yıkıcı eriyik topları. Ferrit ağırlıklı ağır silah."
+damage = PackedFloat32Array(34, 34, 34, 34, 34)
+intervals = PackedFloat32Array(0.88, 0.88, 0.88, 0.88, 0.88)
+rays = PackedInt32Array(1, 1, 1, 2, 3)
+pierce = PackedInt32Array(2, 2, 2, 2, 2)
+lengths = PackedFloat32Array(46, 46, 46, 46, 46)

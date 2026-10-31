@@ -19,7 +19,7 @@ func run_tests() -> void:
 	SaveStore.write("profile", {})
 	for id in Catalog.SHIPS:
 		var ship = RunState.create(id)
-		check(ship.hull == ship.ship().hull and ship.shield == ship.ship().shield, "Ship initial health: " + id)
+		check(ship.hull == ship.ship().hull and ship.shield == ship.max_shield(), "Ship initial health: " + id)
 		check(RunState.restore(ship.serialize()).serialize() == ship.serialize(), "Save round trip: " + id)
 	var state = RunState.create()
 	state.cargo = {"ferrite": 0, "crystal": 0, "iridium": 0}
@@ -29,31 +29,32 @@ func run_tests() -> void:
 	var balance = state.cargo.duplicate()
 	state.switch_weapon()
 	check(state.level == 1 and state.cargo == balance, "Free starting level cannot be recycled")
-	state.cargo = {"ferrite": 1000, "crystal": 1000, "iridium": 1000}
+	state.cargo = {"ferrite": 1000, "crystal": 1000, "iridium": 1000, "cobalt": 1000}
 	check(state.upgrade_weapon() and state.level == 2, "Laser reaches level II normally")
 	check(not state.upgrade_weapon() and state.level == 2, "Laser III requires completed stages")
-	state.cleared_stages = 2
-	check(state.upgrade_weapon() and state.weapon().rays[state.level - 1] == 1, "Laser III remains a single ray")
-	check(not state.upgrade_weapon(), "Laser IV requires four stages")
 	state.cleared_stages = 4
-	check(state.upgrade_weapon() and state.weapon().rays[state.level - 1] == 2, "Laser IV has two rays")
-	state.cleared_stages = 6
-	check(state.upgrade_weapon() and state.level == 5 and state.weapon().rays[4] == 3, "Triple laser only at level V after six stages")
-	check(not state.upgrade_weapon(), "Weapon maximum level enforced")
-	check(Catalog.WEAPONS.laser.damage[0] / Catalog.WEAPONS.laser.intervals[0] < 42, "Laser starting DPS reduced from browser prototype")
-	check(Catalog.WEAPONS.laser.pierce[0] == 2 and Catalog.WEAPONS.laser.pierce[4] == 4, "Laser piercing has a finite progression")
+	check(state.upgrade_weapon() and state.weapon_stats().rays == 1, "Early power upgrades remain a single ray")
+	state.level = 10; state.cleared_stages = 1000
+	state.cargo = {"ferrite": 10000, "crystal": 10000, "iridium": 10000, "cobalt": 10000}
+	check(state.upgrade_weapon() and state.weapon_stats().rays == 2, "Second ray unlocks at power 11")
+	state.level = 22
+	check(state.upgrade_weapon() and state.weapon_stats().rays == 3, "Third ray waits until power 23")
+	state.level = Armory.MAX_POWER
+	check(not state.upgrade_weapon(), "Weapon maximum of 30 power levels enforced")
 	state = RunState.create()
 	state.cargo = {"ferrite": 100, "crystal": 100, "iridium": 100}
 	state.upgrade_weapon()
 	var paid = state.spent.duplicate()
 	var refund = state.switch_weapon()
-	check(refund.ferrite == int(paid.ferrite * 0.5), "Only half of paid investment is refunded")
+	check(refund.ferrite == 0 and state.weapon_bank.has("pulse"), "Changing weapons preserves paid investment without creating a refund")
 	balance = state.cargo.duplicate(); state.switch_weapon(); state.switch_weapon()
 	check(balance == state.cargo, "Repeated weapon switching cannot create resources")
 	state = RunState.create()
-	check(not state.take_damage(75) and state.shield == 0 and state.hull == 80, "Shield absorbs damage before hull")
-	check(state.use_kit() == 10 and state.hull == 90 and state.kits == 1, "Repair kits cap at maximum hull")
-	check(state.use_kit() == 0 and state.kits == 1, "Repair kits not consumed on a healthy ship")
+	var shield_before = state.shield
+	check(not state.take_damage(shield_before + 10) and state.shield == 0 and state.hull == 80, "Reduced shield absorbs damage before hull")
+	state.cargo = {"ferrite": 100, "crystal": 100, "iridium": 100, "cobalt": 0}
+	check(state.use_kit() == 10 and state.hull == 90 and state.kits == 0, "Mineral-consuming field repair caps at maximum hull")
+	check(state.use_kit() == 0 and state.kits == 0, "Repair cannot consume supplies on a healthy ship")
 	state.cargo = {"ferrite": 100, "crystal": 100, "iridium": 100}
 	check(state.upgrade_missile() and state.missile_level == 1 and state.cargo.iridium == 96, "Missile installation uses ferrite and iridium")
 	state.collect("iridium", 3)
@@ -88,12 +89,12 @@ func run_tests() -> void:
 	var main = load("res://scenes/main.tscn").instantiate()
 	root.add_child(main)
 	await process_frame
-	main.start_run()
+	main.start_run(); main.finish_story()
 	check(main.phase == "flight" and main.world.active, "Native scene starts an actual flight")
 	main.run.route_time = main.run.route_spec().duration
 	main.world.tick(0.016)
 	check(main.phase == "hangar" and main.run.route == 1, "Route completion opens the first hangar")
-	main.run.cargo = {"ferrite": 200, "crystal": 100, "iridium": 50}
+	main.run.cargo = {"ferrite": 200, "crystal": 100, "iridium": 50, "cobalt": 0}
 	main.purchase("upgrade_missile")
 	check(main.run.missile_level == 1, "Hangar controller installs missile module")
 	main._on_action("depart", "")
@@ -128,7 +129,7 @@ func run_tests() -> void:
 	check(main.phase == "boss_exit" and main.run.stage_resolved, "Defeating an early stage boss starts its escape")
 	main.finish_boss_exit()
 	check(main.phase == "stage_clear" and main.profile.stages > 0, "Early boss victory records a stage without ending the campaign")
-	main.start_run()
+	main.start_run(); main.finish_story()
 	main.world.invulnerable = 0
 	main.world.hurt(10000)
 	check(main.phase == "defeat", "Destroyed ship opens defeat screen")

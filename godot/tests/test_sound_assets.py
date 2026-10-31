@@ -9,6 +9,20 @@ ROOT = Path(__file__).resolve().parents[1] / 'assets/audio'
 
 
 class SoundAssets(unittest.TestCase):
+    def test_score_is_stereo_distinct_and_loop_safe(self):
+        names = ['menu', 'hangar', 'boss', 'belt'] + [f'sector_{i}' for i in range(6)]
+        hashes = set()
+        for name in names:
+            path = ROOT / f'{name}.wav'
+            hashes.add(hashlib.sha256(path.read_bytes()).hexdigest())
+            with self.subTest(name=name), wave.open(str(path)) as wav:
+                self.assertEqual((wav.getnchannels(), wav.getsampwidth()), (2, 2))
+                self.assertGreater(wav.getnframes() / wav.getframerate(), 24)
+                pcm = array.array('h', wav.readframes(wav.getnframes()))
+                self.assertLess(max(map(abs, pcm)), 30000)
+                self.assertEqual((pcm[0], pcm[1], pcm[-2], pcm[-1]), (0, 0, 0, 0))
+        self.assertEqual(len(hashes), len(names))
+
     def test_variants_are_stereo_pcm_with_headroom_and_clean_edges(self):
         names = [f'pulse_{i}' for i in range(1, 4)]
         names += [f'explosion_{kind}_{i}' for kind, count in [('small', 3), ('medium', 3), ('large', 2), ('boss', 2)] for i in range(1, count + 1)]

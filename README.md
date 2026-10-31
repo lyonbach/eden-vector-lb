@@ -1,8 +1,8 @@
 # Galaxy Miner · İlk Sefer
 
-**Ana geliştirme artık Godot projesinde:** [yerel oyun rehberi](./godot/README_TR.md). Mac'te `play-godot.command` ile oyunu açabilir veya Godot'ta `godot/project.godot` dosyasını içe aktarabilirsin. Godot 0.5; 100 galaksi × 10 stage kampanya akışı, her stage'de üç bakım durağı, geri dönen boss karakterleri, gemi ödülleri, Prizma silahı, magnet ve refit içerir. [Kampanya kapsamı](./godot/CAMPAIGN_TR.md) ve [denge notu](./godot/BALANCE_TR.md).
+**Ana geliştirme artık Godot projesinde:** [yerel oyun rehberi](./godot/README_TR.md). Mac'te `play-godot.command` ile oyunu açabilir veya Godot'ta `godot/project.godot` dosyasını içe aktarabilirsin. Godot **0.6 — Yeni Ufuk**; 100 × 10 stage kampanya, resimli hikâye, altı ana silah ailesi, ayrı güç/hız kademeleri, kobalt, mineral tüketen tamir ve ateşsiz galaksi kuşağı içerir. [Sürüm notları](./godot/REVISION_06_TR.md), [kampanya](./godot/CAMPAIGN_TR.md), [denge](./godot/BALANCE_TR.md).
 
-**Hızlı boss denemesi:** `boss-deneme.command` ayrı kayıtta galaksi sonu boss ve gemi ödülünü gösterir.
+**Yeni sürümü dene:** `yeni-surum-deneme.command` ayrı kayıtta resimli girişle başlar. Asıl kampanya kayıtlarını değiştirmez. `boss-deneme.command` hızlı boss denemesidir.
 
 **iPhone önizlemesi:** `preview-iphone.command` ayrı kayıtlarla örnek hangarı açar. Gerçek cihaz kurulumu için [iPhone hazırlık rehberi](./godot/IOS_BUILD_TR.md). iPhone paketi henüz üretilmedi.
 

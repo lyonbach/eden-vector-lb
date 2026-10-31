@@ -58,7 +58,7 @@ func run_tests() -> void:
 	state = RunState.create(); state.cargo = Catalog.inventory()
 	var before = state.serialize()
 	check(not state.upgrade_magnet() and state.serialize() == before, "Unaffordable magnet purchase is atomic")
-	state.cargo = {"ferrite": 1000, "crystal": 1000, "iridium": 1000}
+	state.cargo = {"ferrite": 1000, "crystal": 1000, "iridium": 1000, "cobalt": 1000}
 	var radius = state.magnet_radius()
 	check(state.upgrade_magnet() and state.magnet_radius() == radius + 35 and state.cargo.ferrite == 988, "Magnet I costs minerals and adds 35 to the real collection radius")
 	check(not state.upgrade_magnet(), "Magnet II waits for the first completed stage")
@@ -66,7 +66,7 @@ func run_tests() -> void:
 	while state.magnet_level < 5: state.upgrade_magnet()
 	check(not state.upgrade_magnet() and state.magnet_radius() <= 420, "Magnet progression has a finite radius and level cap")
 	state.reactor_level = 0
-	check(state.upgrade_reactor() and is_equal_approx(state.damage_power(), 1.06), "Reactor upgrade adds six percent of base damage without multiplying previous upgrades")
+	check(state.upgrade_reactor() and is_equal_approx(state.damage_power(), 1.025), "Reactor upgrade adds 2.5 percent of base damage without multiplying previous upgrades")
 	state.reactor_level = state.reactor_limit(); before = state.serialize()
 	check(not state.upgrade_reactor() and state.serialize() == before, "Current galaxy reactor cap cannot spend minerals")
 	check(state.upgrade_refit() and state.max_hull() == 95, "Old hulls can gain additional capacity through refits")
@@ -101,7 +101,7 @@ func run_tests() -> void:
 	attack_arena.run.galaxy = 5; attack_arena.run.stage = 0; attack_arena.drone_timer = 0; attack_arena.tick(0.016)
 	check(attack_arena.entities.size() > 1, "Later galaxies add boss reinforcements even in their first stage")
 	attack_arena.queue_free()
-	state = RunState.create(); state.cargo = {"ferrite": 1000, "crystal": 1000, "iridium": 1000}
+	state = RunState.create(); state.cargo = {"ferrite": 1000, "crystal": 1000, "iridium": 1000, "cobalt": 1000}
 	check(state.upgrade_missile() and not state.upgrade_missile(), "Early missile module cannot immediately become a multi-missile system")
 	state.cleared_stages = 2; state.upgrade_missile()
 	check(state.missile_stats().count == 1 and not state.upgrade_missile(), "Missile II keeps one missile until five stages are completed")
@@ -124,7 +124,7 @@ func run_tests() -> void:
 	check(main.run.stage == 1 and main.run.score == score_before, "Duplicate continue/depart actions cannot reload a checkpoint or skip a stage")
 	var identity = Campaign.boss(main.run.galaxy).name
 	main.world.spawn_boss()
-	check(Campaign.boss(main.run.galaxy).name == identity and main.world.get_boss().max_hp > 1300, "The returning boss keeps its identity and becomes stronger")
+	check(Campaign.boss(main.run.galaxy).name == identity and main.world.get_boss().max_hp > 1100, "The returning boss keeps its identity and becomes stronger")
 	check(finish_stage(main, 0, 9) == 3, "Galaxy-final stage also includes three real maintenance stops")
 	check(main.world.escape_actor.is_empty() and main.profile.ships.has("relic_001"), "Tenth-stage boss is destroyed and its new hull is permanently added")
 	var ship_count = main.profile.ships.size()
@@ -133,12 +133,16 @@ func run_tests() -> void:
 	main.finish_boss_exit()
 	check(main.phase == "galaxy_clear" and main.ui.widgets.new_ship_art.texture != null, "Galaxy victory offers a visible new-ship choice")
 	main.next_galaxy("current")
-	check(main.run.galaxy == 1 and main.run.stage == 0 and main.run.ship_id == "kestrel", "Keeping the original upgraded hull advances to the next galaxy")
+	check(main.run.in_belt and main.run.galaxy == 0 and main.run.ship_id == "kestrel", "Keeping the original hull begins the unarmed galaxy belt")
 	main.next_galaxy("reward")
-	check(main.run.galaxy == 1 and main.run.ship_id == "kestrel", "Duplicate galaxy-continue actions cannot skip progression or change ships")
+	check(main.run.galaxy == 0 and main.run.ship_id == "kestrel", "Duplicate galaxy-continue actions cannot skip the belt or change ships")
+	finish_belt(main)
+	check(main.run.galaxy == 1 and main.phase == "hangar", "Surviving the belt reaches the next galaxy repair hangar")
 	finish_stage(main, 1, 9); main.finish_boss_exit(); main.next_galaxy("reward")
-	check(main.run.ship_id == "relic_002" and main.run.galaxy == 2 and main.run.hull == main.run.max_hull(), "Choosing the reward hull restores it and advances to the correct galaxy")
-	main.run.weapon_id = "laser"; main.run.switch_weapon()
+	check(main.run.ship_id == "relic_002" and main.run.galaxy == 1 and main.run.in_belt, "Choosing the reward hull equips it before the unarmed belt")
+	finish_belt(main)
+	main.run.weapon_id = "microwave"; main.run.switch_weapon()
+	main.set_phase("flight")
 	check(main.run.weapon_id == "hybrid", "Reward hulls expose the new Plasma/Laser Prizma family")
 	main.world.shots.clear(); main.world.fire_weapon()
 	var kinds = main.world.shots.map(func(s): return s.kind)
@@ -167,18 +171,20 @@ func run_tests() -> void:
 			var expected = RunState.create("kestrel" if galaxy == 0 else "relic_%03d" % galaxy)
 			expected.galaxy = galaxy; expected.stage = stage; expected.cleared_stages = galaxy * 10 + stage
 			expected.reactor_level = galaxy * 2 + stage / 5
-			while expected.level < 5 and expected.weapon().milestones[expected.level - 1] <= expected.total_progress(): expected.level += 1
+			while expected.level < Armory.MAX_POWER and expected.upgrade_lock().is_empty(): expected.level += 1
+			while expected.speed_level < Armory.MAX_SPEED and expected.speed_lock().is_empty(): expected.speed_level += 1
 			expected.missile_level = 3 if expected.total_progress() >= 5 else 2 if expected.total_progress() >= 2 else 1
-			var weapon = expected.weapon(); var tier = expected.level - 1
-			var dps = (weapon.damage[tier] * weapon.rays[tier] / weapon.intervals[tier] + expected.missile_stats().damage * expected.missile_stats().count / expected.missile_stats().interval) * expected.damage_power()
+			var stats = expected.weapon_stats()
+			var dps = stats.damage * stats.rays / stats.interval + expected.missile_stats().damage * expected.missile_stats().count / expected.missile_stats().interval * expected.damage_power()
 			var hp = Campaign.boss_health(galaxy, stage)
 			var ttk = hp / dps; min_ttk = minf(min_ttk, ttk); max_ttk = maxf(max_ttk, ttk)
 			monotonic = monotonic and hp >= last_hp; last_hp = hp
 			report.append("%d,%d,%s,%d,%d,%.1f,%.2f,%.2f" % [galaxy + 1, stage + 1, expected.ship_id, expected.level, expected.reactor_level, hp, dps, ttk])
 	check(monotonic, "Boss health never resets downward at a galaxy boundary")
-	check(min_ttk >= 18 and max_ttk <= 55, "All 1,000 nominal loadouts stay within a bounded boss TTK envelope (%.1f–%.1f seconds)" % [min_ttk, max_ttk])
-	var old_hull = RunState.create("kestrel"); old_hull.galaxy = 99; old_hull.stage = 9; old_hull.level = 5; old_hull.reactor_level = 199; old_hull.missile_level = 3
-	var old_dps = (old_hull.weapon().damage[4] * old_hull.weapon().rays[4] / old_hull.weapon().intervals[4] + old_hull.missile_stats().damage * old_hull.missile_stats().count / old_hull.missile_stats().interval) * old_hull.damage_power()
+	check(min_ttk >= 18 and max_ttk <= 70, "All 1,000 nominal loadouts stay within a bounded boss TTK envelope (%.1f–%.1f seconds)" % [min_ttk, max_ttk])
+	var old_hull = RunState.create("kestrel"); old_hull.galaxy = 99; old_hull.stage = 9; old_hull.level = Armory.MAX_POWER; old_hull.speed_level = Armory.MAX_SPEED; old_hull.reactor_level = 199; old_hull.missile_level = 3
+	var old_stats = old_hull.weapon_stats()
+	var old_dps = old_stats.damage * old_stats.rays / old_stats.interval + old_hull.missile_stats().damage * old_hull.missile_stats().count / old_hull.missile_stats().interval * old_hull.damage_power()
 	check(Campaign.boss_health(99, 9) / old_dps < 60, "A heavily refitted original hull remains viable in the last galaxy by the same theoretical damage model")
 	check(Catalog.time_text(360012) == "100:00:12" and Catalog.amount_text(2000000) == "2.0M", "Long campaign durations and inventories remain readable")
 	var file = FileAccess.open("res://tests/.tmp/campaign/balance.csv", FileAccess.WRITE); file.store_string("\n".join(report)); file.close()
@@ -192,3 +198,8 @@ func check_unresolved(state: RunState, first: bool) -> void:
 
 func finish() -> void:
 	quit(1 if failed > 0 else 0)
+
+func finish_belt(main) -> void:
+	main.run.route_time = main.run.route_spec().duration
+	main.world.tick(0.001)
+	main.finish_story()

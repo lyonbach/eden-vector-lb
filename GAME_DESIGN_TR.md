@@ -1,3 +1,5 @@
+> **Güncel uygulama: Godot 0.6.** Resimli giriş, özgün synthwave müzik, Pulse/Laser/Plasma/Magma/Microwave/Prizma, 30 güç + 24 hız kademesi, kobalt, mineral karşılığı tamir, geçici silah arızası, özel asteroidler ve ateşsiz kuşak eklendi. Güncel kurallar [0.6 sürüm notunda](./godot/REVISION_06_TR.md). Aşağıdaki metin önceki tasarım kararlarını da içerir; seviye ve tamir kurallarında 0.6 rehberi geçerlidir.
+
 # Galaxy Miner — Oyun Tasarım Taslağı
 
 Sürüm: 0.2 · Tarih: 31 Ekim 2026

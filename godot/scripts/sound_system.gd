@@ -17,7 +17,7 @@ func _ready() -> void:
 		enabled = false
 		return
 	music = AudioStreamPlayer.new()
-	music.volume_db = -16.0
+	music.volume_db = -8.0
 	add_child(music)
 	music.finished.connect(func(): music.play() if enabled else null)
 	master_limiter = AudioEffectHardLimiter.new(); master_limiter.ceiling_db = -1.0; master_limiter.release = 0.12
@@ -28,7 +28,7 @@ func _ready() -> void:
 		add_child(voice)
 		voices.append(voice)
 		voice.set_meta("group", "blast" if i < 6 else "weapon" if i < 12 else "ui")
-	for key in ["pulse", "hybrid", "radio", "laser", "side_pulse", "side_laser", "pickup", "impact", "explosion", "upgrade", "nova", "missile", "repair", "warning"]:
+	for key in ["pulse", "plasma", "magma", "microwave", "side_plasma", "hybrid", "radio", "laser", "side_pulse", "side_laser", "pickup", "impact", "explosion", "upgrade", "nova", "missile", "repair", "warning"]:
 		sounds[key] = load("res://assets/audio/%s.wav" % key)
 	for key in ["pulse", "explosion_small", "explosion_medium", "explosion_large", "explosion_boss"]:
 		var files: Array = []
@@ -43,7 +43,10 @@ func set_track(name: String) -> void:
 	track = name
 	if music == null:
 		return
-	music.stream = load("res://assets/audio/%s.wav" % name)
+	music.stream = load("res://assets/audio/%s.wav" % name).duplicate()
+	if music.stream is AudioStreamWAV:
+		music.stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		music.stream.loop_end = int(music.stream.get_length() * music.stream.mix_rate)
 	if enabled:
 		music.play()
 
@@ -54,7 +57,7 @@ func effect(name: String) -> void:
 	if blast and not name in ["explosion_boss", "nova"]:
 		if Time.get_ticks_msec() - last_blast < 45: return
 		last_blast = Time.get_ticks_msec()
-	var group = "blast" if blast else "weapon" if name in ["pulse", "laser", "side_pulse", "side_laser", "hybrid", "missile"] else "ui"
+	var group = "blast" if blast else "weapon" if name in ["pulse", "laser", "plasma", "magma", "microwave", "side_pulse", "side_laser", "side_plasma", "hybrid", "missile"] else "ui"
 	var pool = voices.filter(func(v): return v.get_meta("group") == group)
 	var voice: AudioStreamPlayer = pool[voice_index % pool.size()]
 	for candidate in pool:

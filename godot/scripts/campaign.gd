@@ -68,7 +68,7 @@ static func damage_scale(galaxy: int, stage: int) -> float:
 static func boss_health(galaxy: int, stage: int) -> float:
 	# Do not drop back to a tutorial-sized boss at the next galaxy boundary.
 	var progress = galaxy * STAGES + stage
-	return (1300.0 + mini(progress, 9) * 340.0) * (1.0 + progress * 0.015)
+	return 1400.0 * (1.0 + progress * 0.045)
 
 static func threat(galaxy: int, stage: int) -> int:
 	return mini(9, stage + galaxy / 3)

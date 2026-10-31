@@ -118,6 +118,7 @@ if __name__ == '__main__':
     from build_sound_fx import build as build_sound_fx
     from build_campaign_assets import build as build_campaign_assets
     build_sound_fx(); build_campaign_assets()
-    for args in [('menu', 78, [55, 43.65, 65.4, 49], False), ('hangar', 74, [55, 65.4, 43.65, 49], False), ('sector_0', 94, [55, 55, 65.4, 49], True), ('sector_1', 102, [49, 58.27, 43.65, 55], True), ('sector_2', 106, [41.2, 49, 55, 43.65], True), ('boss', 112, [55, 51.91, 43.65, 49], True)]:
-        music(*args)
-    print('Original fleet, music and layered sound assets generated.')
+    from build_music import build as build_music
+    from build_world_art import rocks, ships as detail_ships
+    build_music(); rocks(); detail_ships()
+    print('Original fleet, detailed rocks, soundtrack and layered effects generated.')

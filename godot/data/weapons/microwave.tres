@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WeaponSpec" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/data/weapon_spec.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = "microwave"
+title = "MICROWAVE"
+description = "Konik enerji dalgaları. Geniş dalga cephesi; kobalt gerekir."
+damage = PackedFloat32Array(13, 13, 13, 13, 13)
+intervals = PackedFloat32Array(0.58, 0.58, 0.58, 0.58, 0.58)
+rays = PackedInt32Array(1, 1, 1, 2, 3)
+pierce = PackedInt32Array(3, 3, 3, 3, 3)
+lengths = PackedFloat32Array(65, 65, 65, 65, 65)

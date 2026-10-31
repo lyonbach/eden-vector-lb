@@ -11,6 +11,12 @@ signal comms(speaker: String, line: String)
 var run: RunState
 var active: bool = false
 var player: Vector2 = Vector2(285, 450)
+var velocity: Vector2 = Vector2.ZERO
+var hazards: Array = []
+var hazard_timer: float = 12.0
+var special_delay: float = 35.0
+var repair_cooldown: float = 0.0
+var belt_gap: float = 0.5
 var bank: float = 0.0
 var invulnerable: float = 0.0
 var shield_delay: float = 0.0
@@ -58,11 +64,12 @@ func begin(state: RunState) -> void:
 	next_id = 1
 	reset_field()
 	for i in 5:
-		spawn_asteroid(900.0 + i * 190.0)
+		if not run.in_belt: spawn_asteroid(900.0 + i * 190.0)
 	active = true
 
 func reset_field() -> void:
 	entities.clear(); shots.clear(); enemy_shots.clear(); minerals.clear(); missiles.clear()
+	hazards.clear(); velocity = Vector2.ZERO; hazard_timer = 12.0; repair_cooldown = 0.0
 	particles.clear(); floaters.clear(); explosions.clear(); escape_actor.clear()
 	rng.seed = Campaign.encounter_seed(run.galaxy, run.stage, run.route)
 	player = Vector2(285, bounds().y * 0.5)
@@ -112,21 +119,29 @@ func start_drag(index: int, at: Vector2) -> void:
 	dragging = true; drag_index = index; drag_start = at; drag_current = at; drag_origin = player
 
 func spawn_asteroid(x: float = -1.0, extra: Dictionary = {}) -> void:
+	if entities.size() >= 42: return
 	var radius = float(extra.get("r", rng.randf_range(25, 65)))
 	var roll = rng.randf()
-	var ore = extra.get("ore", "ferrite" if roll < 0.51 else "crystal" if roll < 0.87 else "iridium")
-	var shape = PackedFloat32Array()
-	for i in 10:
-		shape.append(rng.randf_range(0.78, 1.12))
+	var ore = extra.get("ore", "ferrite" if roll < 0.50 else "crystal" if roll < 0.83 else "iridium" if roll < 0.97 else "cobalt")
+	var special = int(extra.get("special", -1))
+	if special < 0 and not run.in_belt and not extra.get("split", false) and special_delay <= 0 and rng.randf() < 0.018: special = rng.randi_range(0, AsteroidCatalog.SPECIAL.size() - 1)
+	var rock_type = ["carbon", "metal", "ice", "shard"][rng.randi_range(0, 3)]
+	if special >= 0:
+		rock_type = AsteroidCatalog.SPECIAL[special].shape; ore = AsteroidCatalog.SPECIAL[special].ore
+		radius = 68; special_delay = 65.0
+		notice.emit("ARŞİV İZİ · " + AsteroidCatalog.SPECIAL[special].name)
+	var shape = AsteroidCatalog.outline(rock_type, 20, rng)
 	var y = extra.get("y", rng.randf_range(150 + radius, maxf(150 + radius, bounds().y - 145 - radius)))
-	var health = radius * (0.85 + run.route * 0.08) * Campaign.pressure(run.galaxy, run.stage, run.route)
+	var health = radius * (0.75 + run.route * 0.08) * Campaign.pressure(run.galaxy, run.stage, run.route) * (2.5 if special >= 0 else 1)
 	entities.append({"id": next_id, "kind": "asteroid", "p": Vector2(x if x >= 0 else bounds().x + 100, y),
 		"v": Vector2(-rng.randf_range(115, 205) * (1.0 + minf(0.35, run.stage * 0.018 + run.galaxy * 0.004)), extra.get("vy", rng.randf_range(-12, 12))),
 		"r": radius, "hp": health, "max_hp": health, "angle": rng.randf() * TAU,
-		"spin": rng.randf_range(-0.45, 0.45), "ore": ore, "shape": shape, "hit": 0.0, "dead": false, "split": extra.get("split", false)})
+		"spin": rng.randf_range(-0.45, 0.45), "ore": ore, "shape": shape, "rock_type": rock_type, "special": special,
+		"detail_seed": rng.randi(), "hit": 0.0, "dead": false, "split": extra.get("split", false)})
 	next_id += 1
 
 func spawn_drone() -> void:
+	if entities.size() >= 32: return
 	var y = rng.randf_range(170, bounds().y - 170)
 	var heavy = (run.route > 0 or run.stage > 0) and rng.randf() < 0.22 + minf(0.14, run.stage * 0.012)
 	var interceptor = not heavy and (run.stage > 1 or run.galaxy > 0) and rng.randf() < 0.35
@@ -135,6 +150,8 @@ func spawn_drone() -> void:
 		"r": 39.0 if heavy else 27.0, "hp": health, "max_hp": health, "age": 0.0, "phase": rng.randf() * TAU,
 		"cooldown": 2.4, "hit": 0.0, "dead": false})
 	next_id += 1
+	if run.stage >= 3 or run.galaxy > 0:
+		if rng.randf() < 0.32: entities[-1].kind = "manta" if rng.randf() < 0.5 else "leech"
 
 func spawn_boss() -> void:
 	entities.clear(); enemy_shots.clear()
@@ -168,6 +185,7 @@ func explosion(at: Vector2, radius: float, heavy: bool = false) -> void:
 	shake = maxf(shake, minf(7.0, radius * 0.045))
 
 func loot(at: Vector2, type: String, value: int) -> void:
+	if minerals.size() >= 200: return
 	minerals.append({"p": at + Vector2(rng.randf_range(-15, 15), rng.randf_range(-15, 15)), "v": Vector2(rng.randf_range(-110, -45), rng.randf_range(-45, 45)), "type": type, "value": value * run.mineral_yield(), "age": 0.0, "spin": rng.randf() * TAU, "dead": false})
 
 func destroy(entity: Dictionary, split: bool = true) -> void:
@@ -191,7 +209,14 @@ func destroy(entity: Dictionary, split: bool = true) -> void:
 	sound.emit("explosion_large" if entity.kind == "carrier" else "explosion_medium" if entity.r > 40 else "explosion_small")
 	explosion(entity.p, entity.r * 1.4, entity.kind == "carrier")
 	if entity.kind == "asteroid":
+		if run.in_belt: return
 		run.score += int(entity.r * 3)
+		var special = int(entity.get("special", -1))
+		if special >= 0:
+			var record = AsteroidCatalog.SPECIAL[special]
+			for key in record.bonus: loot(entity.p, key, record.bonus[key])
+			if not run.discoveries.has(record.id): run.discoveries.append(record.id)
+			run.score += 1500; notice.emit(record.name + " · NADİR NUMUNE / BONUS MADEN")
 		for i in (3 if entity.r > 45 else 2):
 			loot(entity.p, entity.ore, 2 if entity.r > 45 else 1)
 		if split and entity.r > 55 and not entity.split:
@@ -215,15 +240,18 @@ func hit(entity: Dictionary, amount: float) -> void:
 func hurt(amount: float) -> void:
 	if invulnerable > 0 or not active:
 		return
-	invulnerable = 0.85; shield_delay = 5.0; shake = 8.0; flash = 0.13
+	invulnerable = 0.85; shield_delay = 8.0; shake = 8.0; flash = 0.13
 	flash_color = Color("ff7966")
 	sound.emit("impact"); burst(player, Color("79edcb") if run.shield > 0 else Color("ff9479"), 12)
-	if run.take_damage(amount):
+	var previous_fault = run.weapon_fault
+	var destroyed = run.take_damage(amount)
+	if run.weapon_fault > previous_fault: notice.emit("SİLAH ARIZASI %d/3 · HANGARDA BAKIM YAP" % run.weapon_fault)
+	if destroyed:
 		active = false
 		defeat.emit()
 
 func nova() -> void:
-	if not active or run.novas <= 0:
+	if not active or run.in_belt or run.novas <= 0:
 		return
 	run.novas -= 1; shock = 0.0; shock_origin = player; shake = 11.0; flash = 0.2
 	flash_color = Color("79edcb")
@@ -238,30 +266,37 @@ func nova() -> void:
 func repair_kit() -> void:
 	if not active:
 		return
+	if run.in_belt: notice.emit("KUŞAKTA TAMİR KAPALI · GEÇİT HANGARINA ULAŞ"); return
+	if repair_cooldown > 0: notice.emit("TAMİR SOĞUMA SÜRESİ · %d sn" % ceili(repair_cooldown)); return
 	var repaired = run.use_kit()
 	if repaired <= 0:
-		notice.emit("GÖVDE SAĞLAM" if run.hull >= run.max_hull() else "TAMİR KİTİ KALMADI")
+		notice.emit("GÖVDE SAĞLAM" if run.hull >= run.max_hull() else "KİT VE MADEN GEREKİR · " + Catalog.cost_text(run.field_repair_cost()))
 		return
+	repair_cooldown = 12.0
 	sound.emit("repair"); burst(player, Color("79edcb"), 20, 80)
 	notice.emit("TAMİR TAMAMLANDI · +%d GÖVDE" % int(repaired))
 
 func fire_weapon() -> void:
-	var weapon = run.weapon()
-	for angle in weapon.spread(run.level):
-		var speed = 2050.0 if run.weapon_id in ["laser", "hybrid"] else 1300.0
-		shots.append({"p": player + Vector2(48, 0), "previous": player + Vector2(48, 0), "v": Vector2.from_angle(angle) * speed,
-			"kind": "laser" if run.weapon_id == "hybrid" else run.weapon_id, "damage": weapon.damage[run.level - 1] * run.damage_power() * (0.55 if run.weapon_id == "hybrid" else 1.0), "width": 2.0 + run.level * 0.5,
-			"length": weapon.lengths[run.level - 1], "travel": 0.0, "previous_travel": 0.0,
-			"remaining": weapon.pierce[run.level - 1], "hits": [], "life": 1.7, "dead": false})
+	if run.in_belt or shots.size() >= 200: return
+	var stats = run.weapon_stats()
+	for angle in Armory.angles(run):
+		var kind = "laser" if run.weapon_id == "hybrid" else run.weapon_id
+		var speed = 2050.0 if kind == "laser" else 650.0 if kind == "magma" else 880.0 if kind == "microwave" else 1150.0
+		var origin = player + Vector2(48, 0)
+		shots.append({"p": origin, "previous": origin, "v": Vector2.from_angle(angle) * speed,
+			"kind": kind, "damage": stats.damage * (0.55 if run.weapon_id == "hybrid" else 1.0),
+			"width": (18.0 + run.level * 0.5) if kind == "microwave" else (8.0 + run.level * 0.22) if kind in ["magma", "plasma"] else 2.0 + run.level * 0.12,
+			"length": stats.length, "travel": 0.0, "previous_travel": 0.0,
+			"remaining": stats.pierce, "hits": [], "life": 1.7, "dead": false})
 		if run.weapon_id == "hybrid":
-			var origin = player + Vector2(42, 0)
-			shots.append({"p": origin, "previous": origin, "v": Vector2.from_angle(angle) * 1100,
-				"kind": "plasma", "damage": weapon.damage[run.level - 1] * run.damage_power() * 0.45, "width": 6.0 + run.level,
-				"length": 30.0, "travel": 0.0, "previous_travel": 0.0, "remaining": 1, "hits": [], "life": 1.7, "dead": false})
+			var plasma = shots[-1].duplicate(true)
+			plasma.kind = "plasma"; plasma.v = Vector2.from_angle(angle) * 1100
+			plasma.damage = stats.damage * 0.45; plasma.width = 7.0; plasma.length = 32.0
+			shots.append(plasma)
 	sound.emit(run.weapon_id)
 
 func fire_side_weapons() -> void:
-	if run.side_level <= 0:
+	if run.in_belt or run.side_level <= 0 or shots.size() >= 200:
 		return
 	var spec = run.side_weapon()
 	var tier = run.side_level - 1
@@ -285,6 +320,7 @@ func nearest_target(at: Vector2) -> Dictionary:
 	return closest
 
 func fire_missiles() -> void:
+	if run.in_belt or missiles.size() >= 18: return
 	var target = nearest_target(player)
 	if target.is_empty():
 		return
@@ -323,7 +359,7 @@ func enemy_attack(entity: Dictionary) -> void:
 	var angles: Array[float] = []
 	var speed = 275.0
 	if entity.kind != "boss":
-		var count = 3 if entity.kind == "carrier" else 1
+		var count = 3 if entity.kind in ["carrier", "manta"] else 1
 		for i in count: angles.append(aim + (i - (count - 1) * 0.5) * 0.13)
 		entity.cooldown = 2.5
 	else:
@@ -350,6 +386,7 @@ func enemy_attack(entity: Dictionary) -> void:
 		entity.cooldown = maxf(1.2, 2.7 - Campaign.threat(run.galaxy, run.stage) * 0.08 - (0.25 if enraged else 0))
 	var factor = Campaign.damage_scale(run.galaxy, run.stage)
 	for angle in angles:
+		if enemy_shots.size() >= 160: break
 		enemy_shots.append({"p": entity.p + Vector2(-entity.r, 0), "v": Vector2.from_angle(angle) * speed,
 			"r": 7.0 if entity.kind == "boss" else 6.0, "damage": 14.0 * factor, "life": 9.0, "dead": false})
 
@@ -357,24 +394,30 @@ func tick(dt: float) -> void:
 	var area = bounds()
 	run.time += dt; run.route_time += dt
 	invulnerable = maxf(0.0, invulnerable - dt); shield_delay = maxf(0.0, shield_delay - dt)
-	if shield_delay == 0.0:
-		run.shield = minf(run.max_shield(), run.shield + 6.0 * (1 + run.ship().generation * 0.01) * dt)
+	if shield_delay == 0.0 and run.shield < run.max_shield() * 0.35:
+		run.shield = minf(run.max_shield() * 0.35, run.shield + 1.1 * dt)
 	var movement = Vector2(float(Input.is_physical_key_pressed(KEY_D) or Input.is_physical_key_pressed(KEY_RIGHT)) - float(Input.is_physical_key_pressed(KEY_A) or Input.is_physical_key_pressed(KEY_LEFT)), float(Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN)) - float(Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_UP)))
 	if dragging:
 		movement = (drag_origin + (drag_current - drag_start) * 1.35 - player) / 30.0
-	player += movement.limit_length(1.0) * run.ship().speed * dt
+	velocity = velocity.move_toward(movement.limit_length(1.0) * run.ship().speed, run.ship().speed * (7.0 if movement.length() < 0.1 else 4.5) * dt)
+	player += velocity * dt
 	var flight_area = ViewportLayout.flight_rect(get_viewport())
 	player = player.clamp(flight_area.position, flight_area.end)
 	bank = lerpf(bank, clampf(movement.y, -1, 1) * 0.11, minf(1.0, dt * 9))
 	fire_timer -= dt; missile_timer -= dt; side_timer -= dt; pickup_sound_timer -= dt
 	if fire_timer <= 0:
-		fire_weapon(); fire_timer += run.weapon().intervals[run.level - 1]
+		fire_weapon(); fire_timer += run.weapon_stats().interval
 	if run.missile_level > 0 and missile_timer <= 0:
 		fire_missiles()
 	if run.side_level > 0 and side_timer <= 0:
 		fire_side_weapons(); side_timer = run.side_weapon().intervals[run.side_level - 1]
-	spawn_timer -= dt; drone_timer -= dt
-	if not boss_spawned:
+	spawn_timer -= dt; drone_timer -= dt; special_delay -= dt; hazard_timer -= dt; repair_cooldown = maxf(0, repair_cooldown - dt)
+	tick_hazards(dt)
+	if not active: return
+	if run.in_belt:
+		if spawn_timer <= 0: spawn_belt_wall(); spawn_timer = maxf(0.85, 1.4 - run.galaxy * 0.004)
+	elif not boss_spawned:
+		if hazard_timer <= 0 and (run.stage >= 1 or run.galaxy > 0): spawn_hazard(); hazard_timer = maxf(4.5, 14.0 - run.stage * 0.5 - run.galaxy * 0.1)
 		if spawn_timer <= 0:
 			spawn_asteroid(); spawn_timer = maxf(0.60, 1.25 - run.route * 0.08 - run.stage * 0.022 - minf(0.18, run.galaxy * 0.004))
 		if drone_timer <= 0:
@@ -393,6 +436,9 @@ func tick(dt: float) -> void:
 				entity.p = Vector2(lerpf(entity.p.x, area.x - 230, minf(1.0, dt * 1.6)), area.y * 0.5 + sin(entity.age * (0.55 + entity.get("archetype", 0) * 0.07)) * 120)
 			else:
 				entity.p = Vector2(entity.p.x - (85 if entity.kind == "carrier" else 180 if entity.kind == "interceptor" else 120) * dt, entity.base_y + sin(entity.age * 1.6 + entity.phase) * (75 if entity.kind == "interceptor" else 45))
+				if entity.kind == "leech":
+					entity.base_y = move_toward(entity.base_y, player.y, 70 * dt)
+					entity.p.x -= 45 * dt
 			if entity.cooldown <= 0 and entity.p.x > player.x + 75 and entity.p.x < area.x:
 				enemy_attack(entity)
 		if player.distance_to(entity.p) < entity.r * 0.84 + 17:
@@ -404,6 +450,7 @@ func tick(dt: float) -> void:
 	for shot in shots:
 		shot.previous = shot.p; shot.previous_travel = shot.travel
 		shot.p += shot.v * dt; shot.travel += shot.v.length() * dt; shot.life -= dt
+		if shot.kind == "microwave": shot.width = 18.0 + minf(65, shot.travel * 0.065)
 		var tail = shot.previous
 		if shot.kind == "laser":
 			tail -= shot.v.normalized() * minf(shot.length, shot.previous_travel)
@@ -416,6 +463,9 @@ func tick(dt: float) -> void:
 		candidates.sort_custom(func(a, b): return shot.previous.distance_squared_to(a.p) < shot.previous.distance_squared_to(b.p))
 		for entity in candidates:
 			shot.hits.append(entity.id); hit(entity, shot.damage); shot.remaining -= 1
+			if shot.kind == "magma":
+				for neighbor in entities.duplicate():
+					if not neighbor.dead and neighbor.id != entity.id and neighbor.p.distance_to(entity.p) < 70: hit(neighbor, shot.damage * 0.2)
 			if not active:
 				return
 			if shot.remaining <= 0:
@@ -464,16 +514,14 @@ func tick(dt: float) -> void:
 	minerals = minerals.filter(func(m): return not m.dead and m.age < 16 and m.p.x > -70)
 	missiles = missiles.filter(func(m): return not m.dead and m.life > 0)
 	if run.route_time >= run.route_spec().duration and not boss_spawned:
-		if run.route == Campaign.LEGS - 1:
+		if run.route == Campaign.LEGS - 1 and not run.in_belt:
 			spawn_boss()
 		else:
-			for ore in minerals:
-				run.collect(ore.type, ore.value)
 			active = false; dragging = false
 			route_finished.emit()
 
 func snapshot() -> Dictionary:
-	return {"player": player, "bank": bank, "invulnerable": invulnerable, "shield_delay": shield_delay,
+	return {"player": player, "velocity": velocity, "hazards": hazards.duplicate(true), "hazard_timer": hazard_timer, "special_delay": special_delay, "repair_cooldown": repair_cooldown, "belt_gap": belt_gap, "bank": bank, "invulnerable": invulnerable, "shield_delay": shield_delay,
 		"entities": entities.duplicate(true), "shots": shots.duplicate(true), "enemy_shots": enemy_shots.duplicate(true),
 		"minerals": minerals.duplicate(true), "missiles": missiles.duplicate(true), "next_id": next_id,
 		"fire_timer": fire_timer, "missile_timer": missile_timer, "side_timer": side_timer, "spawn_timer": spawn_timer, "drone_timer": drone_timer,
@@ -481,6 +529,8 @@ func snapshot() -> Dictionary:
 
 func restore(state: RunState, data: Dictionary) -> void:
 	run = state
+	velocity = data.get("velocity", Vector2.ZERO); hazards = valid_list(data.get("hazards", []))
+	hazard_timer = float(data.get("hazard_timer", 12)); special_delay = float(data.get("special_delay", 35)); repair_cooldown = float(data.get("repair_cooldown", 0)); belt_gap = float(data.get("belt_gap", 0.5))
 	player = data.get("player", Vector2(285, bounds().y * 0.5))
 	bank = data.get("bank", 0.0); invulnerable = data.get("invulnerable", 1.0); shield_delay = data.get("shield_delay", 0.0)
 	entities = valid_list(data.get("entities", [])); shots = valid_list(data.get("shots", []))
@@ -496,3 +546,29 @@ func valid_list(value) -> Array:
 	if not value is Array:
 		return []
 	return value.filter(func(entry): return entry is Dictionary and entry.get("p") is Vector2).slice(0, 450)
+
+func spawn_hazard() -> void:
+	if hazards.size() >= 4: return
+	var y = rng.randf_range(170, bounds().y - 145)
+	hazards.append({"p": Vector2(bounds().x + 80, y), "v": Vector2(-minf(1100, 750 + run.galaxy * 2), 0), "warning": 1.1, "life": 4.0, "r": 18.0})
+	notice.emit("HIZLI ENKAZ · KIRMIZI HATTI BOŞALT")
+	sound.emit("warning")
+
+func tick_hazards(dt: float) -> void:
+	for hazard in hazards:
+		if hazard.warning > 0: hazard.warning -= dt; continue
+		var previous = hazard.p
+		hazard.p += hazard.v * dt; hazard.life -= dt
+		if Geometry2D.get_closest_point_to_segment(player, previous, hazard.p).distance_to(player) < 33:
+			hurt(24 * Campaign.damage_scale(run.galaxy, run.stage)); hazard.life = 0
+	hazards = hazards.filter(func(h): return h.life > 0 and h.p.x > -150)
+
+func spawn_belt_wall() -> void:
+	var rect = ViewportLayout.flight_rect(get_viewport())
+	belt_gap = clampf(belt_gap + rng.randf_range(-0.14, 0.14), 0.18, 0.82)
+	var center = lerpf(rect.position.y, rect.end.y, belt_gap)
+	var gap = maxf(155, 230 - run.galaxy * 0.7)
+	for y in range(int(rect.position.y) - 20, int(rect.end.y) + 30, 80):
+		if absf(float(y) - center) < gap * 0.5 + 38: continue
+		spawn_asteroid(bounds().x + 100, {"r": 36, "y": float(y), "split": true})
+		if not entities.is_empty(): entities[-1].v = Vector2(-minf(530, 330 + run.galaxy * 2), 0)

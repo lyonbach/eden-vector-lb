@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SideWeaponSpec" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/data/side_weapon_spec.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = "plasma"
+title = "SIDE PLASMA"
+description = "Kanatlardan ağır plazma topları. Kristal, iridyum ve kobaltla geliştirilir."
+damage = PackedFloat32Array(10, 13, 16)
+intervals = PackedFloat32Array(1.35, 1.25, 1.15)
+lengths = PackedFloat32Array(20, 26, 32)
+pierce = PackedInt32Array(1, 1, 1)
+milestones = PackedInt32Array(2, 4, 7)
+costs = Array[Dictionary]([{"crystal": 14, "iridium": 3}, {"crystal": 22, "iridium": 6}, {"crystal": 34, "iridium": 10, "cobalt": 2}])
+angle = 1.15
+color = Color(0.576, 0.729, 1, 1)

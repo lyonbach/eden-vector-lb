@@ -19,7 +19,7 @@ func preview() -> void:
 	var main = load("res://scenes/main.tscn").instantiate(); root.add_child(main); current_scene = main
 	root.close_requested.connect(main.request_quit)
 	await process_frame; await process_frame
-	DisplayServer.window_set_title("Galaxy Miner 0.5 · Kampanya Denemesi / Ayrı Kayıt")
+	DisplayServer.window_set_title("Galaxy Miner 0.6 · Kampanya Denemesi / Ayrı Kayıt")
 	if OS.get_cmdline_user_args().has("--capture-preview"):
 		boss_scene(main, 0); main.world.invulnerable = 100
 		await create_timer(0.3).timeout; await capture("godot-05-boss-comms")

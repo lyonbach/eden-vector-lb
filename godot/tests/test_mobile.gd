@@ -43,24 +43,25 @@ func run_tests() -> void:
 	state.cargo = Catalog.inventory()
 	var before = state.serialize()
 	check(not state.upgrade_side() and state.serialize() == before, "Side installation without minerals is atomic")
-	state.cargo = {"ferrite": 1000, "crystal": 1000, "iridium": 1000}
+	state.cargo = {"ferrite": 1000, "crystal": 1000, "iridium": 1000, "cobalt": 1000}
 	check(state.upgrade_side() and state.side_level == 1 and state.cargo.ferrite == 982, "Side Pulse installation pays its complete cost")
 	check(not state.upgrade_side() and state.side_level == 1, "Side Pulse II requires a completed stage")
 	state.cleared_stages = 1
 	check(state.upgrade_side() and not state.upgrade_side(), "Side Pulse III requires three completed stages")
 	var investment = state.side_spent.duplicate()
 	var refund = state.switch_side_weapon()
-	check(state.side_id == "laser" and state.side_level == 0 and refund.ferrite == int(investment.ferrite * 0.5), "Changing side family unequips it and refunds half the paid investment")
+	check(state.side_id == "laser" and state.side_level == 0 and refund.ferrite == 0 and state.side_bank.has("pulse"), "Changing side family stores its purchased levels without a refund")
 	var balance = state.cargo.duplicate()
 	state.switch_side_weapon(); state.switch_side_weapon()
 	check(state.cargo == balance, "Changing empty side slots cannot generate minerals")
+	state.side_id = "plasma"; state.side_level = 0
 	before = state.serialize()
-	check(not state.upgrade_side() and state.serialize() == before, "Side Laser is locked before two stages without charging minerals")
+	check(not state.upgrade_side() and state.serialize() == before, "Side Plasma is locked before two stages without charging minerals")
 	state.cleared_stages = 2
-	check(state.upgrade_side() and state.side_level == 1, "Side Laser installs after two stages")
-	check(not state.upgrade_side(), "Side Laser II requires four stages")
-	state.cleared_stages = 6
-	check(state.upgrade_side() and state.upgrade_side() and not state.upgrade_side(), "Side Laser reaches III after six stages and stops there")
+	check(state.upgrade_side() and state.side_level == 1, "Side Plasma installs after two stages")
+	check(not state.upgrade_side(), "Side Plasma II requires four stages")
+	state.cleared_stages = 7
+	check(state.upgrade_side() and state.upgrade_side() and not state.upgrade_side(), "Side Plasma reaches III after seven stages and stops there")
 	check(RunState.restore(state.serialize()).serialize() == state.serialize(), "Side tier and paid investment survive a save round trip")
 	var arena = FlightWorld.new(); root.add_child(arena)
 	state = RunState.create(); state.side_level = 1
@@ -85,7 +86,7 @@ func run_tests() -> void:
 	arena.queue_free()
 	var main = load("res://scenes/main.tscn").instantiate(); root.add_child(main)
 	await process_frame; await process_frame
-	main.start_run(); main.run.hull -= 25; main.ui.update_hud(main.run, main.world)
+	main.start_run(); main.finish_story(); main.run.hull -= 25; main.ui.update_hud(main.run, main.world)
 	var at = Vector2(400, 400)
 	touch(0, true, at)
 	check(main.world.dragging and main.world.drag_index == 0, "First finger owns relative ship movement")
@@ -96,15 +97,16 @@ func run_tests() -> void:
 	tap(main.ui.widgets.nova_button)
 	check(main.run.novas == novas - 1 and main.world.dragging and main.world.drag_index == 0, "Second finger fires exactly one Nova while movement stays held")
 	var kits = main.run.kits
+	main.run.cargo.ferrite = 100; main.run.cargo.crystal = 100; main.ui.update_hud(main.run, main.world)
 	tap(main.ui.widgets.repair_button, 2)
-	check(main.run.kits == kits - 1 and main.run.hull == main.run.max_hull() and main.world.dragging, "Second finger repairs without stealing the movement finger")
+	check(main.run.kits == kits - 1 and main.run.hull > main.run.max_hull() - 25 and main.world.dragging, "Second finger repairs without stealing the movement finger")
 	touch(0, false, main.ui.widgets.nova_button.get_global_rect().get_center())
 	check(not main.world.dragging and main.run.novas == novas - 1, "Ending movement over an ability releases movement without firing again")
 	touch(0, true, at); touch(0, true, at, true)
 	check(not main.world.dragging, "Canceled iOS touches cannot leave movement stuck")
 	touch(0, true, at); main.pause_game()
 	check(not main.world.dragging and main.world.drag_index == -1, "Pausing clears the owned finger")
-	main.run.route = 1; main.run.cleared_stages = 1; main.run.cargo = {"ferrite": 1000, "crystal": 1000, "iridium": 1000}
+	main.run.route = 1; main.run.cleared_stages = 1; main.run.cargo = {"ferrite": 1000, "crystal": 1000, "iridium": 1000, "cobalt": 1000}
 	main.set_phase("hangar"); main.ui.select_hangar_tab("weapons")
 	tap(main.ui.widgets.upgrade_side)
 	check(main.run.side_level == 1, "Touch hangar purchase installs the actual side module once")
@@ -115,7 +117,7 @@ func run_tests() -> void:
 	for size in [Vector2i(1280, 720), Vector2i(1280, 590), Vector2i(844, 390), Vector2i(667, 375), Vector2i(1024, 768)]:
 		root.size = size
 		await process_frame; await process_frame
-		for phase in ["menu", "flight", "paused", "victory", "defeat", "hangar", "stage_clear", "galaxy_clear"]:
+		for phase in ["menu", "flight", "paused", "victory", "defeat", "hangar", "stage_clear", "galaxy_clear", "story"]:
 			main.run.stage = 9 if phase == "galaxy_clear" else 0
 			main.set_phase(phase)
 			if phase == "hangar":
