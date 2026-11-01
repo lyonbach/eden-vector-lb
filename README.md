@@ -1,8 +1,8 @@
 # Galaxy Miner · İlk Sefer
 
-**Ana geliştirme artık Godot projesinde:** [yerel oyun rehberi](./godot/README_TR.md). Mac'te `play-godot.command` ile oyunu açabilir veya Godot'ta `godot/project.godot` dosyasını içe aktarabilirsin. Godot **0.8 — Yüz Ufuk**; 100 × 10 stage kampanya, resimli hikâye, altı ana silah ailesi, ayrı güç/hız kademeleri, kobalt, mineral tüketen tamir ve ateşsiz galaksi kuşağı içerir. [Sürüm notları](./godot/REVISION_08_TR.md), [kampanya](./godot/CAMPAIGN_TR.md), [denge](./godot/BALANCE_TR.md).
+**Ana geliştirme artık Godot projesinde:** [yerel oyun rehberi](./godot/README_TR.md). Mac'te `play-godot.command` ile oyunu açabilir veya Godot'ta `godot/project.godot` dosyasını içe aktarabilirsin. Godot **0.9 — Kaptanlar**; 100 × 10 stage kampanya, resimli hikâye, altı ana silah ailesi, ayrı güç/hız kademeleri, kobalt, mineral tüketen tamir ve ateşsiz galaksi kuşağı içerir. [Sürüm notları](./godot/REVISION_09_TR.md), [kampanya](./godot/CAMPAIGN_TR.md), [denge](./godot/BALANCE_TR.md).
 
-**0.8 yenilikleri:** 100 farklı ödül gövdesi ve 100 özel silah eşleşmesi; son galaksiye kadar 120 güç / 100 hız araştırması; on hikâye bölümü ve Dünya’ya yardım sonuçları; hareketli enkaz kapıları, destekleşen sürüler ve kuşak öncesi bilgilendirme. [Denge raporu](./godot/BALANCE_08_TR.md).
+**0.9 yenilikleri:** 100 kaptan portresi ve boss gövdesi, farklı silah düzenleri, son karşılaşmaya kadar patlamasız hasarlı kaçış, küçük asteroid kırıntıları ve rakamsız gemi adları. Önceki içerik: 100 farklı ödül gövdesi ve 100 özel silah eşleşmesi; son galaksiye kadar 120 güç / 100 hız araştırması; on hikâye bölümü ve Dünya’ya yardım sonuçları; hareketli enkaz kapıları, destekleşen sürüler ve kuşak öncesi bilgilendirme. [Denge raporu](./godot/BALANCE_08_TR.md).
 
 **Hilesiz denge turu:** `denge-deneme.command`, gerçek kaynak ekonomisiyle ayrı bir sefer açar.
 

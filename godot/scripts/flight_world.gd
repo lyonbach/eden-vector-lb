@@ -168,7 +168,7 @@ func spawn_boss() -> void:
 	var health = Campaign.boss_health(run.galaxy, run.stage)
 	entities.append({"id": next_id, "kind": "boss", "p": Vector2(bounds().x + 180, bounds().y * 0.5), "r": 108.0,
 		"hp": health, "max_hp": health, "age": 0.0, "cooldown": 3.5, "hit": 0.0, "dead": false,
-		"archetype": spec.archetype, "color": spec.color, "rank": run.stage})
+		"archetype": spec.archetype, "identity": run.galaxy, "volley":0, "color": spec.color, "rank": run.stage})
 	next_id += 1; boss_spawned = true
 	sound.emit("warning")
 	comms.emit(spec.name, Campaign.THREATS[run.stage])
@@ -208,14 +208,22 @@ func destroy(entity: Dictionary, split: bool = true) -> void:
 	if entity.kind == "boss":
 		run.score += 4000
 		defeated_boss = entity.duplicate(true)
-		explosion(entity.p + Vector2(-50, 20), 80, true) if run.stage < Campaign.STAGES - 1 else explosion(entity.p, 190, true)
-		sound.emit("explosion_large" if run.stage < Campaign.STAGES - 1 else "explosion_boss")
+		if run.stage < Campaign.STAGES - 1:
+			defeated_boss.retreating=true
+			burst(entity.p+Vector2(-65,12),Color("b5d9ec"),22,170);sound.emit("impact");sound.emit("warning")
+		else:
+			explosion(entity.p,190,true);sound.emit("explosion_boss")
+		for shot in enemy_shots:
+			if shot.get("owner",-1)==entity.id and shot.get("delay",0)>0:shot.dead=true
+		for hazard in hazards:
+			if hazard.get("owner",-1)==entity.id and hazard.warning>0:hazard.life=0
 		announce_cleanup()
 		finish_transition_if_clear()
 		return
 	sound.emit("explosion_large" if entity.kind == "carrier" else "explosion_medium" if entity.r > 40 else "explosion_small")
 	explosion(entity.p, entity.r * 1.4, entity.kind == "carrier")
 	if entity.kind == "asteroid":
+		rock_debris(entity.p,entity.r,entity.get("rock_type","carbon"))
 		if run.in_belt: return
 		run.score += int(entity.r * 3)
 		var special = int(entity.get("special", -1))
@@ -351,12 +359,14 @@ func _process(dt: float) -> void:
 
 func tick_effects(dt: float) -> void:
 	for particle in particles:
+		if particle.get("rock_chip",false):particle.angle+=particle.spin*dt
 		particle.p += particle.v * dt; particle.v *= exp(-dt * 1.8); particle.life -= dt
 	particles = particles.filter(func(p): return p.life > 0)
 	for blast in explosions: blast.age += dt
 	explosions = explosions.filter(func(e): return e.age < e.duration)
 	for floater in floaters: floater.p.y -= dt * 35; floater.life -= dt
 	floaters = floaters.filter(func(f): return f.life > 0)
+	if not defeated_boss.is_empty() and defeated_boss.get("retreating",false):defeated_boss.age+=dt
 	if not escape_actor.is_empty():
 		escape_actor.age += dt
 		escape_actor.p.x += (110 + escape_actor.age * 700) * dt
@@ -376,28 +386,7 @@ func enemy_attack(entity: Dictionary) -> void:
 		entity.cooldown = 3.0 if entity.kind == "sniper" else 2.5
 		if entity.kind == "sniper": speed = 420.0
 	else:
-		var type = int(entity.get("archetype", 0))
-		var enraged = entity.hp < entity.max_hp * 0.45
-		var count = mini(11, 5 + Campaign.threat(run.galaxy, run.stage) / 2 + (2 if enraged else 0))
-		match type:
-			0:
-				for i in count: angles.append(aim + (i - (count - 1) * 0.5) * 0.18)
-			1:
-				for i in count: angles.append(PI + sin(entity.age * 0.85) * 0.65 + (i - (count - 1) * 0.5) * 0.11)
-			2:
-				for i in 14:
-					if i % 7 in [2, 3]: continue
-					angles.append(entity.age * 0.24 + float(i) * TAU / 14)
-				speed = 225
-			3:
-				for sign_value in [-1, 1]:
-					for i in 3: angles.append(aim + sign_value * (0.23 + i * 0.10))
-				speed = 230
-			4:
-				for i in count: angles.append(aim + sin(entity.age) * 0.32 + (i - (count - 1) * 0.5) * 0.14)
-				speed = 315
-		if type == 1: spawn_pulsar_beam(entity.p.y)
-		entity.cooldown = maxf(1.2, 2.7 - Campaign.threat(run.galaxy, run.stage) * 0.08 - (0.25 if enraged else 0))
+		BossArsenal.fire(self,entity);return
 	var factor = Campaign.damage_scale(run.galaxy, run.stage)
 	for angle in angles:
 		if enemy_shots.size() >= 160: break
@@ -472,7 +461,9 @@ func tick(dt: float) -> void:
 		if Geometry2D.get_closest_point_to_segment(Vector2.ZERO, previous_entity - previous_player, entity.p - player).length() < entity.r * 0.84 + 17:
 			hurt((38 + entity.r * 0.15 if run.in_belt else 28 if entity.kind == "boss" else 23 if entity.r > 45 else 17) * Campaign.damage_scale(run.galaxy, run.stage))
 			if entity.kind != "boss":
-				entity.dead = true; explosion(entity.p, entity.r * 0.7); sound.emit("explosion_small")
+				entity.dead = true
+				if entity.kind=="asteroid":rock_debris(entity.p,entity.r,entity.get("rock_type","carbon"))
+				explosion(entity.p, entity.r * 0.7); sound.emit("explosion_small")
 		if not active:
 			return
 	for shot in shots.duplicate():
@@ -535,7 +526,11 @@ func tick(dt: float) -> void:
 			burst(ore.p, Catalog.MINERALS[ore.type].color, 4, 50)
 			if pickup_sound_timer <= 0:
 				sound.emit("pickup"); pickup_sound_timer = 0.09
-	for shot in enemy_shots:
+	for shot in enemy_shots.duplicate():
+		if shot.dead:continue
+		if shot.get("delay",0)>0:shot.delay-=dt;continue
+		if shot.has("age"):BossArsenal.update(self,shot,dt)
+		if shot.dead:continue
 		var previous: Vector2 = shot.p
 		shot.p += shot.v * dt; shot.life -= dt
 		if mission.get("type") == "escort" and not mission.get("done", false) and Geometry2D.get_closest_point_to_segment(mission.p, previous, shot.p).distance_to(mission.p) < 38:
@@ -631,7 +626,12 @@ func move_boss(entity: Dictionary, dt: float) -> void:
 		2: target += Vector2(sin(age * 0.8) * 100, sin(age * 1.7) * 160)
 		3: target += Vector2(-absf(sin(age * 0.45)) * 180, cos(age * 0.5) * 180)
 		4: target += Vector2(sin(age * 0.6) * 100, sin(age * 0.6) * cos(age * 0.6) * 310)
-	entity.p = entity.p.move_toward(target, (150 + type * 40 + run.stage * 3) * dt)
+		5: target+=Vector2(-90+cos(age*.45)*85,sin(age*.8)*155)
+		6: target+=Vector2(-absf(sin(age*.32))*210,sin(age*.43)*180)
+		7: target+=Vector2(sin(age*1.3)*65,sin(age*.9)*190)
+		8: target+=Vector2(-110+sin(age*.36)*95,cos(age*.7)*145)
+		9: target+=Vector2(-maxf(0,cos(age*.55))*180,sin(age*.55)*170)
+	entity.p = entity.p.move_toward(target, (150 + (type % 5) * 40 + run.stage * 3) * dt)
 
 func scavenge(entity: Dictionary, dt: float) -> void:
 	var nearest: Dictionary = {}; var distance = 340.0
@@ -770,7 +770,7 @@ func finish_transition_if_clear() -> void:
 		var actor = defeated_boss.duplicate(true); defeated_boss.clear()
 		var spec = Campaign.boss(run.galaxy)
 		if run.stage < Campaign.STAGES - 1:
-			escape_actor = actor; escape_actor.dead = false; escape_actor.age = 0.0
+			escape_actor = actor; escape_actor.retreating=true; escape_actor.dead = false; escape_actor.age = 0.0
 			comms.emit(spec.name, Campaign.ESCAPES[run.stage])
 		else: comms.emit(spec.name, "Bu... mümkün değil. Koridor... artık sizin...")
 		active = false; cancel_drag(); victory.emit()
@@ -778,3 +778,15 @@ func finish_transition_if_clear() -> void:
 		spawn_boss()
 	else:
 		active = false; cancel_drag(); route_finished.emit()
+
+func rock_debris(at: Vector2, radius: float, material: String) -> void:
+	var tint=Color("aeb9c2") if material=="ice" else Color("8d8780") if material=="metal" else Color("68696a")
+	for i in clampi(int(radius/4),8,18):
+		if particles.size()>=450:break
+		var life=fx.randf_range(.22,.65)
+		particles.append({"p":at+Vector2.from_angle(fx.randf()*TAU)*radius*.15,"v":Vector2.from_angle(fx.randf()*TAU)*fx.randf_range(80,270),"life":life,"total":life,
+			"rock_chip":true,"angle":fx.randf()*TAU,"spin":fx.randf_range(-9,9),"size":fx.randf_range(.7,2.3),"color":tint})
+	for i in 4:
+		if particles.size()>=450:break
+		var life=fx.randf_range(.25,.60)
+		particles.append({"p":at+Vector2.from_angle(fx.randf()*TAU)*radius*.18,"v":Vector2(fx.randf_range(-40,40),fx.randf_range(-55,5)),"life":life,"total":life,"rock_dust":true,"size":fx.randf_range(4,9),"color":tint})

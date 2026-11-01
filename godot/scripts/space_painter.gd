@@ -21,7 +21,7 @@ var enemy_art = {
 	"drone": preload("res://assets/enemies/drone.svg"), "interceptor": preload("res://assets/enemies/interceptor.svg"),
 	"carrier": preload("res://assets/enemies/carrier.svg"), "scavenger": preload("res://assets/enemies/scavenger.svg"),
 	"bulwark": preload("res://assets/enemies/bulwark.svg"), "sniper": preload("res://assets/enemies/sniper.svg")}
-var boss_art = [preload("res://assets/enemies/boss-0.svg"), preload("res://assets/enemies/boss-1.svg"), preload("res://assets/enemies/boss-2.svg"), preload("res://assets/enemies/boss-3.svg"), preload("res://assets/enemies/boss-4.svg")]
+
 var font: Font
 
 func _ready() -> void:
@@ -104,6 +104,7 @@ func _draw() -> void:
 		elif entity.kind == "boss": boss(entity)
 		elif entity.kind in ["manta", "leech"]: creature(entity)
 		else: drone(entity)
+	if not world.defeated_boss.is_empty() and world.defeated_boss.get("retreating",false):boss(world.defeated_boss)
 	if not world.escape_actor.is_empty():
 		boss(world.escape_actor)
 		glow(world.escape_actor.p + Vector2(-110, 0), 100, Color("ffb56f"), 0.8)
@@ -174,11 +175,24 @@ func _draw() -> void:
 		draw_line(tail, shot.p, color, shot.width, true)
 		draw_line(tail, shot.p, Color("f2fff4"), 1.2, true)
 	for shot in world.enemy_shots:
-		draw_set_transform(shot.p + displacement, shot.v.angle())
-		draw_line(Vector2(-30, 0), Vector2.ZERO, Color("ff597733"), 4, true)
-		glow(Vector2.ZERO, 19, Color("ff5068"), 0.4)
-		poly([Vector2(10, 0), Vector2(-4, -5), Vector2(-7, 0), Vector2(-4, 5)], Color("ff657c"), Color("331021"), 1.2)
-		draw_circle(Vector2(1, 0), 2, Color("ffe8d9"))
+		if shot.dead:continue
+		var c:Color=shot.get("color",Color("ff657c"))
+		draw_set_transform(shot.p+displacement,shot.v.angle())
+		if shot.get("delay",0)>0:
+			draw_arc(Vector2.ZERO,13,clock*5,clock*5+4.5,18,Color(c,.65),2,true)
+			draw_set_transform(displacement);continue
+		draw_line(Vector2(-30,0),Vector2.ZERO,Color(c,.22),4,true);glow(Vector2.ZERO,19,c,.4)
+		match shot.get("look","bolt"):
+			"orb":draw_circle(Vector2.ZERO,shot.r,c);draw_arc(Vector2.ZERO,shot.r+5,0,TAU,18,Color(c,.5),1.2,true)
+			"mine":
+				draw_circle(Vector2.ZERO,7,c)
+				for i in 6:draw_line(Vector2.from_angle(i*TAU/6)*7,Vector2.from_angle(i*TAU/6)*13,c,2,true)
+			"needle":draw_line(Vector2(-22,0),Vector2(17,0),c,3,true);draw_line(Vector2(-16,0),Vector2(14,0),Color("ffece7"),1,true)
+			"torpedo":poly([Vector2(13,0),Vector2(-9,-5),Vector2(-4,0),Vector2(-9,5)],c,Color("ffd4cd"))
+			"arc":draw_arc(Vector2(-5,0),11,-1.0,1.0,16,c,3,true)
+			_:poly([Vector2(10,0),Vector2(-4,-5),Vector2(-7,0),Vector2(-4,5)],c,Color("331021"),1.2)
+		draw_circle(Vector2(1,0),2,Color("ffe8d9"))
+		if shot.get("pulse",false):draw_arc(Vector2.ZERO,16+sin(clock*8)*2,0,TAU,18,Color(c,.4),1,true)
 		draw_set_transform(displacement)
 	if mode not in ["defeat", "game_over"]:
 		ship(world.run.ship_id, world.player + displacement, 0.43, world.bank, 0.5 if world.invulnerable > 0 and sin(clock * 32) > 0 else 1.0)
@@ -199,7 +213,11 @@ func _draw() -> void:
 			draw_arc(world.player, 65, -1.3, 1.3, 40, Color("79edcb88"), 2, true)
 	for particle in world.particles:
 		var opacity = clampf(particle.life / particle.get("total", 1.0), 0, 1)
-		if particle.get("spark", false):
+		if particle.get("rock_chip",false):
+			var p:Vector2=particle.p;var axis=Vector2.from_angle(particle.angle)*particle.size
+			poly([p+axis,p-axis*.7+axis.orthogonal()*.6,p-axis*.7-axis.orthogonal()*.5],Color(particle.color,opacity))
+		elif particle.get("rock_dust",false):draw_circle(particle.p,particle.size*(1.1-opacity*.3),Color(particle.color,opacity*.12))
+		elif particle.get("spark", false):
 			var tail: Vector2 = particle.p - particle.v.normalized() * particle.size * (2.0 + opacity * 4.0)
 			draw_line(tail, particle.p, Color(particle.color, opacity), maxf(1, particle.size * 0.5), true)
 			draw_circle(particle.p, particle.size * 0.4, Color(Color("fff4d4"), opacity))
@@ -319,21 +337,27 @@ func drone(entity: Dictionary) -> void:
 
 func boss(entity: Dictionary) -> void:
 	var accent: Color = entity.get("color", Color("ee9d69"))
-	var type = int(entity.get("archetype", 0)) % 5
+	var type = int(entity.get("archetype", 0)) % 10
+	var identity=int(entity.get("identity",world.run.galaxy if world!=null and world.run!=null else 0))
 	var rotation = sin(entity.age * 0.7) * 0.10 if type in [1, 2] else 0.0
 	draw_set_transform(entity.p, rotation)
 	glow(Vector2.ZERO, 220, accent, 0.20)
 	for side in [-1, 1]:
 		glow(Vector2(145, side * 65), 65, accent, 0.45)
 		poly([Vector2(143, side * 65 - 8), Vector2(209 + sin(clock * 22) * 10, side * 65), Vector2(143, side * 65 + 8)], Color(accent, 0.6))
-	draw_texture_rect(boss_art[type], Rect2(-180, -130, 360, 260), false, Color.WHITE.lerp(Color("ffe6bb"), entity.hit * 3))
+	draw_texture_rect(BossRoster.ship_art(identity), Rect2(-180, -130, 360, 260), false, Color.WHITE.lerp(Color("ffe6bb"), entity.hit * 3))
 	# Additional gun pods appear as the same captain returns in later stages.
 	for i in mini(4, int(entity.get("rank", 0)) / 2):
 		for sign_value in [-1, 1]:
 			var at = Vector2(20 + i * 25, sign_value * (43 + i * 8))
 			draw_rect(Rect2(at - Vector2(14, 5), Vector2(28, 10)), Color("1a2632"))
 			draw_line(at - Vector2(18, 0), at + Vector2(2, 0), accent, 3, true)
-	if entity.cooldown < 0.70:
+	if entity.get("retreating",false):
+		for n in 4:
+			var at=Vector2(55+n*18,sin(clock*3+n)*18+30)
+			glow(at,24+n*3,Color("405269"),.30)
+		draw_polyline(PackedVector2Array([Vector2(-75,-12),Vector2(-40,6),Vector2(-15,-5),Vector2(23,15)]),Color("b9e8ff"),1.8,true)
+	if entity.cooldown < 0.70 and not entity.get("retreating",false):
 		glow(Vector2(-115, 0), 44, accent, 0.45 + sin(clock * 25) * 0.25)
 	draw_set_transform(Vector2.ZERO)
 

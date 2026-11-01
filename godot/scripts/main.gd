@@ -49,6 +49,7 @@ func set_phase(next: String) -> void:
 	ui.set_phase("result" if next in ["victory", "stage_clear"] else "loss" if next in ["defeat", "game_over"] else next)
 	if next in ["hangar", "story", "menu", "stage_clear", "galaxy_clear", "victory", "defeat", "game_over"]:
 		ui.toast_left = 0; ui.banner_left = 0; ui.widgets.toast.hide(); ui.widgets.banner.hide(); ui.clear_comms()
+	if next=="boss_exit":ui.toast_left=0;ui.widgets.toast.hide()
 	audio.suspend(next == "paused" or not window_focused)
 	if next == "menu":
 		painter.selected_ship = selected_ship
@@ -357,7 +358,7 @@ func request_quit() -> void:
 	get_tree().quit()
 
 func _exit_tree() -> void:
-	Catalog.ship_cache.clear()
+	Catalog.ship_cache.clear();BossRoster.clear_cache()
 
 func finish_story() -> void:
 	set_phase(story_target)

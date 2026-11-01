@@ -154,7 +154,7 @@ func build_menu(s: Vector2) -> void:
 		text(card, "HIZ %d     KALKAN %d     SİLAH %d" % [ship.ratings[0], ship.ratings[1], ship.ratings[2]], Rect2(144, 85, card_width - 155, 22), 10, ship.accent)
 		ship_cards[id] = card; i += 1
 	text(menu, "100 GALAKSİ   /   1.000 STAGE", Rect2(100, s.y - 48, 700, 25), 11, MUTED)
-	text(menu, "V.0.8.1  ·  GALAKSİ SEFERİ", Rect2(s.x - 300, s.y - 48, 230, 25), 11, MUTED)
+	text(menu, "V.0.9  ·  GALAKSİ SEFERİ", Rect2(s.x - 300, s.y - 48, 230, 25), 11, MUTED)
 
 func build_phone_menu(s: Vector2) -> void:
 	var menu = screen("menu")
@@ -184,7 +184,7 @@ func build_phone_menu(s: Vector2) -> void:
 		text(card, "HIZ %d  ·  KALKAN %d  ·  SİLAH %d" % [spec.ratings[0], spec.ratings[1], spec.ratings[2]], Rect2(12, 73, width - 24, 22), 12, MUTED)
 		ship_cards[id] = card
 		index += 1
-	text(menu, "0.8.1 / YÜZ UFUK", Rect2(s.x - 190, 434, 170, 16), 10, MUTED)
+	text(menu, "0.9 / KAPTANLAR", Rect2(s.x - 190, 434, 170, 16), 10, MUTED)
 
 func build_hud(s: Vector2) -> void:
 	if phone:
@@ -489,7 +489,7 @@ func update_hud(run: RunState, world: FlightWorld) -> void:
 	var route = run.route_spec()
 	widgets.route.text = "G%03d · STAGE %02d · %s" % [run.galaxy + 1, run.stage + 1, "BOSS" if run.route == 3 else "ROTA %d/3" % (run.route + 1)]
 	widgets.objective.text = "%s · %s" % [Campaign.stage_name(run.stage), route.objective]
-	widgets.boss_title.text = Campaign.boss(run.galaxy).name
+	widgets.boss_title.text = "%s · %s" % [Campaign.boss(run.galaxy).short_name,BossRoster.PRIMARY_NAMES[run.galaxy%10]]
 	for key in Catalog.MINERALS:
 		widgets["cargo_" + key].text = "%s %s" % [Catalog.MINERALS[key].symbol, Catalog.amount_text(int(run.cargo.get(key, 0)))]
 	widgets.score.text = "%06d" % run.score

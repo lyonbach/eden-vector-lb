@@ -1,6 +1,6 @@
 # Galaxy Miner — Devam notu
 
-1 Kasım 2026. Güncel sürüm **Godot 0.8.1 / Yüz Ufuk**, dal `codex/yeni-ufuk-06`. Önceki 0.7 commit: `e155a50debe07197bf57838af11e8b69d79df2c1`. Kullanıcı geliştirme kararlarını ve bu dalda GitHub’a yüklemeyi yetkilendirdi; gereksiz tekrar izin isteme. Hedef iPhone; Mac native sürümü çalışır, fiziksel iPhone / imzalı paket henüz yok.
+1 Kasım 2026. Güncel sürüm **Godot 0.9 / Kaptanlar**, dal `codex/yeni-ufuk-06`. Önceki 0.7 commit: `e155a50debe07197bf57838af11e8b69d79df2c1`. Kullanıcı geliştirme kararlarını ve bu dalda GitHub’a yüklemeyi yetkilendirdi; gereksiz tekrar izin isteme. Hedef iPhone; Mac native sürümü çalışır, fiziksel iPhone / imzalı paket henüz yok.
 
 ## Önce okunacaklar
 
@@ -40,3 +40,11 @@ Gerçek ilk15–30 dakika ve kaynak/hasar/ölüm oranı oyuncuyla ölçülmeli. 
 Kullanıcı süre dolunca ekrandaki gemi/asteroidler kaybolarak sonraki bölüme geçilmesin istedi. `FlightWorld.clearing_field`, `field_clear`, `finish_transition_if_clear`: düzenli spawn durur; canlı tehditler, asteroid parçaları, düşman atışları ve tehlikeler temizlenene/çıkana kadar ilerleme bekler. Kuşakta son kayalar kendileri çıkar. Boss yenilgisi `defeated_boss` ile bekletilir; korumalar/atışlar bitince gerçek zafer sinyali ve kaçış başlar. Bu durum dünya kaydına eklenmiştir; RunState şema5 kalır, eski dünya kayıtları varsayılan boş değerle yüklenir. `spawn_boss` artık canlı nesneleri silmez.
 
 HUD ‘Son dalga temizleniyor’. Kendi atışları, maden ve dost görev nesneleri bloklamaz. Yeni `tests/test_wave_cleanup.gd` 23 kontrol; mevcut498 de geçer. Test konsolundaki explicit hızlı ilerleme tehdidi temizleyen test yardımcısını kullanır; normal oyuna kanca yok. Native pencere başlıkları0.8.1, denge kaydı aynı `galaxy_miner_balance08`; oyuncunun deneme seferi korunur. Süre modeline temizliğin ek beklemesi dahil değildir.
+
+## 0.9 — Kaptanlar (2 Kasım 2026)
+
+`REVISION_09_TR.md` güncel kapsam. `BossRoster`:100 kaptan adı/portresi/gövdesi, 10 atış ×10 sistem. Özgün SVG üreticisi `tools/build_boss_roster.py`, 20 portre türü ×5 kişisel görünüm ve10 gövde ×10 yapı. Çalışma önbellekleri6’şar. `BossArsenal`:sınırlı homing/split/brake/curve/delay özellikleri;160 mermi/4 tehlike sınırı. Şarjlı atış/ışınlar boss yenilince iptal olur; uçanlar temizlik kuralıyla biter.
+
+İlk9 stage boss ateş topu çıkarmaz:hasarlı gövde,duman,ark ve kaçış. `defeated_boss.retreating` saklanır ve beklerken çizilir. Yalnızca stage10 tam patlar. Stage başına mevcut can/hasar eğrisi korunur. Gemilerin100 yeni gösterim adı `fleet_names.gd`; `relic_NNN` kayıt kimlikleri sabit. Asteroidlerde çarpışmasız0,7–2,3px kırıntı/toz;450 efekt sınırı ve ayrı fx RNG.
+
+Yeni120 +önceki521=641 oyun kontrolü;4 PCM testi.100 öfkeli boss temizliği:0 hata,tepe66/160mermi,8,05sn üst temizlenme. Native desktop/phone görüntüleri `artifacts/godot-09-*`. iOS preset PCK’sinde200 görsel ve son galaksi sahnesi çalıştı;test araçları dışarıda. Bu iPhone uygulaması değil. Xcode27.1/iOS SDK27.1 var;Godot4.7.2 export şablonları yok,Team ID boş,imza/cihaz kurulumu/test bekliyor. `IOS_BUILD_TR.md` güncellendi.

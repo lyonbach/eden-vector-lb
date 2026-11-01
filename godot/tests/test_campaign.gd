@@ -113,7 +113,7 @@ func run_tests() -> void:
 	check(finish_stage(main, 0, 0) == 3 and main.phase == "boss_exit", "Real controller opens exactly three maintenance stops before stage one boss resolution")
 	check(not main.world.escape_actor.is_empty() and main.profile.stages >= 1, "Early boss survives as a retreating actor and records stage progress")
 	var escape_x = main.world.escape_actor.p.x; main.world.tick_effects(0.1)
-	check(main.world.escape_actor.p.x > escape_x and not main.world.explosions.is_empty(), "Boss escape and explosion effects keep animating after combat stops")
+	check(main.world.escape_actor.p.x > escape_x and main.world.explosions.is_empty() and main.world.escape_actor.retreating, "Damaged boss escape keeps animating without a destruction fireball")
 	var balance = main.run.cargo.duplicate(); main.save_game()
 	check(main.load_game() and main.phase == "boss_exit" and main.run.cargo == balance and not main.world.escape_actor.is_empty(), "Loading during boss escape cannot duplicate loot or lose the escape")
 	main._on_victory()
