@@ -1,25 +1,36 @@
 # Galaxy Miner — Devam notu
 
-1 Kasım 2026. Güncel sürüm **Godot 0.7 / Yeni Yurt**, dal `codex/yeni-ufuk-06`. Kullanıcı yaratıcı müdahaleleri ve bu dalda GitHub’a yüklemeyi yetkilendirdi. Hedef iPhone; native Mac sürümü oynanabilir. Gerçek cihaz paketi/Apple imzası henüz yok.
+1 Kasım 2026. Güncel sürüm **Godot 0.8 / Yüz Ufuk**, dal `codex/yeni-ufuk-06`. Önceki 0.7 commit: `e155a50debe07197bf57838af11e8b69d79df2c1`. Kullanıcı geliştirme kararlarını ve bu dalda GitHub’a yüklemeyi yetkilendirdi; gereksiz tekrar izin isteme. Hedef iPhone; Mac native sürümü çalışır, fiziksel iPhone / imzalı paket henüz yok.
 
-## Güncel kaynaklar
+## Önce okunacaklar
 
-- Kapsam ve yeni kurallar: `godot/REVISION_07_TR.md`.
-- Çalıştırma/kayıt: `godot/README_TR.md`.
-- Hızlı test: `hileli-deneme.command`, F2; `TEST_MODU_TR.md`.
-- İlk iki galaksi görevleri ve altı modül: `scripts/scenario.gd`.
-- Manuel `manual` kaydı sadece hangar/stage/galaksi sonu düğmesi veya F5 ile yazılır. `active` otomatik oturumdur; ölümden ücretsiz dönüş sağlamaz. Eski şema3 checkpoint manuel yüklenebilir. Kayıt şema4.
-- 3 yedek kredi; kayıpta 1 krediyle yedek gövde, kargo −%25, satın alınmış kademeler korunur, mevcut uçuş yeniden başlar. 0 krediyle ölüm Game Over. Kapsül kurtarma ve galaksi zaferi birer kredi, görev ödülleri tek seferlik.
-- Dört özgün arka plan, altı bölge görünümü; beş farklı boss SVG gövdesi ve hareket ailesi, altı düşman SVG’si, iki organik yaratık. SVG üretimi `tools/build_combat_art.py`. Resim istemleri `assets/backgrounds/GENERATED_ASSETS.md`.
-- İlk iki galaksi örnek görev dizilimine ve altı kısa olay sahnesine sahip. Kampanya genelinde 10 hikâye başlığı; finalde üç resimli uzun sayfa. Kalan 98 galaksi kural tabanlıdır; 1.000 benzersiz el yapımı stage değildir.
-- Kuşak düzensiz, hızlı çarpışmada bile hasarlı ve ölümcül. Test panelindeki kuşak düğmesi ölümsüzlüğü açıkça kapatır. Panel **Kayıt/Kredi** sekmesinde ölüm ve manuel kayıt denenebilir.
-- `lb/music` dalı `d0a7040` commitinden gelen on müzik özgün SHA’larıyla korunur. `assets/audio/music_sources.json`, `tools/build_music.py` ve PCM testleri bunları korur. Efektler önceden iyileştirilmiş katmanlı seslerdir.
-- Altı ana silah, 30 güç/24 hız, G11/G23 çoklu atış; üçer yan silah/füze kademesi; magnet/reaktör/refit; dört mineral; ücretli sınırlı onarım; ağır hasarda geçici arıza. Önceki ayrıntılar `REVISION_06_TR.md`.
+- `godot/REVISION_08_TR.md`: bu turun kapsamı, oynanış ve yeni kayıt davranışı.
+- `godot/BALANCE_08_TR.md`: 18 ekonomik sefer projeksiyonu, varsayımlar, 200 canlı atış testi.
+- `godot/README_TR.md`, `TEST_MODU_TR.md`: başlatma ve test paneli.
 
-## Doğrulama ve sınırlar
+## 0.8 uygulaması
 
-Yeni revizyon54, çekirdek40, kampanya52, önceki revizyon47, test konsolu45, mobil117 kontrol; dört ses testi. Görseller gerçek native Godot’ta desktop ve telefon oranında kontrol edildi. Tam uzun kampanya ekonomi ve zorluk değerlendirmesi oyuncuyla yapılmalı; teorik boss DPS modeli bunu garanti etmez.
+- 100 ödül SVG’si yeniden çizildi: 20 gövde mimarisi × 5 yapısal konfigürasyon. Ana geometri hashleri 100 farklı; boya/dekor üzerinden doğrulama değil. Kaynak `tools/build_campaign_assets.py`. İlk üç gemi ve 0.7 düşmanları korunur.
+- `signature_arsenal.gd`: 10 fiziksel yayıcı × 10 etki = 100 eşleşme. Her ödül gövdesine bir eşleşme. `hybrid` kayıt anahtarı geriye uyum için kullanılır; başlık/atış/etki gövdeye göre değişir. Gemi ödülünde yeni gövde seçilince özel silah otomatik takılır. Üç gövdeye özel çekirdek kademesi, farklı mineral tarifleri, kaybolmayan kayıt.
+- Yeni özel silah ilk kullanımda mevcut en iyi kalibrasyonu alır; geri dönülen gövde eski bankasını korur. Kaynak dizilerini açıkça duplicate et: yüzeysel Resource.duplicate packed array paylaşımı, şarjlı bir silahın diğerlerini etkilemesine yol açmıştı; düzeltildi ve test eklendi.
+- `Armory`: 120 güç / 100 hız. İlk30/24 aynı; kalanları son galaksiye yayar. Her galakside yeni temel araştırma var. G50/G80/G110 ek aile özellikleri; reaktör/refit sürer. Geç maliyet çarpanı +%1,6/kademe, boss ek araştırma can ölçeği ×1–×3; asteroid karekökü. Toplu Kalibrasyon bireysel alımlarla aynı bedeli öder, karşılanamazsa atomik başarısızlık.
+- `CampaignStory.ARCS`: on ayrı açılış/keşif/sonuç. G5/15… keşif, G10/20… sonuç + Dünya cevabı. İlk bölüm açılışı üçüncü giriş sayfasına bağlı. Son bölümün sonucu resimli finale kaydedilir. İlk iki galaksi olayları da korunur.
+- Dünya/Sefer hangar ekranı; galaksi başına bir ücretli yardım. Bölümde üç gönderi başarılı Meridyen sonucu; az/hiç gönderi farklı sonuç. Kapsül/konvoy/röle sayıları gerçek görev kayıtlarından gelir. Hikâye ilerlemesi yan görevde kilitlenmez.
+- Bölgeler `Scenario.region`: enkaz kapıları/pusu (ilk galakside stage3’ten), ön uyarılı pulsar, birbirini koruyan ve öncüsü düşünce dağılan sürü, maden çalan kartel+refakatçi, koloni kurtarma/koruma, fırtına. Bölge aileleri 100 galaksi boyunca döner; 100 ayrı el yapımı mekanik seti yoktur.
+- Kuşak öncesi resimli uyarı oyun dururken gösterilir. Onaydan sonra ateşsiz/hasarlı kuşak başlar. Uyarıda da manuel kayıt var.
+- Kayıt şema5: özel çekirdek bankası ve hikâye sonuçları; şema4 görev türleri eski görev tablosuna göre taşınır. Manuel/aktif ayrımı, kredi, Game Over kuralları korunur.
 
-Önceki nominal rota/boss/hangar hesabı 67–80 saat (gerçek oyuncu ölçümü değil); yeni modüller, okuma ve ölüm/tekrar süreleri bunu değiştirir. Öncelik ilk 15–30 dakika ve ilk iki galaksinin eğlencesi/ekonomisi; sonra benzersiz içerik genişletilmeli. İki kişilik mod, bulut kayıt ve 100 el yapımı galaksi tamamlanmış değil.
+## Deneme ve kanıt
 
-Normal oyun `user://galaxy_miner`; hileli sürüm `user://galaxy_miner_test`; otomatik test/önizleme `godot/tests/.tmp`. Gerçek oyuncu kayıtlarını silme. Web prototipi arşiv olarak korunur.
+- `denge-deneme.command`: hilesiz gerçek kaynak ekonomisi; `user://galaxy_miner_balance08`, ayrı kalıcı sefer. Normal kampanyaya veya test profiline dokunmaz.
+- `hileli-deneme.command`: `user://galaxy_miner_test`, F2. 0.8 başlık; özel silah en sonda. G10/Stage10/Galaksi Sonu bölüm sonucunu gösterir. Kuşak düğmesi ölümsüzlüğü kapatır.
+- Otomatik testler `godot/tests/.tmp`; native önizlemeler `artifacts/godot-08-*`; bunlar Git’e girmez. `tools/preview_revision08.gd` ilk100 filo atlası ve yeni ekranları çeker; telefon için `-- --phone-preview`.
+- Godot testleri: çekirdek40, kampanya52, eski revizyon47, test paneli45, revizyon07=54, revizyon08=138, mobil122: toplam498; dört PCM dosya testi.
+- Ekonomik model: 20.000 gerçek asteroid örneği, 18 senaryo ×1.000 adım, 1.800 galaksi kontrol noktası. Üç tohum, üç toplama/hasar profili, eski gemi/ödül filosu. Tümünde güç/hız birlikte ilk kez G100; öngörülen boss aralığı yaklaşık18,4–50,6sn. Hareket, gerçek ölüm ve insan davranışı modellenmedi; garanti değildir.
+- Canlı atış: 200 menzil durumu, sıfır çalışmayan gövde; tepe127/200 mermi, uygun mesafede en düşük çıktı yaklaşık%69,7. Kor Alevi kısa menzil; 700’de sıfır hasar tasarım gereği. Gerçek iPhone performansı henüz değil.
+
+## Korunacaklar / sonraki adım
+
+`lb/music` kaynağı `d0a7040` commitinden gelen 10 WAV değiştirilmedi. Manifest `assets/audio/music_sources.json`, üretici koruması ve PCM testleri korunmalı. Eski web prototipi arşivdir.
+
+Gerçek ilk15–30 dakika ve kaynak/hasar/ölüm oranı oyuncuyla ölçülmeli. 67–80 saat önceki/nominal rota modelidir; yeni potansiyel Pulse+füze hesabı da yaklaşık67,4–80,3saat; okuma/ölüm/isabet hatası hariç. Tüm kampanya insan tarafından bitirilmedi. 100 el yapımı hikâye galaksisi, iki kişilik mod, bulut kayıt ve iPhone paketi tamamlanmış değildir.

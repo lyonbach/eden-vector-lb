@@ -68,7 +68,7 @@ static func damage_scale(galaxy: int, stage: int) -> float:
 static func boss_health(galaxy: int, stage: int) -> float:
 	# Do not drop back to a tutorial-sized boss at the next galaxy boundary.
 	var progress = galaxy * STAGES + stage
-	return 1400.0 * (1.0 + progress * 0.045)
+	return 1400.0 * (1.0 + progress * 0.045) * research_pressure(progress)
 
 static func threat(galaxy: int, stage: int) -> int:
 	return mini(9, stage + galaxy / 3)
@@ -81,3 +81,6 @@ static func encounter_seed(galaxy: int, stage: int, leg: int) -> int:
 
 static func position_text(galaxy: int, stage: int) -> String:
 	return "GALAKSİ %03d / 100 · STAGE %02d / 10" % [galaxy + 1, stage + 1]
+
+static func research_pressure(progress: int) -> float:
+	return 1.0 + clampf((progress - 116.0) / 883.0, 0, 1) * 2.0

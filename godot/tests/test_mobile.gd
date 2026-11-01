@@ -124,6 +124,7 @@ func run_tests() -> void:
 				for tab in main.ui.hangar_pages:
 					main.ui.select_hangar_tab(tab); check_buttons(main.ui, "%s %s %s" % [size, phase, tab])
 			else: check_buttons(main.ui, "%s %s" % [size, phase])
+		main.set_phase("hangar"); main.ui.show_operations(main.run); check_buttons(main.ui,"%s Earth operations" % size); main.ui.screens.operations.hide()
 		main.set_phase("menu"); main.ui.screens.help.show(); check_buttons(main.ui, "%s help" % size)
 		main.ui.screens.help.hide(); main.ui.show_fleet(["kestrel", "relic_100"], 1); check_buttons(main.ui, "%s fleet" % size)
 		main.ui.screens.fleet.hide(); main.ui.screens.confirm_new.show(); check_buttons(main.ui, "%s new-campaign confirmation" % size)

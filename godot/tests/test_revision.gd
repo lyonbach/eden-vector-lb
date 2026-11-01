@@ -11,7 +11,7 @@ func _initialize() -> void:
 	call_deferred("tests")
 
 func rich(state: RunState) -> void:
-	for key in Catalog.MINERALS: state.cargo[key] = 100000
+	for key in Catalog.MINERALS: state.cargo[key] = 1000000
 
 func tests() -> void:
 	SaveStore.directory_override = "res://tests/.tmp/revision"
@@ -46,7 +46,7 @@ func tests() -> void:
 	for i in 5: state.switch_weapon()
 	check(state.weapon_id == "hybrid" and state.level == 12 and state.speed_level == 8, "Unique ship weapon power and speed survive a full weapon cycle")
 	state.equip_ship("relic_002")
-	check(state.level == 1 and state.speed_level == 1, "A different hull has its own unique weapon investment")
+	check(state.level == 12 and state.speed_level == 8, "A newly acquired hull calibrates its unique core to existing weapon research")
 	state.equip_ship("relic_001")
 	check(state.level == 12 and state.speed_level == 8, "Returning to the original unique hull restores its upgrades")
 	check(RunState.restore(state.serialize()).serialize() == state.serialize(), "Per-hull weapon bank survives save and restore")

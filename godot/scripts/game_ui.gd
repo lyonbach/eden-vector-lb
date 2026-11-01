@@ -98,7 +98,7 @@ func meter(parent: Control, rect: Rect2, color: Color) -> ProgressBar:
 
 func build() -> void:
 	var s = area()
-	build_menu(s); build_hud(s); build_hangar(s); build_pause(s); build_result(s); build_help(s); build_galaxy_clear(s); build_fleet(s); build_new_confirmation(s); build_story(s); build_loss(s)
+	build_menu(s); build_hud(s); build_hangar(s); build_pause(s); build_result(s); build_help(s); build_galaxy_clear(s); build_fleet(s); build_new_confirmation(s); build_story(s); build_loss(s); build_operations(s)
 	var notifications = screen("notifications")
 	var toast_width = minf(860, s.x - 32)
 	var toast_panel = box(notifications, Rect2(s.x * 0.5 - toast_width * 0.5, s.y - 150, toast_width, 56), Color("112b32f0"))
@@ -154,7 +154,7 @@ func build_menu(s: Vector2) -> void:
 		text(card, "HIZ %d     KALKAN %d     SİLAH %d" % [ship.ratings[0], ship.ratings[1], ship.ratings[2]], Rect2(144, 85, card_width - 155, 22), 10, ship.accent)
 		ship_cards[id] = card; i += 1
 	text(menu, "100 GALAKSİ   /   1.000 STAGE", Rect2(100, s.y - 48, 700, 25), 11, MUTED)
-	text(menu, "V.0.7  ·  GALAKSİ SEFERİ", Rect2(s.x - 300, s.y - 48, 230, 25), 11, MUTED)
+	text(menu, "V.0.8  ·  GALAKSİ SEFERİ", Rect2(s.x - 300, s.y - 48, 230, 25), 11, MUTED)
 
 func build_phone_menu(s: Vector2) -> void:
 	var menu = screen("menu")
@@ -184,7 +184,7 @@ func build_phone_menu(s: Vector2) -> void:
 		text(card, "HIZ %d  ·  KALKAN %d  ·  SİLAH %d" % [spec.ratings[0], spec.ratings[1], spec.ratings[2]], Rect2(12, 73, width - 24, 22), 12, MUTED)
 		ship_cards[id] = card
 		index += 1
-	text(menu, "0.7 / YENİ YURT", Rect2(s.x - 190, 434, 170, 16), 10, MUTED)
+	text(menu, "0.8 / YÜZ UFUK", Rect2(s.x - 190, 434, 170, 16), 10, MUTED)
 
 func build_hud(s: Vector2) -> void:
 	if phone:
@@ -209,7 +209,7 @@ func build_hud(s: Vector2) -> void:
 	widgets.boss_title = text(hud, "MADENCİLİK MUHAFIZI", Rect2(s.x * 0.39, 104, s.x * 0.32, 25), 12, Color("eeb482")); widgets.boss_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	widgets.boss_bar = meter(hud, Rect2(s.x * 0.39, 140, s.x * 0.32, 5), Color("eeb482"))
 	text(hud, "ANA SİLAH", Rect2(55, s.y - 103, 250, 22), 11, MUTED)
-	widgets.weapon = text(hud, "", Rect2(55, s.y - 78, 340, 44), 29)
+	widgets.weapon = text(hud, "", Rect2(55, s.y - 83, 340, 54), 20)
 	for i in 5:
 		var pip = ColorRect.new(); pip.position = Vector2(55 + i * 38, s.y - 23); pip.size = Vector2(32, 4); pip.mouse_filter = Control.MOUSE_FILTER_IGNORE; hud.add_child(pip); widgets["pip_%d" % i] = pip
 	widgets.progress_label = text(hud, "", Rect2(s.x * 0.34, s.y - 73, s.x * 0.31, 25), 10, MUTED)
@@ -238,7 +238,7 @@ func build_phone_hud(s: Vector2) -> void:
 	widgets.boss_title = text(hud, "MADENCİLİK MUHAFIZI", Rect2(s.x * 0.39, 71, s.x * 0.34, 24), 11, Color("eeb482"))
 	widgets.boss_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	widgets.boss_bar = meter(hud, Rect2(s.x * 0.39, 105, s.x * 0.34, 4), Color("eeb482"))
-	widgets.weapon = text(hud, "", Rect2(18, s.y - 56, 190, 30), 20, TEXT, true)
+	widgets.weapon = text(hud, "", Rect2(18, s.y - 64, 195, 46), 14, TEXT, true)
 	for i in 5:
 		var pip = ColorRect.new(); pip.position = Vector2(18 + i * 29, s.y - 16); pip.size = Vector2(24, 4); pip.mouse_filter = Control.MOUSE_FILTER_IGNORE; hud.add_child(pip); widgets["pip_%d" % i] = pip
 	widgets.missile_hud = text(hud, "", Rect2(220, s.y - 70, 200, 60), 12, MUTED)
@@ -269,7 +269,7 @@ func build_hangar(s: Vector2) -> void:
 	var titles = ["ANA SİLAH", "KALKAN MATRİSİ", "GÖVDE BAKIMI", "GÜDÜMLÜ FÜZE", "YAN SİLAH YUVASI", "MADEN MAGNETİ", "REAKTÖR KALİBRASYONU", "GÖVDE REFİTİ", "ATIŞ TEMPOSU", "SİLAH KILAVUZU"]
 	var pages = ["weapons", "maintenance", "maintenance", "support", "weapons", "support", "refit", "refit", "speed", "speed"]
 	var columns = [0, 0, 1, 0, 1, 1, 0, 1, 0, 1]
-	var commands = ["upgrade_weapon", "upgrade_shield", "repair_hull", "upgrade_missile", "upgrade_side", "upgrade_magnet", "upgrade_reactor", "upgrade_refit", "upgrade_speed", "weapon_guide"]
+	var commands = ["upgrade_weapon", "upgrade_shield", "repair_hull", "upgrade_missile", "upgrade_side", "upgrade_magnet", "upgrade_reactor", "upgrade_refit", "upgrade_speed", "calibrate_weapon"]
 	for i in titles.size():
 		var page: Control = hangar_pages[pages[i]]
 		var card_size = Vector2((width - 14) * 0.5, page.size.y)
@@ -298,7 +298,8 @@ func build_hangar(s: Vector2) -> void:
 			7: text(card, "MEVCUT GÖVDEYLE İLERLEME SEÇENEĞİ", secondary, 11 if phone else 12, MUTED)
 	var footer_y = size.y - (64 if phone else 88)
 	add_save_button(panel, Rect2(margin, footer_y, 190, 56))
-	widgets.next_route = text(panel, "", Rect2(margin + 205, footer_y + 12, width - 500, 36), 12 if phone else 15, MUTED)
+	button(panel, "DÜNYA / SEFER", Rect2(margin + 200, footer_y, 140, 56), "operations")
+	widgets.next_route = text(panel, "", Rect2(margin + 350, footer_y + 12, width - 650, 36), 12 if phone else 15, MUTED)
 	widgets.depart_button = button(panel, "ROTAYA DEVAM  →", Rect2(size.x - margin - 280, footer_y, 280, 56 if phone else 64), "depart", "", true)
 	build_module_page(hangar_pages.modules)
 	select_hangar_tab(hangar_tab)
@@ -396,6 +397,7 @@ func build_galaxy_clear(s: Vector2) -> void:
 	widgets.new_ship_title = text(p, "", Rect2(36 + col_width, art_y + art_height + 8, col_width, 30), 21 if phone else 28, MINT, true)
 	widgets.old_ship_stats = text(p, "", Rect2(22, art_y + art_height + 43, col_width, 65), 13 if phone else 17, MUTED)
 	widgets.new_ship_stats = text(p, "", Rect2(36 + col_width, art_y + art_height + 43, col_width, 65), 13 if phone else 17, TEXT)
+	widgets.old_ship_stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; widgets.new_ship_stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	button(p, "MEVCUT GEMİYLE DEVAM", Rect2(22, size.y - 70, col_width, 56 if phone else 64), "next_galaxy", "current")
 	button(p, "YENİ GEMİYLE DEVAM →", Rect2(36 + col_width, size.y - 70, col_width, 56 if phone else 64), "next_galaxy", "reward", true)
 
@@ -407,7 +409,7 @@ func build_fleet(s: Vector2) -> void:
 	button(p, "KAPAT", Rect2(size.x - 125, 10, 103, 56), "fleet_close")
 	widgets.fleet_title = text(p, "", Rect2(22, 62 if phone else 88, size.x - 44, 44), 30 if phone else 42, TEXT, true)
 	widgets.fleet_art = ship_image(p, Rect2(22, 112 if phone else 170, size.x * 0.5 - 30, 190 if phone else 315))
-	widgets.fleet_detail = text(p, "", Rect2(size.x * 0.5, 127 if phone else 205, size.x * 0.5 - 26, 177 if phone else 260), 16 if phone else 21, MUTED)
+	widgets.fleet_detail = story_text(p, Rect2(size.x * 0.5, 127 if phone else 205, size.x * 0.5 - 26, 177 if phone else 260), 16 if phone else 21)
 	widgets.fleet_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var control_y = size.y - 126
 	button(p, "←", Rect2(22, control_y, 64, 56), "fleet_shift", "-1")
@@ -429,7 +431,7 @@ func show_fleet(ids: Array, index: int) -> void:
 	var spec = Catalog.ship_spec(ids[index])
 	widgets.fleet_title.text = spec.title
 	widgets.fleet_art.texture = spec.art
-	widgets.fleet_detail.text = "%s\n\nGÖVDE %d · KALKAN %d\nATEŞ GÜCÜ ×%.2f\n\n%s" % [spec.role, spec.hull, spec.shield, spec.weapon_power, "PRİZMA YUVASI AÇIK" if spec.generation > 0 else spec.description]
+	widgets.fleet_detail.text = "%s\n\nGÖVDE %d · KALKAN %d\nATEŞ GÜCÜ ×%.2f\n\n%s" % [spec.role, spec.hull, spec.shield, spec.weapon_power, spec.description]
 	widgets.fleet_count.text = "%d / %d GÖVDE · YENİ GEMİLER GALAKSİ SONLARINDA AÇILIR" % [index + 1, ids.size()]
 	screens.fleet.show()
 
@@ -447,7 +449,7 @@ func show_clear(run: RunState) -> void:
 		widgets.old_ship_art.texture = run.ship().art; widgets.new_ship_art.texture = reward.art
 		widgets.old_ship_title.text = run.ship().title; widgets.new_ship_title.text = reward.title
 		widgets.old_ship_stats.text = "GÖVDE %d / KALKAN %d\nGÜÇ ×%.2f" % [run.max_hull(), run.max_shield(), run.damage_power()]
-		widgets.new_ship_stats.text = "GÖVDE %d / KALKAN %d\nGÜÇ ×%.2f · PRİZMA YUVASI" % [reward.hull + run.hull_refit * 5, reward.shield * 0.45 + run.shield_level * 8, reward.weapon_power + run.reactor_level * 0.025]
+		widgets.new_ship_stats.text = "GÖVDE %d / KALKAN %d\nGÜÇ ×%.2f · %s" % [reward.hull + run.hull_refit * 5, reward.shield * 0.45 + run.shield_level * 8, reward.weapon_power + run.reactor_level * 0.025, SignatureArsenal.profile(reward.generation).title]
 
 func build_comms(parent: Control, s: Vector2) -> void:
 	var width = minf(700, s.x - 70)
@@ -495,8 +497,8 @@ func update_hud(run: RunState, world: FlightWorld) -> void:
 	widgets.shield_bar.value = run.shield / run.max_shield() * 100
 	widgets.hull_bar.value = run.hull / run.max_hull() * 100
 	widgets.shield_value.text = str(ceili(run.shield)); widgets.hull_value.text = str(ceili(run.hull))
-	widgets.weapon.text = "%s · G%d / H%d" % [run.weapon().title, run.level, run.speed_level]
-	for i in 5: widgets["pip_%d" % i].color = MINT if i < ceili(run.level / 6.0) else Color("61848a3b")
+	widgets.weapon.text = "%s\n%sG%d / H%d" % [SignatureArsenal.FORMS[SignatureArsenal.profile(run.ship().generation).form] if run.weapon_id == "hybrid" else run.weapon().title, SignatureArsenal.TRAITS[SignatureArsenal.profile(run.ship().generation).trait] + " · " if run.weapon_id == "hybrid" else "", run.level, run.speed_level]
+	for i in 5: widgets["pip_%d" % i].color = MINT if i < ceili(run.level / 24.0) else Color("61848a3b")
 	var boss = world.get_boss()
 	widgets.boss_bar.visible = not boss.is_empty(); widgets.boss_title.visible = not boss.is_empty()
 	if not world.mission.is_empty(): widgets.objective.text = world.mission_label()
@@ -529,19 +531,23 @@ func update_hangar(run: RunState) -> void:
 	var color: Color = Armory.COLORS[run.weapon_id]
 	update_module_page(run)
 	widgets.card_title_0.text = "%s / GÜÇ %d/%d" % [run.weapon().title, run.level, Armory.MAX_POWER]
+	widgets.card_title_0.add_theme_font_size_override("font_size", (16 if phone else 21) if run.weapon_id == "hybrid" else (21 if phone else 27))
 	widgets.card_title_0.add_theme_color_override("font_color", color)
-	widgets.card_detail_0.text = run.weapon().description
+	widgets.card_detail_0.text = run.weapon().description + ("\n" + Armory.research_help(run) if run.weapon_id != "hybrid" else "")
 	purchase_button("upgrade_weapon", "GÜÇ +1", run.weapon_cost(), run.upgrade_lock().is_empty() and run.affordable(run.weapon_cost()))
 	if not run.upgrade_lock().is_empty(): widgets.upgrade_weapon.text = run.upgrade_lock()
-	widgets.switch_weapon.text = "SONRAKİ: %s" % Catalog.WEAPONS[run.next_weapon_id()].title
+	widgets.switch_weapon.text = "SONRAKİ: %s" % run.weapon_for(run.next_weapon_id()).title
+	widgets.card_title_8.add_theme_font_size_override("font_size", (16 if phone else 21) if run.weapon_id == "hybrid" else (21 if phone else 27))
 	widgets.card_title_8.text = "%s / HIZ %d/%d" % [run.weapon().title, run.speed_level, Armory.MAX_SPEED]
 	widgets.card_detail_8.text = "%.2f sn/atış · %d atış yönü\nArıza %d/3 · Hangarda bakım yap." % [stats.interval, stats.rays, run.weapon_fault]
 	purchase_button("upgrade_speed", "ATIŞ HIZI +1", run.speed_cost(), run.speed_lock().is_empty() and run.affordable(run.speed_cost()))
 	if not run.speed_lock().is_empty(): widgets.upgrade_speed.text = run.speed_lock()
 	widgets.card_title_9.text = "GÜÇ + HIZ"
 	widgets.card_detail_9.text = "Güç: hasar ve yayılım. Hız: atış aralığı. İleri kademeler kobalt ister."
-	widgets.weapon_guide.text = "30 GÜÇ / 24 HIZ\nÇOKLU ATIŞ: G11 / G23"; widgets.weapon_guide.disabled = true
-	for index in [0, 8]: widgets["weapon_icon_%d" % index].weapon_id = run.weapon_id; widgets["weapon_icon_%d" % index].queue_redraw()
+	widgets.calibrate_weapon.text = "TOPLU KALİBRASYON / G%d · H%d" % [maxi(run.level,Armory.unlocked_tier(run.total_progress())),maxi(run.speed_level,Armory.unlocked_tier(run.total_progress(),true))]
+	widgets.calibrate_weapon.disabled = (not run.upgrade_lock().is_empty() and not run.speed_lock().is_empty()) or not run.affordable(run.calibration_cost())
+	widgets.card_detail_9.text = "120 güç / 100 hız, son galaksiye dek.\nToplu ücret: " + Catalog.cost_text(run.calibration_cost())
+	for index in [0, 8]: widgets["weapon_icon_%d" % index].configure(run.weapon_id,run.ship().generation)
 	widgets.weapon_icon_4.weapon_id = run.side_id; widgets.weapon_icon_4.queue_redraw()
 	widgets.card_title_1.text = "KAPASİTE %d" % int(run.max_shield())
 	widgets.card_detail_1.text = "Darbeleri önce kalkan karşılar.\n8 sn sonra yalnızca %35’e kadar yenilenir."
@@ -618,6 +624,7 @@ func build_story(s: Vector2) -> void:
 	body.add_theme_font_override("normal_font", normal_font); body.add_theme_font_size_override("normal_font_size", 17 if phone else 23); body.add_theme_color_override("default_color", TEXT)
 	body.scroll_active = true; body.bbcode_enabled = false; overlay.add_child(body); widgets.story_body = body
 	button(overlay, "DEVAM  →", Rect2(left, s.y - margin - 60, available * 0.60, 56), "story_next", "", true)
+	add_save_button(overlay, Rect2(margin, s.y - margin - 60, 190, 56))
 	button(overlay, "ATLA", Rect2(left + available * 0.64, s.y - margin - 60, available * 0.36, 56), "story_skip")
 
 func show_story(page: Dictionary, index: int, count: int) -> void:
@@ -634,20 +641,56 @@ func update_save_state(allowed: bool, available: bool) -> void:
 	for b in save_buttons: b.visible = allowed
 	if widgets.has("manual_load"): widgets.manual_load.disabled = not available
 
+func story_text(parent: Control, rect: Rect2, font_size: int) -> RichTextLabel:
+	var body = RichTextLabel.new(); body.position = rect.position; body.size = rect.size; body.scroll_active = true
+	body.add_theme_font_size_override("normal_font_size",font_size); body.add_theme_color_override("default_color",TEXT); parent.add_child(body); return body
+
 func build_module_page(page: Control) -> void:
-	var p = box(page, Rect2(Vector2.ZERO, page.size), Color("101d30"))
-	widgets.mod_title = text(p, "", Rect2(16, 8, page.size.x - 32, 36), 24, Color("ffc885"), true)
-	widgets.mod_description = text(p, "", Rect2(16, 48, page.size.x - 32, 80), 17, TEXT)
-	widgets.mod_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	widgets.weapon_mod = button(p, "", Rect2(16, page.size.y - 64, page.size.x - 32, 56), "weapon_mod")
+	var width = (page.size.x - 14) * .5
+	var p = box(page, Rect2(0,0,width,page.size.y), Color("101d30"))
+	widgets.mod_title = text(p, "", Rect2(12, 8, width - 24, 32), 18 if phone else 23, Color("ffc885"), true)
+	widgets.mod_title.clip_text = true
+	widgets.mod_description = story_text(p, Rect2(12, 44, width - 24, page.size.y - 116), 14 if phone else 17)
+	widgets.weapon_mod = button(p, "", Rect2(12, page.size.y - 64, width - 24, 56), "weapon_mod")
+	p = box(page, Rect2(width+14,0,width,page.size.y), Color("142537"))
+	widgets.sig_title = text(p, "", Rect2(12, 8, width - 24, 32), 18 if phone else 23, MINT, true); widgets.sig_title.clip_text = true
+	widgets.sig_detail = story_text(p, Rect2(12, 44, width - 24, page.size.y - 116), 14 if phone else 17)
+	widgets.upgrade_signature = button(p, "", Rect2(12,page.size.y - 64,width - 24,56), "upgrade_signature")
 
 func update_module_page(run: RunState) -> void:
-	widgets.mod_title.text = "%s · %s" % [run.weapon().title, Scenario.MOD_NAMES[run.weapon_id]]
-	widgets.mod_description.text = Scenario.MOD_HELP[run.weapon_id]
+	widgets.mod_title.text = "%s · %s" % [run.weapon().title, "ETKİ GÜÇLENDİRİCİ" if run.weapon_id == "hybrid" else Scenario.MOD_NAMES[run.weapon_id]]
+	widgets.mod_description.text = "Çekirdek hasarı +%6. Ek hasar, zincir, yankı ve çekim etkileri +%20 güçlenir. Atış biçimi korunur." if run.weapon_id == "hybrid" else Scenario.MOD_HELP[run.weapon_id]
+	if run.weapon_id == "pulse" and run.level >= 80: widgets.mod_description.text = widgets.mod_description.text.replace("%45","%55")
+	if run.weapon_id == "magma" and run.level >= 80: widgets.mod_description.text = widgets.mod_description.text.replace("6 mayın","8 mayın")
 	var installed = bool(run.weapon_mods.get(run.weapon_key(), false))
-	widgets.weapon_mod.text = ("MODÜLÜ DEVRE DIŞI BIRAK" if run.mod_active() else "MODÜLÜ ETKİNLEŞTİR") if installed else "MODÜLÜ TAK · " + Catalog.cost_text(Scenario.mod_cost(run.weapon_id))
+	widgets.weapon_mod.text = ("MODÜLÜ KAPAT" if run.mod_active() else "MODÜLÜ ETKİNLEŞTİR") if installed else "MODÜLÜ TAK · " + Catalog.cost_text(Scenario.mod_cost(run.weapon_id))
 	widgets.weapon_mod.disabled = not installed and (run.total_progress() < 3 or not run.affordable(Scenario.mod_cost(run.weapon_id)))
-	if not installed and run.total_progress() < 3: widgets.weapon_mod.text = "MODÜL İÇİN 3 TAMAMLANMIŞ STAGE GEREKİR"
+	if not installed and run.total_progress() < 3: widgets.weapon_mod.text = "3 TAMAMLANMIŞ STAGE GEREKİR"
+	widgets.sig_title.text = "ÖZEL ÇEKİRDEK %d / 3" % run.signature_tier() if run.ship().generation > 0 else "KLASİK GÖVDE AR-GE"
+	widgets.sig_detail.text = run.ship().description if run.ship().generation > 0 else "İlk geminle devam edebilirsin. Bütün temel silahlar 120 güç / 100 hıza kadar gelişir. Yeni araştırma kademeleri son galaksiye dek açılır; reaktör ve refit de devam eder."
+	widgets.upgrade_signature.text = "ÇEKİRDEK +1\n" + Catalog.cost_text(run.signature_cost())
+	widgets.upgrade_signature.disabled = not run.signature_lock().is_empty() or not run.affordable(run.signature_cost())
+	if not run.signature_lock().is_empty(): widgets.upgrade_signature.text = "TEMEL SİLAH AR-GE’Sİ\nG120 / H100" if run.ship().generation == 0 else run.signature_lock()
+
+func build_operations(s: Vector2) -> void:
+	var overlay = screen("operations",true)
+	var size = Vector2(minf(1100,s.x-24),438 if phone else 700)
+	var p = box(overlay,Rect2((s-size)*.5,size))
+	widgets.ops_title = text(p,"",Rect2(22,12,size.x-160,34),20 if phone else 28,MINT,true); widgets.ops_title.clip_text = true
+	button(p,"KAPAT",Rect2(size.x-125,10,103,56),"operations_close")
+	var art = TextureRect.new(); art.position = Vector2(22,76); art.size = Vector2(size.x*.38,size.y-160); art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED; p.add_child(art); widgets.ops_art = art
+	widgets.ops_body = story_text(p,Rect2(size.x*.42,76,size.x*.58-22,size.y-160),16 if phone else 20)
+	widgets.send_aid = button(p,"",Rect2(22,size.y-70,size.x-44,56),"send_aid","",true)
+
+func show_operations(run: RunState) -> void:
+	var chapter = CampaignStory.chapter(run); var stats = run.chapter_stats(chapter)
+	widgets.ops_title.text = "BÖLÜM %d / %s" % [chapter+1,Story.CHAPTERS[chapter][0]]
+	widgets.ops_art.texture = Story.IMAGES[CampaignStory.ARCS[chapter].image]
+	widgets.ops_body.text = "DÜNYA’YA YARDIM / %d KARGO\nKapsül %d · Konvoy %d · Röle %d\n\n%s\n\nBu galakside bir yardım kargosu gönderebilirsin. Bir bölümde üç kargo, Meridyen’in tam arıtma kapasitesini korur. Her 10. galaksi sonunda Dünya’dan sonuç mesajı gelir." % [stats.aid,stats.rescue,stats.escort,stats.relay,run.story_state.get("outcomes",{}).get(str(chapter),CampaignStory.ARCS[chapter].open)]
+	widgets.ops_body.scroll_to_line(0)
+	widgets.send_aid.text = "BU GALAKSİNİN YARDIM KARGOSU GÖNDERİLDİ" if run.aid_sent() else "YARDIM KARGOSU GÖNDER · " + Catalog.cost_text(run.aid_cost())
+	widgets.send_aid.disabled = run.aid_sent() or not run.affordable(run.aid_cost())
+	screens.operations.show()
 
 func build_loss(s: Vector2) -> void:
 	var overlay = screen("loss", true)

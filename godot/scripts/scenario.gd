@@ -17,7 +17,9 @@ const MOD_HELP = {
 }
 
 static func mission(galaxy: int, stage: int) -> String:
-	return MISSIONS[galaxy][stage] if galaxy < 2 else ["mine", "rescue", "ore", "escort", "relay", "pulsar"][(galaxy + stage) % 6]
+	if galaxy < 2: return MISSIONS[galaxy][stage]
+	var missions = {"wreck": ["mine", "snipers", "relay", "ore"], "pulsar": ["pulsar", "relay", "shield", "rescue"], "swarm": ["swarm", "relay", "swarm", "rescue"], "cartel": ["scavengers", "ore", "scavengers", "escort"], "colony": ["rescue", "escort", "relay", "escort"], "storm": ["pulsar", "rescue", "snipers", "ore"]}
+	return missions[region(galaxy)][stage % 4]
 
 static func mission_key(state) -> String:
 	return "%d:%d" % [state.galaxy, state.stage]
@@ -36,3 +38,12 @@ static func mod_cost(id: String) -> Dictionary:
 	var cost = {}
 	for key in Armory.RECIPES[id]: cost[key] = Armory.RECIPES[id][key] * 2
 	return cost
+
+static func region(galaxy: int) -> String:
+	return ["wreck", "pulsar", "swarm", "cartel", "colony", "storm"][galaxy % 6]
+
+static func region_title(galaxy: int) -> String:
+	return {"wreck": "DEV ENKAZ ALANI", "pulsar": "PULSAR BÖLGESİ", "swarm": "CANLI BULUTSU", "cartel": "MADEN KARTELİ", "colony": "KAYIP İNSAN KOLONİSİ", "storm": "YILDIZ FIRTINASI"}[region(galaxy)]
+
+static func region_help(galaxy: int) -> String:
+	return {"wreck": "Hareketli enkaz kapılarının aydınlık aralığından geç. Dar açıklığın ötesinde pusu olabilir.", "pulsar": "Mavi uyarı çizgisinden uzaklaş; ışınım darbesi etkin olduğunda bütün şeridi vurur.", "swarm": "Yakın uçan canlılar birbirini korur. Öncüyü düşürüp sürüyü dağıt; tek hedefe saplanma.", "cartel": "Rakip madenciler madenlerini toplar. Çaldıklarını, gemilerini düşürerek geri alabilirsin.", "colony": "Kapsüllere yaklaş, konvoyları koru ve röleleri etkinleştir. Kurtardıklarının sonucu Dünya mesajlarında görünür.", "storm": "Hızlı enkaz ve ışınım uyarılarını izle. Önce güvenli boşluğu seç, sonra madenlere dön."}[region(galaxy)]

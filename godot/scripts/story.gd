@@ -1,7 +1,7 @@
 class_name Story
 extends RefCounted
 
-const IMAGES = [preload("res://assets/story/earth-v1.png"), preload("res://assets/story/fleet-v1.png"), preload("res://assets/story/hope-v1.png"), preload("res://assets/story/arrival-v1.png"), preload("res://assets/story/colony-v1.png")]
+const IMAGES = [preload("res://assets/story/earth-v1.png"), preload("res://assets/story/fleet-v1.png"), preload("res://assets/story/hope-v1.png"), preload("res://assets/story/arrival-v1.png"), preload("res://assets/story/colony-v1.png"), preload("res://assets/backgrounds/wreck-v1.png"), preload("res://assets/backgrounds/pulsar-v1.png"), preload("res://assets/backgrounds/supernova-v1.png"), preload("res://assets/backgrounds/nebula-v1.png")]
 const INTRO = [
 	{"title": "17.813 · SON DÜNYA", "text": "Büyük savaşlar Dünya’yı yaşanamaz hâle getirdi. İnsanlığın %97’si savaşlarda, kaynak kıtlığında ve zehirli atmosferde kayboldu. Hayatta kalanlar, gökyüzüne son kez umutla bakıyor.", "image": 0},
 	{"title": "GALAXY MINER PROJESİ", "text": "Kalan kaynaklarla üç keşif gemisi inşa edildi. Görevin: asteroidlerden maden topla, gemini geliştir ve insanlığın yaşayabileceği yeni bir dünya bul. Her mineral, Dünya’da bekleyenler için bir gün daha demek.", "image": 1},
@@ -26,13 +26,29 @@ const ENDING = [
 	{"title": "İLK GÜNÜN ŞAFAĞI", "text": "İlk yerleşimin ışıkları kıyıda yandığında savaş gemilerinin silahları sustu. Hangar, bu kez savaşa hazırlık için değil, yeni gelen aileleri karşılamak için açıldı. Geminin çizilmiş zırhı sökülmedi; ilk meydanın yanında, yolun nereden başladığını hatırlatmak için bırakıldı. İnsanlık kaybettiklerini geri getiremedi. Ama gelecek kuşaklara yaşayabilecekleri bir gökyüzü bıraktı. Sefer defterinin son satırına yalnızca şu yazıldı: Vardık. Bundan sonrasını birlikte kuracağız.", "image": 4}
 ]
 
-static func transmission(galaxy: int) -> Dictionary:
-	var chapter = CHAPTERS[clampi(galaxy / 10, 0, 9)]
-	var region = ["ENKAZ BÖLGESİ", "PULSAR BÖLGESİ", "SÜPERNOVA KALINTISI", "CANLI BULUTSU", "BUZ KUŞAĞI", "KARANLIK GEÇİT"][galaxy % 6]
-	return {"title": "G%03d · %s" % [galaxy + 1, region], "text": "BÖLÜM %d · %s\n\n%s\n\nAtlas: Geçit hangarında sefer kaydını güncelle. Her yedek gemi, filonun bir kredisini tüketir." % [galaxy / 10 + 1, chapter[0], chapter[1]], "image": 1 if galaxy % 6 in [0, 5] else 2}
+static func transmission(galaxy: int, state = null) -> Dictionary:
+	var index = clampi(galaxy / 10, 0, 9)
+	var chapter = CHAPTERS[index]
+	var arc = CampaignStory.ARCS[index]
+	var text = "BÖLÜM %d · %s\n\n%s\n\n%s" % [index + 1, chapter[0], arc.open if galaxy % 10 == 0 else chapter[1], Scenario.region_help(galaxy)]
+	if state != null:
+		var stats = state.chapter_stats(index)
+		text += "\n\nSEFER KAYDI: %d yardım · %d kapsül · %d konvoy · %d röle. Dünya / Sefer ekranından kaynak gönderebilirsin." % [stats.aid, stats.rescue, stats.escort, stats.relay]
+	return {"title": "G%03d · %s" % [galaxy + 1, Scenario.region_title(galaxy)], "text": text, "image": [5,6,8,7,1,7][galaxy % 6]}
+
+static func belt_warning(state) -> Dictionary:
+	return {"title": "ASTEROİD KUŞAĞI / ATEŞ KAPALI", "text": "Bir sonraki galaksiye geçmeden önce yoğun bir asteroid kuşağından geçeceğiz. Bu bölümde ateş edemezsin: yalnızca manevra yap. Farklı hızlarda gelen kayaların arasındaki boşlukları takip et.\n\nÇarpışmalar kalkan ve gövde hasarı verir; gemin patlayabilir. Nova ve saha tamiri de kilitli. Kuşağın çıkışındaki hangarda mineral karşılığında bakım yapabilirsin. Hazır olduğunda DEVAM’a bas. İstersen önce seferini kaydet.", "image": 5}
+
+static func ending_page(index: int, state) -> Dictionary:
+	var page = ENDING[index].duplicate()
+	if index == 1:
+		var aid = 0; var rescues = 0; var convoys = 0
+		for chapter in 10:
+			var stats = state.chapter_stats(chapter); aid += stats.aid; rescues += stats.rescue; convoys += stats.escort
+		page.text += "\n\nSEFERİN DÜNYA’DAKİ İZİ: %d yardım kargosu, %d kurtarma kapsülü, %d korunan konvoy. Bu kayıtlar yeni yurdun ilk arşivine işlendi." % [aid, rescues, convoys]
+	return page
 
 static func stage_event(galaxy: int, stage: int) -> Dictionary:
-	if galaxy > 1: return {}
 	var events = {
 		"0:1": ["KAPSÜLDEKİ HARİTA", "Kurtarma kapsülündeki pilot, bir maden kartelinin Dünya çevresindeki geçitleri kapattığını anlattı. Varkon kaynaklarımızı ele geçirmek istiyor. Pilota ulaşamadıysak da kapsülün otomatik kaydı aynı koordinatları gönderdi. Atlas, sıradaki röleye bir mesaj bırakmamızı istiyor.", 1],
 		"0:4": ["ATLAS’TAN HABER", "Konvoyun taşıdığı arıtma parçaları Dünya’daki son sığınaklar için hazırlanıyor. Bu sefer yalnızca bir kaçış değil. Açtığın yollar, kurtarma filosunun da yolu olacak. Varkon’un gemisinde bulunan bir işaret, ilerideki pulsar geçidine uzanıyor.", 0],
@@ -42,5 +58,14 @@ static func stage_event(galaxy: int, stage: int) -> Dictionary:
 		"1:8": ["KARANTİNA KODU", "Röle kayıtları ve Atlas’ın uzaktan taraması karantina kodunu tamamladı. Orvex’e dur emri gönderildi ama yıllardır değişen savunma sistemi artık yalnızca kendi kurallarını tanıyor. Geçidi açmak için son kez savaşacağız. Ardından Dünya’ya ilk güvenilir uzak koloni koordinatını gönderebiliriz.", 2]
 	}
 	var key = "%d:%d" % [galaxy, stage]
-	if not events.has(key): return {}
+	if not events.has(key):
+		if stage == 4 and galaxy % 10 in [0,4,9]:
+			var arc = CampaignStory.ARCS[clampi(galaxy / 10,0,9)]
+			return {"title": "ATLAS / " + CHAPTERS[galaxy / 10][0], "text": arc.clue + "\n\n" + Scenario.region_help(galaxy), "image": arc.image}
+		return {}
 	return {"title": events[key][0], "text": events[key][1], "image": events[key][2]}
+
+static func intro_page(index: int) -> Dictionary:
+	var page = INTRO[index].duplicate()
+	if index == 2: page.text += "\n\nDÜNYA’DAN İLK GÖREV\n" + CampaignStory.ARCS[0].open + "\n\nHangarda Dünya / Sefer ekranından yardım gönderebilirsin."
+	return page

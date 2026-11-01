@@ -17,6 +17,8 @@ var deaths: int = 0
 var mission_records: Dictionary = {}
 var weapon_mods: Dictionary = {}
 var mods_enabled: Dictionary = {}
+var signature_bank: Dictionary = {}
+var story_state: Dictionary = {}
 var shield_level: int = 0
 var missile_level: int = 0
 var magnet_level: int = 0
@@ -48,6 +50,7 @@ var milestone_base: int = 0
 static func create(id: String = "kestrel", profile: Dictionary = {}) -> RunState:
 	var state = RunState.new()
 	state.ship_id = id if Catalog.valid_ship(id) else "kestrel"
+	state.weapon_id = "hybrid" if state.ship().generation > 0 else "pulse"
 	state.level = state.ship().starting_level
 	state.hull = state.max_hull()
 	state.shield = state.max_shield()
@@ -64,7 +67,7 @@ func ship() -> ShipSpec:
 	return Catalog.ship_spec(ship_id)
 
 func weapon() -> WeaponSpec:
-	return Catalog.WEAPONS[weapon_id]
+	return weapon_for(weapon_id)
 
 func max_hull() -> float:
 	return ship().hull + hull_refit * 5.0
@@ -286,7 +289,7 @@ func collect(type: String, amount: int) -> void:
 
 func serialize() -> Dictionary:
 	store_weapon()
-	return {"schema": 4, "credits": credits, "deaths": deaths, "mission_records": mission_records.duplicate(), "weapon_mods": weapon_mods.duplicate(), "mods_enabled": mods_enabled.duplicate(),
+	return {"schema": 5, "signature_bank": signature_bank.duplicate(), "story_state": story_state.duplicate(true), "credits": credits, "deaths": deaths, "mission_records": mission_records.duplicate(), "weapon_mods": weapon_mods.duplicate(), "mods_enabled": mods_enabled.duplicate(),
 		"speed_level": speed_level, "weapon_fault": weapon_fault, "damage_wear": damage_wear,
 		"weapon_bank": weapon_bank.duplicate(true), "side_bank": side_bank.duplicate(true), "in_belt": in_belt,
 		"belt_completed": belt_completed, "discoveries": discoveries.duplicate(),
@@ -308,6 +311,15 @@ static func restore(data: Dictionary) -> RunState:
 	state.mission_records = data.get("mission_records", {}).duplicate()
 	state.weapon_mods = data.get("weapon_mods", {}).duplicate()
 	state.mods_enabled = data.get("mods_enabled", {}).duplicate()
+	state.signature_bank = data.get("signature_bank", {}).duplicate()
+	state.story_state = data.get("story_state", {}).duplicate(true)
+	if int(data.get("schema",1)) < 5:
+		var tasks = state.story_state.get("tasks",{})
+		for key in state.mission_records:
+			var parts = str(key).split(":")
+			if parts.size() == 2:
+				var g = int(parts[0]); var s = int(parts[1]); tasks[key] = Scenario.mission(g,s) if g < 2 else ["mine","rescue","ore","escort","relay","pulsar"][(g+s)%6]
+		state.story_state.tasks = tasks
 	state.level = clampi(int(data.get("level", 1)), 1, Armory.MAX_POWER)
 	state.speed_level = clampi(int(data.get("speed_level", 1)), 1, Armory.MAX_SPEED)
 	state.weapon_fault = clampi(int(data.get("weapon_fault", 0)), 0, 3)
@@ -359,6 +371,12 @@ func store_weapon() -> void:
 
 func load_weapon() -> void:
 	var record = weapon_bank.get(weapon_key(), {})
+	if record.is_empty() and weapon_id == "hybrid":
+		var power_floor = 1; var speed_floor = 1
+		for key in weapon_bank:
+			power_floor = maxi(power_floor, int(weapon_bank[key].get("power", 1)))
+			speed_floor = maxi(speed_floor, int(weapon_bank[key].get("speed", 1)))
+		record = {"power": power_floor, "speed": speed_floor}
 	level = clampi(int(record.get("power", 1)), 1, Armory.MAX_POWER)
 	speed_level = clampi(int(record.get("speed", 1)), 1, Armory.MAX_SPEED)
 	spent = record.get("spent", Catalog.inventory()).duplicate()
@@ -404,3 +422,69 @@ func buy_replacement(id: String, owned: Array) -> bool:
 	hull = max_hull(); shield = max_shield(); weapon_fault = 0; damage_wear = 0
 	kits = maxi(1, kits); route_time = 0
 	return true
+
+func weapon_for(id: String) -> WeaponSpec:
+	return SignatureArsenal.weapon(ship().generation) if id == "hybrid" and ship().generation > 0 else Catalog.WEAPONS[id]
+
+func signature_tier() -> int:
+	return int(signature_bank.get(ship_id, 1)) if ship().generation > 0 else 0
+
+func signature_cost() -> Dictionary:
+	if ship().generation == 0 or signature_tier() >= 3: return {}
+	return {"ferrite": 18 * signature_tier() * mineral_yield(), "crystal": 12 * signature_tier() * mineral_yield(), "iridium": 3 * signature_tier() * mineral_yield(), "cobalt": signature_tier()}
+
+func signature_lock() -> String:
+	if ship().generation == 0: return "BU GÖVDE TEMEL SİLAH AR-GE’SİNİ KULLANIR"
+	if signature_tier() >= 3: return "ÖZEL ÇEKİRDEK TAMAM"
+	var required = mini(1000, ship().generation * 10 + (3 if signature_tier() == 1 else 7))
+	return "%d STAGE GEREKİR" % required if total_progress() < required else ""
+
+func upgrade_signature() -> bool:
+	if not signature_lock().is_empty() or not pay(signature_cost()): return false
+	signature_bank[ship_id] = signature_tier() + 1; return true
+
+func aid_cost() -> Dictionary:
+	return {"ferrite": 24 * mineral_yield(), "crystal": 10 * mineral_yield(), "iridium": mineral_yield()}
+
+func aid_sent() -> bool:
+	return bool(story_state.get("aid", {}).get(str(galaxy), false))
+
+func send_aid() -> bool:
+	if aid_sent() or not pay(aid_cost()): return false
+	var deliveries = story_state.get("aid", {})
+	deliveries[str(galaxy)] = true; story_state.aid = deliveries; return true
+
+func record_story_task(type: String) -> void:
+	var tasks = story_state.get("tasks", {})
+	tasks[Scenario.mission_key(self)] = type; story_state.tasks = tasks
+
+func chapter_stats(index: int) -> Dictionary:
+	var result = {"aid": 0, "rescue": 0, "escort": 0, "relay": 0}
+	for key in story_state.get("aid", {}):
+		if int(key) / 10 == index and story_state.aid[key]: result.aid += 1
+	for key in mission_records:
+		var parts = str(key).split(":")
+		if parts.size() != 2 or int(parts[0]) / 10 != index: continue
+		var type = story_state.get("tasks", {}).get(key, Scenario.mission(int(parts[0]), int(parts[1])))
+		if result.has(type): result[type] += 1
+	return result
+
+func calibration_cost() -> Dictionary:
+	var result = Catalog.inventory()
+	var temporary = RunState.restore(serialize())
+	while temporary.upgrade_lock().is_empty():
+		for key in temporary.weapon_cost(): result[key] += temporary.weapon_cost()[key]
+		temporary.level += 1
+	while temporary.speed_lock().is_empty():
+		for key in temporary.speed_cost(): result[key] += temporary.speed_cost()[key]
+		temporary.speed_level += 1
+	return result
+
+func calibrate_weapon() -> bool:
+	var power_target = maxi(level, Armory.unlocked_tier(total_progress()))
+	var speed_target = maxi(speed_level, Armory.unlocked_tier(total_progress(),true))
+	if power_target == level and speed_target == speed_level: return false
+	var cost = calibration_cost()
+	if not pay(cost): return false
+	for key in cost: spent[key] = spent.get(key,0) + cost[key]
+	level = power_target; speed_level = speed_target; store_weapon(); return true

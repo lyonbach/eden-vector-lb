@@ -19,6 +19,9 @@ var repair_cooldown: float = 0.0
 var belt_gap: float = 0.5
 var bank: float = 0.0
 var mission: Dictionary = {}
+var status_effects: Array = []
+var signature_hits: int = 0
+var gate_timer: float = 13.0
 var player_mines: Array = []
 var invulnerable: float = 0.0
 var shield_delay: float = 0.0
@@ -71,7 +74,7 @@ func begin(state: RunState) -> void:
 
 func reset_field() -> void:
 	entities.clear(); shots.clear(); enemy_shots.clear(); minerals.clear(); missiles.clear()
-	hazards.clear(); player_mines.clear(); mission.clear(); velocity = Vector2.ZERO; hazard_timer = 12.0; repair_cooldown = 0.0
+	hazards.clear(); player_mines.clear(); mission.clear(); status_effects.clear(); signature_hits = 0; gate_timer = 13.0; velocity = Vector2.ZERO; hazard_timer = 12.0; repair_cooldown = 0.0
 	particles.clear(); floaters.clear(); explosions.clear(); escape_actor.clear()
 	rng.seed = Campaign.encounter_seed(run.galaxy, run.stage, run.route)
 	player = Vector2(285, bounds().y * 0.5)
@@ -135,7 +138,7 @@ func spawn_asteroid(x: float = -1.0, extra: Dictionary = {}) -> void:
 		notice.emit("ARŞİV İZİ · " + AsteroidCatalog.SPECIAL[special].name)
 	var shape = AsteroidCatalog.outline(rock_type, 20, rng)
 	var y = extra.get("y", rng.randf_range(150 + radius, maxf(150 + radius, bounds().y - 145 - radius)))
-	var health = radius * (0.75 + run.route * 0.08) * Campaign.pressure(run.galaxy, run.stage, run.route) * (2.5 if special >= 0 else 1)
+	var health = radius * (0.75 + run.route * 0.08) * Campaign.pressure(run.galaxy, run.stage, run.route) * sqrt(Campaign.research_pressure(run.galaxy * 10 + run.stage)) * (2.5 if special >= 0 else 1)
 	entities.append({"id": next_id, "kind": "asteroid", "p": Vector2(x if x >= 0 else bounds().x + 100, y),
 		"v": Vector2(-rng.randf_range(115, 205) * (1.0 + minf(0.35, run.stage * 0.018 + run.galaxy * 0.004)), extra.get("vy", rng.randf_range(-12, 12))),
 		"r": radius, "hp": health, "max_hp": health, "angle": rng.randf() * TAU,
@@ -196,6 +199,9 @@ func destroy(entity: Dictionary, split: bool = true) -> void:
 	if entity.dead:
 		return
 	entity.dead = true
+	if entity.get("formation",-1) == 0:
+		for follower in entities:
+			if follower.get("flock",-1) == entity.get("flock",-2): follower.flock_broken = true
 	run.kills += 1
 	if entity.kind == "boss":
 		run.score += 4000
@@ -238,6 +244,7 @@ func destroy(entity: Dictionary, split: bool = true) -> void:
 func hit(entity: Dictionary, amount: float, source: String = "") -> void:
 	if entity.dead:
 		return
+	if Scenario.region(run.galaxy) == "swarm" and entity.kind in ["manta", "leech"] and not entity.get("flock_broken",false) and entities.any(func(e): return not e.dead and e.id != entity.id and e.get("flock", -1) == entity.get("flock", -2) and e.p.distance_to(entity.p) < 120): amount *= .75
 	if entity.kind == "bulwark" and sin(entity.get("age", 0.0) * 1.4) > 0 and source not in ["laser", "microwave"]: amount *= 0.4
 	entity.hp -= amount; entity.hit = 0.16
 	if entity.hp <= 0:
@@ -284,14 +291,15 @@ func repair_kit() -> void:
 
 func fire_weapon() -> void:
 	if run.in_belt or shots.size() >= 200: return
+	if run.weapon_id == "hybrid" and run.ship().generation > 0: SignatureArsenal.emit(self); return
 	var stats = run.weapon_stats()
 	for angle in Armory.angles(run):
 		var kind = "laser" if run.weapon_id == "hybrid" else run.weapon_id
-		var speed = 2050.0 if kind == "laser" else 650.0 if kind == "magma" else 880.0 if kind == "microwave" else 1150.0
+		var speed = 2050.0 if kind == "laser" else 650.0 if kind == "magma" else 880.0 if kind == "microwave" else 1150.0 * (1.1 if kind == "pulse" and run.level >= 50 else 1.0)
 		var origin = player + Vector2(48, 0)
 		shots.append({"p": origin, "previous": origin, "v": Vector2.from_angle(angle) * speed,
 			"kind": kind, "damage": stats.damage * ((0.45 if run.mod_active() else 0.55) if run.weapon_id == "hybrid" else 1.0),
-			"width": (18.0 + run.level * 0.5) if kind == "microwave" else (8.0 + run.level * 0.22) if kind in ["magma", "plasma"] else 2.0 + run.level * 0.12,
+			"width": (18.0 + mini(run.level, 40) * 0.5) if kind == "microwave" else (8.0 + mini(run.level, 40) * 0.22) if kind in ["magma", "plasma"] else 2.0 + mini(run.level, 40) * 0.12,
 			"length": stats.length, "travel": 0.0, "previous_travel": 0.0,
 			"remaining": stats.pierce, "hits": [], "life": 1.7, "dead": false})
 		if run.weapon_id == "hybrid":
@@ -403,7 +411,7 @@ func tick(dt: float) -> void:
 	var area = bounds()
 	run.time += dt; run.route_time += dt
 	var previous_player = player
-	tick_mission(dt); tick_player_mines(dt)
+	tick_mission(dt); tick_player_mines(dt); tick_status(dt)
 	if not active: return
 	invulnerable = maxf(0.0, invulnerable - dt); shield_delay = maxf(0.0, shield_delay - dt)
 	if shield_delay == 0.0 and run.shield < run.max_shield() * 0.35:
@@ -424,7 +432,7 @@ func tick(dt: float) -> void:
 	if run.side_level > 0 and side_timer <= 0:
 		fire_side_weapons(); side_timer = run.side_weapon().intervals[run.side_level - 1]
 	spawn_timer -= dt; drone_timer -= dt; special_delay -= dt; hazard_timer -= dt; repair_cooldown = maxf(0, repair_cooldown - dt)
-	tick_hazards(dt)
+	tick_hazards(dt); tick_gates(dt)
 	if not active: return
 	if run.in_belt:
 		if spawn_timer <= 0: spawn_belt_wall(); spawn_timer = maxf(0.85, 1.4 - run.galaxy * 0.004)
@@ -436,23 +444,26 @@ func tick(dt: float) -> void:
 		if spawn_timer <= 0:
 			spawn_asteroid(); spawn_timer = maxf(0.60, 1.25 - run.route * 0.08 - run.stage * 0.022 - minf(0.18, run.galaxy * 0.004))
 		if drone_timer <= 0:
-			spawn_drone(); drone_timer = maxf(3.8, 11.0 - run.route * 1.0 - Campaign.threat(run.galaxy, run.stage) * 0.4 - minf(2.0, run.galaxy * 0.04))
+			spawn_enemy_wave(); drone_timer = maxf(3.8, 11.0 - run.route * 1.0 - Campaign.threat(run.galaxy, run.stage) * 0.4 - minf(2.0, run.galaxy * 0.04))
 	elif (run.stage >= 4 or run.galaxy > 0) and drone_timer <= 0 and entities.size() < 8:
 		spawn_drone(); drone_timer = 10.0
 	for entity in entities.duplicate():
 		if entity.dead:
 			continue
 		var previous_entity: Vector2 = entity.p
+		var entity_dt = dt * (0.65 if entity.get("slow", 0) > 0 else 1.0)
+		entity.slow = maxf(0, float(entity.get("slow", 0)) - dt)
 		entity.hit = maxf(0.0, entity.hit - dt)
 		if entity.kind == "asteroid":
-			entity.p += entity.v * dt; entity.angle += entity.spin * dt
+			entity.p += entity.v * entity_dt; entity.angle += entity.spin * entity_dt
 		else:
 			entity.age += dt; entity.cooldown -= dt
 			if entity.kind == "boss":
-				move_boss(entity, dt)
+				move_boss(entity, entity_dt)
 			else:
-				entity.p = Vector2(entity.p.x - (85 if entity.kind == "carrier" else 180 if entity.kind == "interceptor" else 120) * dt, entity.base_y + sin(entity.age * 1.6 + entity.phase) * (75 if entity.kind == "interceptor" else 45))
-				if entity.kind == "scavenger": scavenge(entity, dt)
+				entity.p = Vector2(entity.p.x - (85 if entity.kind == "carrier" else 180 if entity.kind == "interceptor" else 120) * entity_dt, entity.base_y + sin(entity.age * 1.6 + entity.phase) * (75 if entity.kind == "interceptor" else 45))
+				if entity.kind == "scavenger": scavenge(entity, entity_dt)
+				if entity.has("flock"): move_flock(entity)
 				if entity.kind == "leech":
 					entity.base_y = move_toward(entity.base_y, player.y, 70 * dt)
 					entity.p.x -= 45 * dt
@@ -465,9 +476,11 @@ func tick(dt: float) -> void:
 		if not active:
 			return
 	for shot in shots.duplicate():
+		if shot.get("delay",0) > 0: shot.delay -= dt; continue
 		shot.previous = shot.p; shot.previous_travel = shot.travel
+		if shot.has("form"): SignatureArsenal.steer(self, shot, dt)
 		shot.p += shot.v * dt; shot.travel += shot.v.length() * dt; shot.life -= dt
-		if shot.kind == "microwave": shot.width = (18.0 + minf(65, shot.travel * 0.065)) * (0.6 if run.mod_active() else 1.0)
+		if shot.kind == "microwave": shot.width = (18.0 + minf(80 if run.level >= 50 else 65, shot.travel * 0.065)) * (0.6 if run.mod_active() else 1.0)
 		var tail = shot.previous
 		if shot.kind == "laser":
 			tail -= shot.v.normalized() * minf(shot.length, shot.previous_travel)
@@ -481,9 +494,11 @@ func tick(dt: float) -> void:
 		for entity in candidates:
 			shot.hits.append(entity.id); hit(entity, shot.damage, shot.kind); shot.remaining -= 1
 			apply_mod_hit(shot, entity)
+			if shot.kind == "microwave" and run.level >= 80 and shot.get("source", "") == "": entity.slow = .85
+			if shot.get("source") == "signature": SignatureArsenal.impact(self, shot, entity)
 			if shot.kind == "magma":
 				for neighbor in entities.duplicate():
-					if not neighbor.dead and neighbor.id != entity.id and neighbor.p.distance_to(entity.p) < 70: hit(neighbor, shot.damage * 0.2)
+					if not neighbor.dead and neighbor.id != entity.id and neighbor.p.distance_to(entity.p) < (95 if run.level >= 50 else 70): hit(neighbor, shot.damage * (.25 if run.level >= 110 else .2))
 			if not active:
 				return
 			if shot.remaining <= 0:
@@ -546,10 +561,11 @@ func snapshot() -> Dictionary:
 		"entities": entities.duplicate(true), "shots": shots.duplicate(true), "enemy_shots": enemy_shots.duplicate(true),
 		"minerals": minerals.duplicate(true), "missiles": missiles.duplicate(true), "next_id": next_id,
 		"fire_timer": fire_timer, "missile_timer": missile_timer, "side_timer": side_timer, "spawn_timer": spawn_timer, "drone_timer": drone_timer,
-		"boss_spawned": boss_spawned, "mission": mission.duplicate(true), "player_mines": player_mines.duplicate(true), "rng_state": rng.state, "escape_actor": escape_actor.duplicate(true)}
+		"gate_timer": gate_timer, "status_effects": status_effects.duplicate(true), "signature_hits": signature_hits, "boss_spawned": boss_spawned, "mission": mission.duplicate(true), "player_mines": player_mines.duplicate(true), "rng_state": rng.state, "escape_actor": escape_actor.duplicate(true)}
 
 func restore(state: RunState, data: Dictionary) -> void:
 	run = state
+	status_effects = valid_list(data.get("status_effects", [])); signature_hits = int(data.get("signature_hits", 0)); gate_timer = float(data.get("gate_timer", 13))
 	mission = data.get("mission", {}).duplicate(true); player_mines = valid_list(data.get("player_mines", []))
 	velocity = data.get("velocity", Vector2.ZERO); hazards = valid_list(data.get("hazards", []))
 	hazard_timer = float(data.get("hazard_timer", 12)); special_delay = float(data.get("special_delay", 35)); repair_cooldown = float(data.get("repair_cooldown", 0)); belt_gap = float(data.get("belt_gap", 0.5))
@@ -578,6 +594,7 @@ func spawn_hazard() -> void:
 
 func tick_hazards(dt: float) -> void:
 	for hazard in hazards:
+		if hazard.get("kind") == "gate": continue
 		if hazard.warning > 0: hazard.warning -= dt; continue
 		var previous = hazard.p
 		hazard.p += hazard.v * dt; hazard.life -= dt
@@ -625,7 +642,7 @@ func scavenge(entity: Dictionary, dt: float) -> void:
 	for ore in minerals:
 		if not ore.dead and entity.p.distance_to(ore.p) < distance: nearest = ore; distance = entity.p.distance_to(ore.p)
 	if nearest.is_empty(): return
-	entity.p = entity.p.move_toward(nearest.p, 170 * dt)
+	entity.p = entity.p.move_toward(nearest.p, 170 * dt); entity.base_y = entity.p.y
 	if distance < 24:
 		nearest.dead = true; entity.stolen[nearest.type] = entity.stolen.get(nearest.type, 0) + nearest.value
 		burst(entity.p, Color("ffcc87"), 5); notice.emit("KARTEL MADEN TOPLUYOR · GEMİYİ VURARAK GERİ AL")
@@ -659,6 +676,7 @@ func complete_mission() -> void:
 	if not run.mission_records.has(key):
 		run.mission_records[key] = true; run.collect("ferrite", 12 * run.mineral_yield()); run.collect("crystal", 8 * run.mineral_yield())
 		if mission.type == "rescue": run.credits = mini(99, run.credits + 1)
+		run.record_story_task(mission.type)
 	notice.emit("GÖREV TAMAMLANDI · " + Scenario.TITLES[mission.type]); sound.emit("upgrade")
 
 func mission_label() -> String:
@@ -671,16 +689,19 @@ func mission_label() -> String:
 
 func apply_mod_hit(shot: Dictionary, entity: Dictionary) -> void:
 	if not run.mod_active() or shot.get("source", "") != "": return
-	var candidates = entities.filter(func(e): return not e.dead and e.id != entity.id and not shot.hits.has(e.id) and e.p.distance_to(entity.p) < 180)
+	var candidates = entities.filter(func(e): return not e.dead and e.id != entity.id and not shot.hits.has(e.id) and e.p.distance_to(entity.p) < (260 if run.level >= 50 else 180))
 	if shot.kind == "pulse" and not candidates.is_empty() and shots.size() < 200:
 		var ricochet = shot.duplicate(true); ricochet.p = entity.p; ricochet.previous = entity.p
-		ricochet.v = (candidates[0].p - entity.p).normalized() * 1150; ricochet.damage *= 0.45; ricochet.remaining = 1; ricochet.source = "ricochet"
+		ricochet.v = (candidates[0].p - entity.p).normalized() * 1150; ricochet.damage *= (0.55 if run.level >= 80 else 0.45); ricochet.remaining = 1; ricochet.source = "ricochet"
 		ricochet.travel = 0; ricochet.previous_travel = 0; ricochet.life = 0.4; ricochet.dead = false; shots.append(ricochet)
+		if run.level >= 110 and candidates.size() > 1 and shots.size() < 200:
+			var extra = ricochet.duplicate(true); extra.v = (candidates[1].p - entity.p).normalized()*1150; shots.append(extra)
 	elif shot.kind == "plasma" and not candidates.is_empty():
-		var target = candidates[0]; hit(target, shot.damage * (0.3 if run.weapon_id == "hybrid" else 0.35), "plasma")
-		for i in 7: burst(entity.p.lerp(target.p, float(i) / 6), Color("c99aff"), 1, 15)
-	elif shot.kind == "magma" and player_mines.size() < 6:
-		player_mines.append({"p": entity.p, "life": 4.0, "arm": 0.35, "damage": shot.damage * 0.4})
+		for target in candidates.slice(0, 3 if run.level >= 110 else 2 if run.level >= 80 else 1):
+			hit(target, shot.damage * (0.3 if run.weapon_id == "hybrid" else 0.35), "plasma")
+			for i in 7: burst(entity.p.lerp(target.p, float(i) / 6), Color("c99aff"), 1, 15)
+	elif shot.kind == "magma" and player_mines.size() < (8 if run.level >= 80 else 6):
+		player_mines.append({"p": entity.p, "life": 5.0 if run.level >= 80 else 4.0, "arm": 0.35, "damage": shot.damage * 0.4})
 
 func tick_player_mines(dt: float) -> void:
 	for mine in player_mines:
@@ -690,3 +711,46 @@ func tick_player_mines(dt: float) -> void:
 			if not e.dead and e.p.distance_to(mine.p) < 64:
 				hit(e, mine.damage, "magma"); mine.life = 0; explosion(mine.p, 40); break
 	player_mines = player_mines.filter(func(m): return m.life > 0)
+
+func tick_status(dt: float) -> void:
+	for effect in status_effects:
+		effect.time -= dt
+		if effect.time <= 0:
+			for e in entities.duplicate():
+				if e.id == effect.target and not e.dead: hit(e, effect.damage, "plasma"); burst(e.p, effect.color, 4); break
+	status_effects = status_effects.filter(func(e): return e.time > 0)
+
+func spawn_enemy_wave() -> void:
+	var region = Scenario.region(run.galaxy)
+	if region == "swarm" and entities.size() < 25:
+		var flock = next_id
+		for i in 4:
+			spawn_drone("manta" if i < 3 else "leech")
+			var e = entities[-1]; e.flock = flock; e.formation = i; e.p = Vector2(bounds().x + 80 + i * 35, bounds().y * .5 + (i - 1) * 55); e.base_y = e.p.y
+	elif region == "cartel":
+		spawn_drone("scavenger")
+		if entities.size() < 30: spawn_drone("interceptor")
+	else: spawn_drone()
+
+func move_flock(entity: Dictionary) -> void:
+	if entity.formation == 0 or entity.get("flock_broken",false): return
+	for leader in entities:
+		if not leader.dead and leader.get("flock", -1) == entity.flock and leader.get("formation", -1) == 0:
+			entity.p = entity.p.lerp(leader.p + Vector2(entity.formation * 40, (entity.formation - 2) * 48), .18)
+			entity.base_y = entity.p.y; return
+
+func tick_gates(dt: float) -> void:
+	if run.in_belt or boss_spawned: return
+	if Scenario.region(run.galaxy) == "wreck" and (run.galaxy > 0 or run.stage >= 2):
+		gate_timer -= dt
+		if gate_timer <= 0 and hazards.filter(func(h): return h.get("kind") == "gate").size() < 2:
+			hazards.append({"kind": "gate", "p": Vector2(bounds().x + 120, bounds().y * rng.randf_range(.38,.62)), "v": Vector2(-145,0), "warning": 1.5, "life": 16.0, "r": 30.0, "age": 0.0, "gap": 210.0})
+			gate_timer = 16.0; notice.emit("ENKAZ KAPISI · AYDINLIK GEÇİDİ İZLE")
+			if run.stage >= 4: spawn_drone("interceptor")
+	for gate in hazards:
+		if gate.get("kind") != "gate": continue
+		var previous = gate.p.x
+		gate.age += dt; gate.warning = maxf(0, gate.warning - dt); gate.life -= dt; gate.p += gate.v * dt; gate.gap = 210 + sin(gate.age * 1.2) * 40
+		if absf(player.y - gate.p.y) > gate.gap * .5 - 18 and player.x > gate.p.x - 35 and player.x < previous + 35:
+			hurt(32 * Campaign.damage_scale(run.galaxy, run.stage))
+	hazards = hazards.filter(func(h): return h.life > 0 and h.p.x > -150)

@@ -66,7 +66,7 @@ func _draw() -> void:
 	var hue = fposmod(0.48 + galaxy * 0.139 + stage * 0.006 + route * 0.004, 1.0)
 	var tint = Color.from_hsv(hue, 0.65, 0.65)
 	var region = galaxy % 6
-	var background: Texture2D = backgrounds[[0, 1, 2, 3, 3, 0][region]]
+	var background: Texture2D = backgrounds[[0, 1, 3, 2, 3, 2][region]]
 	var art_scale = maxf(size.x / background.get_width(), size.y / background.get_height()) * 1.08
 	var art_size = background.get_size() * art_scale
 	var drift = Vector2(sin(travel * 0.012) * 20 - stage * 1.5, sin(travel * 0.007) * 10)
@@ -94,6 +94,10 @@ func _draw() -> void:
 	if mode == "story": return
 	var displacement = Vector2(sin(clock * 155), cos(clock * 173) * 0.6) * world.shake
 	draw_set_transform(displacement)
+	for entity in world.entities:
+		if entity.dead or not entity.has("flock") or entity.get("flock_broken",false): continue
+		for neighbor in world.entities:
+			if not neighbor.dead and neighbor.id > entity.id and neighbor.get("flock", -1) == entity.flock and neighbor.p.distance_to(entity.p) < 120: draw_line(entity.p,neighbor.p,Color("c9a1ff55"),2,true)
 	for entity in world.entities:
 		if entity.dead: continue
 		if entity.kind == "asteroid": asteroid(entity)
@@ -124,6 +128,14 @@ func _draw() -> void:
 		draw_arc(mine.p, 10 + sin(clock * 8) * 2, 0, TAU, 16, Color("ffd486"), 2, true)
 		draw_circle(mine.p, 4, Color("fff1ce"))
 	for hazard in world.hazards:
+		if hazard.get("kind") == "gate":
+			var x = hazard.p.x; var top = hazard.p.y - hazard.gap*.5; var bottom = hazard.p.y + hazard.gap*.5
+			for rect in [Rect2(x-28,0,56,maxf(1,top)),Rect2(x-28,bottom,56,maxf(1,size.y-bottom))]:
+				draw_rect(rect,Color("243e50")); draw_rect(rect,Color("88a6b1"),false,2)
+				for n in int(rect.size.y/24): draw_line(rect.position+Vector2(0,n*24),rect.position+Vector2(56,n*24+14),Color("75848b"),3,true)
+			glow(Vector2(x,top),30,Color("79edcb"),.55); glow(Vector2(x,bottom),30,Color("79edcb"),.55)
+			draw_line(Vector2(x-24,top),Vector2(x+24,top),Color("b3ffe8"),3,true); draw_line(Vector2(x-24,bottom),Vector2(x+24,bottom),Color("b3ffe8"),3,true)
+			continue
 		var pulsar = hazard.get("kind") == "pulsar"
 		var color = Color("a4cbff") if pulsar else Color("ff967d")
 		if hazard.warning > 0:
@@ -138,6 +150,8 @@ func _draw() -> void:
 			glow(hazard.p, 36, Color("ff975d"), 0.65)
 			poly([hazard.p + Vector2(-23, 0), hazard.p + Vector2(18, -13), hazard.p + Vector2(28, 9)], Color("b4a9a1"), Color("ffe5c9"))
 	for shot in world.shots:
+		if shot.get("delay",0) > 0: continue
+		if shot.get("source") == "signature": draw_signature_mark(shot)
 		var length = minf(shot.length, shot.travel)
 		var tail = shot.p - shot.v.normalized() * length
 		var color = shot.get("color", Color("b5f5ff") if shot.kind == "laser" else Color("8df8d4"))
@@ -150,8 +164,8 @@ func _draw() -> void:
 			draw_line(tail, shot.p, Color("ff7c3d66"), shot.width * 0.7, true)
 			continue
 		if shot.kind == "plasma":
-			glow(shot.p, shot.width * 3.5, Color("bd9aff"), 0.85)
-			draw_line(tail, shot.p, Color("9b6aff88"), shot.width * 1.6, true)
+			glow(shot.p, shot.width * 3.5, color if shot.get("source") == "signature" else Color("bd9aff"), 0.85)
+			draw_line(tail, shot.p, Color(color,.55) if shot.get("source") == "signature" else Color("9b6aff88"), shot.width * 1.6, true)
 			draw_circle(shot.p, shot.width * 0.7, Color("f2d9ff"))
 			continue
 		if shot.kind == "laser":
@@ -346,6 +360,8 @@ func draw_mission() -> void:
 	draw_set_transform(Vector2.ZERO)
 
 func creature(entity: Dictionary) -> void:
+	if entity.get("formation",-1) == 0 and not entity.get("flock_broken",false):
+		draw_arc(entity.p,47,0,TAU,32,Color("dcb1ff77"),1.5,true); draw_string(font,entity.p+Vector2(-20,-51),"ÖNCÜ",HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("dfbeff"))
 	var manta = entity.kind == "manta"
 	var accent = Color("d595ff") if manta else Color("efae75")
 	draw_set_transform(entity.p)
@@ -372,3 +388,31 @@ func creature(entity: Dictionary) -> void:
 	for side in [-1, 1]:
 		draw_circle(Vector2(-20, side * 4), 2.5, Color("f0eaff"))
 	draw_set_transform(Vector2.ZERO)
+
+func draw_signature_mark(shot: Dictionary) -> void:
+	var p: Vector2 = shot.p; var direction: Vector2 = shot.v.normalized(); var side = direction.orthogonal()
+	var c: Color = shot.color
+	match int(shot.trait):
+		0: draw_line(p-direction*35-side*5,p-direction*12-side*5,Color(c,.30),2,true)
+		1:
+			var points = PackedVector2Array()
+			for n in 6: points.append(p-direction*n*6+side*(3 if n%2==0 else -3))
+			draw_polyline(points,Color(c,.75),1.5,true)
+		2:
+			poly([p+direction*10,p+side*7,p-direction*10,p-side*7],Color("a8edff55"),Color("c3f4ff"))
+		3:
+			glow(p-direction*12,19,Color("ff9d4d"),.5)
+			poly([p-side*4,p-direction*27,p+side*4],Color("ffa86699"))
+		4:
+			for sign_value in [-1,1]:
+				var q=p+side*sign_value*7
+				poly([q+direction*5,q-direction*4+side*3,q-direction*4-side*3],Color(c,.65))
+		5:
+			for n in 2: draw_arc(p,10+n*5,clock*3+n,clock*3+n+3.4,14,Color(c,.6),1,true)
+		6: draw_polyline(PackedVector2Array([p-direction*12+side*7,p-direction*5,p-direction*12-side*7]),Color(c,.8),2,true)
+		7: draw_line(p-direction*42,p+direction*10,Color("e1fcffbb"),1.2,true)
+		8:
+			for n in 3: draw_circle(p+Vector2.from_angle(clock*5+n*TAU/3)*11,2,Color("ffd4a3"))
+		9:
+			draw_arc(p,10+sin(clock*8)*2,0,TAU,18,Color(c,.7),1.2,true)
+			draw_arc(p,16,clock*2,clock*2+3.3,18,Color(c,.35),1,true)

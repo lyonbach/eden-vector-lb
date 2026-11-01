@@ -146,7 +146,7 @@ func run_tests() -> void:
 	check(main.run.weapon_id == "hybrid", "Reward hulls expose the new Plasma/Laser Prizma family")
 	main.world.shots.clear(); main.world.fire_weapon()
 	var kinds = main.world.shots.map(func(s): return s.kind)
-	check(kinds.has("laser") and kinds.has("plasma"), "Prizma fires actual distinct plasma and laser projectiles")
+	check(main.world.shots.size() >= 2 and main.world.shots.all(func(s): return s.source == "signature"), "Reward hull fires its own physical signature projectiles")
 	main.pause_game(); main.save_game()
 	check(main.load_game() and main.run.ship_id == "relic_002" and main.run.weapon_id == "hybrid", "A later galaxy save retains the reward hull and hybrid weapon")
 	finish_stage(main, 99, 9); main.finish_boss_exit()
@@ -171,6 +171,7 @@ func run_tests() -> void:
 	for galaxy in Campaign.GALAXIES:
 		for stage in Campaign.STAGES:
 			var expected = RunState.create("kestrel" if galaxy == 0 else "relic_%03d" % galaxy)
+			expected.weapon_id = "pulse"
 			expected.galaxy = galaxy; expected.stage = stage; expected.cleared_stages = galaxy * 10 + stage
 			expected.reactor_level = galaxy * 2 + stage / 5
 			while expected.level < Armory.MAX_POWER and expected.upgrade_lock().is_empty(): expected.level += 1
@@ -202,6 +203,7 @@ func finish() -> void:
 	quit(1 if failed > 0 else 0)
 
 func finish_belt(main) -> void:
+	if main.phase == "story" and main.story_kind == "belt_warning": main.finish_story()
 	main.run.route_time = main.run.route_spec().duration
 	main.world.tick(0.001)
 	main.finish_story()

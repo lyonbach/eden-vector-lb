@@ -151,8 +151,13 @@ func _on_victory() -> void:
 func finish_boss_exit() -> void:
 	if phase != "boss_exit" or not run.stage_resolved: return
 	if run.campaign_complete:
+		CampaignStory.resolution(run)
 		story_kind = "ending"; story_index = 0; story_target = "victory"; set_phase("story")
-	else: set_phase("galaxy_clear" if run.stage == Campaign.STAGES - 1 else "stage_clear")
+	elif run.stage == Campaign.STAGES - 1:
+		var pages = CampaignStory.resolution(run)
+		if pages.is_empty(): set_phase("galaxy_clear")
+		else: story_kind = "chapter"; story_index = 0; story_payload = {"pages": pages}; story_target = "galaxy_clear"; set_phase("story")
+	else: set_phase("stage_clear")
 	save_game(true)
 
 func next_stage() -> void:
@@ -168,10 +173,10 @@ func next_stage() -> void:
 func next_galaxy(choice: String) -> void:
 	if phase != "galaxy_clear" or not run.stage_resolved: return
 	var reward = Campaign.reward_id(run.galaxy)
-	if choice == "reward" and profile.ships.has(reward): run.equip_ship(reward); selected_ship = reward
+	if choice == "reward" and profile.ships.has(reward):
+		run.equip_ship(reward); run.store_weapon(); run.weapon_id = "hybrid"; run.load_weapon(); selected_ship = reward
 	run.in_belt = true; run.route_time = 0
-	world.reset_field(); set_phase("flight"); save_game(true)
-	ui.banner("GALAKSİLER ARASI GEÇİT", "ATEŞ KAPALI", "Asteroid koridorlarını manevrayla aş. Çıkışta mineral karşılığı bakım yapabilirsin.")
+	world.reset_field(); story_kind = "belt_warning"; story_index = 0; story_payload = Story.belt_warning(run); story_target = "flight"; set_phase("story"); save_game(true)
 
 func _on_comms(speaker: String, line: String) -> void:
 	ui.show_comms(Campaign.boss(run.galaxy), speaker, line)
@@ -195,6 +200,8 @@ func purchase(command: String) -> void:
 	match command:
 		"upgrade_weapon": success = run.upgrade_weapon(); message = "ANA SİLAH GELİŞTİRİLDİ"
 		"upgrade_speed": success = run.upgrade_speed(); message = "ATIŞ HIZI GELİŞTİRİLDİ"
+		"calibrate_weapon": success = run.calibrate_weapon(); message = "SİLAH GÜNCEL ARAŞTIRMAYA KALİBRE EDİLDİ"
+		"upgrade_signature": success = run.upgrade_signature(); message = "ÖZEL ÇEKİRDEK GELİŞTİRİLDİ"
 		"weapon_mod": success = run.toggle_mod(); message = "SİLAH MODÜLÜ GÜNCELLENDİ"
 		"recharge": success = run.recharge(); message = "KALKAN KRİSTALLE DOLDURULDU"
 		"upgrade_shield": success = run.upgrade_shield(); message = "KALKAN KAPASİTESİ ARTIRILDI"
@@ -229,7 +236,7 @@ func _on_action(command: String, argument: String) -> void:
 		"confirm_start": start_run()
 		"story_next":
 			if phase != "story": return
-			if story_kind in ["intro", "ending"] and story_index < 2:
+			if story_index < story_page_count() - 1:
 				story_index += 1; set_phase("story"); save_game()
 			else: finish_story()
 		"story_skip":
@@ -263,13 +270,17 @@ func _on_action(command: String, argument: String) -> void:
 			set_phase("flight"); save_game(); show_route_banner()
 		"repair_kit": world.repair_kit(); save_game()
 		"nova": world.nova(); save_game()
-		"upgrade_weapon", "upgrade_speed", "weapon_mod", "recharge", "upgrade_shield", "repair_hull", "buy_kit", "switch_weapon", "upgrade_missile", "upgrade_side", "switch_side", "upgrade_magnet", "upgrade_reactor", "upgrade_refit": purchase(command)
+		"upgrade_weapon", "upgrade_speed", "weapon_mod", "upgrade_signature", "calibrate_weapon", "recharge", "upgrade_shield", "repair_hull", "buy_kit", "switch_weapon", "upgrade_missile", "upgrade_side", "switch_side", "upgrade_magnet", "upgrade_reactor", "upgrade_refit": purchase(command)
 		"hangar_tab": ui.select_hangar_tab(argument)
 		"retry", "result_continue":
 			if phase == "stage_clear": next_stage()
 			elif phase == "victory": start_run()
 			elif phase == "defeat":
 				buy_replacement()
+		"operations": ui.show_operations(run)
+		"operations_close": ui.screens.operations.hide()
+		"send_aid":
+			if phase == "hangar" and run.send_aid(): audio.effect("upgrade"); save_game(); ui.show_operations(run); ui.update_hangar(run); ui.toast("YARDIM KARGOSU ATLAS’A TESLİM EDİLDİ")
 		"help": ui.screens.help.show()
 		"close_help": ui.screens.help.hide()
 		"sound": ui.widgets.sound.text = "SES AÇIK" if audio.toggle() else "SES KAPALI"
@@ -305,6 +316,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	match key:
 		KEY_ESCAPE, KEY_P:
 			if ui.screens.help.visible: ui.screens.help.hide()
+			elif ui.screens.operations.visible: ui.screens.operations.hide()
 			elif ui.screens.fleet.visible: ui.screens.fleet.hide()
 			elif ui.screens.confirm_new.visible: ui.screens.confirm_new.hide()
 			elif phase == "flight": pause_game()
@@ -353,15 +365,18 @@ func finish_story() -> void:
 		save_game(true)
 		if story_target == "flight": show_route_banner()
 
+func story_page_count() -> int:
+	return 3 if story_kind in ["intro", "ending"] else story_payload.get("pages", []).size() if story_kind == "chapter" else 1
+
 func show_story_page() -> void:
-	var page = Story.INTRO[story_index] if story_kind == "intro" else Story.ENDING[story_index] if story_kind == "ending" else story_payload if story_kind == "event" else Story.transmission(run.galaxy)
-	ui.show_story(page, story_index + 1 if story_kind in ["intro", "ending"] else 1, 3 if story_kind in ["intro", "ending"] else 1)
+	var page = Story.intro_page(story_index) if story_kind == "intro" else Story.ending_page(story_index, run) if story_kind == "ending" else story_payload.pages[story_index] if story_kind == "chapter" else story_payload if story_kind in ["event", "belt_warning"] else Story.transmission(run.galaxy, run)
+	ui.show_story(page, story_index + 1, story_page_count())
 
 func snapshot_data() -> Dictionary:
 	return {"phase": "flight" if phase == "paused" else phase, "run": run.serialize(), "world": world.snapshot(), "story_index": story_index, "story_kind": story_kind, "story_target": story_target, "story_payload": story_payload.duplicate()}
 
 func can_manual_save() -> bool:
-	return run != null and phase in ["hangar", "stage_clear", "galaxy_clear"]
+	return run != null and (phase in ["hangar", "stage_clear", "galaxy_clear"] or (phase == "story" and story_kind == "belt_warning"))
 
 func has_manual_save() -> bool:
 	if not SaveStore.read("manual").is_empty(): return true

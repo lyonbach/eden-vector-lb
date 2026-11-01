@@ -1,8 +1,10 @@
-# Galaxy Miner — Godot 0.7 / Yeni Yurt
+# Galaxy Miner — Godot 0.8 / Yüz Ufuk
 
 Godot 4.7.2 / GDScript / Compatibility. **Asıl kampanya:** kökteki `play-godot.command`. **Ayrı deneme:** `yeni-surum-deneme.command`, resimli girişten başlar; oyuncu kayıtlarını değiştirmez. `boss-deneme.command` hızlı boss denemesi, `preview-iphone.command` ayrı telefon hangarıdır.
 
 Düzenleyicide `project.godot` projesini açıp çalıştır. Mac başlatıcı gerekli kaynakları içe aktarır; tarayıcı veya web sunucusu gerekmez.
+
+Hilesiz gerçek ekonomi denemesi: kökteki `denge-deneme.command`. Ayrı seferini saklar; F2 veya bedava kaynak yoktur. Denge varsayımları ve ölçümler: `BALANCE_08_TR.md`.
 
 ## Kontroller
 
@@ -20,19 +22,19 @@ Düzenleyicide `project.godot` projesini açıp çalıştır. Mac başlatıcı g
 
 100 galaksi × 10 stage, stage başına üç durak ve tekrarlayan boss. Üç resimli giriş, resimli galaksi mesajları, lb/music dalından alınan on stereo müzik parçası, detaylı asteroidler ve beş araştırılmış nadir arşiv karşılaşması. Altı kozmik çevre, ivmeli manevra, hızlı enkaz ve iki yaratık ailesi. Galaksiler arası ateşsiz kuşak ve çıkışta ücretli bakım.
 
-Pulse / Laser / Plasma / Magma / Microwave / Prizma: **30 güç ve 24 hız kademesi**. Çoklu atış G11/G23; seviyeler silah değişiminde korunur. Prizma ilgili ödül gövdesine özel kaydedilir. Yan Pulse/Laser/Plasma ve güdümlü füze ayrı yuvalarda üçer kademe. Magnet, reaktör ve gövde refiti mevcut.
+Pulse / Laser / Plasma / Magma / Microwave / Prizma: **120 güç ve 100 hız kademesi**. Çoklu atış G11/G23; seviyeler silah değişiminde korunur. Ödül gövdelerinin her birinde farklı bir özel silah eşleşmesi, üç çekirdek kademesi ve ayrı kayıt vardır. Yeni gövde mevcut kalibrasyonla başlar. Yan Pulse/Laser/Plasma ve güdümlü füze ayrı yuvalarda üçer kademe. Magnet, reaktör ve gövde refiti mevcut.
 
 Hangar **Silahlar / Hız / Modül / Destek / Bakım / Refit** olarak ayrılır. Füzeyi Destek sekmesinden tak/geliştir. Dört mineralin tarifleri farklıdır; kobalt nadirdir. Kalkanlar zayıflatıldı; tam dolum ve tüm onarımlar mineral ister. Ağır gövde hasarı geçici silah arızası doğurur; hangar onarımı giderir.
 
-Ayrıntı: [sürüm notları](./REVISION_07_TR.md), [kampanya](./CAMPAIGN_TR.md), [denge](./BALANCE_TR.md), [asteroid kaynakları](./ASTEROIDS_TR.md). Gerçek iPhone testi ve imzalı uygulama henüz yok: [iOS hazırlığı](./IOS_BUILD_TR.md).
+Ayrıntı: [sürüm notları](./REVISION_08_TR.md), [kampanya](./CAMPAIGN_TR.md), [denge](./BALANCE_TR.md), [asteroid kaynakları](./ASTEROIDS_TR.md). Gerçek iPhone testi ve imzalı uygulama henüz yok: [iOS hazırlığı](./IOS_BUILD_TR.md).
 
 ## Kayıt ve kaynaklar
 
-`user://galaxy_miner`: otomatik **active** oturumu, elle oluşturulan **manual** sefer kaydı ve profil. Oturum kaydı kapanınca kaldığın ekranı korur; ölümden geri dönmek için otomatik güvenli nokta oluşturmaz. Bölüm geçişinde **SEFERİ KAYDET / F5** kullan. Kayıt yüklemesi, kayıt anındaki kredileri ve kaynakları geri getirir. Eski 0.6 kontrol noktası elle yüklenebilir; kayıtlar şema4’e uyarlanır.
+`user://galaxy_miner`: otomatik **active** oturumu, elle oluşturulan **manual** sefer kaydı ve profil. Oturum kaydı kapanınca kaldığın ekranı korur; ölümden geri dönmek için otomatik güvenli nokta oluşturmaz. Bölüm geçişinde **SEFERİ KAYDET / F5** kullan. Kayıt yüklemesi, kayıt anındaki kredileri ve kaynakları geri getirir. Eski 0.6 kontrol noktası elle yüklenebilir; kayıtlar şema5’e uyarlanır.
 
 Başlangıçta 3 yedek gemi kredisi var. Gemin kaybolunca filodan seçtiğin yedek gövdeyi 1 krediyle al; satın alınmış donanım korunur, taşınan madenlerin %25’i gider, yalnızca içinde bulunduğun uçuş yeniden başlar. Son yedek de kaybedilirse **Game Over**: son sefer kaydını yükle veya yeni sefere başla. Kurtarma görevi ve galaksi zaferi birer kredi kazandırır. `hileli-deneme.command` bütün bunları ayrı kayıtta denetmek içindir.
 
-0.7 ilk iki galaksiye görev dizilimi ve altı kısa olay sahnesi, bütün kampanyaya 10 ana hikâye bölümü ve finalde üç resimli sayfa ekler. 100 galaksinin tamamı el yapımı içerik değildir; sonraki galaksiler kural tabanlı görev/çevre/boss aileleri kullanır.
+0.8, on hikâye bölümünün açılış/keşif/sonuç akışını ve gerçek Dünya yardım sonuçlarını tamamlar. Hangarda **Dünya / Sefer** ekranından mineral karşılığı yardım gönder. İlk iki galaksi olayları ve üç resimli final sürer. 100 galaksinin tamamı el yapımı içerik değildir; sonraki galaksiler kural tabanlı görev/çevre/boss aileleri kullanır.
 
 Müzikler `lb/music` dalının `d0a7040` commitinden alındı. Orijinaller 48 kHz stereo PCM; menü/hangar/boss/kuşak ve altı sektör parçası var. Kaynak dosya kimlikleri `assets/audio/music_sources.json` içindedir. Varlık üreticisi bu kayıt varken yeni müzikleri eski sentezlerle değiştirmez.
 
@@ -47,6 +49,7 @@ godot --headless --path godot --script res://tests/test_campaign.gd
 godot --headless --path godot --script res://tests/test_revision.gd
 godot --headless --path godot --script res://tests/test_mobile.gd -- --phone-preview
 godot --headless --path godot --script res://tests/test_revision07.gd
+godot --headless --path godot --script res://tests/test_revision08.gd
 godot --headless --path godot --script res://tests/test_cheats.gd
 python3 godot/tests/test_sound_assets.py
 ```

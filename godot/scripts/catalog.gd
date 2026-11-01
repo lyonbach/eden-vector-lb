@@ -43,8 +43,8 @@ static func ship_spec(id: String) -> ShipSpec:
 	var spec: ShipSpec = base.duplicate()
 	spec.id = id; spec.generation = generation
 	spec.title = "%s–%03d" % [["AURORA", "BASTION", "PRİZMA", "SEREN", "ANKA"][(generation - 1) % 5], generation]
-	spec.role = "GALAKSİ KRUVAZÖRÜ"
-	spec.description = "Galaksi %d ganimeti. Prizma silah yuvası ve gelişmiş reaktör." % generation
+	spec.role = ["DELTA", "ÇATAL", "HALKA", "MADENCİ", "İKİZ MOTOR", "SÜPÜRÜCÜ", "OK", "HİLAL", "KALE", "ÜÇ AYAK", "MIZRAK", "ÇİFT HİLAL", "ELMAS", "ÇEKİÇ", "BİYOGÖVDE", "ÇİFT KANAT", "YILDIZ", "MAVNA", "MAKAS", "KATAMARAN"][(generation - 1) % 20] + " SINIFI"
+	spec.description = "Galaksi %d ganimeti. Özel silah: %s. %s" % [generation, SignatureArsenal.profile(generation).title, SignatureArsenal.profile(generation).description]
 	spec.hull = roundf(base.hull * (1.0 + generation * 0.015))
 	spec.shield = roundf(base.shield * (1.0 + generation * 0.015))
 	spec.weapon_power = 1.0 + generation * 0.02

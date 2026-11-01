@@ -105,11 +105,11 @@ func rebuild() -> void:
 		var title = Catalog.ship_spec(id).title
 		ships.add_item(title + (" / başlangıç" if Catalog.SHIPS.has(id) else " / galaksi " + str(int(id.trim_prefix("relic_")))))
 	weapons = dropdown(pages.loadout, "ANA SİLAH", Rect2(width * 0.58 + 5, 0, width * 0.42 - 5, 78))
-	for id in Armory.ORDER: weapons.add_item(Catalog.WEAPONS[id].title)
+	for id in Armory.ORDER: weapons.add_item("GEMİYE ÖZEL SİLAH" if id == "hybrid" else Catalog.WEAPONS[id].title)
 	ships.item_selected.connect(func(_index): refresh_weapon_access())
 	cell = (width - 30) / 4
-	power = spinner(pages.loadout, "GÜÇ / 1–30", Rect2(0, 84, cell, 78), Armory.MAX_POWER)
-	speed = spinner(pages.loadout, "HIZ / 1–24", Rect2(cell + 10, 84, cell, 78), Armory.MAX_SPEED)
+	power = spinner(pages.loadout, "GÜÇ / 1–120", Rect2(0, 84, cell, 78), Armory.MAX_POWER)
+	speed = spinner(pages.loadout, "HIZ / 1–100", Rect2(cell + 10, 84, cell, 78), Armory.MAX_SPEED)
 	side = dropdown(pages.loadout, "YAN SİLAH", Rect2((cell + 10) * 2, 84, cell, 78)); side.add_item("YOK")
 	for id in ["pulse", "laser", "plasma"]:
 		for tier in 3: side.add_item("%s %d" % [id.to_upper(), tier + 1])
@@ -141,7 +141,9 @@ func apply_selection() -> void:
 
 func refresh_weapon_access() -> void:
 	var hybrid_index = Armory.ORDER.find("hybrid")
-	var allowed = Catalog.ship_spec(ship_ids[ships.selected]).generation > 0
+	var generation = Catalog.ship_spec(ship_ids[ships.selected]).generation
+	var allowed = generation > 0
+	weapons.set_item_text(hybrid_index,SignatureArsenal.profile(generation).title if allowed else "GEMİYE ÖZEL SİLAH")
 	weapons.set_item_disabled(hybrid_index, not allowed)
 	if not allowed and weapons.selected == hybrid_index: weapons.select(0)
 
