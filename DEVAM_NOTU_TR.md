@@ -29,3 +29,10 @@ Kullanıcının ayrıntılı 0.5 geri bildirimi 0.6’ya uygulandı. Güncel kap
 ## Sonraki öncelik
 
 Oyuncu 0.6 turu, kaynak ekonomisi, ses/müzik miksajı ve fiziksel iPhone kurulumu/performance. Xcode/iOS SDK mevcut; Godot iOS şablonları/Apple imza ve fiziksel cihaz doğrulaması bekliyor. İki kişilik mod, bulut kayıt, 100 el yapımı galaksi içeriği tamamlanmış değildir.
+
+
+## Geçici test modu (1 Kasım 2026)
+
+Kullanıcı bölüm/silah/gemi/hikâye akışını hızla denemek için geçici cheat mode istedi. `hileli-deneme.command` → `godot/tools/cheat_session.gd` → `testbench.gd`; normal oyun koduna kanca eklenmedi. F2 ve sağdaki TEST düğmesi paneli açar. 3 sekme: Bölüm/Geçiş, Gemi/Silah, Hikâye/Araçlar. 103 gövde, güç/hız, yan silah/füzeler, kaynak, ölümsüzlük, gerçek boss/ödül/kuşak/son akışı. Test profili `user://galaxy_miner_test`; gerçek sefer `user://galaxy_miner` korunur. Yeni konsol 41 kontrolle doğrulandı. Kaldırma ve kullanım `TEST_MODU_TR.md`.
+
+Mevcut süre: 43s50dk rota + 1s9dk30sn kuşak = yaklaşık45 saat sabit uçuş. Nominal boss modeli/çıkışlarla54,1 saat; 3.099 hangar (kuşak çıkışları dahil) ×15–30sn ile yaklaşık67–80 saat. Hikâye ve başarısızlık/tekrar hariç. Gerçek oyuncu ölçümü veya bu uzunlukta benzersiz hikâye içeriği değildir.
