@@ -91,6 +91,7 @@ func run_tests() -> void:
 	await process_frame
 	main.start_run(); main.finish_story()
 	check(main.phase == "flight" and main.world.active, "Native scene starts an actual flight")
+	main.world.entities.clear(); main.world.hazards.clear(); main.world.enemy_shots.clear()
 	main.run.route_time = main.run.route_spec().duration
 	main.world.tick(0.016)
 	check(main.phase == "hangar" and main.run.route == 1, "Route completion opens the first hangar")
@@ -114,14 +115,17 @@ func run_tests() -> void:
 	var score = main.run.score
 	check(main.load_game() and main.phase == "paused" and main.run.score == score and main.world.missiles.size() > 0, "In-flight save restores active missiles without resetting the run")
 	main.resume_game()
+	main.world.entities.clear(); main.world.hazards.clear(); main.world.enemy_shots.clear()
 	main.run.route_time = main.run.route_spec().duration
 	main.world.tick(0.016)
 	check(main.phase == "hangar" and main.run.route == 2, "Second sector opens the next safe stop")
 	main._on_action("depart", "")
+	main.world.entities.clear(); main.world.hazards.clear(); main.world.enemy_shots.clear()
 	main.run.route_time = main.run.route_spec().duration
 	main.world.tick(0.016)
 	check(main.phase == "hangar" and main.run.route == 3, "Third flight opens the third maintenance stop")
 	main._on_action("depart", "")
+	main.world.entities.clear(); main.world.hazards.clear(); main.world.enemy_shots.clear()
 	main.run.route_time = main.run.route_spec().duration
 	main.world.tick(0.016)
 	check(main.world.boss_spawned and not main.world.get_boss().is_empty(), "Boss arrives after the third maintenance stop")

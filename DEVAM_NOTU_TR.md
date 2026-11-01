@@ -1,6 +1,6 @@
 # Galaxy Miner — Devam notu
 
-1 Kasım 2026. Güncel sürüm **Godot 0.8 / Yüz Ufuk**, dal `codex/yeni-ufuk-06`. Önceki 0.7 commit: `e155a50debe07197bf57838af11e8b69d79df2c1`. Kullanıcı geliştirme kararlarını ve bu dalda GitHub’a yüklemeyi yetkilendirdi; gereksiz tekrar izin isteme. Hedef iPhone; Mac native sürümü çalışır, fiziksel iPhone / imzalı paket henüz yok.
+1 Kasım 2026. Güncel sürüm **Godot 0.8.1 / Yüz Ufuk**, dal `codex/yeni-ufuk-06`. Önceki 0.7 commit: `e155a50debe07197bf57838af11e8b69d79df2c1`. Kullanıcı geliştirme kararlarını ve bu dalda GitHub’a yüklemeyi yetkilendirdi; gereksiz tekrar izin isteme. Hedef iPhone; Mac native sürümü çalışır, fiziksel iPhone / imzalı paket henüz yok.
 
 ## Önce okunacaklar
 
@@ -34,3 +34,9 @@
 `lb/music` kaynağı `d0a7040` commitinden gelen 10 WAV değiştirilmedi. Manifest `assets/audio/music_sources.json`, üretici koruması ve PCM testleri korunmalı. Eski web prototipi arşivdir.
 
 Gerçek ilk15–30 dakika ve kaynak/hasar/ölüm oranı oyuncuyla ölçülmeli. 67–80 saat önceki/nominal rota modelidir; yeni potansiyel Pulse+füze hesabı da yaklaşık67,4–80,3saat; okuma/ölüm/isabet hatası hariç. Tüm kampanya insan tarafından bitirilmedi. 100 el yapımı hikâye galaksisi, iki kişilik mod, bulut kayıt ve iPhone paketi tamamlanmış değildir.
+
+## 0.8.1 son dalga düzeltmesi
+
+Kullanıcı süre dolunca ekrandaki gemi/asteroidler kaybolarak sonraki bölüme geçilmesin istedi. `FlightWorld.clearing_field`, `field_clear`, `finish_transition_if_clear`: düzenli spawn durur; canlı tehditler, asteroid parçaları, düşman atışları ve tehlikeler temizlenene/çıkana kadar ilerleme bekler. Kuşakta son kayalar kendileri çıkar. Boss yenilgisi `defeated_boss` ile bekletilir; korumalar/atışlar bitince gerçek zafer sinyali ve kaçış başlar. Bu durum dünya kaydına eklenmiştir; RunState şema5 kalır, eski dünya kayıtları varsayılan boş değerle yüklenir. `spawn_boss` artık canlı nesneleri silmez.
+
+HUD ‘Son dalga temizleniyor’. Kendi atışları, maden ve dost görev nesneleri bloklamaz. Yeni `tests/test_wave_cleanup.gd` 23 kontrol; mevcut498 de geçer. Test konsolundaki explicit hızlı ilerleme tehdidi temizleyen test yardımcısını kullanır; normal oyuna kanca yok. Native pencere başlıkları0.8.1, denge kaydı aynı `galaxy_miner_balance08`; oyuncunun deneme seferi korunur. Süre modeline temizliğin ek beklemesi dahil değildir.

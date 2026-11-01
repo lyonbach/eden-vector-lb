@@ -154,7 +154,7 @@ func build_menu(s: Vector2) -> void:
 		text(card, "HIZ %d     KALKAN %d     SİLAH %d" % [ship.ratings[0], ship.ratings[1], ship.ratings[2]], Rect2(144, 85, card_width - 155, 22), 10, ship.accent)
 		ship_cards[id] = card; i += 1
 	text(menu, "100 GALAKSİ   /   1.000 STAGE", Rect2(100, s.y - 48, 700, 25), 11, MUTED)
-	text(menu, "V.0.8  ·  GALAKSİ SEFERİ", Rect2(s.x - 300, s.y - 48, 230, 25), 11, MUTED)
+	text(menu, "V.0.8.1  ·  GALAKSİ SEFERİ", Rect2(s.x - 300, s.y - 48, 230, 25), 11, MUTED)
 
 func build_phone_menu(s: Vector2) -> void:
 	var menu = screen("menu")
@@ -184,7 +184,7 @@ func build_phone_menu(s: Vector2) -> void:
 		text(card, "HIZ %d  ·  KALKAN %d  ·  SİLAH %d" % [spec.ratings[0], spec.ratings[1], spec.ratings[2]], Rect2(12, 73, width - 24, 22), 12, MUTED)
 		ship_cards[id] = card
 		index += 1
-	text(menu, "0.8 / YÜZ UFUK", Rect2(s.x - 190, 434, 170, 16), 10, MUTED)
+	text(menu, "0.8.1 / YÜZ UFUK", Rect2(s.x - 190, 434, 170, 16), 10, MUTED)
 
 func build_hud(s: Vector2) -> void:
 	if phone:
@@ -509,6 +509,9 @@ func update_hud(run: RunState, world: FlightWorld) -> void:
 		progress = 1 - boss.hp / boss.max_hp
 	widgets.progress.value = progress * 100
 	widgets.progress_label.text = "%s   %d%%" % ["MUHAFIZ ETKİSİZLEŞTİRİLİYOR" if not boss.is_empty() else "ROTADA İLERLENİYOR", int(progress * 100)]
+	if world.clearing_field():
+		widgets.objective.text = "SON ASTEROİDLERDEN KAÇIN" if run.in_belt else "YENİ GELİŞ DURDU · EKRANI TEMİZLE"
+		widgets.progress_label.text = "SON DALGA TEMİZLENİYOR"
 	widgets.repair_button.text = "TAMİR %d KİT\n%s" % [run.kits, Catalog.cost_text(run.field_repair_cost())]; widgets.repair_button.disabled = run.in_belt or world.repair_cooldown > 0 or run.kits == 0 or run.hull >= run.max_hull() or not run.affordable(run.field_repair_cost())
 	widgets.nova_button.text = ("✧ NOVA\n%d HAK" if phone else "✧ NOVA  %d\nN / BOŞLUK") % run.novas; widgets.nova_button.disabled = run.novas == 0 or run.in_belt
 	var side = "%s %s" % [run.side_weapon().title, Catalog.ROMAN[run.side_level]] if run.side_level > 0 else "YAN SİLAH / BOŞ"

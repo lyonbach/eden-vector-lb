@@ -210,7 +210,14 @@ func apply_loadout(maximum: bool) -> void:
 	if main.phase == "hangar": main.ui.update_hangar(main.run)
 	main.save_game(true)
 
+func clear_test_threats() -> void:
+	# Explicit fast-forward action, isolated to the temporary console.
+	for entity in main.world.entities:
+		if entity.kind != "boss": entity.dead = true
+	main.world.enemy_shots.clear(); main.world.hazards.clear()
+
 func kill_boss() -> void:
+	clear_test_threats()
 	if main.world.get_boss().is_empty(): main.world.spawn_boss()
 	main.world.hit(main.world.get_boss(), 1000000000)
 
@@ -227,7 +234,7 @@ func execute(command: String) -> void:
 			if command == "hangar":
 				main.run.route = maxi(1, r); main.set_phase("hangar")
 			elif command in ["boss", "kill_boss", "galaxy_end", "belt", "ending"]:
-				main.world.spawn_boss(); main.world.get_boss().p = Vector2(main.world.bounds().x - 260, main.world.bounds().y * 0.5)
+				clear_test_threats(); main.world.spawn_boss(); main.world.get_boss().p = Vector2(main.world.bounds().x - 260, main.world.bounds().y * 0.5)
 				if command != "boss": kill_boss()
 				if command in ["galaxy_end", "belt", "ending"]: main.finish_boss_exit()
 				if command == "belt":
@@ -281,9 +288,11 @@ func advance() -> void:
 		"stage_clear": main.next_stage()
 		"galaxy_clear": main.next_galaxy("current")
 		"flight":
-			if main.world.boss_spawned: kill_boss()
+			if main.world.boss_spawned:
+				if main.world.defeated_boss.is_empty(): kill_boss()
+				else: clear_test_threats(); main.world.finish_transition_if_clear()
 			else:
-				main.run.route_time = main.run.route_spec().duration; main.world.tick(0.001)
+				clear_test_threats(); main.run.route_time = main.run.route_spec().duration; main.world.tick(0.001)
 		"defeat": main._on_action("retry", "")
 		_: main.ui.toast("BÖLÜM / GEÇİŞ SEKMESİNDEN BİR KONUM SEÇ")
 

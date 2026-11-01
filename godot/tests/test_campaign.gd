@@ -16,6 +16,7 @@ func finish_stage(main, galaxy: int, stage: int) -> int:
 	main.world.begin(main.run); main.set_phase("flight")
 	var stops = 0
 	for leg in Campaign.LEGS:
+		main.world.entities.clear(); main.world.hazards.clear(); main.world.enemy_shots.clear()
 		main.run.route_time = main.run.route_spec().duration
 		main.world.tick(0.001)
 		if leg < Campaign.STOPS:
@@ -204,6 +205,7 @@ func finish() -> void:
 
 func finish_belt(main) -> void:
 	if main.phase == "story" and main.story_kind == "belt_warning": main.finish_story()
+	main.world.entities.clear(); main.world.hazards.clear(); main.world.enemy_shots.clear()
 	main.run.route_time = main.run.route_spec().duration
 	main.world.tick(0.001)
 	main.finish_story()

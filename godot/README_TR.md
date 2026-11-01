@@ -1,4 +1,4 @@
-# Galaxy Miner — Godot 0.8 / Yüz Ufuk
+# Galaxy Miner — Godot 0.8.1 / Yüz Ufuk
 
 Godot 4.7.2 / GDScript / Compatibility. **Asıl kampanya:** kökteki `play-godot.command`. **Ayrı deneme:** `yeni-surum-deneme.command`, resimli girişten başlar; oyuncu kayıtlarını değiştirmez. `boss-deneme.command` hızlı boss denemesi, `preview-iphone.command` ayrı telefon hangarıdır.
 
@@ -19,6 +19,8 @@ Hilesiz gerçek ekonomi denemesi: kökteki `denge-deneme.command`. Ayrı seferin
 | Tam ekran / görüntü | F11 / F12 |
 
 ## Bu sürüm
+
+**0.8.1 geçiş düzeltmesi:** Rota süresi dolunca yeni asteroid, gemi ve bölge tehlikesi gelişi durur. Kalan düşmanlar, asteroid parçaları, tehlikeler ve düşman atışları temizlenince durak/boss başlar. Boss yenilince de kalan tehditler bitmeden stage sonucu açılmaz. Kuşakta son kayaların ekrandan çıkması beklenir. Bu bekleme kayıt yüklenince korunur.
 
 100 galaksi × 10 stage, stage başına üç durak ve tekrarlayan boss. Üç resimli giriş, resimli galaksi mesajları, lb/music dalından alınan on stereo müzik parçası, detaylı asteroidler ve beş araştırılmış nadir arşiv karşılaşması. Altı kozmik çevre, ivmeli manevra, hızlı enkaz ve iki yaratık ailesi. Galaksiler arası ateşsiz kuşak ve çıkışta ücretli bakım.
 
@@ -50,6 +52,7 @@ godot --headless --path godot --script res://tests/test_revision.gd
 godot --headless --path godot --script res://tests/test_mobile.gd -- --phone-preview
 godot --headless --path godot --script res://tests/test_revision07.gd
 godot --headless --path godot --script res://tests/test_revision08.gd
+godot --headless --path godot --script res://tests/test_wave_cleanup.gd
 godot --headless --path godot --script res://tests/test_cheats.gd
 python3 godot/tests/test_sound_assets.py
 ```

@@ -48,6 +48,8 @@ var spawn_timer: float = 1.0
 var drone_timer: float = 22.0
 var pickup_sound_timer: float = 0.0
 var boss_spawned: bool = false
+var defeated_boss: Dictionary = {}
+var cleanup_announced: bool = false
 var rng = RandomNumberGenerator.new()
 var fx = RandomNumberGenerator.new()
 var dragging: bool = false
@@ -86,7 +88,7 @@ func reset_field() -> void:
 	spawn_timer = 1.0
 	drone_timer = 22.0 if run.galaxy == 0 and run.stage == 0 and run.route == 0 else 7.0
 	shield_delay = 0.0
-	boss_spawned = false
+	boss_spawned = false; defeated_boss.clear(); cleanup_announced = false
 	shock = -1.0; flash = 0.0; shake = 0.0
 	setup_mission()
 
@@ -161,7 +163,7 @@ func spawn_drone(forced: String = "") -> void:
 	next_id += 1
 
 func spawn_boss() -> void:
-	entities.clear(); enemy_shots.clear()
+	cleanup_announced = false; drone_timer = 10.0
 	var spec = Campaign.boss(run.galaxy)
 	var health = Campaign.boss_health(run.galaxy, run.stage)
 	entities.append({"id": next_id, "kind": "boss", "p": Vector2(bounds().x + 180, bounds().y * 0.5), "r": 108.0,
@@ -205,16 +207,11 @@ func destroy(entity: Dictionary, split: bool = true) -> void:
 	run.kills += 1
 	if entity.kind == "boss":
 		run.score += 4000
-		var spec = Campaign.boss(run.galaxy)
-		if run.stage < Campaign.STAGES - 1:
-			escape_actor = entity.duplicate(true); escape_actor.dead = false; escape_actor.age = 0.0
-			explosion(entity.p + Vector2(-50, 20), 80, true)
-			sound.emit("explosion_large"); comms.emit(spec.name, Campaign.ESCAPES[run.stage])
-		else:
-			explosion(entity.p, 190, true)
-			sound.emit("explosion_boss"); comms.emit(spec.name, "Bu... mümkün değil. Koridor... artık sizin...")
-		active = false
-		victory.emit()
+		defeated_boss = entity.duplicate(true)
+		explosion(entity.p + Vector2(-50, 20), 80, true) if run.stage < Campaign.STAGES - 1 else explosion(entity.p, 190, true)
+		sound.emit("explosion_large" if run.stage < Campaign.STAGES - 1 else "explosion_boss")
+		announce_cleanup()
+		finish_transition_if_clear()
 		return
 	sound.emit("explosion_large" if entity.kind == "carrier" else "explosion_medium" if entity.r > 40 else "explosion_small")
 	explosion(entity.p, entity.r * 1.4, entity.kind == "carrier")
@@ -410,6 +407,7 @@ func enemy_attack(entity: Dictionary) -> void:
 func tick(dt: float) -> void:
 	var area = bounds()
 	run.time += dt; run.route_time += dt
+	announce_cleanup()
 	var previous_player = player
 	tick_mission(dt); tick_player_mines(dt); tick_status(dt)
 	if not active: return
@@ -434,7 +432,9 @@ func tick(dt: float) -> void:
 	spawn_timer -= dt; drone_timer -= dt; special_delay -= dt; hazard_timer -= dt; repair_cooldown = maxf(0, repair_cooldown - dt)
 	tick_hazards(dt); tick_gates(dt)
 	if not active: return
-	if run.in_belt:
+	if clearing_field():
+		pass
+	elif run.in_belt:
 		if spawn_timer <= 0: spawn_belt_wall(); spawn_timer = maxf(0.85, 1.4 - run.galaxy * 0.004)
 	elif not boss_spawned:
 		if hazard_timer <= 0 and (run.stage >= 1 or run.galaxy > 0):
@@ -549,22 +549,18 @@ func tick(dt: float) -> void:
 	enemy_shots = enemy_shots.filter(func(s): return not s.dead and s.life > 0 and s.p.x > -50 and s.p.x < area.x + 100 and s.p.y > -50 and s.p.y < area.y + 50)
 	minerals = minerals.filter(func(m): return not m.dead and m.age < 16 and m.p.x > -70)
 	missiles = missiles.filter(func(m): return not m.dead and m.life > 0)
-	if run.route_time >= run.route_spec().duration and not boss_spawned:
-		if run.route == Campaign.LEGS - 1 and not run.in_belt:
-			spawn_boss()
-		else:
-			active = false; dragging = false
-			route_finished.emit()
+	finish_transition_if_clear()
 
 func snapshot() -> Dictionary:
 	return {"player": player, "velocity": velocity, "hazards": hazards.duplicate(true), "hazard_timer": hazard_timer, "special_delay": special_delay, "repair_cooldown": repair_cooldown, "belt_gap": belt_gap, "bank": bank, "invulnerable": invulnerable, "shield_delay": shield_delay,
 		"entities": entities.duplicate(true), "shots": shots.duplicate(true), "enemy_shots": enemy_shots.duplicate(true),
 		"minerals": minerals.duplicate(true), "missiles": missiles.duplicate(true), "next_id": next_id,
 		"fire_timer": fire_timer, "missile_timer": missile_timer, "side_timer": side_timer, "spawn_timer": spawn_timer, "drone_timer": drone_timer,
-		"gate_timer": gate_timer, "status_effects": status_effects.duplicate(true), "signature_hits": signature_hits, "boss_spawned": boss_spawned, "mission": mission.duplicate(true), "player_mines": player_mines.duplicate(true), "rng_state": rng.state, "escape_actor": escape_actor.duplicate(true)}
+		"defeated_boss": defeated_boss.duplicate(true), "cleanup_announced": cleanup_announced, "gate_timer": gate_timer, "status_effects": status_effects.duplicate(true), "signature_hits": signature_hits, "boss_spawned": boss_spawned, "mission": mission.duplicate(true), "player_mines": player_mines.duplicate(true), "rng_state": rng.state, "escape_actor": escape_actor.duplicate(true)}
 
 func restore(state: RunState, data: Dictionary) -> void:
 	run = state
+	defeated_boss = data.get("defeated_boss", {}).duplicate(true); cleanup_announced = bool(data.get("cleanup_announced", false))
 	status_effects = valid_list(data.get("status_effects", [])); signature_hits = int(data.get("signature_hits", 0)); gate_timer = float(data.get("gate_timer", 13))
 	mission = data.get("mission", {}).duplicate(true); player_mines = valid_list(data.get("player_mines", []))
 	velocity = data.get("velocity", Vector2.ZERO); hazards = valid_list(data.get("hazards", []))
@@ -740,8 +736,8 @@ func move_flock(entity: Dictionary) -> void:
 			entity.base_y = entity.p.y; return
 
 func tick_gates(dt: float) -> void:
-	if run.in_belt or boss_spawned: return
-	if Scenario.region(run.galaxy) == "wreck" and (run.galaxy > 0 or run.stage >= 2):
+	if run.in_belt: return
+	if not boss_spawned and not clearing_field() and Scenario.region(run.galaxy) == "wreck" and (run.galaxy > 0 or run.stage >= 2):
 		gate_timer -= dt
 		if gate_timer <= 0 and hazards.filter(func(h): return h.get("kind") == "gate").size() < 2:
 			hazards.append({"kind": "gate", "p": Vector2(bounds().x + 120, bounds().y * rng.randf_range(.38,.62)), "v": Vector2(-145,0), "warning": 1.5, "life": 16.0, "r": 30.0, "age": 0.0, "gap": 210.0})
@@ -754,3 +750,31 @@ func tick_gates(dt: float) -> void:
 		if absf(player.y - gate.p.y) > gate.gap * .5 - 18 and player.x > gate.p.x - 35 and player.x < previous + 35:
 			hurt(32 * Campaign.damage_scale(run.galaxy, run.stage))
 	hazards = hazards.filter(func(h): return h.life > 0 and h.p.x > -150)
+
+# A route deadline closes the incoming wave; surviving threats must leave or be defeated.
+# Friendly shots, loot and rescue/escort actors never block the transition.
+func clearing_field() -> bool:
+	return run != null and (not defeated_boss.is_empty() or (not boss_spawned and run.route_time >= run.route_spec().duration))
+
+func field_clear() -> bool:
+	return not entities.any(func(e): return not e.dead) and not enemy_shots.any(func(s): return not s.dead and s.life > 0) and not hazards.any(func(h): return h.life > 0)
+
+func announce_cleanup() -> void:
+	if not clearing_field() or cleanup_announced or field_clear(): return
+	cleanup_announced = true
+	notice.emit("SON ASTEROİDLERDEN KAÇIN · YENİ GELİŞ DURDU" if run.in_belt else "SON DALGA · YENİ GELİŞ DURDU / EKRANI TEMİZLE")
+
+func finish_transition_if_clear() -> void:
+	if not active or not clearing_field() or not field_clear(): return
+	if not defeated_boss.is_empty():
+		var actor = defeated_boss.duplicate(true); defeated_boss.clear()
+		var spec = Campaign.boss(run.galaxy)
+		if run.stage < Campaign.STAGES - 1:
+			escape_actor = actor; escape_actor.dead = false; escape_actor.age = 0.0
+			comms.emit(spec.name, Campaign.ESCAPES[run.stage])
+		else: comms.emit(spec.name, "Bu... mümkün değil. Koridor... artık sizin...")
+		active = false; cancel_drag(); victory.emit()
+	elif run.route == Campaign.LEGS - 1 and not run.in_belt:
+		spawn_boss()
+	else:
+		active = false; cancel_drag(); route_finished.emit()

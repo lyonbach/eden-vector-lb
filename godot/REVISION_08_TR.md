@@ -72,3 +72,11 @@ Kayıt şema5; 0.7 donanımı, madenleri, kredileri, görevler ve manuel kaydı 
 - 0.8: 138 yeni kontrol; toplam 498 Godot kontrolü ve dört ses-varlık testi. 18 ekonomik sefer projeksiyonu, 200 canlı atış denemesi. Rapor ve sınırlar `BALANCE_08_TR.md`.
 
 Gerçek uzun oyuncu dengesi ve fiziksel iPhone performansı henüz doğrulanmadı. İlk 15–30 dakika ve tercih edilen silah düzeniyle alınan hasar/ganimet ölçümü sonraki ayarın temelidir.
+
+## 0.8.1 — Son dalga temizliği
+
+Rota süresi dolduğunda yeni asteroid/gemi/çevre tehlikesi üretimi kesilir. Mevcut tehditler vurulup yok edilene veya oyun alanını terk edene kadar uçuş devam eder. Asteroid parçaları da buna dahildir. Son düşman atışları ve enkaz kapıları temizlenmeden durak veya boss başlamaz. Boss yenildiğinde kalan korumalar ve atışlar da biter; sonra kaçış/zafer ve stage sonucu açılır.
+
+Ateşsiz kuşakta son kayaların çıkması beklenir. Kendi atışların, madenler ve dost görev nesneleri geçişi kilitlemez. Ekranda ‘Son dalga temizleniyor’ görünür. Temizlik sırasında hâlâ hasar/ölüm mümkündür; kayıt bekleyen boss sonucunu saklar. Hile panelinin açık hızlı geçiş eylemi bu beklemeyi test amacıyla atlar.
+
+23 yeni geçiş kontrolü; önceki 498 kontrol de geçti (toplam521). Önceki nominal süre hesabı temizlik beklemelerini içermiyordu; yeni davranış gerçek sefer süresini uzatabilir.
