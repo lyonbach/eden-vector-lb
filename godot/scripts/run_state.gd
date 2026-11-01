@@ -12,6 +12,11 @@ var side_bank: Dictionary = {}
 var in_belt: bool = false
 var belt_completed: bool = false
 var discoveries: Array = []
+var credits: int = 3
+var deaths: int = 0
+var mission_records: Dictionary = {}
+var weapon_mods: Dictionary = {}
+var mods_enabled: Dictionary = {}
 var shield_level: int = 0
 var missile_level: int = 0
 var magnet_level: int = 0
@@ -281,7 +286,8 @@ func collect(type: String, amount: int) -> void:
 
 func serialize() -> Dictionary:
 	store_weapon()
-	return {"schema": 3, "speed_level": speed_level, "weapon_fault": weapon_fault, "damage_wear": damage_wear,
+	return {"schema": 4, "credits": credits, "deaths": deaths, "mission_records": mission_records.duplicate(), "weapon_mods": weapon_mods.duplicate(), "mods_enabled": mods_enabled.duplicate(),
+		"speed_level": speed_level, "weapon_fault": weapon_fault, "damage_wear": damage_wear,
 		"weapon_bank": weapon_bank.duplicate(true), "side_bank": side_bank.duplicate(true), "in_belt": in_belt,
 		"belt_completed": belt_completed, "discoveries": discoveries.duplicate(),
 		"galaxy": galaxy, "stage": stage, "stage_resolved": stage_resolved, "campaign_complete": campaign_complete,
@@ -297,6 +303,11 @@ static func restore(data: Dictionary) -> RunState:
 		return null
 	var state = create(data.ship_id)
 	state.weapon_id = data.weapon_id
+	state.credits = clampi(int(data.get("credits", 3)), 0, 99)
+	state.deaths = maxi(0, int(data.get("deaths", 0)))
+	state.mission_records = data.get("mission_records", {}).duplicate()
+	state.weapon_mods = data.get("weapon_mods", {}).duplicate()
+	state.mods_enabled = data.get("mods_enabled", {}).duplicate()
 	state.level = clampi(int(data.get("level", 1)), 1, Armory.MAX_POWER)
 	state.speed_level = clampi(int(data.get("speed_level", 1)), 1, Armory.MAX_SPEED)
 	state.weapon_fault = clampi(int(data.get("weapon_fault", 0)), 0, 3)
@@ -375,3 +386,21 @@ func recharge_cost() -> Dictionary:
 func recharge() -> bool:
 	if shield >= max_shield() or not pay(recharge_cost()): return false
 	shield = max_shield(); return true
+
+func mod_active() -> bool:
+	return bool(weapon_mods.get(weapon_key(), false)) and bool(mods_enabled.get(weapon_key(), true))
+
+func toggle_mod() -> bool:
+	if weapon_mods.get(weapon_key(), false):
+		mods_enabled[weapon_key()] = not mod_active(); return true
+	if total_progress() < 3 or not pay(Scenario.mod_cost(weapon_id)): return false
+	weapon_mods[weapon_key()] = true; mods_enabled[weapon_key()] = true; return true
+
+func buy_replacement(id: String, owned: Array) -> bool:
+	if hull > 0 or credits <= 0 or not owned.has(id) or not Catalog.valid_ship(id): return false
+	credits -= 1
+	equip_ship(id)
+	for key in cargo: cargo[key] = int(cargo[key] * 0.75)
+	hull = max_hull(); shield = max_shield(); weapon_fault = 0; damage_wear = 0
+	kits = maxi(1, kits); route_time = 0
+	return true

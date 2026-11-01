@@ -9,7 +9,7 @@ const COLORS = [Color("79d8c9"), Color("b79ee9"), Color("e6a177"), Color("83b9ed
 const PREFIXES = ["YANKI", "KIZIL", "SESSİZ", "KIRIK", "DONMUŞ", "KAYIP", "KÜL", "DERİN", "SON", "YENİ"]
 const REGIONS = ["UFUK", "TAKIMYILDIZI", "SİSİ", "YÖRÜNGESİ", "GEÇİDİ", "KALINTISI", "KUŞAĞI", "KÖRFEZİ", "BOŞLUĞU", "IŞIĞI"]
 const NAMES = ["VARKON", "ORVEX", "SARETH", "KORDA", "NYRAX", "THALEN", "ZORVA", "VEYRA", "ARKHEL", "MORVEN"]
-const TITLES = ["HURDA KRALI", "KIZIL KAPTAN", "SİS KÂHİNİ", "KUŞATMACI", "GEÇİT AVCISI", "KÜL AMİRALİ", "SON MUHAFIZ", "SÜRGÜN", "YILDIZ KIRAN", "BOŞLUK EFENDİSİ"]
+const TITLES = ["HURDA KRALI", "PULSAR MUHAFIZI", "SİS KÂHİNİ", "KUŞATMACI", "GEÇİT AVCISI", "KÜL AMİRALİ", "SON MUHAFIZ", "SÜRGÜN", "YILDIZ KIRAN", "BOŞLUK EFENDİSİ"]
 const STAGE_NAMES = ["İLK İZ", "KIRIK SİNYAL", "TERS AKINTI", "ENKAZ HATTI", "KUŞATMA", "KARANLIK DAMAR", "SON KARAKOL", "FIRTINA GÖZÜ", "KAÇIŞ HATTI", "HESAPLAŞMA"]
 const THREATS = [
 	"İnsanlığın son umudu mu? Bu koridor benim.",
@@ -43,7 +43,7 @@ static func stage_name(stage: int) -> String:
 
 static func boss(galaxy: int) -> Dictionary:
 	var index = clampi(galaxy, 0, GALAXIES - 1)
-	return {"name": "%s · %s" % [NAMES[index % 10], TITLES[index / 10]], "short_name": NAMES[index % 10],
+	return {"name": "%s · %s" % [NAMES[index % 10], TITLES[(index % 10 + index / 10) % 10]], "short_name": NAMES[index % 10],
 		"archetype": index % 5, "color": COLORS[index % COLORS.size()], "identity": index,
 		"threats": THREATS, "escapes": ESCAPES}
 

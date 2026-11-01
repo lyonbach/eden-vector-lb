@@ -16,6 +16,12 @@ var rock_art = {
 	"top": preload("res://assets/asteroids/top.svg"), "diamond": preload("res://assets/asteroids/diamond.svg"),
 	"peanut": preload("res://assets/asteroids/peanut.svg"), "bilobe": preload("res://assets/asteroids/bilobe.svg")
 }
+var backgrounds = [preload("res://assets/backgrounds/wreck-v1.png"), preload("res://assets/backgrounds/pulsar-v1.png"), preload("res://assets/backgrounds/supernova-v1.png"), preload("res://assets/backgrounds/nebula-v1.png")]
+var enemy_art = {
+	"drone": preload("res://assets/enemies/drone.svg"), "interceptor": preload("res://assets/enemies/interceptor.svg"),
+	"carrier": preload("res://assets/enemies/carrier.svg"), "scavenger": preload("res://assets/enemies/scavenger.svg"),
+	"bulwark": preload("res://assets/enemies/bulwark.svg"), "sniper": preload("res://assets/enemies/sniper.svg")}
+var boss_art = [preload("res://assets/enemies/boss-0.svg"), preload("res://assets/enemies/boss-1.svg"), preload("res://assets/enemies/boss-2.svg"), preload("res://assets/enemies/boss-3.svg"), preload("res://assets/enemies/boss-4.svg")]
 var font: Font
 
 func _ready() -> void:
@@ -59,19 +65,26 @@ func _draw() -> void:
 	var travel = world.run.time if world != null and world.run != null and mode != "menu" else clock * 0.1
 	var hue = fposmod(0.48 + galaxy * 0.139 + stage * 0.006 + route * 0.004, 1.0)
 	var tint = Color.from_hsv(hue, 0.65, 0.65)
-	for layer in 4:
-		var cloud_x = fposmod(0.4 + layer * 0.31 + galaxy * 0.18 - travel * (0.0008 + layer * 0.0005), 1.8) * size.x - size.x * 0.3
-		glow(Vector2(cloud_x, size.y * (0.18 + layer * 0.23)), size.y * 0.62, Color.from_hsv(fposmod(hue + layer * 0.07, 1), 0.65, 0.32), 0.30)
-
-	draw_texture_rect(light, Rect2(Vector2(size.x * 0.30, -size.y * 0.25), Vector2(size.x, size.y * 1.8)), false, Color(tint, 0.3))
+	var region = galaxy % 6
+	var background: Texture2D = backgrounds[[0, 1, 2, 3, 3, 0][region]]
+	var art_scale = maxf(size.x / background.get_width(), size.y / background.get_height()) * 1.08
+	var art_size = background.get_size() * art_scale
+	var drift = Vector2(sin(travel * 0.012) * 20 - stage * 1.5, sin(travel * 0.007) * 10)
+	var art_tint = Color("9abfe0") if region == 4 else Color("635c91") if region == 5 else Color.WHITE
+	draw_texture_rect(background, Rect2((size - art_size) * 0.5 + drift, art_size), false, art_tint)
+	draw_rect(Rect2(Vector2.ZERO, size), Color(0.015, 0.025, 0.055, 0.43 if mode == "flight" else 0.60))
+	# Stars slide at three depths; the distant photographic layer moves much more slowly.
 	for star in stars:
-		var speed = 0.0008 if mode == "menu" else 0.040 if world.run != null and world.run.in_belt else 0.022
+		var speed = 0.0008 if mode == "menu" else 0.040 if world != null and world.run != null and world.run.in_belt else 0.022
 		var x = fposmod(star.x - travel * speed * star.z, 1.0) * size.x
-		draw_rect(Rect2(Vector2(x, star.y * size.y), Vector2(star.z * (7.0 if world.run != null and world.run.in_belt else 3.0 if mode == "flight" else 1.0), star.z)), Color(0.65, 0.83, 0.87, star.w))
-	var planet_size = minf(size.x * 0.48, size.y * 1.04)
-	draw_texture_rect(planet, Rect2(Vector2(size.x * (0.84 - fposmod(travel * 0.0012 + galaxy * 0.073, 0.75)), size.y * (0.22 + (galaxy % 4) * 0.13)) - Vector2.ONE * planet_size * 0.5, Vector2.ONE * planet_size), false, Color.from_hsv(hue, 0.26 + (galaxy % 3) * 0.12, 0.85, 0.76))
-	draw_arc(Vector2(size.x * 0.81, size.y * 0.46), size.y * 0.52, 0, TAU, 180, Color(0.5, 0.75, 0.77, 0.055), 1.0, true)
-	cosmic_region(size, galaxy, travel, tint)
+		draw_rect(Rect2(Vector2(x, star.y * size.y), Vector2(star.z * (7.0 if speed > 0.03 else 3.0 if mode == "flight" else 1.0), star.z)), Color(0.65, 0.83, 0.87, star.w))
+	if region == 1:
+		var center = Vector2(size.x * 0.79, size.y * 0.33)
+		glow(center, size.y * 0.18, Color("aad9ff"), 0.30 + sin(clock * 2.6) * 0.10)
+	elif region == 2:
+		for i in 3:
+			var wave = fposmod(clock * 0.025 + i * 0.33, 1)
+			draw_arc(Vector2(size.x * 0.79, size.y * 0.43), size.y * (0.12 + wave * 0.65), 0, TAU, 90, Color(1, 0.57, 0.3, (1 - wave) * 0.08), 2, true)
 	if mode == "menu":
 		draw_texture_rect(shade, Rect2(Vector2.ZERO, Vector2(size.x * 0.72, size.y)), false)
 		ship(selected_ship, Vector2(size.x * 0.755, size.y * 0.455 + sin(clock * 0.6) * 6), 2.4, -0.12)
@@ -105,10 +118,21 @@ func _draw() -> void:
 		glow(Vector2(-8, 0), 20, Color("7ef4cc"), 0.5)
 		poly([Vector2(12, 0), Vector2(-8, -4), Vector2(-5, 0), Vector2(-8, 4)], Color("e0eee3"))
 		draw_set_transform(displacement)
+	draw_mission()
+	for mine in world.player_mines:
+		glow(mine.p, 27, Color("ff9b55"), 0.5)
+		draw_arc(mine.p, 10 + sin(clock * 8) * 2, 0, TAU, 16, Color("ffd486"), 2, true)
+		draw_circle(mine.p, 4, Color("fff1ce"))
 	for hazard in world.hazards:
+		var pulsar = hazard.get("kind") == "pulsar"
+		var color = Color("a4cbff") if pulsar else Color("ff967d")
 		if hazard.warning > 0:
-			draw_line(Vector2(0, hazard.p.y), Vector2(size.x, hazard.p.y), Color(1, 0.35, 0.32, 0.25 + sin(clock * 20) * 0.12), 2, true)
-			draw_string(font, Vector2(size.x * 0.6, hazard.p.y - 12), "HIZLI ENKAZ → KAÇIN", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("ff967d"))
+			draw_line(Vector2(0, hazard.p.y), Vector2(size.x, hazard.p.y), Color(color, 0.25 + sin(clock * 20) * 0.12), 2, true)
+			draw_string(font, Vector2(size.x * 0.52, hazard.p.y - 12), "PULSAR ATIMI · HATTAN ÇIK" if pulsar else "HIZLI ENKAZ → KAÇIN", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, color)
+		elif pulsar:
+			draw_line(Vector2(0, hazard.p.y), Vector2(size.x, hazard.p.y), Color(color, 0.18), hazard.r * 4, true)
+			draw_line(Vector2(0, hazard.p.y), Vector2(size.x, hazard.p.y), Color(color, 0.8), hazard.r * 2, true)
+			draw_line(Vector2(0, hazard.p.y), Vector2(size.x, hazard.p.y), Color("f0f7ff"), 6, true)
 		else:
 			draw_line(hazard.p + Vector2(160, 0), hazard.p, Color("ff946c44"), 15, true)
 			glow(hazard.p, 36, Color("ff975d"), 0.65)
@@ -142,7 +166,7 @@ func _draw() -> void:
 		poly([Vector2(10, 0), Vector2(-4, -5), Vector2(-7, 0), Vector2(-4, 5)], Color("ff657c"), Color("331021"), 1.2)
 		draw_circle(Vector2(1, 0), 2, Color("ffe8d9"))
 		draw_set_transform(displacement)
-	if mode != "defeat":
+	if mode not in ["defeat", "game_over"]:
 		ship(world.run.ship_id, world.player + displacement, 0.43, world.bank, 0.5 if world.invulnerable > 0 and sin(clock * 32) > 0 else 1.0)
 		draw_set_transform(displacement)
 		for ore in world.minerals.slice(0, 24):
@@ -266,79 +290,85 @@ func mineral(ore: Dictionary) -> void:
 	draw_set_transform(Vector2.ZERO)
 
 func drone(entity: Dictionary) -> void:
-	var heavy = entity.kind == "carrier"
-	draw_set_transform(entity.p, 0, Vector2.ONE * (1.35 if heavy else 1.0))
-	glow(Vector2(10, 0), 32, Color("ed9d70"), 0.4)
-	poly([Vector2(-34, 0), Vector2(-9, -16), Vector2(22, -12), Vector2(31, 0), Vector2(22, 12), Vector2(-9, 16)], Color("52616c").lerp(Color.WHITE, entity.hit * 2), Color("a7b2aa"))
+	var heavy = entity.kind in ["carrier", "bulwark"]
+	var scale_factor = 0.28 if heavy else 0.23
+	draw_set_transform(entity.p, sin(entity.age * 0.7) * 0.04, Vector2.ONE * scale_factor)
 	for side in [-1, 1]:
-		poly([Vector2(-2, side * 10), Vector2(6, side * 31), Vector2(25, side * 25), Vector2(17, side * 6)], Color("213440"), Color("70838d"))
-	draw_rect(Rect2(-23, -3, 19, 6), Color("ffab88"))
-	if heavy:
-		draw_arc(Vector2.ZERO, 37, 1.8, 4.5, 20, Color("bba5ff88"), 2, true)
+		glow(Vector2(135, side * 22), 50, Color("fa9f7c"), 0.6)
+		poly([Vector2(127, side * 22 - 5), Vector2(185 + sin(clock * 28) * 12, side * 22), Vector2(127, side * 22 + 5)], Color("ffd2aa99"))
+	draw_texture_rect(enemy_art.get(entity.kind, enemy_art.drone), Rect2(-180, -130, 360, 260), false, Color.WHITE.lerp(Color("fff0ce"), entity.hit * 3))
 	draw_set_transform(Vector2.ZERO)
+	if entity.kind == "bulwark" and sin(entity.age * 1.4) > 0:
+		draw_arc(entity.p, 48, 1.8, 4.5, 24, Color("a4dfffaa"), 3, true)
+	if entity.kind == "sniper" and entity.cooldown < 0.8:
+		draw_line(entity.p, world.player, Color("ff657c44"), 1, true)
 
 func boss(entity: Dictionary) -> void:
 	var accent: Color = entity.get("color", Color("ee9d69"))
-	var type = int(entity.get("archetype", 0))
-	var arms = [8, 6, 10, 6, 4][type]
-	draw_set_transform(entity.p)
-	glow(Vector2.ZERO, 240, accent, 0.25)
-	for i in arms:
-		draw_set_transform(entity.p, i * TAU / arms + sin(clock * 0.3) * 0.08)
-		poly([Vector2(-21, -86), Vector2(-28, -142), Vector2(-12, -157), Vector2(20, -147), Vector2(26, -89)], Color("263c4c"), Color("8fa2a688"), 1.5)
-		draw_rect(Rect2(-10, -136, 20, 8), accent.darkened(0.25))
-	draw_set_transform(entity.p)
-	draw_circle(Vector2.ZERO, 98, Color("0d202d"))
-	draw_arc(Vector2.ZERO, 98, 0, TAU, 96, Color("667d87"), 12, true)
-	for i in 12:
-		var angle = clock * 0.3 + i * TAU / 12
-		draw_arc(Vector2.ZERO, 78, angle, angle + 0.3, 12, accent, 3, true)
-	for i in 3:
-		var at = Vector2.from_angle(i * TAU / 3 + clock * 0.35) * 52
-		glow(at, 27, accent, 0.9); draw_circle(at, 7, accent.lightened(0.45))
-	draw_circle(Vector2.ZERO, 14, Color("d5e9dd"))
+	var type = int(entity.get("archetype", 0)) % 5
+	var rotation = sin(entity.age * 0.7) * 0.10 if type in [1, 2] else 0.0
+	draw_set_transform(entity.p, rotation)
+	glow(Vector2.ZERO, 220, accent, 0.20)
+	for side in [-1, 1]:
+		glow(Vector2(145, side * 65), 65, accent, 0.45)
+		poly([Vector2(143, side * 65 - 8), Vector2(209 + sin(clock * 22) * 10, side * 65), Vector2(143, side * 65 + 8)], Color(accent, 0.6))
+	draw_texture_rect(boss_art[type], Rect2(-180, -130, 360, 260), false, Color.WHITE.lerp(Color("ffe6bb"), entity.hit * 3))
+	# Additional gun pods appear as the same captain returns in later stages.
+	for i in mini(4, int(entity.get("rank", 0)) / 2):
+		for sign_value in [-1, 1]:
+			var at = Vector2(20 + i * 25, sign_value * (43 + i * 8))
+			draw_rect(Rect2(at - Vector2(14, 5), Vector2(28, 10)), Color("1a2632"))
+			draw_line(at - Vector2(18, 0), at + Vector2(2, 0), accent, 3, true)
 	if entity.cooldown < 0.70:
-		draw_arc(Vector2.ZERO, 125, 2.0, 4.3, 40, Color(1, 0.35, 0.40, 0.4 + sin(clock * 25) * 0.25), 3, true)
-	if entity.hit > 0: draw_circle(Vector2.ZERO, 91, Color(1, 0.95, 0.7, entity.hit))
+		glow(Vector2(-115, 0), 44, accent, 0.45 + sin(clock * 25) * 0.25)
+	draw_set_transform(Vector2.ZERO)
+
+func draw_mission() -> void:
+	var m = world.mission
+	if m.is_empty() or m.type not in ["rescue", "relay", "escort"] or m.done or m.failed: return
+	var p: Vector2 = m.p
+	var color = Color("79dfdc")
+	draw_set_transform(p)
+	glow(Vector2.ZERO, 75, color, 0.3)
+	if m.type == "rescue":
+		poly([Vector2(-25, -15), Vector2(17, -22), Vector2(29, 0), Vector2(17, 22), Vector2(-25, 15)], Color("d1d8cc"), color, 2)
+		draw_rect(Rect2(-12, -8, 20, 16), Color("2c6579")); draw_line(Vector2(-2, -5), Vector2(-2, 5), color, 3, true)
+		draw_arc(Vector2.ZERO, 68, clock, clock + 4, 40, Color(color, 0.35), 1.5, true)
+	elif m.type == "relay":
+		poly([Vector2(-20, 0), Vector2.ZERO + Vector2(0, -27), Vector2(20, 0), Vector2(0, 27)], Color("405972"), color, 2)
+		draw_arc(Vector2.ZERO, 120, 0, TAU, 70, Color(color, 0.2), 1, true)
+		draw_arc(Vector2.ZERO, 34, -PI / 2, -PI / 2 + maxf(0.01, TAU * m.progress / 4), 40, color, 4, true)
+	else:
+		poly([Vector2(-62, -22), Vector2(19, -30), Vector2(54, 0), Vector2(19, 30), Vector2(-62, 22)], Color("4c6576"), color, 2)
+		for i in 4: draw_rect(Rect2(-49 + i * 17, -16, 12, 32), Color("95aaa1"))
+		draw_rect(Rect2(-58, 41, 116, 5), Color("172d36")); draw_rect(Rect2(-58, 41, 116 * maxf(0, m.hp / 180), 5), color)
+	draw_string(font, Vector2(-65, -45), "KURTARMA KAPSÜLÜ" if m.type == "rescue" else "RÖLE / YAKININDA KAL" if m.type == "relay" else "ATLAS KONVOYU", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, color)
 	draw_set_transform(Vector2.ZERO)
 
 func creature(entity: Dictionary) -> void:
 	var manta = entity.kind == "manta"
 	var accent = Color("d595ff") if manta else Color("efae75")
 	draw_set_transform(entity.p)
-	glow(Vector2.ZERO, 60, accent, 0.2)
-	var flap = sin(entity.age * 4) * 12
+	glow(Vector2.ZERO, 70, accent, 0.25)
+	if manta:
+		var flap = sin(entity.age * 4) * 8
+		for side in [-1, 1]:
+			poly([Vector2(-28, 0), Vector2(-7, side * (42 + flap)), Vector2(16, side * 30), Vector2(35, side * 12), Vector2(16, 0)], Color("302445"), accent.darkened(0.2))
+			for n in 4:
+				var wing = Vector2(-4 + n * 7, side * (32 - n * 5 + flap * 0.5))
+				draw_line(Vector2(-18, side * 2), wing, Color(accent, 0.55), 1.2, true)
+				draw_circle(wing, 1.8, accent.lightened(0.4))
+			for n in 3:
+				draw_line(Vector2(15, side * 4), Vector2(38 + n * 9, side * (5 + n * 3) + sin(entity.age * 8 + n) * 5), accent.darkened(0.3), 2.5 - n * 0.6, true)
+		poly([Vector2(-29, 0), Vector2(-12, -10), Vector2(21, 0), Vector2(-12, 10)], Color("6e567e"), accent)
+	else:
+		for i in 6:
+			var at = Vector2(-25 + i * 11, sin(entity.age * 5 + i * 0.6) * i * 1.4)
+			var radius = 13.0 - i * 1.4
+			draw_circle(at, radius, accent.darkened(0.62)); draw_arc(at, radius, 1.2, 4.8, 20, accent.darkened(0.2), 2, true)
+			for side in [-1, 1]:
+				draw_polyline(PackedVector2Array([at + Vector2(0, side * radius), at + Vector2(-7, side * (radius + 7)), at + Vector2(-2, side * (radius + 12))]), Color("9d7262"), 1.5, true)
+		draw_arc(Vector2(-30, 0), 12, 1.5, 4.8, 24, accent.lightened(0.4), 4, true)
 	for side in [-1, 1]:
-		poly([Vector2(-28, 0), Vector2(10, side * (40 + flap)), Vector2(30, side * 22), Vector2(14, 0)], accent.darkened(0.65), accent.darkened(0.2))
-		for n in 3:
-			var tail = Vector2(32 + n * 8, side * (6 + n * 2) + sin(entity.age * 8 + n) * 5)
-			draw_line(Vector2(15, side * 4), tail, accent.darkened(0.3), 3 - n * 0.6, true)
-	draw_circle(Vector2(-15, 0), 13, accent.darkened(0.45)); draw_circle(Vector2(-21, -4), 4, accent.lightened(0.6))
+		draw_circle(Vector2(-20, side * 4), 2.5, Color("f0eaff"))
 	draw_set_transform(Vector2.ZERO)
-
-func cosmic_region(size: Vector2, galaxy: int, travel: float, tint: Color) -> void:
-	var center = Vector2(size.x * 0.74 - fposmod(travel * 4, size.x * 0.3), size.y * 0.38)
-	match galaxy % 6:
-		0:
-			for i in 3: draw_arc(center, size.y * (0.35 + i * 0.025), -0.4, 2.8, 72, Color(tint, 0.07), 3, true)
-		1:
-			for i in 5:
-				var at = Vector2(fposmod(i * size.x * 0.3 - travel * 9, size.x * 1.2), size.y * (0.18 + (i % 3) * 0.23))
-				glow(at, size.y * 0.32, Color.from_hsv(fposmod(0.77 + i * 0.05, 1), 0.7, 0.7), 0.16)
-		2:
-			var pulse = 0.5 + sin(clock * 1.4) * 0.12
-			glow(center, 140, Color("b5c6ff"), pulse)
-			for sign_value in [-1, 1]:
-				draw_line(center, center + Vector2(430, sign_value * 300), Color(0.6, 0.7, 1, 0.07), 20, true)
-				draw_line(center, center - Vector2(430, sign_value * 300), Color(0.6, 0.7, 1, 0.07), 9, true)
-		3:
-			for i in 4:
-				var at = Vector2(fposmod(size.x - travel * 14 + i * 410, size.x + 400) - 200, size.y * (0.2 + i * 0.19))
-				draw_arc(at, 50 + i * 15, 0.2, 4.9, 48, Color("738b9933"), 8, true)
-		4:
-			glow(center + Vector2(140, 20), size.y * 0.6, Color("ff7135"), 0.20)
-			for i in 4: draw_arc(center + Vector2(140, 20), size.y * (0.25 + i * 0.02), 0, TAU, 80, Color("ffa26d0c"), 5, true)
-		5:
-			for i in 12:
-				var at = Vector2(fposmod(i * 173.0 - travel * 15, size.x + 200) - 100, fposmod(i * 193.0, size.y))
-				poly([at + Vector2(-9, 0), at + Vector2(0, -20), at + Vector2(8, 0), at + Vector2(0, 15)], Color("87bfdc12"), Color("b1edff16"))

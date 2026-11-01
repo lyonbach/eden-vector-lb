@@ -17,6 +17,7 @@ var quitting: bool = false
 var story_index: int = 0
 var story_target: String = "flight"
 var story_kind: String = "intro"
+var story_payload: Dictionary = {}
 
 func _ready() -> void:
 	if OS.get_cmdline_user_args().has("--test-session"):
@@ -45,8 +46,8 @@ func set_phase(next: String) -> void:
 	world.effects_paused = next in ["paused", "menu", "story"]
 	if not world.active: world.cancel_drag()
 	painter.mode = next
-	ui.set_phase("result" if next in ["victory", "defeat", "stage_clear"] else next)
-	if next in ["hangar", "story", "menu", "stage_clear", "galaxy_clear", "victory", "defeat"]:
+	ui.set_phase("result" if next in ["victory", "stage_clear"] else "loss" if next in ["defeat", "game_over"] else next)
+	if next in ["hangar", "story", "menu", "stage_clear", "galaxy_clear", "victory", "defeat", "game_over"]:
 		ui.toast_left = 0; ui.banner_left = 0; ui.widgets.toast.hide(); ui.widgets.banner.hide(); ui.clear_comms()
 	audio.suspend(next == "paused" or not window_focused)
 	if next == "menu":
@@ -60,32 +61,33 @@ func set_phase(next: String) -> void:
 		audio.set_track("belt" if run.in_belt else "boss" if world.boss_spawned else "sector_%d" % ((run.galaxy * 2 + run.stage / 3 + run.route) % 6))
 	elif next == "story":
 		audio.set_track("menu" if story_kind == "intro" else "hangar")
-		ui.show_story(Story.INTRO[story_index] if story_kind == "intro" else Story.transmission(run.galaxy), story_index + 1 if story_kind == "intro" else 1, 3 if story_kind == "intro" else 1)
-	elif next in ["victory", "defeat"]:
+		show_story_page()
+	elif next in ["defeat", "game_over"]:
+		audio.set_track("menu"); ui.show_loss(run, profile.ships, has_manual_save())
+	elif next == "victory":
 		audio.set_track("menu"); ui.show_result(next == "victory", run)
 	elif next in ["stage_clear", "galaxy_clear"]:
 		audio.set_track("hangar"); ui.show_clear(run)
 	if run != null: ui.update_hud(run, world)
+	ui.update_save_state(can_manual_save(), has_manual_save())
 
 func start_run() -> void:
 	run = RunState.create(selected_ship, profile)
 	world.begin(run)
 	autosave = 0
-	set_phase("flight")
-	save_game(true)
 	story_index = 0; story_kind = "intro"; story_target = "flight"; set_phase("story")
+	save_game()
 
 func show_route_banner() -> void:
 	ui.clear_comms()
 	ui.banner(Campaign.position_text(run.galaxy, run.stage), Campaign.stage_name(run.stage), run.route_spec().subtitle)
 
-func save_game(checkpoint: bool = false) -> void:
+func save_game(_checkpoint: bool = false) -> void:
 	if run == null or phase == "menu": return
 	if phase == "story" and story_target == "menu": return
-	var snapshot = {"phase": "flight" if phase == "paused" else phase, "run": run.serialize(), "world": world.snapshot(), "story_index": story_index, "story_kind": story_kind, "story_target": story_target}
+	var snapshot = snapshot_data()
 	if not SaveStore.write("active", snapshot):
 		ui.toast("KAYIT YAZILAMADI · DOSYA ERİŞİMİNİ KONTROL ET")
-	if checkpoint: SaveStore.write("checkpoint", snapshot)
 
 func load_game(slot: String = "active") -> bool:
 	var data = SaveStore.read(slot)
@@ -100,8 +102,8 @@ func load_game(slot: String = "active") -> bool:
 	if legacy and saved_phase == "victory":
 		run.stage = 1; run.route = 0; run.route_time = 0; run.cleared_stages = maxi(1, run.cleared_stages)
 		world.reset_field(); saved_phase = "hangar"
-	story_index = clampi(int(data.get("story_index", 0)), 0, 2); story_kind = str(data.get("story_kind", "intro")); story_target = str(data.get("story_target", "flight"))
-	if not saved_phase in ["flight", "paused", "hangar", "boss_exit", "stage_clear", "galaxy_clear", "victory", "defeat", "story"]: saved_phase = "flight"
+	story_index = clampi(int(data.get("story_index", 0)), 0, 2); story_kind = str(data.get("story_kind", "intro")); story_target = str(data.get("story_target", "flight")); story_payload = data.get("story_payload", {}).duplicate()
+	if not saved_phase in ["flight", "paused", "hangar", "boss_exit", "stage_clear", "galaxy_clear", "victory", "defeat", "game_over", "story"]: saved_phase = "flight"
 	if saved_phase == "boss_exit": outcome_left = 2.5
 	set_phase("paused" if saved_phase == "flight" else saved_phase)
 	if legacy: ui.toast("ÖNCEKİ SEFER KORUNDU · UZUN KAMPANYAYA DEVAM")
@@ -138,6 +140,7 @@ func _on_victory() -> void:
 	run.collect("crystal", 8 * run.mineral_yield())
 	run.collect("iridium", 2 * run.mineral_yield())
 	if run.stage == Campaign.STAGES - 1: run.collect("cobalt", 3 * run.mineral_yield())
+	if run.stage == Campaign.STAGES - 1: run.credits = mini(99, run.credits + 1)
 	run.campaign_complete = run.galaxy == Campaign.GALAXIES - 1 and run.stage == Campaign.STAGES - 1
 	profile.routes = maxi(int(profile.get("routes", 0)), run.cleared_routes)
 	CampaignProfile.claim(profile, run)
@@ -147,12 +150,20 @@ func _on_victory() -> void:
 
 func finish_boss_exit() -> void:
 	if phase != "boss_exit" or not run.stage_resolved: return
-	set_phase("victory" if run.campaign_complete else "galaxy_clear" if run.stage == Campaign.STAGES - 1 else "stage_clear")
+	if run.campaign_complete:
+		story_kind = "ending"; story_index = 0; story_target = "victory"; set_phase("story")
+	else: set_phase("galaxy_clear" if run.stage == Campaign.STAGES - 1 else "stage_clear")
 	save_game(true)
 
 func next_stage() -> void:
-	if phase != "stage_clear" or not run.advance_stage(): return
-	world.reset_field(); set_phase("flight"); save_game(true); show_route_banner()
+	if phase != "stage_clear": return
+	var event = Story.stage_event(run.galaxy, run.stage)
+	if not run.advance_stage(): return
+	world.reset_field()
+	if not event.is_empty():
+		story_kind = "event"; story_index = 0; story_payload = event; story_target = "flight"; set_phase("story")
+	else: set_phase("flight"); show_route_banner()
+	save_game()
 
 func next_galaxy(choice: String) -> void:
 	if phase != "galaxy_clear" or not run.stage_resolved: return
@@ -167,7 +178,10 @@ func _on_comms(speaker: String, line: String) -> void:
 	audio.effect("radio")
 
 func _on_defeat() -> void:
-	set_phase("defeat"); save_game(); audio.effect("explosion")
+	if phase != "flight": return
+	run.deaths += 1
+	world.explosion(world.player, 100, true)
+	set_phase("game_over" if run.credits == 0 else "defeat"); save_game(); audio.effect("explosion_large")
 
 func _on_notice(message: String) -> void:
 	if message.begins_with("BÜYÜK TEHDİT"):
@@ -181,6 +195,7 @@ func purchase(command: String) -> void:
 	match command:
 		"upgrade_weapon": success = run.upgrade_weapon(); message = "ANA SİLAH GELİŞTİRİLDİ"
 		"upgrade_speed": success = run.upgrade_speed(); message = "ATIŞ HIZI GELİŞTİRİLDİ"
+		"weapon_mod": success = run.toggle_mod(); message = "SİLAH MODÜLÜ GÜNCELLENDİ"
 		"recharge": success = run.recharge(); message = "KALKAN KRİSTALLE DOLDURULDU"
 		"upgrade_shield": success = run.upgrade_shield(); message = "KALKAN KAPASİTESİ ARTIRILDI"
 		"repair_hull": success = run.repair(); message = "GÖVDE TAMAMEN ONARILDI"
@@ -214,7 +229,7 @@ func _on_action(command: String, argument: String) -> void:
 		"confirm_start": start_run()
 		"story_next":
 			if phase != "story": return
-			if story_kind == "intro" and story_index < 2:
+			if story_kind in ["intro", "ending"] and story_index < 2:
 				story_index += 1; set_phase("story"); save_game()
 			else: finish_story()
 		"story_skip":
@@ -234,6 +249,11 @@ func _on_action(command: String, argument: String) -> void:
 		"fleet_close": ui.screens.fleet.hide()
 		"continue":
 			if not load_game(): ui.toast("KAYIT OKUNAMADI")
+		"manual_save": manual_save()
+		"load_manual": load_manual()
+		"replacement": buy_replacement()
+		"loss_start":
+			if phase in ["defeat", "game_over"]: ui.screens.confirm_new.show()
 		"pause": pause_game()
 		"resume": resume_game()
 		"menu":
@@ -243,15 +263,13 @@ func _on_action(command: String, argument: String) -> void:
 			set_phase("flight"); save_game(); show_route_banner()
 		"repair_kit": world.repair_kit(); save_game()
 		"nova": world.nova(); save_game()
-		"upgrade_weapon", "upgrade_speed", "recharge", "upgrade_shield", "repair_hull", "buy_kit", "switch_weapon", "upgrade_missile", "upgrade_side", "switch_side", "upgrade_magnet", "upgrade_reactor", "upgrade_refit": purchase(command)
+		"upgrade_weapon", "upgrade_speed", "weapon_mod", "recharge", "upgrade_shield", "repair_hull", "buy_kit", "switch_weapon", "upgrade_missile", "upgrade_side", "switch_side", "upgrade_magnet", "upgrade_reactor", "upgrade_refit": purchase(command)
 		"hangar_tab": ui.select_hangar_tab(argument)
 		"retry", "result_continue":
 			if phase == "stage_clear": next_stage()
 			elif phase == "victory": start_run()
 			elif phase == "defeat":
-				if load_game("checkpoint"):
-					if phase == "paused": resume_game()
-				else: start_run()
+				buy_replacement()
 		"help": ui.screens.help.show()
 		"close_help": ui.screens.help.hide()
 		"sound": ui.widgets.sound.text = "SES AÇIK" if audio.toggle() else "SES KAPALI"
@@ -261,10 +279,11 @@ func _on_action(command: String, argument: String) -> void:
 			if run != null:
 				ui.update_hud(run, world)
 				if phase == "hangar": ui.update_hangar(run)
-				if phase in ["victory", "defeat"]: ui.show_result(phase == "victory", run)
+				if phase in ["victory", "defeat", "game_over"]: ui.show_result(phase == "victory", run)
 				if phase in ["stage_clear", "galaxy_clear"]: ui.show_clear(run)
-			if phase == "story":
-				ui.show_story(Story.INTRO[story_index] if story_kind == "intro" else Story.transmission(run.galaxy), story_index + 1 if story_kind == "intro" else 1, 3 if story_kind == "intro" else 1)
+			if phase == "story": show_story_page()
+			if phase in ["defeat", "game_over"]: ui.show_loss(run, profile.ships, has_manual_save())
+			ui.update_save_state(can_manual_save(), has_manual_save())
 
 func _process(dt: float) -> void:
 	if run == null or quitting: return
@@ -297,6 +316,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_F11:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN)
 		KEY_F12: capture()
+		KEY_F5: manual_save()
 
 func capture() -> void:
 	await RenderingServer.frame_post_draw
@@ -332,3 +352,36 @@ func finish_story() -> void:
 	if run != null and story_target != "menu":
 		save_game(true)
 		if story_target == "flight": show_route_banner()
+
+func show_story_page() -> void:
+	var page = Story.INTRO[story_index] if story_kind == "intro" else Story.ENDING[story_index] if story_kind == "ending" else story_payload if story_kind == "event" else Story.transmission(run.galaxy)
+	ui.show_story(page, story_index + 1 if story_kind in ["intro", "ending"] else 1, 3 if story_kind in ["intro", "ending"] else 1)
+
+func snapshot_data() -> Dictionary:
+	return {"phase": "flight" if phase == "paused" else phase, "run": run.serialize(), "world": world.snapshot(), "story_index": story_index, "story_kind": story_kind, "story_target": story_target, "story_payload": story_payload.duplicate()}
+
+func can_manual_save() -> bool:
+	return run != null and phase in ["hangar", "stage_clear", "galaxy_clear"]
+
+func has_manual_save() -> bool:
+	if not SaveStore.read("manual").is_empty(): return true
+	var old = SaveStore.read("checkpoint")
+	return not old.is_empty() and int(old.get("run", {}).get("schema", 0)) < 4
+
+func manual_save() -> bool:
+	if not can_manual_save(): ui.toast("SEFER KAYDI İÇİN HANGARA VEYA BÖLÜM GEÇİŞİNE ULAŞ"); return false
+	var ok = SaveStore.write("manual", snapshot_data())
+	ui.toast("SEFER KAYDEDİLDİ · G%03d / STAGE %02d" % [run.galaxy + 1, run.stage + 1] if ok else "SEFER KAYDI YAZILAMADI")
+	ui.update_save_state(can_manual_save(), has_manual_save()); return ok
+
+func load_manual() -> bool:
+	var slot = "manual" if not SaveStore.read("manual").is_empty() else "checkpoint"
+	if not has_manual_save() or not load_game(slot): ui.toast("SEFER KAYDI BULUNAMADI"); return false
+	save_game(); return true
+
+func buy_replacement() -> bool:
+	if phase != "defeat": return false
+	var id = ui.replacement_ship_id()
+	if not run.buy_replacement(id, profile.ships): return false
+	selected_ship = id; world.begin(run); set_phase("flight"); save_game(); show_route_banner()
+	return true

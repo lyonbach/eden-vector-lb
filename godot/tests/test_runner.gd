@@ -134,7 +134,7 @@ func run_tests() -> void:
 	main.world.hurt(10000)
 	check(main.phase == "defeat", "Destroyed ship opens defeat screen")
 	main._on_action("retry", "")
-	check(main.phase == "flight" and main.run.hull > 0, "Retry restores a safe checkpoint")
+	check(main.phase == "flight" and main.run.hull > 0, "Replacement buys a new ship for the current flight")
 	main.queue_free()
 	await process_frame
 	print("NATIVE TESTS: %d passed, %d failed" % [passed, failed])

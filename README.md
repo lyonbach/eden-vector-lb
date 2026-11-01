@@ -1,6 +1,8 @@
 # Galaxy Miner · İlk Sefer
 
-**Ana geliştirme artık Godot projesinde:** [yerel oyun rehberi](./godot/README_TR.md). Mac'te `play-godot.command` ile oyunu açabilir veya Godot'ta `godot/project.godot` dosyasını içe aktarabilirsin. Godot **0.6 — Yeni Ufuk**; 100 × 10 stage kampanya, resimli hikâye, altı ana silah ailesi, ayrı güç/hız kademeleri, kobalt, mineral tüketen tamir ve ateşsiz galaksi kuşağı içerir. [Sürüm notları](./godot/REVISION_06_TR.md), [kampanya](./godot/CAMPAIGN_TR.md), [denge](./godot/BALANCE_TR.md).
+**Ana geliştirme artık Godot projesinde:** [yerel oyun rehberi](./godot/README_TR.md). Mac'te `play-godot.command` ile oyunu açabilir veya Godot'ta `godot/project.godot` dosyasını içe aktarabilirsin. Godot **0.7 — Yeni Yurt**; 100 × 10 stage kampanya, resimli hikâye, altı ana silah ailesi, ayrı güç/hız kademeleri, kobalt, mineral tüketen tamir ve ateşsiz galaksi kuşağı içerir. [Sürüm notları](./godot/REVISION_07_TR.md), [kampanya](./godot/CAMPAIGN_TR.md), [denge](./godot/BALANCE_TR.md).
+
+**0.7 yenilikleri:** Dört yeni kozmik arka plan / altı bölge görünümü, beş farklı boss gövdesi ve hareketi, ilk iki galakside görevler, altı silah modülü, manuel sefer kaydı, yedek gemi kredileri ve üç resimli final sayfası.
 
 **Yeni sürümü dene:** `yeni-surum-deneme.command` ayrı kayıtta resimli girişle başlar. Asıl kampanya kayıtlarını değiştirmez. `boss-deneme.command` hızlı boss denemesidir.
 

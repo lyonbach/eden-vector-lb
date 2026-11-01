@@ -150,6 +150,8 @@ func run_tests() -> void:
 	main.pause_game(); main.save_game()
 	check(main.load_game() and main.run.ship_id == "relic_002" and main.run.weapon_id == "hybrid", "A later galaxy save retains the reward hull and hybrid weapon")
 	finish_stage(main, 99, 9); main.finish_boss_exit()
+	check(main.phase == "story" and main.story_kind == "ending", "Final boss enters the illustrated ending before the campaign summary")
+	for i in 3: main._on_action("story_next", "")
 	check(main.phase == "victory" and main.run.campaign_complete and main.profile.ships.has("relic_100") and main.profile.wins == 1, "Galaxy 100 stage 10 grants the last hull and records the actual campaign ending once")
 	var legacy = RunState.create().serialize()
 	for key in ["schema", "galaxy", "stage", "cleared_stages", "magnet_level", "reactor_level", "hull_refit", "stage_resolved", "campaign_complete"]: legacy.erase(key)

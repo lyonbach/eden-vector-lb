@@ -13,10 +13,10 @@ func launch() -> void:
 	var bench = load("res://tools/testbench.gd").new()
 	bench.main = main; root.add_child(bench)
 	root.close_requested.connect(func(): bench.close_panel(); main.request_quit())
-	DisplayServer.window_set_title("Galaxy Miner · GEÇİCİ TEST MODU / F2")
+	DisplayServer.window_set_title("Galaxy Miner 0.7 · GEÇİCİ TEST MODU / F2")
 	bench.open_panel()
 	if OS.get_cmdline_user_args().has("--capture-cheats"):
-		for tab in ["jump", "loadout", "story"]:
+		for tab in ["jump", "loadout", "story", "save"]:
 			bench.select_tab(tab); await capture("panel-" + tab)
 		bench.galaxy.value = 2; bench.stage.value = 10; bench.execute("galaxy_end")
 		await capture("galaxy-reward")

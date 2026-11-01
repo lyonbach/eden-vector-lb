@@ -15,9 +15,13 @@ static func stats(state) -> Dictionary:
 	var spec = state.weapon()
 	var rays = 1 + int(state.level >= 11) + int(state.level >= 23)
 	var fault = 1.0 - state.weapon_fault * 0.08
-	return {"damage": spec.damage[0] * (1 + (state.level - 1) * 0.07) / (1 + (rays - 1) * 0.65) * state.damage_power() * fault,
+	var result = {"damage": spec.damage[0] * (1 + (state.level - 1) * 0.07) / (1 + (rays - 1) * 0.65) * state.damage_power() * fault,
 		"interval": spec.intervals[0] / (1 + (state.speed_level - 1) * 0.022) * (1 + state.weapon_fault * 0.06),
 		"rays": rays, "pierce": mini(4, spec.pierce[0] + state.level / 12), "length": spec.lengths[0] + state.level * 2.0}
+	if state.mod_active():
+		if state.weapon_id == "laser": result.damage *= 1.45; result.interval *= 1.35; result.pierce += 1
+		if state.weapon_id == "microwave": result.damage *= result.rays * 1.15; result.rays = 1; result.pierce += 1
+	return result
 
 static func lock(state, speed: bool = false) -> String:
 	var tier = state.speed_level if speed else state.level

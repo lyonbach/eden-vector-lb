@@ -1,4 +1,4 @@
-# Galaxy Miner — Godot 0.6 / Yeni Ufuk
+# Galaxy Miner — Godot 0.7 / Yeni Yurt
 
 Godot 4.7.2 / GDScript / Compatibility. **Asıl kampanya:** kökteki `play-godot.command`. **Ayrı deneme:** `yeni-surum-deneme.command`, resimli girişten başlar; oyuncu kayıtlarını değiştirmez. `boss-deneme.command` hızlı boss denemesi, `preview-iphone.command` ayrı telefon hangarıdır.
 
@@ -12,6 +12,7 @@ Düzenleyicide `project.godot` projesini açıp çalıştır. Mac başlatıcı g
 | Ana, yan silah ve füze | Takılıysa otomatik; kuşakta hepsi kapalı |
 | Nova | N / boşluk / sağ alt |
 | Uçuş tamiri | R / sağ alt; kit + ferrit + kristal; 12 sn soğuma |
+| Manuel sefer kaydı | Hangar / stage / galaksi sonunda SEFERİ KAYDET veya F5 |
 | Duraklat | Esc / P |
 | Tam ekran / görüntü | F11 / F12 |
 
@@ -21,17 +22,21 @@ Düzenleyicide `project.godot` projesini açıp çalıştır. Mac başlatıcı g
 
 Pulse / Laser / Plasma / Magma / Microwave / Prizma: **30 güç ve 24 hız kademesi**. Çoklu atış G11/G23; seviyeler silah değişiminde korunur. Prizma ilgili ödül gövdesine özel kaydedilir. Yan Pulse/Laser/Plasma ve güdümlü füze ayrı yuvalarda üçer kademe. Magnet, reaktör ve gövde refiti mevcut.
 
-Hangar **Silahlar / Atış Hızı / Destek / Bakım / Refit** olarak ayrılır. Füzeyi Destek sekmesinden tak/geliştir. Dört mineralin tarifleri farklıdır; kobalt nadirdir. Kalkanlar zayıflatıldı; tam dolum ve tüm onarımlar mineral ister. Ağır gövde hasarı geçici silah arızası doğurur; hangar onarımı giderir.
+Hangar **Silahlar / Hız / Modül / Destek / Bakım / Refit** olarak ayrılır. Füzeyi Destek sekmesinden tak/geliştir. Dört mineralin tarifleri farklıdır; kobalt nadirdir. Kalkanlar zayıflatıldı; tam dolum ve tüm onarımlar mineral ister. Ağır gövde hasarı geçici silah arızası doğurur; hangar onarımı giderir.
 
-Ayrıntı: [sürüm notları](./REVISION_06_TR.md), [kampanya](./CAMPAIGN_TR.md), [denge](./BALANCE_TR.md), [asteroid kaynakları](./ASTEROIDS_TR.md). Gerçek iPhone testi ve imzalı uygulama henüz yok: [iOS hazırlığı](./IOS_BUILD_TR.md).
+Ayrıntı: [sürüm notları](./REVISION_07_TR.md), [kampanya](./CAMPAIGN_TR.md), [denge](./BALANCE_TR.md), [asteroid kaynakları](./ASTEROIDS_TR.md). Gerçek iPhone testi ve imzalı uygulama henüz yok: [iOS hazırlığı](./IOS_BUILD_TR.md).
 
 ## Kayıt ve kaynaklar
 
-`user://galaxy_miner`: aktif sefer, kontrol noktası ve profil. 0.3–0.5 kayıtları şema 3’e taşınır; madenler, ödenmiş kademeler ve kampanya konumu korunur. Yeni sefer onay ister; tarayıcı kaydı ayrı kalır. Silah bankası, ivme, tehlikeler, kuşak ve mesaj konumu da kaydedilir.
+`user://galaxy_miner`: otomatik **active** oturumu, elle oluşturulan **manual** sefer kaydı ve profil. Oturum kaydı kapanınca kaldığın ekranı korur; ölümden geri dönmek için otomatik güvenli nokta oluşturmaz. Bölüm geçişinde **SEFERİ KAYDET / F5** kullan. Kayıt yüklemesi, kayıt anındaki kredileri ve kaynakları geri getirir. Eski 0.6 kontrol noktası elle yüklenebilir; kayıtlar şema4’e uyarlanır.
+
+Başlangıçta 3 yedek gemi kredisi var. Gemin kaybolunca filodan seçtiğin yedek gövdeyi 1 krediyle al; satın alınmış donanım korunur, taşınan madenlerin %25’i gider, yalnızca içinde bulunduğun uçuş yeniden başlar. Son yedek de kaybedilirse **Game Over**: son sefer kaydını yükle veya yeni sefere başla. Kurtarma görevi ve galaksi zaferi birer kredi kazandırır. `hileli-deneme.command` bütün bunları ayrı kayıtta denetmek içindir.
+
+0.7 ilk iki galaksiye görev dizilimi ve altı kısa olay sahnesi, bütün kampanyaya 10 ana hikâye bölümü ve finalde üç resimli sayfa ekler. 100 galaksinin tamamı el yapımı içerik değildir; sonraki galaksiler kural tabanlı görev/çevre/boss aileleri kullanır.
 
 Müzikler `lb/music` dalının `d0a7040` commitinden alındı. Orijinaller 48 kHz stereo PCM; menü/hangar/boss/kuşak ve altı sektör parçası var. Kaynak dosya kimlikleri `assets/audio/music_sources.json` içindedir. Varlık üreticisi bu kayıt varken yeni müzikleri eski sentezlerle değiştirmez.
 
-Kod üretimi SVG/WAV dosyaları: `python3 godot/tools/build_assets.py`. Hikâye PNG’leri ve patlama görseli yerleşik imagegen ile üretildi; yeniden üretilmez. Tam istemler `assets/story/GENERATED_ASSETS.md` ve `assets/fx/GENERATED_ASSET.md` içinde.
+Kod üretimi SVG/WAV dosyaları: `python3 godot/tools/build_assets.py`. Hikâye PNG’leri ve patlama görseli yerleşik imagegen ile üretildi; yeniden üretilmez. Tam istemler `assets/story/GENERATED_ASSETS.md`, `assets/fx/GENERATED_ASSET.md` ve `assets/backgrounds/GENERATED_ASSETS.md` içinde. Yeni düşman SVG’leri: `python3 godot/tools/build_combat_art.py`.
 
 ## Test
 
@@ -41,6 +46,8 @@ godot --headless --path godot --script res://tests/test_runner.gd
 godot --headless --path godot --script res://tests/test_campaign.gd
 godot --headless --path godot --script res://tests/test_revision.gd
 godot --headless --path godot --script res://tests/test_mobile.gd -- --phone-preview
+godot --headless --path godot --script res://tests/test_revision07.gd
+godot --headless --path godot --script res://tests/test_cheats.gd
 python3 godot/tests/test_sound_assets.py
 ```
 

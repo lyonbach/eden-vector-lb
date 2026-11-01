@@ -1,38 +1,25 @@
 # Galaxy Miner — Devam notu
 
-1 Kasım 2026. Godot **0.6 / Yeni Ufuk**, hedef iPhone. `lb/music` dalındaki `d0a7040` commitinin 10 müzik parçası mevcut dala birleştirildi. Ana proje `godot`; web prototipi karşılaştırma için korunur. Kullanıcı yaratıcı müdahaleleri yetkilendirdi; tekrar tekrar izin sorulmasından hoşlanmıyor.
+1 Kasım 2026. Güncel sürüm **Godot 0.7 / Yeni Yurt**, dal `codex/yeni-ufuk-06`. Kullanıcı yaratıcı müdahaleleri ve bu dalda GitHub’a yüklemeyi yetkilendirdi. Hedef iPhone; native Mac sürümü oynanabilir. Gerçek cihaz paketi/Apple imzası henüz yok.
 
-## Son istek ve uygulama
+## Güncel kaynaklar
 
-Kullanıcının ayrıntılı 0.5 geri bildirimi 0.6’ya uygulandı. Güncel kapsam/kurallar: `godot/REVISION_06_TR.md`. Çalıştırma: `godot/README_TR.md`. Kaynaklar: `godot/ASTEROIDS_TR.md`; denge: `godot/BALANCE_TR.md`.
+- Kapsam ve yeni kurallar: `godot/REVISION_07_TR.md`.
+- Çalıştırma/kayıt: `godot/README_TR.md`.
+- Hızlı test: `hileli-deneme.command`, F2; `TEST_MODU_TR.md`.
+- İlk iki galaksi görevleri ve altı modül: `scripts/scenario.gd`.
+- Manuel `manual` kaydı sadece hangar/stage/galaksi sonu düğmesi veya F5 ile yazılır. `active` otomatik oturumdur; ölümden ücretsiz dönüş sağlamaz. Eski şema3 checkpoint manuel yüklenebilir. Kayıt şema4.
+- 3 yedek kredi; kayıpta 1 krediyle yedek gövde, kargo −%25, satın alınmış kademeler korunur, mevcut uçuş yeniden başlar. 0 krediyle ölüm Game Over. Kapsül kurtarma ve galaksi zaferi birer kredi, görev ödülleri tek seferlik.
+- Dört özgün arka plan, altı bölge görünümü; beş farklı boss SVG gövdesi ve hareket ailesi, altı düşman SVG’si, iki organik yaratık. SVG üretimi `tools/build_combat_art.py`. Resim istemleri `assets/backgrounds/GENERATED_ASSETS.md`.
+- İlk iki galaksi örnek görev dizilimine ve altı kısa olay sahnesine sahip. Kampanya genelinde 10 hikâye başlığı; finalde üç resimli uzun sayfa. Kalan 98 galaksi kural tabanlıdır; 1.000 benzersiz el yapımı stage değildir.
+- Kuşak düzensiz, hızlı çarpışmada bile hasarlı ve ölümcül. Test panelindeki kuşak düğmesi ölümsüzlüğü açıkça kapatır. Panel **Kayıt/Kredi** sekmesinde ölüm ve manuel kayıt denenebilir.
+- `lb/music` dalı `d0a7040` commitinden gelen on müzik özgün SHA’larıyla korunur. `assets/audio/music_sources.json`, `tools/build_music.py` ve PCM testleri bunları korur. Efektler önceden iyileştirilmiş katmanlı seslerdir.
+- Altı ana silah, 30 güç/24 hız, G11/G23 çoklu atış; üçer yan silah/füze kademesi; magnet/reaktör/refit; dört mineral; ücretli sınırlı onarım; ağır hasarda geçici arıza. Önceki ayrıntılar `REVISION_06_TR.md`.
 
-- Resimli üç giriş ve galaksi sonrası mesajlar. `story.gd`; PNG’ler `assets/story`; yerleşik imagegen tam istemleri `GENERATED_ASSETS.md`.
-- On stereo müzik `lb/music` kaynağından: menü/hangar, altı uçuş, boss/kuşak. 48 kHz / 16 bit / iki kanal; 54,88–203,2 sn. Kaynak SHA’ları `assets/audio/music_sources.json`. `tools/build_music.py` bu kayıt varken eski sentez parçalarını üzerine yazmaz; silah efektlerini üretmeye devam eder. Oyun `SoundSystem.set_track` ile döndürür.
-- Pulse/Laser/Plasma/Magma/Microwave/Prizma; 30 güç / 24 hız. `armory.gd`; üçlü G23’te. Silah seçimi seviyeyi korur; Prizma banka anahtarı gövde kimliğidir. Yan Pulse/Laser/Plasma ve güdümlü füze üçer kademe.
-- Kobalt dördüncü mineral. Farklı tarifler, güçlü kademelerde nadir kaynak.
-- Uçuş tamiri kit + FE + KR harcar, 12 sn soğuma; max30 veya %25 kapasite. Hangar tamiri eksik gövde ve arızaya göre maliyetli. Bedava boss/durak iyileşmesi kaldırıldı.
-- Kalkan %45 baz, +8/kademe. 8 sn sonra yalnızca %35’e kadar 1,1/sn pasif yenilenir. Tam dolum ücretli.
-- Ağır gövde hasarı üçe kadar geçici arıza yaratır; hasar -%8/aralık +%6, hangar tamiri giderir. Kalıcı seviye kaybı veya can sistemi eklenmedi.
-- Galaksi ödül seçimi → 32–44 sn ateşsiz kuşak → resimli mesaj → ücretli hangar. Son galakside gerçek son. Kuşakta ana/yan/füze/Nova/tamir kapalı.
-- Hızlı enkaz 1,1 sn ön uyarılı; manta ve takipçi sülük ilerledikçe açılır. 8 detaylı asteroid silueti + 5 nadir gerçek ad/arşiv eşi. Bonuslar kurgudur.
-- İvmeli hareket, paralaks, 6 kozmik çevre, stage renk kayması, yakın mineral ışığı; SVG gemi panel/kenar detayları.
-- Kayıt şema3, 0.3–0.5 donanım/maden/konum korunur. Yeni hız1 ve kobalt0. Aktif kayıtları silme. Test/demo `godot/tests/.tmp` içindedir.
+## Doğrulama ve sınırlar
 
-## Deneme
+Yeni revizyon54, çekirdek40, kampanya52, önceki revizyon47, test konsolu45, mobil117 kontrol; dört ses testi. Görseller gerçek native Godot’ta desktop ve telefon oranında kontrol edildi. Tam uzun kampanya ekonomi ve zorluk değerlendirmesi oyuncuyla yapılmalı; teorik boss DPS modeli bunu garanti etmez.
 
-`yeni-surum-deneme.command` ayrı kayıtla resimli girişten başlar. `boss-deneme.command` ayrı boss denemesi; `play-godot.command` gerçek kampanya. `tools/preview_revision.gd -- --capture-revision [--phone-preview]` yerel ekran görüntülerini `artifacts/godot-06-*` üretir. Kullanıcı kayıtlarına yazmaz.
+Önceki nominal rota/boss/hangar hesabı 67–80 saat (gerçek oyuncu ölçümü değil); yeni modüller, okuma ve ölüm/tekrar süreleri bunu değiştirir. Öncelik ilk 15–30 dakika ve ilk iki galaksinin eğlencesi/ekonomisi; sonra benzersiz içerik genişletilmeli. İki kişilik mod, bulut kayıt ve 100 el yapımı galaksi tamamlanmış değil.
 
-## Doğrulama
-
-Çekirdek40, kampanya51, özel revizyon47, mobil107 kontrol ve dört PCM test metodu. Mobil telefon oranlarında çalıştı; gerçek iPhone henüz değil. 1.000 konum nominal Pulse+füze boss süresi yaklaşık20,2–34,1sn; tüm atışların isabeti ve gereken donanım varsayılır. Gerçek uzun oyun, ekonomi ve işitsel beğeni oyuncuyla ayarlanacak.
-
-## Sonraki öncelik
-
-Oyuncu 0.6 turu, kaynak ekonomisi, ses/müzik miksajı ve fiziksel iPhone kurulumu/performance. Xcode/iOS SDK mevcut; Godot iOS şablonları/Apple imza ve fiziksel cihaz doğrulaması bekliyor. İki kişilik mod, bulut kayıt, 100 el yapımı galaksi içeriği tamamlanmış değildir.
-
-
-## Geçici test modu (1 Kasım 2026)
-
-Kullanıcı bölüm/silah/gemi/hikâye akışını hızla denemek için geçici cheat mode istedi. `hileli-deneme.command` → `godot/tools/cheat_session.gd` → `testbench.gd`; normal oyun koduna kanca eklenmedi. F2 ve sağdaki TEST düğmesi paneli açar. 3 sekme: Bölüm/Geçiş, Gemi/Silah, Hikâye/Araçlar. 103 gövde, güç/hız, yan silah/füzeler, kaynak, ölümsüzlük, gerçek boss/ödül/kuşak/son akışı. Test profili `user://galaxy_miner_test`; gerçek sefer `user://galaxy_miner` korunur. Yeni konsol 41 kontrolle doğrulandı. Kaldırma ve kullanım `TEST_MODU_TR.md`.
-
-Mevcut süre: 43s50dk rota + 1s9dk30sn kuşak = yaklaşık45 saat sabit uçuş. Nominal boss modeli/çıkışlarla54,1 saat; 3.099 hangar (kuşak çıkışları dahil) ×15–30sn ile yaklaşık67–80 saat. Hikâye ve başarısızlık/tekrar hariç. Gerçek oyuncu ölçümü veya bu uzunlukta benzersiz hikâye içeriği değildir.
+Normal oyun `user://galaxy_miner`; hileli sürüm `user://galaxy_miner_test`; otomatik test/önizleme `godot/tests/.tmp`. Gerçek oyuncu kayıtlarını silme. Web prototipi arşiv olarak korunur.

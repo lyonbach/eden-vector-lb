@@ -68,9 +68,9 @@ func tests() -> void:
 	check(main.phase == "story" and main.run.galaxy == 3 and not main.run.in_belt, "Skipping the belt reaches next-galaxy story through normal progression")
 	bench.execute("advance"); check(main.phase == "hangar", "Belt exit story opens the real repair hangar")
 	bench.open_panel(); bench.execute("ending")
-	check(main.phase == "victory" and main.run.campaign_complete and main.run.galaxy == 99 and main.run.stage == 9, "Ending cheat reaches the genuine final campaign result")
+	check(main.phase == "story" and main.story_kind == "ending" and main.run.campaign_complete and main.run.galaxy == 99 and main.run.stage == 9, "Ending cheat reaches the genuine final campaign result")
 	bench.open_panel(); bench.galaxy.value = 100; bench.execute("belt")
-	check(main.phase == "victory" and not main.run.in_belt, "Last galaxy cannot create an invalid 101st-galaxy belt")
+	check(main.phase == "story" and main.story_kind == "ending" and not main.run.in_belt, "Last galaxy cannot create an invalid 101st-galaxy belt")
 	bench.open_panel(); bench.execute("heal")
 	check(main.run.hull == main.run.max_hull() and main.run.shield == main.run.max_shield() and main.run.kits == 4, "Refill resets real hull/shield/repair supplies")
 	bench.close_panel()
@@ -81,7 +81,7 @@ func tests() -> void:
 	for size in [Vector2i(1280, 720), Vector2i(1280, 590), Vector2i(844, 390), Vector2i(667, 375)]:
 		root.size = size; await process_frame; await process_frame
 		bench.open_panel()
-		for tab in ["jump", "loadout", "story"]:
+		for tab in ["jump", "loadout", "story", "save"]:
 			bench.select_tab(tab)
 			var safe = Rect2(bench.root.position - Vector2.ONE, bench.root.size * bench.root.scale + Vector2.ONE * 2)
 			var valid = true

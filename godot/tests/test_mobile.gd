@@ -117,7 +117,7 @@ func run_tests() -> void:
 	for size in [Vector2i(1280, 720), Vector2i(1280, 590), Vector2i(844, 390), Vector2i(667, 375), Vector2i(1024, 768)]:
 		root.size = size
 		await process_frame; await process_frame
-		for phase in ["menu", "flight", "paused", "victory", "defeat", "hangar", "stage_clear", "galaxy_clear", "story"]:
+		for phase in ["menu", "flight", "paused", "victory", "defeat", "game_over", "hangar", "stage_clear", "galaxy_clear", "story"]:
 			main.run.stage = 9 if phase == "galaxy_clear" else 0
 			main.set_phase(phase)
 			if phase == "hangar":

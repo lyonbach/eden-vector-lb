@@ -4,21 +4,23 @@
 
 ## Panel
 
-**Bölüm / Geçiş:** Galaksi (1–100), stage (1–10) ve uçuş ayağını seç. Rotaya git, hangarı aç, boss getir/bitir, galaksi ödülünü veya ateşsiz kuşağı dene. Galaksi sonu gerçek gemi seçimini, kuşak çıkışı gerçek mesaj ve bakım hangarını kullanır. Son galaksiden sonra kuşak yoktur; bitiş ekranı gelir.
+**Bölüm / Geçiş:** Galaksi (1–100), stage (1–10) ve uçuş ayağını seç. Rotaya git, hangarı aç, boss getir/bitir, galaksi ödülünü veya ateşsiz kuşağı dene. Galaksi sonu gerçek gemi seçimini, kuşak çıkışı gerçek mesaj ve bakım hangarını kullanır. Son galaksiden sonra kuşak yoktur; üç sayfalık resimli final gelir. **Ateşsiz kuşak düğmesi ölümsüzlüğü kapatır**; ilk 2 saniyeden sonra çarpışmalar gerçek hasar verir ve gemiyi patlatabilir.
 
 **Gemi / Silah:** 103 gövdeden birini, ana ve yan silahı, füze kademesini seç. Güç (1–30) ve hız (1–24) bağımsızdır. Donanımı uygula, maksimuma çıkar veya bütün filoyu test profiline aç. Prizma, normal oyundaki gibi yalnızca ödül gövdelerinde seçilebilir.
 
 **Hikâye / Araçlar:** Ölümsüzlüğü aç/kapat, her madene +10.000 ekle, gemi/kalkan/kitleri yenile. Giriş hikâyesiyle yeni test seferi, seçilen galaksinin mesajı ve gerçek oyun sonunu aç. **Sıradaki ekran / durağa geç**, bulunduğun yerdeki normal akışı hızla tamamlar: hikâye → sonraki sayfa, uçuş → durak/boss, boss → kaçış/sonuç, ödül → kuşak, kuşak → mesaj → hangar.
 
+**Kayıt / Kredi:** Hangar veya bölüm sonunda elle kaydet; sefer kaydını yükle, 3 kredi ekle veya uçuşta gemiyi patlatıp yedek gemi / Game Over akışını test et. Ölüm denemesi ölümsüzlüğü kapatır. Modülleri hangardaki **Modül** sekmesinden dene; ilk satın alma için üç tamamlanmış stage gerekir.
+
 Panel açıkken bütün oyun durur. Test ölümsüzlüğü başlangıçta açıktır. Açıp kapatma tercihi test kaydında saklanır.
 
 ## Kayıt ve kaldırma
 
-Test sürümü `user://galaxy_miner_test` altında kendi profil, aktif sefer ve kontrol noktasını tutar. Normal kampanya `user://galaxy_miner` klasöründedir. Bir testte kazanılan filo veya maden normal oyuna aktarılmaz. `play-godot.command` normal oyunu, `hileli-deneme.command` test oturumunu açar.
+Test sürümü `user://galaxy_miner_test` altında kendi profil, otomatik oturum ve manuel sefer kaydını tutar. Normal kampanya `user://galaxy_miner` klasöründedir. Bir testte kazanılan filo veya maden normal oyuna aktarılmaz. `play-godot.command` normal oyunu, `hileli-deneme.command` test oturumunu açar.
 
 Normal oyun koduna test kancası eklenmedi. İleride kaldırmak için `hileli-deneme.command`, `godot/tools/cheat_session.gd`, `godot/tools/testbench.gd` ve bunların `.uid` dosyalarını kaldırmak yeterli. İlgili test `godot/tests/test_cheats.gd` ve bu rehber de kaldırılabilir. iOS dışa aktarma ayarındaki mevcut `tools/*,tests/*` filtresi bu araçları pakete almaz.
 
-41 kontrol; konum sınırları, gerçek boss/ödül/kuşak/hikâye akışı, donanım, F2, ayrı kayıt ve farklı ekran oranlarını kapsar. Testler `godot/tests/.tmp` altında çalışır.
+45 kontrol; konum sınırları, gerçek boss/ödül/kuşak/hikâye akışı, donanım, F2, ayrı kayıt ve farklı ekran oranlarını kapsar. Testler `godot/tests/.tmp` altında çalışır.
 
 ## Mevcut kampanya süresi
 
@@ -35,4 +37,4 @@ Normal oyun koduna test kancası eklenmedi. İleride kaldırmak için `hileli-de
 
 3.000 stage durağına ek olarak 99 kuşak çıkışında bakım hangarı vardır. Bu 3.099 ziyarette ortalama 15–30 saniye harcanırsa yaklaşık 12,9–25,8 saat daha eklenir: toplam yaklaşık **67–80 saat**. Hikâye okuma, gemi seçimi, başarısızlık ve tekrar süreleri buna dahil değildir. Nominal hesap edinilmiş donanım ve tam isabet varsayar; gerçek oyuncu süresi ölçülmedi. Düşük güç veya kaçan atışlar boss sürelerini uzatabilir.
 
-Bu, kurallarla üretilen kampanya akışının uzunluğudur. Resimli giriş üç sayfa; galaksi mesajları beş temalı varyasyon, bosslar beş saldırı ailesi kullanır. 67–80 saat boyunca benzersiz el yapımı hikâye/sahne olduğu anlamına gelmez.
+Bu, kurallarla üretilen kampanya akışının uzunluğudur. Resimli giriş üç sayfa; galaksi mesajları 10 ana hikâye bölümüne bağlanır; ilk iki galakside altı kısa olay sahnesi vardır. Bosslar beş gövde, hareket ve saldırı ailesi kullanır. Modüller ve yeni ölüm ekonomisi gerçek oynama süresini değiştirebilir; 67–80 saat önceki nominal modeldir. 67–80 saat boyunca benzersiz el yapımı hikâye/sahne olduğu anlamına gelmez.

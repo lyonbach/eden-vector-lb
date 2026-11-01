@@ -86,11 +86,11 @@ func rebuild() -> void:
 	var panel = main.ui.box(overlay, Rect2((s - size) * 0.5, size), Color("0a1927"))
 	label(panel, "GEÇİCİ TEST MODU", Rect2(18, 10, size.x - 36, 30), 24, Color("ffd29a"))
 	label(panel, "Ayrı test kaydı · F2 ile aç/kapat · Bölüm ve geçişleri beklemeden dene", Rect2(18, 42, size.x - 36, 23), 12, Color("a7b9c2"))
-	var names = {"jump": "BÖLÜM / GEÇİŞ", "loadout": "GEMİ / SİLAH", "story": "HİKÂYE / ARAÇLAR"}
+	var names = {"jump": "BÖLÜM / GEÇİŞ", "loadout": "GEMİ / SİLAH", "story": "HİKÂYE / ARAÇLAR", "save": "KAYIT / KREDİ"}
 	var width = size.x - 36
 	for i in names.size():
 		var id = names.keys()[i]
-		tabs[id] = button(panel, names[id], Rect2(18 + i * (width + 8) / 3, 72, (width - 16) / 3, 56), "tab_" + id)
+		tabs[id] = button(panel, names[id], Rect2(18 + i * (width + 8) / 4, 72, (width - 24) / 4, 56), "tab_" + id)
 		var page = Control.new(); page.position = Vector2(18, 138); page.size = Vector2(width, size.y - 216); panel.add_child(page); pages[id] = page
 	var cell = (width - 20) / 3
 	galaxy = spinner(pages.jump, "GALAKSİ / 1–100", Rect2(0, 0, cell, 78), 100)
@@ -123,6 +123,11 @@ func rebuild() -> void:
 	button(pages.story, "SIRADAKİ EKRAN / DURAĞA GEÇ", Rect2(half + 10, 66, half, 56), "advance")
 	for i in 3: button(pages.story, ["GİRİŞ HİKÂYESİ", "GALAKSİ MESAJI", "OYUN SONU"][i], Rect2(i * (cell + 10), 132, cell, 56), ["intro", "transmission", "ending"][i])
 	label(pages.story, "Galaksi mesajı seçilen galaksiye aittir. Boss’u bitirmek gerçek ödül ve geçiş akışını çalıştırır.", Rect2(0, 202, width, 32), 12, Color("9fb3bb"))
+	button(pages.save, "SEFERİ KAYDET / F5", Rect2(0, 0, half, 56), "manual")
+	button(pages.save, "SEFER KAYDINI YÜKLE", Rect2(half + 10, 0, half, 56), "load_manual")
+	button(pages.save, "YEDEK GEMİ KREDİSİ +3", Rect2(0, 66, half, 56), "credits")
+	button(pages.save, "GEMİYİ PATLAT / HASAR TESTİ", Rect2(half + 10, 66, half, 56), "destroy_ship")
+	label(pages.save, "Kayıt için önce hangara / bölüm sonuna git. Son krediyle alınan gemi de patlarsa Game Over.\nBu düğmeler yalnızca ayrı test kaydını değiştirir.", Rect2(0, 140, width, 72), 15, Color("9fb3bb")).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	status = label(panel, "", Rect2(18, size.y - 66, width - 230, 56), 12, Color("ffcf95")); status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	button(panel, "OYUNA DÖN / F2", Rect2(size.x - 230, size.y - 66, 212, 56), "toggle", true)
 	apply_selection(); select_tab(active_tab); overlay.visible = opened; floating.visible = not opened; refresh_status()
@@ -224,10 +229,23 @@ func execute(command: String) -> void:
 				if command != "boss": kill_boss()
 				if command in ["galaxy_end", "belt", "ending"]: main.finish_boss_exit()
 				if command == "belt":
-					if main.run.galaxy < 99: main.next_galaxy("current")
+					if main.run.galaxy < 99:
+						god_mode = false; main.next_galaxy("current"); main.world.invulnerable = 2.0
+						SaveStore.write("testbench", {"god_mode": false})
+						main.ui.toast("KUŞAK HASAR TESTİ · ÖLÜMSÜZLÜK KAPALI")
 					else: main.ui.toast("SON GALAKSİDEN SONRA KUŞAK YOK · KAZANMA EKRANI")
 			else: main.show_route_banner()
 			main.save_game(true)
+		"manual": main.manual_save()
+		"load_manual": main.load_manual()
+		"credits":
+			ensure_run(); main.run.credits = mini(99, main.run.credits + 3)
+			if main.phase == "game_over": main.set_phase("defeat")
+			main.save_game(); main.ui.update_hud(main.run, main.world)
+		"destroy_ship":
+			ensure_run(); god_mode = false; main.world.invulnerable = 0
+			SaveStore.write("testbench", {"god_mode": false})
+			if main.phase == "flight": main.world.hurt(main.run.max_hull() + main.run.max_shield() + 1)
 		"apply", "max": apply_loadout(command == "max")
 		"god":
 			god_mode = not god_mode
