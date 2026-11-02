@@ -7,6 +7,7 @@ signal defeat
 signal notice(message: String)
 signal sound(name: String)
 signal comms(speaker: String, line: String)
+signal tactile(kind: String)
 
 var run: RunState
 var active: bool = false
@@ -107,7 +108,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not active:
 		return
 	if event is InputEventScreenTouch:
-		if event.pressed and not event.canceled and event.position.x < bounds().x * 0.72 and not dragging:
+		if event.pressed and not event.canceled and not dragging:
 			start_drag(event.index, event.position)
 		elif not event.pressed and event.index == drag_index:
 			cancel_drag()
@@ -116,7 +117,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.device == InputEvent.DEVICE_ID_EMULATION:
 			return
-		if event.pressed and event.position.x < bounds().x * 0.72 and not dragging:
+		if event.pressed and not dragging:
 			start_drag(-1, event.position)
 		elif not event.pressed and drag_index == -1:
 			cancel_drag()
@@ -192,6 +193,7 @@ func explosion(at: Vector2, radius: float, heavy: bool = false) -> void:
 		"rotation": fx.randf() * TAU, "heavy": heavy})
 	burst(at, Color("ffd59c"), 42 if heavy else 20, 320 if heavy else 210)
 	shake = maxf(shake, minf(7.0, radius * 0.045))
+	if heavy or radius >= 78: tactile.emit("blast")
 
 func loot(at: Vector2, type: String, value: int, scale_yield: bool = true) -> void:
 	if minerals.size() >= 200: return
@@ -263,6 +265,7 @@ func hurt(amount: float) -> void:
 	sound.emit("impact"); burst(player, Color("79edcb") if run.shield > 0 else Color("ff9479"), 12)
 	var previous_fault = run.weapon_fault
 	var destroyed = run.take_damage(amount)
+	tactile.emit("damage")
 	if run.weapon_fault > previous_fault: notice.emit("SİLAH ARIZASI %d/3 · HANGARDA BAKIM YAP" % run.weapon_fault)
 	if destroyed:
 		active = false
@@ -272,6 +275,7 @@ func nova() -> void:
 	if not active or run.in_belt or run.novas <= 0:
 		return
 	run.novas -= 1; shock = 0.0; shock_origin = player; shake = 11.0; flash = 0.2
+	tactile.emit("nova")
 	flash_color = Color("79edcb")
 	enemy_shots.clear()
 	for entity in entities.duplicate():

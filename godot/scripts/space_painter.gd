@@ -5,6 +5,8 @@ var world: FlightWorld
 var mode: String = "menu"
 var selected_ship: String = "kestrel"
 var clock: float = 0.0
+var parallax_enabled: bool = true
+var depth = ParallaxField.new()
 var stars: Array = []
 var light: GradientTexture2D
 var shade: GradientTexture2D
@@ -43,10 +45,37 @@ func _ready() -> void:
 
 func _process(dt: float) -> void:
 	if mode != "paused": clock += dt
+	depth.enabled = parallax_enabled
+	if mode != "paused":
+		var size = get_viewport_rect().size
+		depth.follow(world.player if world != null and world.run != null and mode in ["flight", "boss_exit"] else size * 0.5, size, dt)
 	queue_redraw()
 
 func glow(at: Vector2, radius: float, color: Color, opacity: float = 1.0) -> void:
 	draw_texture_rect(light, Rect2(at - Vector2.ONE * radius, Vector2.ONE * radius * 2), false, Color(color, color.a * opacity))
+
+func draw_depth_clouds(size: Vector2, travel: float, tint: Color, galaxy: int, rate: float) -> void:
+	var gas = tint.lerp(Color("8d94cf"), 0.48)
+	for i in 4:
+		var point = Vector2(fposmod(0.18 + i * 0.31 + galaxy * 0.17, 1), 0.18 + (i % 3) * 0.28)
+		var center = depth.position_at(point, 1, size, travel, rate * 0.09)
+		var cloud_size = Vector2(size.y * 0.82, size.y * 0.29)
+		draw_texture_rect(light, Rect2(center - cloud_size * 0.5, cloud_size), false, Color(gas, 0.20))
+	draw_set_transform(depth.offset(1))
+	for band in 3:
+		var points = PackedVector2Array()
+		for i in 35:
+			var x = -0.14 + i * 1.28 / 34.0
+			var y = 0.20 + band * 0.29 + sin(x * 5.6 + galaxy * 0.71 + band * 1.9 + travel * 0.007) * 0.07
+			points.append(Vector2(x * size.x, y * size.y))
+		draw_polyline(points, Color(gas, 0.025), 18, true)
+		draw_polyline(points, Color(gas, 0.07), 2, true)
+	draw_set_transform(Vector2.ZERO)
+	for i in depth.dust.size():
+		var dust: Vector4 = depth.dust[i]
+		var at = depth.position_at(Vector2(dust.x, dust.y), 2, size, travel, rate * 1.15)
+		draw_line(at, at + Vector2(7 * dust.z, 0), Color("9cc7d2", dust.w), dust.z, true)
+		if i % 8 == 0: glow(at, 28, gas, 0.10)
 
 func poly(points: Array, color: Color, outline: Color = Color.TRANSPARENT, width: float = 1.0) -> void:
 	var p = PackedVector2Array(points)
@@ -67,24 +96,28 @@ func _draw() -> void:
 	var tint = Color.from_hsv(hue, 0.65, 0.65)
 	var region = galaxy % 6
 	var background: Texture2D = backgrounds[[0, 1, 3, 2, 3, 2][region]]
-	var art_scale = maxf(size.x / background.get_width(), size.y / background.get_height()) * 1.08
+	var art_scale = maxf(size.x / background.get_width(), size.y / background.get_height()) * 1.12
 	var art_size = background.get_size() * art_scale
-	var drift = Vector2(sin(travel * 0.012) * 20 - stage * 1.5, sin(travel * 0.007) * 10)
+	var drift = Vector2(sin(travel * 0.012) * 20 - stage * 1.5, sin(travel * 0.007) * 10) + depth.offset(0)
 	var art_tint = Color("9abfe0") if region == 4 else Color("635c91") if region == 5 else Color.WHITE
 	draw_texture_rect(background, Rect2((size - art_size) * 0.5 + drift, art_size), false, art_tint)
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.015, 0.025, 0.055, 0.43 if mode == "flight" else 0.60))
-	# Stars slide at three depths; the distant photographic layer moves much more slowly.
-	for star in stars:
-		var speed = 0.0008 if mode == "menu" else 0.040 if world != null and world.run != null and world.run.in_belt else 0.022
-		var x = fposmod(star.x - travel * speed * star.z, 1.0) * size.x
-		draw_rect(Rect2(Vector2(x, star.y * size.y), Vector2(star.z * (7.0 if speed > 0.03 else 3.0 if mode == "flight" else 1.0), star.z)), Color(0.65, 0.83, 0.87, star.w))
+	var speed = 0.0008 if mode == "menu" else 0.040 if world != null and world.run != null and world.run.in_belt else 0.016
+	# Far image, middle gas filaments, and near stardust react at separate depths.
+	if parallax_enabled: draw_depth_clouds(size, travel, tint, galaxy, speed)
+	for i in stars.size():
+		var star: Vector4 = stars[i]
+		var layer = i % 3 if parallax_enabled else 1
+		var at = depth.position_at(Vector2(star.x, star.y), layer, size, travel, speed)
+		var length = star.z * ([1.2, 2.6, 5.0][layer] if mode == "flight" else 1.0)
+		draw_rect(Rect2(at, Vector2(length, maxf(0.7, star.z))), Color(0.65, 0.83, 0.87, star.w * [0.45, 0.72, 1.0][layer]))
 	if region == 1:
-		var center = Vector2(size.x * 0.79, size.y * 0.33)
+		var center = Vector2(size.x * 0.79, size.y * 0.33) + depth.offset(1)
 		glow(center, size.y * 0.18, Color("aad9ff"), 0.30 + sin(clock * 2.6) * 0.10)
 	elif region == 2:
 		for i in 3:
 			var wave = fposmod(clock * 0.025 + i * 0.33, 1)
-			draw_arc(Vector2(size.x * 0.79, size.y * 0.43), size.y * (0.12 + wave * 0.65), 0, TAU, 90, Color(1, 0.57, 0.3, (1 - wave) * 0.08), 2, true)
+			draw_arc(Vector2(size.x * 0.79, size.y * 0.43) + depth.offset(1), size.y * (0.12 + wave * 0.65), 0, TAU, 90, Color(1, 0.57, 0.3, (1 - wave) * 0.08), 2, true)
 	if mode == "menu":
 		draw_texture_rect(shade, Rect2(Vector2.ZERO, Vector2(size.x * 0.72, size.y)), false)
 		ship(selected_ship, Vector2(size.x * 0.755, size.y * 0.455 + sin(clock * 0.6) * 6), 2.4, -0.12)

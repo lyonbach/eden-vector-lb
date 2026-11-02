@@ -4,6 +4,8 @@ var world: FlightWorld
 var painter: SpacePainter
 var ui: GameUI
 var audio: SoundSystem
+var haptics: HapticFeedback
+var preferences: Dictionary = {"haptics": true, "parallax": true}
 var run: RunState
 var phase: String = "menu"
 var selected_ship: String = "kestrel"
@@ -26,8 +28,12 @@ func _ready() -> void:
 		get_window().size = Vector2i(1280, 590)
 	get_tree().auto_accept_quit = false
 	profile = CampaignProfile.normalize(SaveStore.read("profile"))
+	var saved_preferences = SaveStore.read("preferences")
+	for key in preferences: preferences[key] = bool(saved_preferences.get(key, true))
 	world = FlightWorld.new(); add_child(world)
 	painter = SpacePainter.new(); painter.world = world; add_child(painter)
+	painter.parallax_enabled = preferences.parallax
+	haptics = HapticFeedback.new(); haptics.enabled = preferences.haptics; add_child(haptics)
 	audio = SoundSystem.new(); add_child(audio)
 	ui = GameUI.new(); add_child(ui)
 	ui.action.connect(_on_action)
@@ -37,6 +43,8 @@ func _ready() -> void:
 	world.sound.connect(audio.effect)
 	world.notice.connect(_on_notice)
 	world.comms.connect(_on_comms)
+	world.tactile.connect(haptics.request)
+	ui.update_preferences(preferences.haptics, preferences.parallax)
 	ui.select_ship(selected_ship)
 	set_phase("menu")
 
@@ -51,6 +59,7 @@ func set_phase(next: String) -> void:
 		ui.toast_left = 0; ui.banner_left = 0; ui.widgets.toast.hide(); ui.widgets.banner.hide(); ui.clear_comms()
 	if next=="boss_exit":ui.toast_left=0;ui.widgets.toast.hide()
 	audio.suspend(next == "paused" or not window_focused)
+	haptics.suspend(next in ["paused", "menu", "story", "hangar"] or not window_focused)
 	if next == "menu":
 		painter.selected_ship = selected_ship
 		audio.set_track("menu")
@@ -285,9 +294,15 @@ func _on_action(command: String, argument: String) -> void:
 		"help": ui.screens.help.show()
 		"close_help": ui.screens.help.hide()
 		"sound": ui.widgets.sound.text = "SES AÇIK" if audio.toggle() else "SES KAPALI"
+		"haptics", "parallax":
+			preferences[command] = not preferences[command]
+			haptics.enabled = preferences.haptics; painter.parallax_enabled = preferences.parallax
+			SaveStore.write("preferences", preferences)
+			ui.update_preferences(preferences.haptics, preferences.parallax)
 		"refresh":
 			ui.widgets.continue_button.disabled = SaveStore.read("active").is_empty()
 			ui.widgets.sound.text = "SES AÇIK" if audio.enabled else "SES KAPALI"
+			ui.update_preferences(preferences.haptics, preferences.parallax)
 			if run != null:
 				ui.update_hud(run, world)
 				if phase == "hangar": ui.update_hangar(run)
@@ -342,8 +357,10 @@ func capture() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_instance_valid(world):
 		window_focused = false; pause_game(); audio.suspend(true)
+		if is_instance_valid(haptics): haptics.suspend(true)
 	elif what == NOTIFICATION_APPLICATION_FOCUS_IN and is_instance_valid(audio):
 		window_focused = true; audio.suspend(phase == "paused")
+		if is_instance_valid(haptics): haptics.suspend(phase in ["paused", "menu", "story", "hangar"])
 	elif what == NOTIFICATION_WM_CLOSE_REQUEST:
 		request_quit()
 

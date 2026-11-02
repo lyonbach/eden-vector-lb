@@ -1,4 +1,4 @@
-# Galaxy Miner — Godot 0.9 / Kaptanlar
+# Galaxy Miner — Godot 0.10 / Mobil Derinlik
 
 Godot 4.7.2 / GDScript / Compatibility. **Asıl kampanya:** kökteki `play-godot.command`. **Ayrı deneme:** `yeni-surum-deneme.command`, resimli girişten başlar; oyuncu kayıtlarını değiştirmez. `boss-deneme.command` hızlı boss denemesi, `preview-iphone.command` ayrı telefon hangarıdır.
 
@@ -20,6 +20,8 @@ Hilesiz gerçek ekonomi denemesi: kökteki `denge-deneme.command`. Ayrı seferin
 
 ## Bu sürüm
 
+**0.10:** İki taraftan sürükleme, küçük/dokunuş geçiren bildirimler, hasar ve büyük patlamalarda kısa titreşim, üç derinlikte parallax. Duraklatmada Titreşim/Derinlik tercihleri saklanır. İmzalı Android test APK’si üretildi; fiziksel Android testi henüz yok. [Android notları](./ANDROID_BUILD_TR.md).
+
 **0.9:** Her galakside farklı kaptan portresi, boss gövdesi ve silah eşleşmesi; ilk dokuz stage’de hasarlı kaçış, onuncuda tam patlama. 100 ödül gemisine farklı, sayısız adlar ve asteroidlere küçük kozmetik taş kırıntıları eklendi. Kayıt kimlikleri ve son dalga beklemesi korunur.
 
 **0.8.1 geçiş düzeltmesi:** Rota süresi dolunca yeni asteroid, gemi ve bölge tehlikesi gelişi durur. Kalan düşmanlar, asteroid parçaları, tehlikeler ve düşman atışları temizlenince durak/boss başlar. Boss yenilince de kalan tehditler bitmeden stage sonucu açılmaz. Kuşakta son kayaların ekrandan çıkması beklenir. Bu bekleme kayıt yüklenince korunur.
@@ -30,7 +32,7 @@ Pulse / Laser / Plasma / Magma / Microwave / Prizma: **120 güç ve 100 hız kad
 
 Hangar **Silahlar / Hız / Modül / Destek / Bakım / Refit** olarak ayrılır. Füzeyi Destek sekmesinden tak/geliştir. Dört mineralin tarifleri farklıdır; kobalt nadirdir. Kalkanlar zayıflatıldı; tam dolum ve tüm onarımlar mineral ister. Ağır gövde hasarı geçici silah arızası doğurur; hangar onarımı giderir.
 
-Ayrıntı: [sürüm notları](./REVISION_09_TR.md), [kampanya](./CAMPAIGN_TR.md), [denge](./BALANCE_TR.md), [asteroid kaynakları](./ASTEROIDS_TR.md). İmzalı 0.9.0/build7 iPhone’a kuruldu ve başlatıldı; cihaz turu: [iOS hazırlığı](./IOS_BUILD_TR.md).
+Ayrıntı: [sürüm notları](./REVISION_10_TR.md), [kampanya](./CAMPAIGN_TR.md), [denge](./BALANCE_TR.md), [asteroid kaynakları](./ASTEROIDS_TR.md). İmzalı 0.10.0/build8 iPhone’a güncellendi ve başlatıldı; cihaz turu: [iOS hazırlığı](./IOS_BUILD_TR.md).
 
 ## Kayıt ve kaynaklar
 
@@ -56,6 +58,7 @@ godot --headless --path godot --script res://tests/test_revision07.gd
 godot --headless --path godot --script res://tests/test_revision08.gd
 godot --headless --path godot --script res://tests/test_wave_cleanup.gd
 godot --headless --path godot --script res://tests/test_revision09.gd
+godot --headless --path godot --script res://tests/test_revision10.gd -- --phone-preview
 godot --headless --path godot --script res://tests/test_cheats.gd
 python3 godot/tests/test_sound_assets.py
 ```

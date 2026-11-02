@@ -101,17 +101,24 @@ func build() -> void:
 	build_menu(s); build_hud(s); build_hangar(s); build_pause(s); build_result(s); build_help(s); build_galaxy_clear(s); build_fleet(s); build_new_confirmation(s); build_story(s); build_loss(s); build_operations(s)
 	var notifications = screen("notifications")
 	var toast_width = minf(860, s.x - 32)
-	var toast_panel = box(notifications, Rect2(s.x * 0.5 - toast_width * 0.5, s.y - 150, toast_width, 56), Color("112b32f0"))
+	var toast_panel = Control.new(); toast_panel.position = Vector2((s.x - toast_width) * 0.5, 122 if phone else 142); toast_panel.size = Vector2(toast_width, 44); notifications.add_child(toast_panel)
 	toast_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	widgets.toast = toast_panel; widgets.toast_text = text(toast_panel, "", Rect2(12, 4, toast_width - 24, 48), 15, MINT); widgets.toast_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	widgets.toast = toast_panel; widgets.toast_text = notification_text(toast_panel, "", Rect2(12, 0, toast_width - 24, 44), 14 if phone else 16, MINT); widgets.toast_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	widgets.toast_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var banner_width = minf(1000, s.x - 32)
-	var banner = Control.new(); banner.position = Vector2((s.x - banner_width) * 0.5, s.y * 0.35); banner.size = Vector2(banner_width, 140); banner.mouse_filter = Control.MOUSE_FILTER_IGNORE; notifications.add_child(banner); widgets.banner = banner
-	widgets.banner_kicker = text(banner, "", Rect2(0, 0, banner_width, 26), 13, MINT); widgets.banner_kicker.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	widgets.banner_title = text(banner, "", Rect2(0, 28, banner_width, 65), 30 if phone else 46, TEXT, true); widgets.banner_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	widgets.banner_subtitle = text(banner, "", Rect2(0, 98, banner_width, 28), 15, MUTED); widgets.banner_subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var banner = Control.new(); banner.position = Vector2((s.x - banner_width) * 0.5, 124 if phone else 165); banner.size = Vector2(banner_width, 66); banner.mouse_filter = Control.MOUSE_FILTER_IGNORE; notifications.add_child(banner); widgets.banner = banner
+	widgets.banner_kicker = notification_text(banner, "", Rect2(0, 0, banner_width, 18), 10 if phone else 12, MINT); widgets.banner_kicker.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	widgets.banner_title = notification_text(banner, "", Rect2(0, 19, banner_width, 26), 19 if phone else 24, TEXT, true); widgets.banner_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	widgets.banner_subtitle = notification_text(banner, "", Rect2(0, 46, banner_width, 20), 12 if phone else 14, TEXT); widgets.banner_subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	build_comms(notifications, s)
 	toast_panel.hide(); banner.hide(); set_phase(phase)
+
+func notification_text(parent: Control, value: String, rect: Rect2, size: int, color: Color, bold: bool = false) -> Label:
+	var label = text(parent, value, rect, size, color, bold)
+	label.add_theme_color_override("font_shadow_color", Color("030912"))
+	label.add_theme_constant_override("shadow_offset_x", 1); label.add_theme_constant_override("shadow_offset_y", 2)
+	label.add_theme_color_override("font_outline_color", Color("030912dc")); label.add_theme_constant_override("outline_size", 3)
+	return label
 
 func rebuild() -> void:
 	layout_root()
@@ -184,7 +191,7 @@ func build_phone_menu(s: Vector2) -> void:
 		text(card, "HIZ %d  ·  KALKAN %d  ·  SİLAH %d" % [spec.ratings[0], spec.ratings[1], spec.ratings[2]], Rect2(12, 73, width - 24, 22), 12, MUTED)
 		ship_cards[id] = card
 		index += 1
-	text(menu, "0.9 / KAPTANLAR", Rect2(s.x - 190, 434, 170, 16), 10, MUTED)
+	text(menu, "0.10 / DERİNLİK", Rect2(s.x - 190, 434, 170, 16), 10, MUTED)
 
 func build_hud(s: Vector2) -> void:
 	if phone:
@@ -253,7 +260,7 @@ func build_hangar(s: Vector2) -> void:
 	var panel = box(overlay, Rect2((s - size) * 0.5, size))
 	var margin = 18.0 if phone else 36.0
 	var width = size.x - margin * 2
-	text(panel, "●  GÜVENLİ BÖLGE / BAKIM VE DONANIM", Rect2(margin, 5 if phone else 22, width, 24), 11 if phone else 13, MINT)
+	widgets.station_kicker = text(panel, "●  GÜVENLİ BÖLGE / BAKIM VE DONANIM", Rect2(margin, 5 if phone else 22, width, 24), 11 if phone else 13, MINT)
 	widgets.station_title = text(panel, "", Rect2(margin, 29 if phone else 54, width, 36 if phone else 55), 27 if phone else 40, TEXT, true)
 	widgets.station_description = text(panel, "", Rect2(margin, 113, width, 30), 16, MUTED)
 	widgets.station_description.visible = not phone
@@ -320,16 +327,20 @@ func build_pause(s: Vector2) -> void:
 		var p = box(overlay, Rect2((s.x - 620) * 0.5, 12, 620, 426))
 		text(p, "SİNYAL KORUNUYOR", Rect2(26, 20, 568, 26), 13, MINT)
 		text(p, "UÇUŞ DURAKLATILDI.", Rect2(26, 67, 568, 60), 35, TEXT, true)
-		text(p, "Gemin ve kaynakların güvende.\nHazır olduğunda yoluna devam et.", Rect2(26, 147, 568, 70), 20, MUTED)
+		text(p, "İki taraftan sürükleyebilirsin.\nDiğer parmağınla Nova ve tamir kullan.", Rect2(26, 133, 568, 48), 17, MUTED)
+		widgets.haptics = button(p, "", Rect2(26, 191, 278, 56), "haptics")
+		widgets.parallax = button(p, "", Rect2(316, 191, 278, 56), "parallax")
 		button(p, "UÇUŞA DÖN  →", Rect2(26, 259, 568, 64), "resume", "", true)
 		button(p, "OTURUMU KORU / MENÜ", Rect2(26, 344, 568, 56), "menu")
 		return
 	var p = box(overlay, Rect2(s.x * 0.5 - 325, s.y * 0.5 - 238, 650, 476))
 	text(p, "SİNYAL KORUNUYOR", Rect2(42, 30, 570, 30), 13, MINT)
 	text(p, "UÇUŞ\nDURAKLATILDI.", Rect2(38, 78, 570, 120), 46, TEXT, true)
-	text(p, "Gemin ve kaynakların güvende.\nHazır olduğunda yoluna devam et.", Rect2(42, 217, 570, 64), 18, MUTED)
-	button(p, "UÇUŞA DÖN     →", Rect2(42, 307, 566, 58), "resume", "", true)
-	button(p, "OTURUMU KORU / MENÜ", Rect2(42, 380, 566, 48), "menu")
+	text(p, "Gemin ve kaynakların güvende.\nHazır olduğunda yoluna devam et.", Rect2(42, 204, 570, 48), 18, MUTED)
+	widgets.haptics = button(p, "", Rect2(42, 260, 276, 48), "haptics")
+	widgets.parallax = button(p, "", Rect2(332, 260, 276, 48), "parallax")
+	button(p, "UÇUŞA DÖN     →", Rect2(42, 325, 566, 58), "resume", "", true)
+	button(p, "OTURUMU KORU / MENÜ", Rect2(42, 399, 566, 48), "menu")
 
 func build_result(s: Vector2) -> void:
 	var overlay = screen("result", true)
@@ -359,7 +370,7 @@ func build_help(s: Vector2) -> void:
 		var p = box(overlay, Rect2(12, 6, s.x - 24, 438))
 		text(p, "PİLOT BRİFİNGİ / UZUN SEFER", Rect2(22, 12, p.size.x - 44, 28), 15, MINT)
 		text(p, "Her galakside 10 stage, her stage’de 3 bakım durağı.\nBoss ilk 9 yenilgide kaçar; 10. karşılaşmada düşer.", Rect2(22, 51, p.size.x - 44, 60), 21, TEXT, true)
-		var lines = ["01  Sol alanda sürükle. Parmağını bırakınca gemi durur.", "02  Ana ve yan silahlar otomatik ateş eder. Madenlere yaklaş.", "03  Hareket ederken diğer parmağınla NOVA veya TAMİR kullan.", "04  Hangarda sekmelerden ana silah, yan silah ve füze geliştir.", "05  Güç ve hız ayrıdır. Çoklu atış G11 / G23’te açılır.", "06  Geçişte SEFERİ KAYDET. Yedek gemi: 1 kredi. Kredin biterse Game Over."]
+		var lines = ["01  Sol veya sağ alanda sürükle. Parmağını bırakınca gemi durur.", "02  Ana ve yan silahlar otomatik ateş eder. Madenlere yaklaş.", "03  Hareket ederken diğer parmağınla NOVA veya TAMİR kullan.", "04  Hangarda sekmelerden ana silah, yan silah ve füze geliştir.", "05  Güç ve hız ayrıdır. Çoklu atış G11 / G23’te açılır.", "06  Geçişte SEFERİ KAYDET. Yedek gemi: 1 kredi. Kredin biterse Game Over."]
 		for i in lines.size():
 			text(p, lines[i], Rect2(22, 125 + i * 33, p.size.x - 44, 30), 16, MUTED)
 		button(p, "ANLAŞILDI  →", Rect2(22, 365, p.size.x - 44, 56), "close_help", "", true)
@@ -368,7 +379,7 @@ func build_help(s: Vector2) -> void:
 	text(p, "PİLOT BRİFİNGİ", Rect2(42, 28, 650, 30), 13, MINT)
 	text(p, "GALAKSİ SEFERİ.", Rect2(38, 76, 700, 65), 46, TEXT, true)
 	text(p, "Her galakside 10 stage, her stage’de 3 bakım durağı.\nBoss ilk 9 yenilgide kaçar; 10. karşılaşmada düşer.", Rect2(42, 157, 700, 65), 19, MUTED)
-	var lines = ["01   WASD / OKLAR · Hareket. Telefonda sol bölgede sürükle.", "02   ANA SİLAH · Otomatik ateş. Madenlere yaklaşarak topla.", "03   N / BOŞLUK · Nova. R · Tamir kiti. ESC · Duraklat.", "04   YAN SİLAH / FÜZE · Ayrı yuvalarda, otomatik çalışır.", "05   GÜÇ / HIZ · Ayrı kademeler. Tamir: kit + mineral."]
+	var lines = ["01   WASD / OKLAR · Hareket. Telefonda sol veya sağ alanda sürükle.", "02   ANA SİLAH · Otomatik ateş. Madenlere yaklaşarak topla.", "03   N / BOŞLUK · Nova. R · Tamir kiti. ESC · Duraklat.", "04   YAN SİLAH / FÜZE · Ayrı yuvalarda, otomatik çalışır.", "05   GÜÇ / HIZ · Ayrı kademeler. Tamir: kit + mineral."]
 	for i in lines.size():
 		text(p, lines[i], Rect2(42, 252 + i * 45, 700, 40), 16, TEXT)
 	text(p, "İri, halkalı madenleri topla. Küçük kırmızı atışlardan kaçın.\nF5: geçişte sefer kaydı. Yedek gemi: 1 kredi. Kredi biterse Game Over.", Rect2(42, 491, 700, 65), 14, MUTED)
@@ -452,20 +463,20 @@ func show_clear(run: RunState) -> void:
 		widgets.new_ship_stats.text = "GÖVDE %d / KALKAN %d\nGÜÇ ×%.2f · %s" % [reward.hull + run.hull_refit * 5, reward.shield * 0.45 + run.shield_level * 8, reward.weapon_power + run.reactor_level * 0.025, SignatureArsenal.profile(reward.generation).title]
 
 func build_comms(parent: Control, s: Vector2) -> void:
-	var width = minf(700, s.x - 70)
-	var height = 96.0 if phone else 116.0
-	var p = box(parent, Rect2(s.x - width - 24, 119 if phone else 177, width, height), Color("0b1521ed"))
+	var width = minf(510, s.x - 70)
+	var height = 70.0 if phone else 86.0
+	var p = Control.new(); p.position = Vector2(s.x - width - 20, 128 if phone else 185); p.size = Vector2(width, height); parent.add_child(p)
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var portrait = BossPortrait.new(); portrait.position = Vector2(8, 8); portrait.size = Vector2.ONE * (height - 16); portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE; p.add_child(portrait)
 	widgets.comms_portrait = portrait; widgets.comms_panel = p
-	widgets.comms_name = text(p, "", Rect2(height, 7, width - height - 12, 26), 12 if phone else 14, Color("efb384"), true)
-	widgets.comms_line = text(p, "", Rect2(height, 34, width - height - 12, height - 40), 16 if phone else 19, TEXT)
+	widgets.comms_name = notification_text(p, "", Rect2(height, 0, width - height - 8, 20), 11 if phone else 13, Color("efb384"), true)
+	widgets.comms_line = notification_text(p, "", Rect2(height, 21, width - height - 8, height - 21), 14 if phone else 17, TEXT)
 	widgets.comms_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	p.hide()
 
 func show_comms(spec: Dictionary, speaker: String, line: String) -> void:
 	widgets.comms_portrait.configure(spec); widgets.comms_name.text = speaker; widgets.comms_line.text = line
-	comms_left = 5.2; widgets.comms_panel.show()
+	comms_left = 4.6; banner_left = 0; widgets.banner.hide(); widgets.comms_panel.show()
 
 func clear_comms() -> void:
 	comms_left = 0; widgets.comms_panel.hide()
@@ -596,14 +607,22 @@ func show_result(won: bool, run: RunState) -> void:
 	widgets.result_retry.text = "YENİ SEFER     →" if won else "YEDEK GEMİ AL · 1 KREDİ     →"
 
 func toast(message: String) -> void:
-	widgets.toast_text.text = message; toast_left = 3.2; widgets.toast.show()
+	widgets.toast_text.text = message; toast_left = 2.4
+	widgets.toast.position.y = (3 if phone else 54) if phase == "hangar" else (202 if phone else 278) if comms_left > 0 else (195 if phone else 239) if banner_left > 0 else 122 if phone else 142
+	widgets.toast_text.size.y = 24 if phase == "hangar" else 44
+	widgets.toast.show()
 
 func banner(kicker: String, title: String, subtitle: String) -> void:
 	widgets.banner_kicker.text = kicker; widgets.banner_title.text = title; widgets.banner_subtitle.text = subtitle
-	banner_left = 3.6; widgets.banner.show()
+	banner_left = 2.5; widgets.banner.show()
+
+func update_preferences(haptics: bool, parallax: bool) -> void:
+	widgets.haptics.text = "TİTREŞİM: " + ("AÇIK" if haptics else "KAPALI")
+	widgets.parallax.text = "DERİNLİK: " + ("AÇIK" if parallax else "KAPALI")
 
 func _process(dt: float) -> void:
 	toast_left -= dt; banner_left -= dt; comms_left -= dt
+	if widgets.has("station_kicker"): widgets.station_kicker.visible = not (phase == "hangar" and toast_left > 0)
 	if widgets.has("comms_panel"): widgets.comms_panel.visible = comms_left > 0 and phase in ["flight", "boss_exit"]
 	if widgets.has("toast"): widgets.toast.visible = toast_left > 0
 	if widgets.has("banner"):

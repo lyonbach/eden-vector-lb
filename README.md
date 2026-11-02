@@ -1,6 +1,6 @@
 # Galaxy Miner · İlk Sefer
 
-**Ana geliştirme artık Godot projesinde:** [yerel oyun rehberi](./godot/README_TR.md). Mac'te `play-godot.command` ile oyunu açabilir veya Godot'ta `godot/project.godot` dosyasını içe aktarabilirsin. Godot **0.9 — Kaptanlar**; 100 × 10 stage kampanya, resimli hikâye, altı ana silah ailesi, ayrı güç/hız kademeleri, kobalt, mineral tüketen tamir ve ateşsiz galaksi kuşağı içerir. [Sürüm notları](./godot/REVISION_09_TR.md), [kampanya](./godot/CAMPAIGN_TR.md), [denge](./godot/BALANCE_TR.md).
+**Ana geliştirme artık Godot projesinde:** [yerel oyun rehberi](./godot/README_TR.md). Mac'te `play-godot.command` ile oyunu açabilir veya Godot'ta `godot/project.godot` dosyasını içe aktarabilirsin. Godot **0.9 — Kaptanlar**; 100 × 10 stage kampanya, resimli hikâye, altı ana silah ailesi, ayrı güç/hız kademeleri, kobalt, mineral tüketen tamir ve ateşsiz galaksi kuşağı içerir. [Sürüm notları](./godot/REVISION_10_TR.md), [kampanya](./godot/CAMPAIGN_TR.md), [denge](./godot/BALANCE_TR.md).
 
 **0.9 yenilikleri:** 100 kaptan portresi ve boss gövdesi, farklı silah düzenleri, son karşılaşmaya kadar patlamasız hasarlı kaçış, küçük asteroid kırıntıları ve rakamsız gemi adları. Önceki içerik: 100 farklı ödül gövdesi ve 100 özel silah eşleşmesi; son galaksiye kadar 120 güç / 100 hız araştırması; on hikâye bölümü ve Dünya’ya yardım sonuçları; hareketli enkaz kapıları, destekleşen sürüler ve kuşak öncesi bilgilendirme. [Denge raporu](./godot/BALANCE_08_TR.md).
 
@@ -10,7 +10,7 @@
 
 **Geçici hile/test paneli:** `hileli-deneme.command` ile aç. F2 veya TEST düğmesi; galaksi/stage, gemi/silah ve bütün hikâye geçişlerini ayrı kayıtta dene. [Kullanım ve süre hesabı](./TEST_MODU_TR.md).
 
-**iPhone önizlemesi:** `preview-iphone.command` ayrı kayıtlarla örnek hangarı açar. Gerçek cihaz kurulumu için [iPhone hazırlık rehberi](./godot/IOS_BUILD_TR.md). 0.9.0/build7 fiziksel iPhone’a kuruldu ve başlatıldı; oynanış/performans turu sürüyor.
+**iPhone önizlemesi:** `preview-iphone.command` ayrı kayıtlarla örnek hangarı açar. Gerçek cihaz kurulumu için [iPhone hazırlık rehberi](./godot/IOS_BUILD_TR.md). 0.10.0/build8 fiziksel iPhone’a güncellendi ve başlatıldı; yeni kontrol/titreşim/derinlik cihaz turu sürüyor.
 
 Aşağıdaki bölüm karşılaştırma için korunan tarayıcı prototipini anlatır.
 
@@ -79,3 +79,5 @@ Motor kurulumu, ilk yerel sefer ve sonraki füze/silah adımları [Godot'a geçi
 ## Sonraki kapsam
 
 Bu ilk sürümde Magma, Microwave, Plasma, yan silahlar, güdümlü füzeler, uzun kampanya, gemi açılımları ve iki kişilik rekabet yoktur. Bunlar [tasarım taslağında](./GAME_DESIGN_TR.md) yer alan sonraki aşamalardır. Öncelik gerçek telefonda kontrol hissini ve ilk döngünün eğlencesini değerlendirmektir.
+
+**Mobil0.10:** Sol/sağ sürükleme, arka plansız bildirimler, kısa titreşim ve gemiyi izleyen çok katmanlı parallax. Duraklatma ekranında Titreşim/Derinlik anahtarları var. Android test APK’si üretildi; [Android kurulum notları](./godot/ANDROID_BUILD_TR.md).

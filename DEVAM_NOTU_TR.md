@@ -1,6 +1,6 @@
 # Galaxy Miner — Devam notu
 
-2 Kasım 2026. Güncel sürüm **Godot 0.9 / Kaptanlar**, dal `codex/yeni-ufuk-06`. Önceki 0.7 commit: `e155a50debe07197bf57838af11e8b69d79df2c1`. Kullanıcı geliştirme kararlarını ve bu dalda GitHub’a yüklemeyi yetkilendirdi; gereksiz tekrar izin isteme. Hedef iPhone; Mac native sürümü çalışır. İmzalı 0.9.0/build7 fiziksel iPhone’a kuruldu ve başlatıldı; oyuncunun cihaz turu bekleniyor.
+2 Kasım 2026. Güncel sürüm **Godot 0.10 / Mobil Derinlik**, dal `codex/yeni-ufuk-06`. Önceki 0.7 commit: `e155a50debe07197bf57838af11e8b69d79df2c1`. Kullanıcı geliştirme kararlarını ve bu dalda GitHub’a yüklemeyi yetkilendirdi; gereksiz tekrar izin isteme. Hedef iPhone; Mac native sürümü çalışır. İmzalı 0.10.0/build8 fiziksel iPhone’a güncellendi ve başlatıldı. 0.9 ana menüsünü kullanıcı doğruladı; yeni dokunmatik/titreşim/parallax turu bekleniyor.
 
 ## Önce okunacaklar
 
@@ -53,3 +53,8 @@ Yeni120 +önceki521=641 oyun kontrolü;4 PCM testi.100 öfkeli boss temizliği:0
 ## İlk fiziksel iPhone kurulumu — 2 Kasım 2026
 
 Resmi 4.7.2.stable iOS şablonu kuruldu (yalnız iOS dosyaları, HTTPS kaynak + ZIP CRC doğrulaması). `project.godot` ETC2/ASTC içe aktarma açık olmalı; aksi hâlde CLI iOS dışa aktarma boş hata verir. Xcode27.1 / SDK27.1 ile Debug 0.9.0/build7 derleme ve imza kontrolü geçti. `godot/exports/iphone09/GalaxyMiner.xcodeproj` ve DerivedData altındaki191,6MB app Git dışında. Fiziksel iPhone Air / iOS26.6.2 USB üzerinden bağlı; geliştirici modu zaten açıktı. `devicectl` kurulum ve başlatma başarılı, GalaxyMiner süreci çalışıyor. İlk görsel/kontrol oyuncu onayı bekleniyor; kapsamlı cihaz performansı ölçülmedi. Telefon hilesiz normal kampanya; Mac’ten bağımsız kayıt. Kişisel Team ID yalnız geçici export ayarında kullanıldı; tracked preset boş, cihaz/hesap bilgilerini commit etme. Mobil122 test yeniden geçti. Günlükler `/tmp/gm-ios-{export,build,install,run}.log`.
+
+
+## Mobil0.10 — 2 Kasım2026
+
+Sol/sağ uçuş dokunuşu ve fare hareketi açık; ilk parmak sahibi korunur. Bildirim/kaptan arka panelleri kaldırıldı, kısa başlık üstte, hangar mesajı ilk satırda ve bütün notification Controls mouse_ignore. `HapticFeedback` world.tactile sinyaline bağlı;48/78/120ms, aynı karede öncelik+soğuma, focus/pause kuyruğu temizler. `ParallaxField`0,20/0,85/2,10 derinlik ve üstel gemi takibi; oyun RNG’sinden ayrı24toz izi. Pause Titreşim/Derinlik tercihi `preferences.sav` içinde, kayıt şeması aynı.675Godot+4PCM geçti, native telefon görselleri artifacts/godot-10-*. iOS0.10.0/b8 Xcode/imza geçip fiziksel iPhone’a üzerine kuruldu/başlatıldı; log/tmp/gm10-ios-run.log. Android143.782.888bayt debugAPK, ARMv7/ARM64,API24/target36,GLES3,yalnızVIBRATE;v2/v3,16KB,CRC doğrulandı, Android gerçek cihaz testi yok. SDK/JDK artifacts/toolchain ve Godot şablonları yerelde; SDK lisansını kullanıcı açıkça kabul etti. `.gdignore` exports altında zorunlu: üretilen app/Xcode dosyaları mobil kaynaklara girmesin. Kişisel imza/cihaz kimliklerini, SDK’yı ve keystore’u commit etme. APK GitHub Release eki; kaynak branch codex/yeni-ufuk-06. Ayrıntı REVISION_10_TR/ANDROID_BUILD_TR/IOS_BUILD_TR.

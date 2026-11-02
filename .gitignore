@@ -3,4 +3,7 @@ __pycache__/
 artifacts/
 godot/.godot/
 godot/tests/.tmp/
-godot/exports/
+godot/exports/*
+!godot/exports/.gdignore
+*.keystore
+*.jks
