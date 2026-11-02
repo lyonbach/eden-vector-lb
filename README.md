@@ -4,6 +4,8 @@
 
 **Ana geliştirme artık Godot projesinde:** [yerel oyun rehberi](./godot/README_TR.md). Mac'te `play-godot.command` ile oyunu açabilir veya Godot'ta `godot/project.godot` dosyasını içe aktarabilirsin. Godot **1.0 — Son Sefer**; 100 × 10 stage kampanya, resimli hikâye, altı ana silah ailesi, ayrı güç/hız kademeleri, kobalt, mineral tüketen tamir ve ateşsiz galaksi kuşağı içerir. [Sürüm notları](./godot/REVISION_FINAL_TR.md), [kampanya](./godot/CAMPAIGN_TR.md), [denge](./godot/BALANCE_FINAL_TR.md).
 
+**1.0.2:** Rehber/sicil/hikâye/uzun hangar metinleri dokunarak kaydırılır; üstteki panelin altından düğme seçilmesi önlenir. [Düzeltme](./godot/REVISION_1_0_2_TR.md), [arkadaşlarla paylaşım](./TEST_PAYLASIM_TR.md).
+
 **1.0.1:** Yeni ana logo, gemi/kristal amblemi, iPhone/Android simgeleri ve logolu açılış ekranı. [Logo güncellemesi](./godot/REVISION_1_0_1_TR.md).
 
 **1.0 yenilikleri:** Gerçek gemi değerlerini gösteren kartlar, belirgin boss yenilgisi, stage boyunca ilerleyen ve galakside değişen manzara, altı dil, üç zorluk ve 19 kalıcı başarım. Ayarlar ekranındaki **Kaptan Sicili** toplam puanı ve rekorları gösterir. [Final dalı](https://github.com/setamod/Galaxy-Miner/tree/codex/final-1-0).
@@ -18,7 +20,7 @@
 
 **Geçici hile/test paneli:** `hileli-deneme.command` ile aç. F2 veya TEST düğmesi; galaksi/stage, gemi/silah ve bütün hikâye geçişlerini ayrı kayıtta dene. [Kullanım ve süre hesabı](./TEST_MODU_TR.md).
 
-**iPhone önizlemesi:** `preview-iphone.command` ayrı kayıtlarla örnek hangarı açar. Gerçek cihaz kurulumu için [iPhone hazırlık rehberi](./godot/IOS_BUILD_TR.md). 1.0.1/build11 fiziksel iPhone’a güncellendi ve başlatıldı. Android test APK’si: `godot/exports/android/GalaxyMiner-1.0.1-test.apk`. [Mobil paket notları](./godot/ANDROID_BUILD_TR.md).
+**iPhone önizlemesi:** `preview-iphone.command` ayrı kayıtlarla örnek hangarı açar. Gerçek cihaz kurulumu için [iPhone hazırlık rehberi](./godot/IOS_BUILD_TR.md). 1.0.2/build12 fiziksel iPhone’a güncellendi ve başlatıldı. Android test APK’si: `godot/exports/android/GalaxyMiner-1.0.2-test.apk`. [Mobil paket notları](./godot/ANDROID_BUILD_TR.md).
 
 Aşağıdaki bölüm karşılaştırma için korunan tarayıcı prototipini anlatır.
 

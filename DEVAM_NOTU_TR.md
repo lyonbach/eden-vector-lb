@@ -1,6 +1,14 @@
 # Galaxy Miner — Devam notu
 
-2 Kasım2026. Güncel sürüm **Godot1.0.1 / Logolu Son Sefer**, dal **`codex/final-1-0`**. Kullanıcı bütün revizyonu, testten sonra iPhone kurulumunu, Android APK'sini ve AYRI final dalına GitHub yüklemesini açıkça yetkilendirdi. 1.0.1/build11 cihazın üstüne kuruldu ve açıldı; eski kayıt silinmedi. Önceki dal `codex/yeni-ufuk-06` korunur. Aşağıdaki0.8–0.11 notları tarihseldir.
+2 Kasım2026. Güncel sürüm **Godot1.0.2 / Metin Kaydırma**, dal **`codex/final-1-0`**. Kullanıcı bütün revizyonu, testten sonra iPhone kurulumunu, Android APK'sini ve AYRI final dalına GitHub yüklemesini açıkça yetkilendirdi. 1.0.2/build12 cihazın üstüne kuruldu ve açıldı; eski kayıt silinmedi. Önceki dal `codex/yeni-ufuk-06` korunur. Aşağıdaki0.8–0.11 notları tarihseldir.
+
+## 1.0.2 kaydırma düzeltmesi
+
+Kullanıcı rehberin parmakla kaymadığını bildirdi; tüm platform güncellemesi ve arkadaşlarla paylaşma yolunu istedi. ROOTCAUSE: globalemulate_mouse_from_touch=false (çokluuçuşiçin) nativeScrollContainer/RTL mouse motionbekliyor. AyrıcaTouchActionButton._input globalcontainsTouch ilkpress üstpanelaltındaki düğmeleregidiyordu. İlkpress artık_gui_input ile gerçekGUIhit-test sonrası, release/dragowneri korunur. TextDragScroll Node ortakadaptör;help/recordsScrollContainer veStory/modülRichTextLabel'eattach. Nativewheel/pan/scrollbar aynıkalır,masaüstüleftdrag eklenir.6pxdeadzone,1parmak,clamp,release/cancel/hide/focusout temizliği. Genelmouseemulatefalsekalır. RehberbodyLabel/VBoxmouseignore doğruhosthit-test için.
+
+Yeni153 gerçekViewporttouch kontrolü +önceki1542=1695 oyun kontrolü,4PCM geçti. Altıdil×2telefon×rehber/sicil,sonsatır,arkamenüyegeçmeme,ikinciparmak,iptal/kapatma,mouse/pan,story+module. Nativeartifacts/scroll-guide-bottom-*.png parmakolayıyla sonparagrafkanıtı. APK152302002bayt;sha295f0f542a94bb886bb2cbaa6a9d09676fa530fb8465d15153a2b89cc6d8d003. iOSexports/iphone-scroll;aynıappID veimzaylagüncellenir. SDK/licenseyetkisi zatenverildi. DebugAPKtest,Androidfizikseltestyok.
+
+TEST_PAYLASIM_TR.md resmiApple/Androidkaynaklıpaylaşımrehberi. Repoözel;APK dosyasınıpaylaşmakgerekir,ReleaseURLherkeseaçıkdeğil. iPhoneTestFlight üyelik/ilkbetaAppleincelemesi gerekir;hesapüyelikdurumuvarsayılmadı,TestFlightuploadveüyeliksatınalımınıyapmadık. Sevdiklerinemesajgönderilmedi,repovisibilitydeğişmedi.
 
 ## 1.0.1 marka uygulaması
 

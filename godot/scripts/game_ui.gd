@@ -385,8 +385,8 @@ func build_help(s: Vector2) -> void:
 	var panel=box(overlay,Rect2((s-size)*.5,size))
 	text(panel,"UÇUŞ REHBERİ",Rect2(22,12,size.x-110,28),20,MINT,true)
 	button(panel,"×",Rect2(size.x-78,8,56,56),"close_help")
-	var scroll=ScrollContainer.new();scroll.position=Vector2(22,70);scroll.size=size-Vector2(44,84);scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;panel.add_child(scroll)
-	var body=VBoxContainer.new();body.size_flags_horizontal=Control.SIZE_EXPAND_FILL;body.add_theme_constant_override("separation",14);scroll.add_child(body)
+	var scroll=ScrollContainer.new();scroll.position=Vector2(22,70);scroll.size=size-Vector2(44,84);scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;panel.add_child(scroll);TextDragScroll.attach(scroll)
+	var body=VBoxContainer.new();body.mouse_filter=Control.MOUSE_FILTER_IGNORE;body.size_flags_horizontal=Control.SIZE_EXPAND_FILL;body.add_theme_constant_override("separation",14);scroll.add_child(body)
 	var entries=[
 		["GÖREVİN","Dünya'yı geride bırakan keşif filosuna yol aç. Asteroidlerden mineral topla, gemini geliştir ve 100 galaksinin sonunda insanlık için yeni bir yurda ulaş."],
 		["UÇUŞ VE ÇATIŞMA","Ekranın sol veya sağ boş alanında sürükle; bırakınca gemi yavaşlayarak durur. Bilgisayarda WASD veya oklar. Takılı silahlar otomatik ateş eder. Küçük kırmızı atışlardan kaçın; halkalı minerallere yaklaşarak topla."],
@@ -397,8 +397,8 @@ func build_help(s: Vector2) -> void:
 		["GALAKSİLER ARASI KUŞAK","Geçiş kuşağında silah, Nova ve saha tamiri kapalıdır. Yalnızca boşluklardan manevra yaparak geç; çarpışmalar gemini yok edebilir. Çıkıştaki hangarda ücretli bakım yapabilirsin."],
 		["ZORLUK VE BAŞARIMLAR","Ayarlar'dan yeni seferin zorluğunu ve dilini seç. Kaptan Sicili toplam puanını, zorluk rekorlarını ve açılan başarımları gösterir. Kayıttaki sefer kendi zorluğunu korur."]]
 	for entry in entries:
-		var title=Label.new();title.text=entry[0];title.add_theme_font_size_override("font_size",16 if phone else 19);title.add_theme_color_override("font_color",MINT);body.add_child(title);localized_nodes.append(title)
-		var paragraph=Label.new();paragraph.text=entry[1];paragraph.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;paragraph.size_flags_horizontal=Control.SIZE_EXPAND_FILL;paragraph.add_theme_font_size_override("font_size",15 if phone else 17);body.add_child(paragraph);localized_nodes.append(paragraph)
+		var title=Label.new();title.mouse_filter=Control.MOUSE_FILTER_IGNORE;title.text=entry[0];title.add_theme_font_size_override("font_size",16 if phone else 19);title.add_theme_color_override("font_color",MINT);body.add_child(title);localized_nodes.append(title)
+		var paragraph=Label.new();paragraph.mouse_filter=Control.MOUSE_FILTER_IGNORE;paragraph.text=entry[1];paragraph.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;paragraph.size_flags_horizontal=Control.SIZE_EXPAND_FILL;paragraph.add_theme_font_size_override("font_size",15 if phone else 17);body.add_child(paragraph);localized_nodes.append(paragraph)
 
 func ship_image(parent: Control, rect: Rect2) -> TextureRect:
 	var image = TextureRect.new(); image.position = rect.position; image.size = rect.size
@@ -668,7 +668,7 @@ func build_story(s: Vector2) -> void:
 	widgets.story_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var body = RichTextLabel.new(); localized_nodes.append(body); body.auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED; body.position = Vector2(left, margin + 135); body.size = Vector2(available, s.y - margin * 2 - 215)
 	body.add_theme_font_override("normal_font", normal_font); body.add_theme_font_size_override("normal_font_size", 17 if phone else 23); body.add_theme_color_override("default_color", TEXT)
-	body.scroll_active = true; body.bbcode_enabled = false; overlay.add_child(body); widgets.story_body = body
+	body.scroll_active = true; body.bbcode_enabled = false; overlay.add_child(body);TextDragScroll.attach(body); widgets.story_body = body
 	button(overlay, "DEVAM  →", Rect2(left, s.y - margin - 60, available * 0.60, 56), "story_next", "", true)
 	add_save_button(overlay, Rect2(margin, s.y - margin - 60, 190, 56))
 	button(overlay, "ATLA", Rect2(left + available * 0.64, s.y - margin - 60, available * 0.36, 56), "story_skip")
@@ -689,7 +689,7 @@ func update_save_state(allowed: bool, available: bool) -> void:
 
 func story_text(parent: Control, rect: Rect2, font_size: int) -> RichTextLabel:
 	var body = RichTextLabel.new(); localized_nodes.append(body); body.auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED; body.position = rect.position; body.size = rect.size; body.scroll_active = true
-	body.add_theme_font_size_override("normal_font_size",font_size); body.add_theme_color_override("default_color",TEXT); parent.add_child(body); return body
+	body.add_theme_font_size_override("normal_font_size",font_size); body.add_theme_color_override("default_color",TEXT); parent.add_child(body);TextDragScroll.attach(body); return body
 
 func build_module_page(page: Control) -> void:
 	var width = (page.size.x - 14) * .5
@@ -818,11 +818,11 @@ func build_records(s: Vector2) -> void:
 	text(p,"KAPTAN SİCİLİ",Rect2(20,12,size.x-110,28),21,MINT,true)
 	button(p,"×",Rect2(size.x-76,6,56,56),"records_close")
 	widgets.records_summary=text(p,"",Rect2(20,51,size.x-40,61),14,TEXT);widgets.records_summary.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	var scroll=ScrollContainer.new();scroll.position=Vector2(20,118);scroll.size=Vector2(size.x-40,size.y-132);scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;p.add_child(scroll)
-	var body=VBoxContainer.new();body.size_flags_horizontal=Control.SIZE_EXPAND_FILL;body.add_theme_constant_override("separation",12);scroll.add_child(body)
+	var scroll=ScrollContainer.new();scroll.position=Vector2(20,118);scroll.size=Vector2(size.x-40,size.y-132);scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;p.add_child(scroll);TextDragScroll.attach(scroll)
+	var body=VBoxContainer.new();body.mouse_filter=Control.MOUSE_FILTER_IGNORE;body.size_flags_horizontal=Control.SIZE_EXPAND_FILL;body.add_theme_constant_override("separation",12);scroll.add_child(body)
 	widgets.badges={}
 	for badge in PilotLog.BADGES:
-		var row=Label.new();row.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;row.size_flags_horizontal=Control.SIZE_EXPAND_FILL;row.add_theme_font_size_override("font_size",15 if phone else 17);body.add_child(row);localized_nodes.append(row);widgets.badges[badge[0]]=row
+		var row=Label.new();row.mouse_filter=Control.MOUSE_FILTER_IGNORE;row.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;row.size_flags_horizontal=Control.SIZE_EXPAND_FILL;row.add_theme_font_size_override("font_size",15 if phone else 17);body.add_child(row);localized_nodes.append(row);widgets.badges[badge[0]]=row
 
 func show_records(profile: Dictionary) -> void:
 	var replays: PackedStringArray=[]
