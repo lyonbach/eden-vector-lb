@@ -1,6 +1,11 @@
 class_name RunState
 extends RefCounted
 
+var difficulty_id: String = "standard"
+var run_id: String = ""
+var stage_damage: int = 0
+var practice: bool = false
+
 var ship_id: String = "kestrel"
 var weapon_id: String = "pulse"
 var level: int = 1
@@ -48,8 +53,10 @@ var kills: int = 0
 var cleared_routes: int = 0
 var milestone_base: int = 0
 
-static func create(id: String = "kestrel", profile: Dictionary = {}) -> RunState:
+static func create(id: String = "kestrel", profile: Dictionary = {}, mode: String = "standard") -> RunState:
 	var state = RunState.new()
+	state.difficulty_id = Difficulty.valid(mode)
+	state.run_id = "%d-%d" % [int(Time.get_unix_time_from_system()*1000000),Time.get_ticks_usec()]
 	state.ship_id = id if Catalog.valid_ship(id) else "kestrel"
 	state.weapon_id = "hybrid" if state.ship().generation > 0 else "pulse"
 	state.level = state.ship().starting_level
@@ -120,11 +127,13 @@ func next_weapon_id() -> String:
 
 func advance_stage() -> bool:
 	if not stage_resolved or stage >= Campaign.STAGES - 1 or campaign_complete: return false
+	stage_damage = 0
 	stage += 1; route = 0; route_time = 0; stage_resolved = false
 	return true
 
 func advance_galaxy() -> bool:
 	if not stage_resolved or stage != Campaign.STAGES - 1 or galaxy >= Campaign.GALAXIES - 1 or campaign_complete: return false
+	stage_damage = 0
 	galaxy += 1; stage = 0; route = 0; route_time = 0; stage_resolved = false; belt_completed = false
 	return true
 
@@ -305,7 +314,8 @@ func upgrade_refit() -> bool:
 	return true
 
 func take_damage(amount: float) -> bool:
-	var incoming = maxf(amount, 0.0)
+	var incoming = maxf(amount, 0.0) * Difficulty.rules(difficulty_id).damage
+	if incoming > 0 and stage_damage >= 0: stage_damage += 1
 	var absorbed = minf(shield, incoming)
 	shield -= absorbed
 	hull = maxf(0.0, hull - incoming + absorbed)
@@ -323,7 +333,7 @@ func collect(type: String, amount: int) -> void:
 
 func serialize() -> Dictionary:
 	store_weapon()
-	return {"schema": 6, "engine_level": engine_level, "signature_bank": signature_bank.duplicate(), "story_state": story_state.duplicate(true), "credits": credits, "deaths": deaths, "mission_records": mission_records.duplicate(), "weapon_mods": weapon_mods.duplicate(), "mods_enabled": mods_enabled.duplicate(),
+	return {"schema": 7, "difficulty_id":difficulty_id, "run_id":run_id, "stage_damage":stage_damage, "practice":practice, "engine_level": engine_level, "signature_bank": signature_bank.duplicate(), "story_state": story_state.duplicate(true), "credits": credits, "deaths": deaths, "mission_records": mission_records.duplicate(), "weapon_mods": weapon_mods.duplicate(), "mods_enabled": mods_enabled.duplicate(),
 		"speed_level": speed_level, "weapon_fault": weapon_fault, "damage_wear": damage_wear,
 		"weapon_bank": weapon_bank.duplicate(true), "side_bank": side_bank.duplicate(true), "in_belt": in_belt,
 		"belt_completed": belt_completed, "discoveries": discoveries.duplicate(),
@@ -340,6 +350,10 @@ static func restore(data: Dictionary) -> RunState:
 		return null
 	var state = create(data.ship_id)
 	state.weapon_id = data.weapon_id
+	state.difficulty_id = Difficulty.valid(str(data.get("difficulty_id","standard")))
+	state.run_id = str(data.get("run_id","legacy-campaign"))
+	state.stage_damage = maxi(-1,int(data.get("stage_damage",-1)))
+	state.practice = bool(data.get("practice",false))
 	state.credits = clampi(int(data.get("credits", 3)), 0, 99)
 	state.deaths = maxi(0, int(data.get("deaths", 0)))
 	state.mission_records = data.get("mission_records", {}).duplicate()
@@ -455,6 +469,7 @@ func toggle_mod() -> bool:
 func buy_replacement(id: String, owned: Array) -> bool:
 	if hull > 0 or credits <= 0 or not owned.has(id) or not Catalog.valid_ship(id): return false
 	credits -= 1
+	stage_damage = maxi(1,stage_damage) # A lost hull cannot earn a clean-stage badge on retry.
 	equip_ship(id)
 	for key in cargo: cargo[key] = int(cargo[key] * 0.75)
 	hull = max_hull(); shield = max_shield(); weapon_fault = 0; damage_wear = 0

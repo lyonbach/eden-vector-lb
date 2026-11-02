@@ -75,7 +75,7 @@ func tests() -> void:
 	check(main.painter.depth.focus == before, "Pause freezes camera inertia")
 	tap(main.ui.widgets.haptics); tap(main.ui.widgets.parallax)
 	check(not main.haptics.enabled and not main.painter.parallax_enabled, "Pause toggles turn haptics and depth off independently")
-	check(SaveStore.read("preferences") == {"haptics":false,"parallax":false}, "Phone preferences persist outside campaign and upgrade data")
+	check(not SaveStore.read("preferences").haptics and not SaveStore.read("preferences").parallax and SaveStore.read("preferences").language=="tr", "Phone preferences persist outside campaign and upgrade data")
 	main.ui.rebuild()
 	check(main.ui.widgets.haptics.text.ends_with("KAPALI") and main.ui.widgets.parallax.text.ends_with("KAPALI"), "Resizing preserves the visible preference state")
 	var feedback = HapticFeedback.new(); root.add_child(feedback); feedback.set_process(false)

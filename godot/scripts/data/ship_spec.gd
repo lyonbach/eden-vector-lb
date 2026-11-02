@@ -11,7 +11,6 @@ extends Resource
 @export var magnet: float = 190.0
 @export var starting_level: int = 1
 @export var accent: Color = Color("79edcb")
-@export var ratings: PackedInt32Array = [5, 2, 3]
 @export var art: Texture2D
 @export var generation: int = 0
 @export var weapon_power: float = 1.0

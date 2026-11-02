@@ -1,10 +1,10 @@
-# Galaxy Miner — Godot 0.11 / Uzman Filo
+# Galaxy Miner — Godot 1.0 / Son Sefer
 
 Godot 4.7.2 / GDScript / Compatibility. **Asıl kampanya:** kökteki `play-godot.command`. **Ayrı deneme:** `yeni-surum-deneme.command`, resimli girişten başlar; oyuncu kayıtlarını değiştirmez. `boss-deneme.command` hızlı boss denemesi, `preview-iphone.command` ayrı telefon hangarıdır.
 
 Düzenleyicide `project.godot` projesini açıp çalıştır. Mac başlatıcı gerekli kaynakları içe aktarır; tarayıcı veya web sunucusu gerekmez.
 
-Hilesiz gerçek ekonomi denemesi: kökteki `denge-deneme.command`. Ayrı seferini saklar; F2 veya bedava kaynak yoktur. Denge varsayımları ve ölçümler: `BALANCE_11_TR.md`.
+Hilesiz gerçek ekonomi denemesi: kökteki `denge-deneme.command`. Ayrı seferini saklar; F2 veya bedava kaynak yoktur. Denge varsayımları ve ölçümler: `BALANCE_FINAL_TR.md`.
 
 ## Kontroller
 
@@ -19,6 +19,8 @@ Hilesiz gerçek ekonomi denemesi: kökteki `denge-deneme.command`. Ayrı seferin
 | Tam ekran / görüntü | F11 / F12 |
 
 ## Bu sürüm
+
+**1.0:** Altı dil, yeni seferde üç zorluk, Kaptan Sicili ve 19 başarım. Gerçek başlangıç istatistikleri ve farklı ilk gemi siluetleri; boss can yüzdesi/hasarlı kaçış; stage boyunca ilerleyen manzara ve son arena; kısa anlaşılır rehber. [Sürüm notları](REVISION_FINAL_TR.md), [denge/test raporu](BALANCE_FINAL_TR.md). Android ve iPhone 1.0.0/build10. Kaynak dalı `codex/final-1-0`.
 
 **0.11:** Uzak gökyüzü, orta halka gezegen ve hızlı yakın yörünge enkazı ayrı görüntü katmanlarıdır. Bütün 103 gövde İzci/Muhafız/Taarruz uzmanlığı taşır; motor/kalkan/reaktör ve temel atış sınırları farklıdır. Hangarda yeni **Manevra** sekmesi var; silah temposunun eski Hız sekmesi **Atış** oldu. Satın alınmış filo araştırması gemi değişiminde korunur; uygulanan kademe mevcut gövdenin sınırına bağlıdır. [Sürüm notları](./REVISION_11_TR.md), [denge ölçümleri](./BALANCE_11_TR.md).
 

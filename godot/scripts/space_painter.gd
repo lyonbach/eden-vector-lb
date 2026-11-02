@@ -81,16 +81,42 @@ func draw_depth_clouds(size: Vector2, travel: float, tint: Color, galaxy: int, r
 
 func draw_depth_landmarks(size: Vector2, travel: float, galaxy: int) -> void:
 	var scale_y = size.y
-	var world_size = Vector2(scale_y * 0.91, scale_y * 0.607)
-	var point = Vector2(0.76,0.28 + (galaxy % 3) * 0.05)
-	var at = depth.object_position(point,1,size,travel,0.003,world_size.x * 0.75)
-	var color = Color.from_hsv(fposmod(galaxy * 0.09 + 0.58,1),0.13,0.82,0.74)
+	var course = current_course()
+	var progress: float = course.progress
+	var world_size = Vector2(scale_y * (0.77+progress*.22), scale_y * (0.513+progress*.146))
+	var at: Vector2 = course.planet * size + depth.offset(1) + Vector2(sin(travel*.004)*12,0)
+	var color = Color.from_hsv(fposmod(galaxy * 0.09 + 0.58,1),0.13,0.82,0.65)
 	draw_texture_rect(ring_world,Rect2(at-world_size*.5,world_size),false,color)
 	var ruin_size = Vector2(scale_y * 1.36,scale_y * 0.907)
-	at = depth.object_position(Vector2(0.91,0.91),2,size,travel,0.006,ruin_size.x*0.75)
+	at = course.ruin * size + depth.offset(2) - Vector2(sin(travel*.009)*30,0)
 	draw_set_transform(at, -0.12 + (galaxy % 4) * 0.08)
 	draw_texture_rect(orbital_ruin,Rect2(-ruin_size*.5,ruin_size),false,Color(0.56,0.65,0.71,0.59))
 	draw_set_transform(Vector2.ZERO)
+
+func current_course() -> Dictionary:
+	if world==null or world.run==null or mode=="menu": return SceneryCourse.sample(0,0,0,0)
+	var state=world.run
+	var result = SceneryCourse.sample(state.galaxy,state.stage,state.route,state.route_time/maxf(1,state.route_spec().duration))
+	if state.in_belt: result.arena=0.0
+	return result
+
+func draw_arena(size: Vector2, course: Dictionary) -> void:
+	var strength: float = course.arena
+	if strength <= 0: return
+	var at = size * Vector2(.85,.52) + depth.offset(0)
+	var tint: Color = course.tint.lerp(Color("ffac7a"),.45)
+	var radius = size.y*(.36+strength*.10)
+	var sides = 6+int(course.kind)*2
+	glow(at,radius*1.6,tint,strength*.08)
+	for ring in 3:
+		var points=PackedVector2Array()
+		for i in sides+1: points.append(at+Vector2.from_angle(float(i)*TAU/sides-PI/2)*radius*(1+ring*.10))
+		draw_polyline(points,Color(tint,strength*(.20 if ring==0 else .08)),5 if ring==0 else 2,true)
+	for i in sides:
+		var angle=float(i)*TAU/sides-PI/2
+		var point=at+Vector2.from_angle(angle)*radius
+		draw_line(point,point+Vector2.from_angle(angle)*size.y*.24,Color(tint,strength*.14),8,true)
+		glow(point,14,tint,strength*.4)
 
 func poly(points: Array, color: Color, outline: Color = Color.TRANSPARENT, width: float = 1.0) -> void:
 	var p = PackedVector2Array(points)
@@ -110,14 +136,20 @@ func _draw() -> void:
 	var hue = fposmod(0.48 + galaxy * 0.139 + stage * 0.006 + route * 0.004, 1.0)
 	var tint = Color.from_hsv(hue, 0.65, 0.65)
 	var region = galaxy % 6
-	var background: Texture2D = backgrounds[[0, 1, 3, 2, 3, 2][region]]
-	var art_scale = maxf(size.x / background.get_width(), size.y / background.get_height()) * 1.12
+	var course = current_course()
+	var background: Texture2D = backgrounds[course.image]
+	var art_scale = maxf(size.x / background.get_width(), size.y / background.get_height()) * course.zoom
 	var art_size = background.get_size() * art_scale
-	var drift = Vector2(sin(travel * 0.012) * 20 - stage * 1.5, sin(travel * 0.007) * 10) + depth.offset(0)
+	var overscan = (art_size-size)*.5
+	var drift = Vector2(course.pan.x/.11*overscan.x*.75,course.pan.y/.025*overscan.y*.35) + Vector2(sin(travel * 0.012) * 12, sin(travel * 0.007) * 6) + depth.offset(0)
+	drift = drift.clamp(-overscan+Vector2.ONE,overscan-Vector2.ONE)
 	var art_tint = Color("9abfe0") if region == 4 else Color("635c91") if region == 5 else Color.WHITE
-	draw_texture_rect(background, Rect2((size - art_size) * 0.5 + drift, art_size), false, art_tint)
+	draw_texture_rect(background, Rect2((size - art_size) * 0.5 + drift, art_size), false, art_tint * course.tint)
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.015, 0.025, 0.055, 0.43 if mode == "flight" else 0.60))
+	var second: Texture2D = backgrounds[course.second]
+	draw_texture_rect(second,Rect2((size-art_size)*.5-drift*.4,art_size),false,Color(course.tint,course.progress*.18))
 	if parallax_enabled: draw_depth_landmarks(size,travel,galaxy)
+	draw_arena(size,course)
 	var speed = 0.0008 if mode == "menu" else 0.040 if world != null and world.run != null and world.run.in_belt else 0.016
 	# Far image, middle gas filaments, and near stardust react at separate depths.
 	if parallax_enabled: draw_depth_clouds(size, travel, tint, galaxy, speed)
@@ -190,7 +222,7 @@ func _draw() -> void:
 		var color = Color("a4cbff") if pulsar else Color("ff967d")
 		if hazard.warning > 0:
 			draw_line(Vector2(0, hazard.p.y), Vector2(size.x, hazard.p.y), Color(color, 0.25 + sin(clock * 20) * 0.12), 2, true)
-			draw_string(font, Vector2(size.x * 0.52, hazard.p.y - 12), "PULSAR ATIMI · HATTAN ÇIK" if pulsar else "HIZLI ENKAZ → KAÇIN", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, color)
+			draw_string(font, Vector2(size.x * 0.52, hazard.p.y - 12), Loc.t("PULSAR ATIMI · HATTAN ÇIK" if pulsar else "HIZLI ENKAZ → KAÇIN"), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, color)
 		elif pulsar:
 			draw_line(Vector2(0, hazard.p.y), Vector2(size.x, hazard.p.y), Color(color, 0.18), hazard.r * 4, true)
 			draw_line(Vector2(0, hazard.p.y), Vector2(size.x, hazard.p.y), Color(color, 0.8), hazard.r * 2, true)
@@ -395,6 +427,14 @@ func boss(entity: Dictionary) -> void:
 		glow(Vector2(145, side * 65), 65, accent, 0.45)
 		poly([Vector2(143, side * 65 - 8), Vector2(209 + sin(clock * 22) * 10, side * 65), Vector2(143, side * 65 + 8)], Color(accent, 0.6))
 	draw_texture_rect(BossRoster.ship_art(identity), Rect2(-180, -130, 360, 260), false, Color.WHITE.lerp(Color("ffe6bb"), entity.hit * 3))
+	var health = clampf(float(entity.get("hp",0))/maxf(1,float(entity.get("max_hp",1))),0,1)
+	if entity.hit > 0: glow(Vector2.ZERO,135,Color("ffe6b0"),entity.hit*2.0)
+	if health < 0.72 or entity.get("retreating",false):
+		for i in (3 if health < 0.35 else 1):
+			var crack = Vector2(-60+i*42,-25+i*20)
+			draw_polyline(PackedVector2Array([crack,crack+Vector2(18,20),crack+Vector2(25,5),crack+Vector2(44,28)]),Color("ffb55b"),2.5,true)
+			glow(crack+Vector2(16,10),28,Color("ff753a"),0.35+sin(clock*11+i)*0.12)
+			for puff in 3: glow(crack+Vector2(25+puff*15,-puff*12),18+puff*6,Color("44515a"),.35)
 	# Additional gun pods appear as the same captain returns in later stages.
 	for i in mini(4, int(entity.get("rank", 0)) / 2):
 		for sign_value in [-1, 1]:

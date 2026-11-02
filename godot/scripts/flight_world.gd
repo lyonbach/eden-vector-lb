@@ -141,7 +141,7 @@ func spawn_asteroid(x: float = -1.0, extra: Dictionary = {}) -> void:
 		notice.emit("ARŞİV İZİ · " + AsteroidCatalog.SPECIAL[special].name)
 	var shape = AsteroidCatalog.outline(rock_type, 20, rng)
 	var y = extra.get("y", rng.randf_range(150 + radius, maxf(150 + radius, bounds().y - 145 - radius)))
-	var health = radius * (0.75 + run.route * 0.08) * Campaign.pressure(run.galaxy, run.stage, run.route) * sqrt(Campaign.research_pressure(run.galaxy * 10 + run.stage)) * (2.5 if special >= 0 else 1)
+	var health = Difficulty.rules(run.difficulty_id).health * radius * (0.75 + run.route * 0.08) * Campaign.pressure(run.galaxy, run.stage, run.route) * sqrt(Campaign.research_pressure(run.galaxy * 10 + run.stage)) * (2.5 if special >= 0 else 1)
 	entities.append({"id": next_id, "kind": "asteroid", "p": Vector2(x if x >= 0 else bounds().x + 100, y),
 		"v": Vector2(-rng.randf_range(115, 205) * (1.0 + minf(0.35, run.stage * 0.018 + run.galaxy * 0.004)), extra.get("vy", rng.randf_range(-12, 12))),
 		"r": radius, "hp": health, "max_hp": health, "angle": rng.randf() * TAU,
@@ -157,7 +157,7 @@ func spawn_drone(forced: String = "") -> void:
 	if forced.is_empty() and run.route == 1:
 		var focus = {"scavengers": "scavenger", "snipers": "sniper", "shield": "bulwark", "swarm": "manta", "siege": "carrier"}.get(Scenario.mission(run.galaxy, run.stage), "")
 		if not focus.is_empty() and rng.randf() < 0.65: kind = focus
-	var health = {"carrier": 100.0, "bulwark": 80.0, "sniper": 40.0, "scavenger": 45.0, "interceptor": 35.0}.get(kind, 45.0) * Campaign.pressure(run.galaxy, run.stage, run.route)
+	var health = Difficulty.rules(run.difficulty_id).health * {"carrier": 100.0, "bulwark": 80.0, "sniper": 40.0, "scavenger": 45.0, "interceptor": 35.0}.get(kind, 45.0) * Campaign.pressure(run.galaxy, run.stage, run.route)
 	entities.append({"id": next_id, "kind": kind, "p": Vector2(bounds().x + 90, y), "base_y": y,
 		"r": 39.0 if kind == "carrier" else 28.0, "hp": health, "max_hp": health, "age": 0.0, "phase": rng.randf() * TAU,
 		"cooldown": 3.0 if kind == "sniper" else 2.4, "hit": 0.0, "dead": false, "stolen": {}})
@@ -166,7 +166,7 @@ func spawn_drone(forced: String = "") -> void:
 func spawn_boss() -> void:
 	cleanup_announced = false; drone_timer = 10.0
 	var spec = Campaign.boss(run.galaxy)
-	var health = Campaign.boss_health(run.galaxy, run.stage)
+	var health = Campaign.boss_health(run.galaxy, run.stage) * Difficulty.rules(run.difficulty_id).health
 	entities.append({"id": next_id, "kind": "boss", "p": Vector2(bounds().x + 180, bounds().y * 0.5), "r": 108.0,
 		"hp": health, "max_hp": health, "age": 0.0, "cooldown": 3.5, "hit": 0.0, "dead": false,
 		"archetype": spec.archetype, "identity": run.galaxy, "volley":0, "color": spec.color, "rank": run.stage})
@@ -209,6 +209,8 @@ func destroy(entity: Dictionary, split: bool = true) -> void:
 	run.kills += 1
 	if entity.kind == "boss":
 		run.score += 4000
+		notice.emit("BOSS YENİLDİ · GERİ ÇEKİLİYOR" if run.stage < 9 else "BOSS YOK EDİLDİ · GALAKSİ KURTARILDI")
+		flash = 0.16; flash_color = Color("ffd89a"); shake = 9.0
 		defeated_boss = entity.duplicate(true)
 		if run.stage < Campaign.STAGES - 1:
 			defeated_boss.retreating=true
@@ -453,7 +455,7 @@ func tick(dt: float) -> void:
 		if entity.kind == "asteroid":
 			entity.p += entity.v * entity_dt; entity.angle += entity.spin * entity_dt
 		else:
-			entity.age += dt; entity.cooldown -= dt
+			entity.age += dt; entity.cooldown -= dt * Difficulty.rules(run.difficulty_id).tempo
 			if entity.kind == "boss":
 				move_boss(entity, entity_dt)
 			else:
@@ -539,7 +541,7 @@ func tick(dt: float) -> void:
 		if shot.has("age"):BossArsenal.update(self,shot,dt)
 		if shot.dead:continue
 		var previous: Vector2 = shot.p
-		shot.p += shot.v * dt; shot.life -= dt
+		shot.p += shot.v * dt * Difficulty.rules(run.difficulty_id).projectile; shot.life -= dt
 		if mission.get("type") == "escort" and not mission.get("done", false) and Geometry2D.get_closest_point_to_segment(mission.p, previous, shot.p).distance_to(mission.p) < 38:
 			mission.hp -= shot.get("damage", 14); shot.dead = true
 		if not shot.dead and Geometry2D.get_closest_point_to_segment(player, previous, shot.p).distance_to(player) < shot.r + 16:

@@ -1,0 +1,6337 @@
+[
+  {
+    "id": 0,
+    "source": "İLK DAMAR",
+    "at": [
+      "godot/scripts/scenario.gd:8"
+    ]
+  },
+  {
+    "id": 1,
+    "source": "KAYIP KAPSÜL",
+    "at": [
+      "godot/scripts/scenario.gd:8"
+    ]
+  },
+  {
+    "id": 2,
+    "source": "ZENGİN DAMAR",
+    "at": [
+      "godot/scripts/scenario.gd:8"
+    ]
+  },
+  {
+    "id": 3,
+    "source": "MADEN KARTELİ",
+    "at": [
+      "godot/scripts/scenario.gd:8",
+      "godot/scripts/scenario.gd:46"
+    ]
+  },
+  {
+    "id": 4,
+    "source": "ATLAS KONVOYU",
+    "at": [
+      "godot/scripts/scenario.gd:8",
+      "godot/scripts/space_painter.gd:468"
+    ]
+  },
+  {
+    "id": 5,
+    "source": "KESKİN NİŞANCI HATTI",
+    "at": [
+      "godot/scripts/scenario.gd:8"
+    ]
+  },
+  {
+    "id": 6,
+    "source": "HABERLEŞME RÖLESİ",
+    "at": [
+      "godot/scripts/scenario.gd:8"
+    ]
+  },
+  {
+    "id": 7,
+    "source": "GEÇİT KUŞATMASI",
+    "at": [
+      "godot/scripts/scenario.gd:8"
+    ]
+  },
+  {
+    "id": 8,
+    "source": "DARBELER ARASINDA",
+    "at": [
+      "godot/scripts/scenario.gd:8"
+    ]
+  },
+  {
+    "id": 9,
+    "source": "KALKAN DEVRİYESİ",
+    "at": [
+      "godot/scripts/scenario.gd:8"
+    ]
+  },
+  {
+    "id": 10,
+    "source": "CANLI İZLER",
+    "at": [
+      "godot/scripts/scenario.gd:8"
+    ]
+  },
+  {
+    "id": 11,
+    "source": "SEKEN PULSE",
+    "at": [
+      "godot/scripts/scenario.gd:9"
+    ]
+  },
+  {
+    "id": 12,
+    "source": "ŞARJ KAPASİTÖRÜ",
+    "at": [
+      "godot/scripts/scenario.gd:9"
+    ]
+  },
+  {
+    "id": 13,
+    "source": "ZİNCİR PLAZMA",
+    "at": [
+      "godot/scripts/scenario.gd:9"
+    ]
+  },
+  {
+    "id": 14,
+    "source": "ERİYİK MAYINI",
+    "at": [
+      "godot/scripts/scenario.gd:9"
+    ]
+  },
+  {
+    "id": 15,
+    "source": "ODAKLAYICI",
+    "at": [
+      "godot/scripts/scenario.gd:9"
+    ]
+  },
+  {
+    "id": 16,
+    "source": "ÇİFT ÇEKİRDEK",
+    "at": [
+      "godot/scripts/scenario.gd:9"
+    ]
+  },
+  {
+    "id": 17,
+    "source": "İlk vuruştan yakındaki ikinci hedefe %45 hasarlı bir atış seker.",
+    "at": [
+      "godot/scripts/scenario.gd:11"
+    ]
+  },
+  {
+    "id": 18,
+    "source": "Daha yavaş şarj: atış aralığı +%35, hasar +%45, delme +1.",
+    "at": [
+      "godot/scripts/scenario.gd:12"
+    ]
+  },
+  {
+    "id": 19,
+    "source": "Vuruş, yakındaki ikinci hedefe %35 hasarlı enerji yayı gönderir.",
+    "at": [
+      "godot/scripts/scenario.gd:13"
+    ]
+  },
+  {
+    "id": 20,
+    "source": "Vuruş noktasında kısa ömürlü, %40 hasarlı yakınlık mayını bırakır. En çok 6 mayın.",
+    "at": [
+      "godot/scripts/scenario.gd:14"
+    ]
+  },
+  {
+    "id": 21,
+    "source": "Dalga daralır; tek yönde %15 fazla hasar ve +1 delme kazanır.",
+    "at": [
+      "godot/scripts/scenario.gd:15"
+    ]
+  },
+  {
+    "id": 22,
+    "source": "Plazma payı artar; plazma vuruşu yakındaki hedefe %30 enerji yayı gönderir.",
+    "at": [
+      "godot/scripts/scenario.gd:16"
+    ]
+  },
+  {
+    "id": 23,
+    "source": "DEV ENKAZ ALANI",
+    "at": [
+      "godot/scripts/scenario.gd:46"
+    ]
+  },
+  {
+    "id": 24,
+    "source": "PULSAR BÖLGESİ",
+    "at": [
+      "godot/scripts/scenario.gd:46"
+    ]
+  },
+  {
+    "id": 25,
+    "source": "CANLI BULUTSU",
+    "at": [
+      "godot/scripts/scenario.gd:46"
+    ]
+  },
+  {
+    "id": 26,
+    "source": "KAYIP İNSAN KOLONİSİ",
+    "at": [
+      "godot/scripts/scenario.gd:46"
+    ]
+  },
+  {
+    "id": 27,
+    "source": "YILDIZ FIRTINASI",
+    "at": [
+      "godot/scripts/scenario.gd:46",
+      "godot/scripts/story.gd:16"
+    ]
+  },
+  {
+    "id": 28,
+    "source": "Hareketli enkaz kapılarının aydınlık aralığından geç. Dar açıklığın ötesinde pusu olabilir.",
+    "at": [
+      "godot/scripts/scenario.gd:49"
+    ]
+  },
+  {
+    "id": 29,
+    "source": "Mavi uyarı çizgisinden uzaklaş; ışınım darbesi etkin olduğunda bütün şeridi vurur.",
+    "at": [
+      "godot/scripts/scenario.gd:49"
+    ]
+  },
+  {
+    "id": 30,
+    "source": "Yakın uçan canlılar birbirini korur. Öncüyü düşürüp sürüyü dağıt; tek hedefe saplanma.",
+    "at": [
+      "godot/scripts/scenario.gd:49"
+    ]
+  },
+  {
+    "id": 31,
+    "source": "Rakip madenciler madenlerini toplar. Çaldıklarını, gemilerini düşürerek geri alabilirsin.",
+    "at": [
+      "godot/scripts/scenario.gd:49"
+    ]
+  },
+  {
+    "id": 32,
+    "source": "Kapsüllere yaklaş, konvoyları koru ve röleleri etkinleştir. Kurtardıklarının sonucu Dünya mesajlarında görünür.",
+    "at": [
+      "godot/scripts/scenario.gd:49"
+    ]
+  },
+  {
+    "id": 33,
+    "source": "Hızlı enkaz ve ışınım uyarılarını izle. Önce güvenli boşluğu seç, sonra madenlere dön.",
+    "at": [
+      "godot/scripts/scenario.gd:49"
+    ]
+  },
+  {
+    "id": 34,
+    "source": "YANKI",
+    "at": [
+      "godot/scripts/campaign.gd:9",
+      "godot/scripts/signature_arsenal.gd:6",
+      "godot/scripts/fleet_names.gd:6",
+      "godot/scripts/boss_roster.gd:17"
+    ]
+  },
+  {
+    "id": 35,
+    "source": "KIZIL",
+    "at": [
+      "godot/scripts/campaign.gd:9"
+    ]
+  },
+  {
+    "id": 36,
+    "source": "SESSİZ",
+    "at": [
+      "godot/scripts/campaign.gd:9"
+    ]
+  },
+  {
+    "id": 37,
+    "source": "KIRIK",
+    "at": [
+      "godot/scripts/campaign.gd:9"
+    ]
+  },
+  {
+    "id": 38,
+    "source": "DONMUŞ",
+    "at": [
+      "godot/scripts/campaign.gd:9"
+    ]
+  },
+  {
+    "id": 39,
+    "source": "KAYIP",
+    "at": [
+      "godot/scripts/campaign.gd:9"
+    ]
+  },
+  {
+    "id": 40,
+    "source": "KÜL",
+    "at": [
+      "godot/scripts/campaign.gd:9"
+    ]
+  },
+  {
+    "id": 41,
+    "source": "DERİN",
+    "at": [
+      "godot/scripts/campaign.gd:9"
+    ]
+  },
+  {
+    "id": 42,
+    "source": "SON",
+    "at": [
+      "godot/scripts/campaign.gd:9"
+    ]
+  },
+  {
+    "id": 43,
+    "source": "YENİ",
+    "at": [
+      "godot/scripts/campaign.gd:9"
+    ]
+  },
+  {
+    "id": 44,
+    "source": "UFUK",
+    "at": [
+      "godot/scripts/campaign.gd:10",
+      "godot/scripts/fleet_names.gd:7"
+    ]
+  },
+  {
+    "id": 45,
+    "source": "TAKIMYILDIZI",
+    "at": [
+      "godot/scripts/campaign.gd:10"
+    ]
+  },
+  {
+    "id": 46,
+    "source": "SİSİ",
+    "at": [
+      "godot/scripts/campaign.gd:10"
+    ]
+  },
+  {
+    "id": 47,
+    "source": "YÖRÜNGESİ",
+    "at": [
+      "godot/scripts/campaign.gd:10"
+    ]
+  },
+  {
+    "id": 48,
+    "source": "GEÇİDİ",
+    "at": [
+      "godot/scripts/campaign.gd:10"
+    ]
+  },
+  {
+    "id": 49,
+    "source": "KALINTISI",
+    "at": [
+      "godot/scripts/campaign.gd:10"
+    ]
+  },
+  {
+    "id": 50,
+    "source": "KUŞAĞI",
+    "at": [
+      "godot/scripts/campaign.gd:10"
+    ]
+  },
+  {
+    "id": 51,
+    "source": "KÖRFEZİ",
+    "at": [
+      "godot/scripts/campaign.gd:10"
+    ]
+  },
+  {
+    "id": 52,
+    "source": "BOŞLUĞU",
+    "at": [
+      "godot/scripts/campaign.gd:10"
+    ]
+  },
+  {
+    "id": 53,
+    "source": "IŞIĞI",
+    "at": [
+      "godot/scripts/campaign.gd:10"
+    ]
+  },
+  {
+    "id": 54,
+    "source": "HURDA KRALI",
+    "at": [
+      "godot/scripts/campaign.gd:11"
+    ]
+  },
+  {
+    "id": 55,
+    "source": "PULSAR MUHAFIZI",
+    "at": [
+      "godot/scripts/campaign.gd:11"
+    ]
+  },
+  {
+    "id": 56,
+    "source": "SİS KÂHİNİ",
+    "at": [
+      "godot/scripts/campaign.gd:11"
+    ]
+  },
+  {
+    "id": 57,
+    "source": "KUŞATMACI",
+    "at": [
+      "godot/scripts/campaign.gd:11"
+    ]
+  },
+  {
+    "id": 58,
+    "source": "GEÇİT AVCISI",
+    "at": [
+      "godot/scripts/campaign.gd:11"
+    ]
+  },
+  {
+    "id": 59,
+    "source": "KÜL AMİRALİ",
+    "at": [
+      "godot/scripts/campaign.gd:11"
+    ]
+  },
+  {
+    "id": 60,
+    "source": "SON MUHAFIZ",
+    "at": [
+      "godot/scripts/campaign.gd:11"
+    ]
+  },
+  {
+    "id": 61,
+    "source": "SÜRGÜN",
+    "at": [
+      "godot/scripts/campaign.gd:11"
+    ]
+  },
+  {
+    "id": 62,
+    "source": "YILDIZ KIRAN",
+    "at": [
+      "godot/scripts/campaign.gd:11"
+    ]
+  },
+  {
+    "id": 63,
+    "source": "BOŞLUK EFENDİSİ",
+    "at": [
+      "godot/scripts/campaign.gd:11"
+    ]
+  },
+  {
+    "id": 64,
+    "source": "İLK İZ",
+    "at": [
+      "godot/scripts/campaign.gd:12"
+    ]
+  },
+  {
+    "id": 65,
+    "source": "KIRIK SİNYAL",
+    "at": [
+      "godot/scripts/campaign.gd:12"
+    ]
+  },
+  {
+    "id": 66,
+    "source": "TERS AKINTI",
+    "at": [
+      "godot/scripts/campaign.gd:12"
+    ]
+  },
+  {
+    "id": 67,
+    "source": "ENKAZ HATTI",
+    "at": [
+      "godot/scripts/campaign.gd:12"
+    ]
+  },
+  {
+    "id": 68,
+    "source": "KUŞATMA",
+    "at": [
+      "godot/scripts/campaign.gd:12"
+    ]
+  },
+  {
+    "id": 69,
+    "source": "KARANLIK DAMAR",
+    "at": [
+      "godot/scripts/campaign.gd:12"
+    ]
+  },
+  {
+    "id": 70,
+    "source": "SON KARAKOL",
+    "at": [
+      "godot/scripts/campaign.gd:12"
+    ]
+  },
+  {
+    "id": 71,
+    "source": "FIRTINA GÖZÜ",
+    "at": [
+      "godot/scripts/campaign.gd:12"
+    ]
+  },
+  {
+    "id": 72,
+    "source": "KAÇIŞ HATTI",
+    "at": [
+      "godot/scripts/campaign.gd:12"
+    ]
+  },
+  {
+    "id": 73,
+    "source": "HESAPLAŞMA",
+    "at": [
+      "godot/scripts/campaign.gd:12"
+    ]
+  },
+  {
+    "id": 74,
+    "source": "İnsanlığın son umudu mu? Bu koridor benim.",
+    "at": [
+      "godot/scripts/campaign.gd:14"
+    ]
+  },
+  {
+    "id": 75,
+    "source": "Bir önceki çarpışmayı unutmadım. Bu kez geçemezsin.",
+    "at": [
+      "godot/scripts/campaign.gd:15"
+    ]
+  },
+  {
+    "id": 76,
+    "source": "Madenlerini bırak. Belki gemini sağlam alırım.",
+    "at": [
+      "godot/scripts/campaign.gd:16"
+    ]
+  },
+  {
+    "id": 77,
+    "source": "Yan silahların seni her yönden koruyamaz.",
+    "at": [
+      "godot/scripts/campaign.gd:17"
+    ]
+  },
+  {
+    "id": 78,
+    "source": "Filom uyandı. Şimdi iki cephede savaşacaksın.",
+    "at": [
+      "godot/scripts/campaign.gd:18"
+    ]
+  },
+  {
+    "id": 79,
+    "source": "Yeni zırh, eski pilot. Seni hâlâ okuyabiliyorum.",
+    "at": [
+      "godot/scripts/campaign.gd:19"
+    ]
+  },
+  {
+    "id": 80,
+    "source": "İstasyonlarının yerini biliyorum. Yolun daralıyor.",
+    "at": [
+      "godot/scripts/campaign.gd:20"
+    ]
+  },
+  {
+    "id": 81,
+    "source": "Kaçacak boşluk kalmadı. Şu ışıkları iyi izle.",
+    "at": [
+      "godot/scripts/campaign.gd:21"
+    ]
+  },
+  {
+    "id": 82,
+    "source": "Sonraki geçitte merhamet bekleme.",
+    "at": [
+      "godot/scripts/campaign.gd:22"
+    ]
+  },
+  {
+    "id": 83,
+    "source": "Bu son karşılaşmamız. Buradan yalnızca biri çıkacak.",
+    "at": [
+      "godot/scripts/campaign.gd:23"
+    ]
+  },
+  {
+    "id": 84,
+    "source": "Bu yalnızca ilk temastı. Yeniden görüşeceğiz.",
+    "at": [
+      "godot/scripts/campaign.gd:26"
+    ]
+  },
+  {
+    "id": 85,
+    "source": "Gövdemi çizdin. Sonraki geçitte bunun bedelini ödersin.",
+    "at": [
+      "godot/scripts/campaign.gd:27"
+    ]
+  },
+  {
+    "id": 86,
+    "source": "Bu madenler seni kurtarmayacak. İzindeyim.",
+    "at": [
+      "godot/scripts/campaign.gd:28"
+    ]
+  },
+  {
+    "id": 87,
+    "source": "Sistemleri yeniden kurun! Bu hesap kapanmadı.",
+    "at": [
+      "godot/scripts/campaign.gd:29"
+    ]
+  },
+  {
+    "id": 88,
+    "source": "Filomu dağıttın... Ama beni durduramadın.",
+    "at": [
+      "godot/scripts/campaign.gd:30"
+    ]
+  },
+  {
+    "id": 89,
+    "source": "Yeni silahların var. Benim de yeni planlarım.",
+    "at": [
+      "godot/scripts/campaign.gd:31"
+    ]
+  },
+  {
+    "id": 90,
+    "source": "Bir adım daha at. Seni bekliyor olacağım.",
+    "at": [
+      "godot/scripts/campaign.gd:32"
+    ]
+  },
+  {
+    "id": 91,
+    "source": "Bu kez şanslıydın. Sonraki sefer kaçışın yok.",
+    "at": [
+      "godot/scripts/campaign.gd:33"
+    ]
+  },
+  {
+    "id": 92,
+    "source": "Yeter! Son geçitte bunu bitireceğiz.",
+    "at": [
+      "godot/scripts/campaign.gd:34"
+    ]
+  },
+  {
+    "id": 93,
+    "source": "MADEN KUŞAĞI",
+    "at": [
+      "godot/scripts/campaign.gd:53"
+    ]
+  },
+  {
+    "id": 94,
+    "source": "ENKAZ KORİDORU",
+    "at": [
+      "godot/scripts/campaign.gd:53"
+    ]
+  },
+  {
+    "id": 95,
+    "source": "SAVUNMA HATTI",
+    "at": [
+      "godot/scripts/campaign.gd:53"
+    ]
+  },
+  {
+    "id": 96,
+    "source": "BOSS YAKLAŞIMI",
+    "at": [
+      "godot/scripts/campaign.gd:53"
+    ]
+  },
+  {
+    "id": 97,
+    "source": "YANKI İSTASYONU",
+    "at": [
+      "godot/scripts/campaign.gd:54"
+    ]
+  },
+  {
+    "id": 98,
+    "source": "ATLAS BAKIM GEMİSİ",
+    "at": [
+      "godot/scripts/campaign.gd:54"
+    ]
+  },
+  {
+    "id": 99,
+    "source": "UFUK İKMAL NOKTASI",
+    "at": [
+      "godot/scripts/campaign.gd:54"
+    ]
+  },
+  {
+    "id": 100,
+    "source": "BOSS’U ETKİSİZ HÂLE GETİR",
+    "at": [
+      "godot/scripts/campaign.gd:57"
+    ]
+  },
+  {
+    "id": 101,
+    "source": "%d. BAKIM DURAĞINA ULAŞ",
+    "at": [
+      "godot/scripts/campaign.gd:57"
+    ]
+  },
+  {
+    "id": 102,
+    "source": "Maden damarlarını aç. Geliştirmelerin için kaynak biriktir.",
+    "at": [
+      "godot/scripts/campaign.gd:58"
+    ]
+  },
+  {
+    "id": 103,
+    "source": "Terk edilmiş filo hareketli. Ateş hatlarının arasından geç.",
+    "at": [
+      "godot/scripts/campaign.gd:58"
+    ]
+  },
+  {
+    "id": 104,
+    "source": "Dron devriyelerini aş. Son bakımdan önce gövdeni koru.",
+    "at": [
+      "godot/scripts/campaign.gd:58"
+    ]
+  },
+  {
+    "id": 105,
+    "source": "%s seni geçitte bekliyor.",
+    "at": [
+      "godot/scripts/campaign.gd:58"
+    ]
+  },
+  {
+    "id": 106,
+    "source": "GALAKSİ %03d / 100 · STAGE %02d / 10",
+    "at": [
+      "godot/scripts/campaign.gd:82"
+    ]
+  },
+  {
+    "id": 107,
+    "source": "ÇİFT SARMAL",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:5"
+    ]
+  },
+  {
+    "id": 108,
+    "source": "RAY TRENİ",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:5"
+    ]
+  },
+  {
+    "id": 109,
+    "source": "YÖRÜNGE",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:5"
+    ]
+  },
+  {
+    "id": 110,
+    "source": "BÖMERANG",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:5"
+    ]
+  },
+  {
+    "id": 111,
+    "source": "KRİSTAL YELPAZE",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:5"
+    ]
+  },
+  {
+    "id": 112,
+    "source": "KOR ALEVİ",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:5"
+    ]
+  },
+  {
+    "id": 113,
+    "source": "HİLAL DALGASI",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:5"
+    ]
+  },
+  {
+    "id": 114,
+    "source": "İYON MIZRAĞI",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:5"
+    ]
+  },
+  {
+    "id": 115,
+    "source": "AVCI DRON",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:5"
+    ]
+  },
+  {
+    "id": 116,
+    "source": "ÇAPRAZ ATEŞ",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:5"
+    ]
+  },
+  {
+    "id": 117,
+    "source": "ZİNCİR",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:6"
+    ]
+  },
+  {
+    "id": 118,
+    "source": "BUZ",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:6"
+    ]
+  },
+  {
+    "id": 119,
+    "source": "KOR",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:6",
+      "godot/scripts/fleet_names.gd:10"
+    ]
+  },
+  {
+    "id": 120,
+    "source": "PARÇALANMA",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:6"
+    ]
+  },
+  {
+    "id": 121,
+    "source": "ÇEKİM",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:6"
+    ]
+  },
+  {
+    "id": 122,
+    "source": "SEKME",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:6"
+    ]
+  },
+  {
+    "id": 123,
+    "source": "DELİCİ",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:6"
+    ]
+  },
+  {
+    "id": 124,
+    "source": "ŞOK",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:6",
+      "godot/scripts/boss_roster.gd:17"
+    ]
+  },
+  {
+    "id": 125,
+    "source": "REZONANS",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:6",
+      "godot/scripts/boss_roster.gd:17"
+    ]
+  },
+  {
+    "id": 126,
+    "source": "Birbirine dolanan iki enerji akışı.",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:7"
+    ]
+  },
+  {
+    "id": 127,
+    "source": "Ardışık uzun delici darbeler.",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:7"
+    ]
+  },
+  {
+    "id": 128,
+    "source": "Kısa yörüngeden fırlayan enerji küreleri.",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:7"
+    ]
+  },
+  {
+    "id": 129,
+    "source": "İleri gidip geri kıvrılan bıçaklar.",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:7"
+    ]
+  },
+  {
+    "id": 130,
+    "source": "Beş parçalı geniş kristal yelpaze.",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:7"
+    ]
+  },
+  {
+    "id": 131,
+    "source": "Kısa menzilli, geniş etkili sıcak plazma.",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:7"
+    ]
+  },
+  {
+    "id": 132,
+    "source": "Yayılan hilal biçimli enerji cephesi.",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:7"
+    ]
+  },
+  {
+    "id": 133,
+    "source": "Yavaş şarjlı, güçlü iyon mızrağı.",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:7"
+    ]
+  },
+  {
+    "id": 134,
+    "source": "Yakın hedefe yönelen avcı atışları.",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:7"
+    ]
+  },
+  {
+    "id": 135,
+    "source": "Önü ve çapraz yanları koruyan atışlar.",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:7"
+    ]
+  },
+  {
+    "id": 136,
+    "source": "Hedefte gecikmeli bir yankı bırakır.",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:8"
+    ]
+  },
+  {
+    "id": 137,
+    "source": "Yakındaki ikinci hedefe enerji zincirler.",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:8"
+    ]
+  },
+  {
+    "id": 138,
+    "source": "Hedefi kısa süre yavaşlatır.",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:8"
+    ]
+  },
+  {
+    "id": 139,
+    "source": "Zırhta kısa süre yanan iz bırakır.",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:8"
+    ]
+  },
+  {
+    "id": 140,
+    "source": "Vuruşta iki küçük parça saçar.",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:8"
+    ]
+  },
+  {
+    "id": 141,
+    "source": "Atışların çevresindeki madenleri çeker.",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:8"
+    ]
+  },
+  {
+    "id": 142,
+    "source": "Yakın hedefe bir kez seker.",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:8"
+    ]
+  },
+  {
+    "id": 143,
+    "source": "Bir ek hedefi deler.",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:8"
+    ]
+  },
+  {
+    "id": 144,
+    "source": "Küçük bir alana şok hasarı verir.",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:8"
+    ]
+  },
+  {
+    "id": 145,
+    "source": "Her sekiz vuruşta küçük bir alan darbesi üretir.",
+    "at": [
+      "godot/scripts/signature_arsenal.gd:8"
+    ]
+  },
+  {
+    "id": 146,
+    "source": "101955 BENNU",
+    "at": [
+      "godot/scripts/asteroid_catalog.gd:6"
+    ]
+  },
+  {
+    "id": 147,
+    "source": "Topaç biçimli, kayalarla kaplı bir moloz yığını.",
+    "at": [
+      "godot/scripts/asteroid_catalog.gd:6"
+    ]
+  },
+  {
+    "id": 148,
+    "source": "162173 RYUGU",
+    "at": [
+      "godot/scripts/asteroid_catalog.gd:7"
+    ]
+  },
+  {
+    "id": 149,
+    "source": "Ekvator sırtı belirgin, topaç biçimli bir asteroid.",
+    "at": [
+      "godot/scripts/asteroid_catalog.gd:7"
+    ]
+  },
+  {
+    "id": 150,
+    "source": "433 EROS",
+    "at": [
+      "godot/scripts/asteroid_catalog.gd:8"
+    ]
+  },
+  {
+    "id": 151,
+    "source": "Ortası daralan, uzun ve düzensiz bir gövde.",
+    "at": [
+      "godot/scripts/asteroid_catalog.gd:8"
+    ]
+  },
+  {
+    "id": 152,
+    "source": "25143 ITOKAWA",
+    "at": [
+      "godot/scripts/asteroid_catalog.gd:9"
+    ]
+  },
+  {
+    "id": 153,
+    "source": "Birbirine bağlı baş ve gövdeyi andıran iki lob.",
+    "at": [
+      "godot/scripts/asteroid_catalog.gd:9"
+    ]
+  },
+  {
+    "id": 154,
+    "source": "2867 ŠTEINS",
+    "at": [
+      "godot/scripts/asteroid_catalog.gd:10"
+    ]
+  },
+  {
+    "id": 155,
+    "source": "Elmas biçimi ve büyük çarpma krateriyle tanınır.",
+    "at": [
+      "godot/scripts/asteroid_catalog.gd:10"
+    ]
+  },
+  {
+    "id": 156,
+    "source": "AURORA",
+    "at": [
+      "godot/scripts/fleet_names.gd:6"
+    ]
+  },
+  {
+    "id": 157,
+    "source": "BASTION",
+    "at": [
+      "godot/scripts/fleet_names.gd:6"
+    ]
+  },
+  {
+    "id": 158,
+    "source": "PRİZMA",
+    "at": [
+      "godot/scripts/fleet_names.gd:6",
+      "godot/data/weapons/hybrid.tres:6"
+    ]
+  },
+  {
+    "id": 159,
+    "source": "SEREN",
+    "at": [
+      "godot/scripts/fleet_names.gd:6"
+    ]
+  },
+  {
+    "id": 160,
+    "source": "ANKA",
+    "at": [
+      "godot/scripts/fleet_names.gd:6"
+    ]
+  },
+  {
+    "id": 161,
+    "source": "ŞAFAK",
+    "at": [
+      "godot/scripts/fleet_names.gd:6"
+    ]
+  },
+  {
+    "id": 162,
+    "source": "POYRAZ",
+    "at": [
+      "godot/scripts/fleet_names.gd:6"
+    ]
+  },
+  {
+    "id": 163,
+    "source": "YILDIRIM",
+    "at": [
+      "godot/scripts/fleet_names.gd:6"
+    ]
+  },
+  {
+    "id": 164,
+    "source": "ATEŞBÖCEĞİ",
+    "at": [
+      "godot/scripts/fleet_names.gd:6"
+    ]
+  },
+  {
+    "id": 165,
+    "source": "BUZKIRAN",
+    "at": [
+      "godot/scripts/fleet_names.gd:7"
+    ]
+  },
+  {
+    "id": 166,
+    "source": "KUZEY",
+    "at": [
+      "godot/scripts/fleet_names.gd:7"
+    ]
+  },
+  {
+    "id": 167,
+    "source": "KIZIL KUYRUK",
+    "at": [
+      "godot/scripts/fleet_names.gd:7"
+    ]
+  },
+  {
+    "id": 168,
+    "source": "TUFAN",
+    "at": [
+      "godot/scripts/fleet_names.gd:7"
+    ]
+  },
+  {
+    "id": 169,
+    "source": "MERCAN",
+    "at": [
+      "godot/scripts/fleet_names.gd:7"
+    ]
+  },
+  {
+    "id": 170,
+    "source": "GÖKKILIÇ",
+    "at": [
+      "godot/scripts/fleet_names.gd:7"
+    ]
+  },
+  {
+    "id": 171,
+    "source": "GÖLGE",
+    "at": [
+      "godot/scripts/fleet_names.gd:7"
+    ]
+  },
+  {
+    "id": 172,
+    "source": "AKİK",
+    "at": [
+      "godot/scripts/fleet_names.gd:7"
+    ]
+  },
+  {
+    "id": 173,
+    "source": "KUTUP",
+    "at": [
+      "godot/scripts/fleet_names.gd:7"
+    ]
+  },
+  {
+    "id": 174,
+    "source": "SERÇE",
+    "at": [
+      "godot/scripts/fleet_names.gd:8"
+    ]
+  },
+  {
+    "id": 175,
+    "source": "KARAKUŞ",
+    "at": [
+      "godot/scripts/fleet_names.gd:8"
+    ]
+  },
+  {
+    "id": 176,
+    "source": "SAHRA",
+    "at": [
+      "godot/scripts/fleet_names.gd:8"
+    ]
+  },
+  {
+    "id": 177,
+    "source": "ZÜMRÜT",
+    "at": [
+      "godot/scripts/fleet_names.gd:8"
+    ]
+  },
+  {
+    "id": 178,
+    "source": "KARDELEN",
+    "at": [
+      "godot/scripts/fleet_names.gd:8"
+    ]
+  },
+  {
+    "id": 179,
+    "source": "FIRTINA",
+    "at": [
+      "godot/scripts/fleet_names.gd:8"
+    ]
+  },
+  {
+    "id": 180,
+    "source": "PUSULA",
+    "at": [
+      "godot/scripts/fleet_names.gd:8"
+    ]
+  },
+  {
+    "id": 181,
+    "source": "GÖÇEBE",
+    "at": [
+      "godot/scripts/fleet_names.gd:8"
+    ]
+  },
+  {
+    "id": 182,
+    "source": "KIVILCIM",
+    "at": [
+      "godot/scripts/fleet_names.gd:8"
+    ]
+  },
+  {
+    "id": 183,
+    "source": "KEHRİBAR",
+    "at": [
+      "godot/scripts/fleet_names.gd:8"
+    ]
+  },
+  {
+    "id": 184,
+    "source": "AKINTI",
+    "at": [
+      "godot/scripts/fleet_names.gd:9"
+    ]
+  },
+  {
+    "id": 185,
+    "source": "GECE YELİ",
+    "at": [
+      "godot/scripts/fleet_names.gd:9"
+    ]
+  },
+  {
+    "id": 186,
+    "source": "ŞİMŞEK",
+    "at": [
+      "godot/scripts/fleet_names.gd:9"
+    ]
+  },
+  {
+    "id": 187,
+    "source": "İNCİ",
+    "at": [
+      "godot/scripts/fleet_names.gd:9"
+    ]
+  },
+  {
+    "id": 188,
+    "source": "DALGAKIRAN",
+    "at": [
+      "godot/scripts/fleet_names.gd:9"
+    ]
+  },
+  {
+    "id": 189,
+    "source": "TURNA",
+    "at": [
+      "godot/scripts/fleet_names.gd:9"
+    ]
+  },
+  {
+    "id": 190,
+    "source": "YELKEN",
+    "at": [
+      "godot/scripts/fleet_names.gd:9"
+    ]
+  },
+  {
+    "id": 191,
+    "source": "SAKLI VADİ",
+    "at": [
+      "godot/scripts/fleet_names.gd:9"
+    ]
+  },
+  {
+    "id": 192,
+    "source": "ALAZ",
+    "at": [
+      "godot/scripts/fleet_names.gd:9"
+    ]
+  },
+  {
+    "id": 193,
+    "source": "SİPER",
+    "at": [
+      "godot/scripts/fleet_names.gd:9"
+    ]
+  },
+  {
+    "id": 194,
+    "source": "GÜMÜŞ KANAT",
+    "at": [
+      "godot/scripts/fleet_names.gd:10"
+    ]
+  },
+  {
+    "id": 195,
+    "source": "KIZILCA",
+    "at": [
+      "godot/scripts/fleet_names.gd:10"
+    ]
+  },
+  {
+    "id": 196,
+    "source": "DERİN MAVİ",
+    "at": [
+      "godot/scripts/fleet_names.gd:10"
+    ]
+  },
+  {
+    "id": 197,
+    "source": "AYTOZU",
+    "at": [
+      "godot/scripts/fleet_names.gd:10"
+    ]
+  },
+  {
+    "id": 198,
+    "source": "SESSİZ ADIM",
+    "at": [
+      "godot/scripts/fleet_names.gd:10"
+    ]
+  },
+  {
+    "id": 199,
+    "source": "KAŞİF",
+    "at": [
+      "godot/scripts/fleet_names.gd:10"
+    ]
+  },
+  {
+    "id": 200,
+    "source": "YILDIZTOZU",
+    "at": [
+      "godot/scripts/fleet_names.gd:10"
+    ]
+  },
+  {
+    "id": 201,
+    "source": "GÖKTAŞI",
+    "at": [
+      "godot/scripts/fleet_names.gd:10"
+    ]
+  },
+  {
+    "id": 202,
+    "source": "KIZIL GÜNEŞ",
+    "at": [
+      "godot/scripts/fleet_names.gd:10"
+    ]
+  },
+  {
+    "id": 203,
+    "source": "İPEKYOLU",
+    "at": [
+      "godot/scripts/fleet_names.gd:11"
+    ]
+  },
+  {
+    "id": 204,
+    "source": "DİRENİŞ",
+    "at": [
+      "godot/scripts/fleet_names.gd:11"
+    ]
+  },
+  {
+    "id": 205,
+    "source": "HABERCİ",
+    "at": [
+      "godot/scripts/fleet_names.gd:11"
+    ]
+  },
+  {
+    "id": 206,
+    "source": "ÖNCÜ",
+    "at": [
+      "godot/scripts/fleet_names.gd:11",
+      "godot/scripts/space_painter.gd:473"
+    ]
+  },
+  {
+    "id": 207,
+    "source": "NARİN",
+    "at": [
+      "godot/scripts/fleet_names.gd:11"
+    ]
+  },
+  {
+    "id": 208,
+    "source": "KARANFİL",
+    "at": [
+      "godot/scripts/fleet_names.gd:11"
+    ]
+  },
+  {
+    "id": 209,
+    "source": "YAMAN",
+    "at": [
+      "godot/scripts/fleet_names.gd:11"
+    ]
+  },
+  {
+    "id": 210,
+    "source": "SÜVARİ",
+    "at": [
+      "godot/scripts/fleet_names.gd:11"
+    ]
+  },
+  {
+    "id": 211,
+    "source": "TAN YERİ",
+    "at": [
+      "godot/scripts/fleet_names.gd:11"
+    ]
+  },
+  {
+    "id": 212,
+    "source": "BOZKIR",
+    "at": [
+      "godot/scripts/fleet_names.gd:11"
+    ]
+  },
+  {
+    "id": 213,
+    "source": "AYNALIK",
+    "at": [
+      "godot/scripts/fleet_names.gd:12"
+    ]
+  },
+  {
+    "id": 214,
+    "source": "YOLDAŞ",
+    "at": [
+      "godot/scripts/fleet_names.gd:12"
+    ]
+  },
+  {
+    "id": 215,
+    "source": "SAĞANAK",
+    "at": [
+      "godot/scripts/fleet_names.gd:12"
+    ]
+  },
+  {
+    "id": 216,
+    "source": "DUMAN",
+    "at": [
+      "godot/scripts/fleet_names.gd:12"
+    ]
+  },
+  {
+    "id": 217,
+    "source": "ÖZLEM",
+    "at": [
+      "godot/scripts/fleet_names.gd:12"
+    ]
+  },
+  {
+    "id": 218,
+    "source": "DİCLE",
+    "at": [
+      "godot/scripts/fleet_names.gd:12"
+    ]
+  },
+  {
+    "id": 219,
+    "source": "FIRAT",
+    "at": [
+      "godot/scripts/fleet_names.gd:12"
+    ]
+  },
+  {
+    "id": 220,
+    "source": "VİRA",
+    "at": [
+      "godot/scripts/fleet_names.gd:12"
+    ]
+  },
+  {
+    "id": 221,
+    "source": "KERVAN",
+    "at": [
+      "godot/scripts/fleet_names.gd:12"
+    ]
+  },
+  {
+    "id": 222,
+    "source": "FENER",
+    "at": [
+      "godot/scripts/fleet_names.gd:12"
+    ]
+  },
+  {
+    "id": 223,
+    "source": "NİLÜFER",
+    "at": [
+      "godot/scripts/fleet_names.gd:13"
+    ]
+  },
+  {
+    "id": 224,
+    "source": "YADİGÂR",
+    "at": [
+      "godot/scripts/fleet_names.gd:13"
+    ]
+  },
+  {
+    "id": 225,
+    "source": "SIRDAŞ",
+    "at": [
+      "godot/scripts/fleet_names.gd:13"
+    ]
+  },
+  {
+    "id": 226,
+    "source": "GÖZCÜ",
+    "at": [
+      "godot/scripts/fleet_names.gd:13"
+    ]
+  },
+  {
+    "id": 227,
+    "source": "GÖKÇE",
+    "at": [
+      "godot/scripts/fleet_names.gd:13"
+    ]
+  },
+  {
+    "id": 228,
+    "source": "ÇELİK YÜREK",
+    "at": [
+      "godot/scripts/fleet_names.gd:13"
+    ]
+  },
+  {
+    "id": 229,
+    "source": "DENİZFENERİ",
+    "at": [
+      "godot/scripts/fleet_names.gd:13"
+    ]
+  },
+  {
+    "id": 230,
+    "source": "KARŞI KIYI",
+    "at": [
+      "godot/scripts/fleet_names.gd:13"
+    ]
+  },
+  {
+    "id": 231,
+    "source": "İZ SÜRÜCÜ",
+    "at": [
+      "godot/scripts/fleet_names.gd:13"
+    ]
+  },
+  {
+    "id": 232,
+    "source": "KUMSAATİ",
+    "at": [
+      "godot/scripts/fleet_names.gd:13"
+    ]
+  },
+  {
+    "id": 233,
+    "source": "GÜNDOĞAN",
+    "at": [
+      "godot/scripts/fleet_names.gd:14"
+    ]
+  },
+  {
+    "id": 234,
+    "source": "AYLA",
+    "at": [
+      "godot/scripts/fleet_names.gd:14"
+    ]
+  },
+  {
+    "id": 235,
+    "source": "ÖZGÜR",
+    "at": [
+      "godot/scripts/fleet_names.gd:14"
+    ]
+  },
+  {
+    "id": 236,
+    "source": "BENGİ",
+    "at": [
+      "godot/scripts/fleet_names.gd:14"
+    ]
+  },
+  {
+    "id": 237,
+    "source": "DİRENÇ",
+    "at": [
+      "godot/scripts/fleet_names.gd:14"
+    ]
+  },
+  {
+    "id": 238,
+    "source": "NOMAD",
+    "at": [
+      "godot/scripts/fleet_names.gd:14"
+    ]
+  },
+  {
+    "id": 239,
+    "source": "VARYA",
+    "at": [
+      "godot/scripts/fleet_names.gd:14"
+    ]
+  },
+  {
+    "id": 240,
+    "source": "İLTER",
+    "at": [
+      "godot/scripts/fleet_names.gd:14"
+    ]
+  },
+  {
+    "id": 241,
+    "source": "NERİS",
+    "at": [
+      "godot/scripts/fleet_names.gd:14"
+    ]
+  },
+  {
+    "id": 242,
+    "source": "MAVERA",
+    "at": [
+      "godot/scripts/fleet_names.gd:14"
+    ]
+  },
+  {
+    "id": 243,
+    "source": "LİORA",
+    "at": [
+      "godot/scripts/fleet_names.gd:15"
+    ]
+  },
+  {
+    "id": 244,
+    "source": "SYLVA",
+    "at": [
+      "godot/scripts/fleet_names.gd:15"
+    ]
+  },
+  {
+    "id": 245,
+    "source": "KAVRA",
+    "at": [
+      "godot/scripts/fleet_names.gd:15"
+    ]
+  },
+  {
+    "id": 246,
+    "source": "ELARA",
+    "at": [
+      "godot/scripts/fleet_names.gd:15"
+    ]
+  },
+  {
+    "id": 247,
+    "source": "NAHİR",
+    "at": [
+      "godot/scripts/fleet_names.gd:15"
+    ]
+  },
+  {
+    "id": 248,
+    "source": "SOLEN",
+    "at": [
+      "godot/scripts/fleet_names.gd:15"
+    ]
+  },
+  {
+    "id": 249,
+    "source": "TALYA",
+    "at": [
+      "godot/scripts/fleet_names.gd:15"
+    ]
+  },
+  {
+    "id": 250,
+    "source": "ESEN",
+    "at": [
+      "godot/scripts/fleet_names.gd:15"
+    ]
+  },
+  {
+    "id": 251,
+    "source": "SON UMUT",
+    "at": [
+      "godot/scripts/fleet_names.gd:15"
+    ]
+  },
+  {
+    "id": 252,
+    "source": "İLK SABAH",
+    "at": [
+      "godot/scripts/fleet_names.gd:15"
+    ]
+  },
+  {
+    "id": 253,
+    "source": "VARKON",
+    "at": [
+      "godot/scripts/boss_roster.gd:5"
+    ]
+  },
+  {
+    "id": 254,
+    "source": "ORVEX",
+    "at": [
+      "godot/scripts/boss_roster.gd:5"
+    ]
+  },
+  {
+    "id": 255,
+    "source": "SARETH",
+    "at": [
+      "godot/scripts/boss_roster.gd:5"
+    ]
+  },
+  {
+    "id": 256,
+    "source": "KORDA",
+    "at": [
+      "godot/scripts/boss_roster.gd:5"
+    ]
+  },
+  {
+    "id": 257,
+    "source": "NYRAX",
+    "at": [
+      "godot/scripts/boss_roster.gd:5"
+    ]
+  },
+  {
+    "id": 258,
+    "source": "THALEN",
+    "at": [
+      "godot/scripts/boss_roster.gd:5"
+    ]
+  },
+  {
+    "id": 259,
+    "source": "ZORVA",
+    "at": [
+      "godot/scripts/boss_roster.gd:5"
+    ]
+  },
+  {
+    "id": 260,
+    "source": "VEYRA",
+    "at": [
+      "godot/scripts/boss_roster.gd:5"
+    ]
+  },
+  {
+    "id": 261,
+    "source": "ARKHEL",
+    "at": [
+      "godot/scripts/boss_roster.gd:5"
+    ]
+  },
+  {
+    "id": 262,
+    "source": "MORVEN",
+    "at": [
+      "godot/scripts/boss_roster.gd:5"
+    ]
+  },
+  {
+    "id": 263,
+    "source": "DRAKIS",
+    "at": [
+      "godot/scripts/boss_roster.gd:6"
+    ]
+  },
+  {
+    "id": 264,
+    "source": "ISEL",
+    "at": [
+      "godot/scripts/boss_roster.gd:6"
+    ]
+  },
+  {
+    "id": 265,
+    "source": "KHEZRA",
+    "at": [
+      "godot/scripts/boss_roster.gd:6"
+    ]
+  },
+  {
+    "id": 266,
+    "source": "NAEV",
+    "at": [
+      "godot/scripts/boss_roster.gd:6"
+    ]
+  },
+  {
+    "id": 267,
+    "source": "RHYX",
+    "at": [
+      "godot/scripts/boss_roster.gd:6"
+    ]
+  },
+  {
+    "id": 268,
+    "source": "VOLGRAN",
+    "at": [
+      "godot/scripts/boss_roster.gd:6"
+    ]
+  },
+  {
+    "id": 269,
+    "source": "ELVORA",
+    "at": [
+      "godot/scripts/boss_roster.gd:6"
+    ]
+  },
+  {
+    "id": 270,
+    "source": "SORN",
+    "at": [
+      "godot/scripts/boss_roster.gd:6"
+    ]
+  },
+  {
+    "id": 271,
+    "source": "MAZREK",
+    "at": [
+      "godot/scripts/boss_roster.gd:6"
+    ]
+  },
+  {
+    "id": 272,
+    "source": "ILYTH",
+    "at": [
+      "godot/scripts/boss_roster.gd:6"
+    ]
+  },
+  {
+    "id": 273,
+    "source": "TARVOS",
+    "at": [
+      "godot/scripts/boss_roster.gd:7"
+    ]
+  },
+  {
+    "id": 274,
+    "source": "VEKH",
+    "at": [
+      "godot/scripts/boss_roster.gd:7"
+    ]
+  },
+  {
+    "id": 275,
+    "source": "ASHARA",
+    "at": [
+      "godot/scripts/boss_roster.gd:7"
+    ]
+  },
+  {
+    "id": 276,
+    "source": "KORVIN",
+    "at": [
+      "godot/scripts/boss_roster.gd:7"
+    ]
+  },
+  {
+    "id": 277,
+    "source": "VELDRIS",
+    "at": [
+      "godot/scripts/boss_roster.gd:7"
+    ]
+  },
+  {
+    "id": 278,
+    "source": "ORENA",
+    "at": [
+      "godot/scripts/boss_roster.gd:7"
+    ]
+  },
+  {
+    "id": 279,
+    "source": "ZHAAL",
+    "at": [
+      "godot/scripts/boss_roster.gd:7"
+    ]
+  },
+  {
+    "id": 280,
+    "source": "NEMRA",
+    "at": [
+      "godot/scripts/boss_roster.gd:7"
+    ]
+  },
+  {
+    "id": 281,
+    "source": "KRYSS",
+    "at": [
+      "godot/scripts/boss_roster.gd:7"
+    ]
+  },
+  {
+    "id": 282,
+    "source": "SAEL",
+    "at": [
+      "godot/scripts/boss_roster.gd:7"
+    ]
+  },
+  {
+    "id": 283,
+    "source": "VAROSH",
+    "at": [
+      "godot/scripts/boss_roster.gd:8"
+    ]
+  },
+  {
+    "id": 284,
+    "source": "YLENA",
+    "at": [
+      "godot/scripts/boss_roster.gd:8"
+    ]
+  },
+  {
+    "id": 285,
+    "source": "RHEKAR",
+    "at": [
+      "godot/scripts/boss_roster.gd:8"
+    ]
+  },
+  {
+    "id": 286,
+    "source": "AXIRA",
+    "at": [
+      "godot/scripts/boss_roster.gd:8"
+    ]
+  },
+  {
+    "id": 287,
+    "source": "MORDAL",
+    "at": [
+      "godot/scripts/boss_roster.gd:8"
+    ]
+  },
+  {
+    "id": 288,
+    "source": "KESH",
+    "at": [
+      "godot/scripts/boss_roster.gd:8"
+    ]
+  },
+  {
+    "id": 289,
+    "source": "SEVRA",
+    "at": [
+      "godot/scripts/boss_roster.gd:8"
+    ]
+  },
+  {
+    "id": 290,
+    "source": "TYRAN",
+    "at": [
+      "godot/scripts/boss_roster.gd:8"
+    ]
+  },
+  {
+    "id": 291,
+    "source": "NORVAK",
+    "at": [
+      "godot/scripts/boss_roster.gd:8"
+    ]
+  },
+  {
+    "id": 292,
+    "source": "AZIEL",
+    "at": [
+      "godot/scripts/boss_roster.gd:8"
+    ]
+  },
+  {
+    "id": 293,
+    "source": "GHOR",
+    "at": [
+      "godot/scripts/boss_roster.gd:9"
+    ]
+  },
+  {
+    "id": 294,
+    "source": "EMBRIS",
+    "at": [
+      "godot/scripts/boss_roster.gd:9"
+    ]
+  },
+  {
+    "id": 295,
+    "source": "XALEN",
+    "at": [
+      "godot/scripts/boss_roster.gd:9"
+    ]
+  },
+  {
+    "id": 296,
+    "source": "RAZHA",
+    "at": [
+      "godot/scripts/boss_roster.gd:9"
+    ]
+  },
+  {
+    "id": 297,
+    "source": "ILVEX",
+    "at": [
+      "godot/scripts/boss_roster.gd:9"
+    ]
+  },
+  {
+    "id": 298,
+    "source": "KAER",
+    "at": [
+      "godot/scripts/boss_roster.gd:9"
+    ]
+  },
+  {
+    "id": 299,
+    "source": "SORAYA",
+    "at": [
+      "godot/scripts/boss_roster.gd:9"
+    ]
+  },
+  {
+    "id": 300,
+    "source": "DRELL",
+    "at": [
+      "godot/scripts/boss_roster.gd:9"
+    ]
+  },
+  {
+    "id": 301,
+    "source": "ITHRA",
+    "at": [
+      "godot/scripts/boss_roster.gd:9"
+    ]
+  },
+  {
+    "id": 302,
+    "source": "VESK",
+    "at": [
+      "godot/scripts/boss_roster.gd:9"
+    ]
+  },
+  {
+    "id": 303,
+    "source": "NAZIR",
+    "at": [
+      "godot/scripts/boss_roster.gd:10"
+    ]
+  },
+  {
+    "id": 304,
+    "source": "OZHEK",
+    "at": [
+      "godot/scripts/boss_roster.gd:10"
+    ]
+  },
+  {
+    "id": 305,
+    "source": "MYRRA",
+    "at": [
+      "godot/scripts/boss_roster.gd:10"
+    ]
+  },
+  {
+    "id": 306,
+    "source": "TALGOR",
+    "at": [
+      "godot/scripts/boss_roster.gd:10"
+    ]
+  },
+  {
+    "id": 307,
+    "source": "ESKARA",
+    "at": [
+      "godot/scripts/boss_roster.gd:10"
+    ]
+  },
+  {
+    "id": 308,
+    "source": "VENDEL",
+    "at": [
+      "godot/scripts/boss_roster.gd:10"
+    ]
+  },
+  {
+    "id": 309,
+    "source": "KHOZ",
+    "at": [
+      "godot/scripts/boss_roster.gd:10"
+    ]
+  },
+  {
+    "id": 310,
+    "source": "ALYRA",
+    "at": [
+      "godot/scripts/boss_roster.gd:10"
+    ]
+  },
+  {
+    "id": 311,
+    "source": "SKARTH",
+    "at": [
+      "godot/scripts/boss_roster.gd:10"
+    ]
+  },
+  {
+    "id": 312,
+    "source": "REYTH",
+    "at": [
+      "godot/scripts/boss_roster.gd:10"
+    ]
+  },
+  {
+    "id": 313,
+    "source": "URDAN",
+    "at": [
+      "godot/scripts/boss_roster.gd:11"
+    ]
+  },
+  {
+    "id": 314,
+    "source": "IXORA",
+    "at": [
+      "godot/scripts/boss_roster.gd:11"
+    ]
+  },
+  {
+    "id": 315,
+    "source": "VHAL",
+    "at": [
+      "godot/scripts/boss_roster.gd:11"
+    ]
+  },
+  {
+    "id": 316,
+    "source": "NERATH",
+    "at": [
+      "godot/scripts/boss_roster.gd:11"
+    ]
+  },
+  {
+    "id": 317,
+    "source": "KOZRA",
+    "at": [
+      "godot/scripts/boss_roster.gd:11"
+    ]
+  },
+  {
+    "id": 318,
+    "source": "EIRIS",
+    "at": [
+      "godot/scripts/boss_roster.gd:11"
+    ]
+  },
+  {
+    "id": 319,
+    "source": "ZURAK",
+    "at": [
+      "godot/scripts/boss_roster.gd:11"
+    ]
+  },
+  {
+    "id": 320,
+    "source": "OMRETH",
+    "at": [
+      "godot/scripts/boss_roster.gd:11"
+    ]
+  },
+  {
+    "id": 321,
+    "source": "VAEL",
+    "at": [
+      "godot/scripts/boss_roster.gd:11"
+    ]
+  },
+  {
+    "id": 322,
+    "source": "SHENRA",
+    "at": [
+      "godot/scripts/boss_roster.gd:11"
+    ]
+  },
+  {
+    "id": 323,
+    "source": "KADREK",
+    "at": [
+      "godot/scripts/boss_roster.gd:12"
+    ]
+  },
+  {
+    "id": 324,
+    "source": "YTHRA",
+    "at": [
+      "godot/scripts/boss_roster.gd:12"
+    ]
+  },
+  {
+    "id": 325,
+    "source": "MAEVOR",
+    "at": [
+      "godot/scripts/boss_roster.gd:12"
+    ]
+  },
+  {
+    "id": 326,
+    "source": "XENYA",
+    "at": [
+      "godot/scripts/boss_roster.gd:12"
+    ]
+  },
+  {
+    "id": 327,
+    "source": "TORVAL",
+    "at": [
+      "godot/scripts/boss_roster.gd:12"
+    ]
+  },
+  {
+    "id": 328,
+    "source": "OSKARIS",
+    "at": [
+      "godot/scripts/boss_roster.gd:12"
+    ]
+  },
+  {
+    "id": 329,
+    "source": "ZHYRA",
+    "at": [
+      "godot/scripts/boss_roster.gd:12"
+    ]
+  },
+  {
+    "id": 330,
+    "source": "ELDRAN",
+    "at": [
+      "godot/scripts/boss_roster.gd:12"
+    ]
+  },
+  {
+    "id": 331,
+    "source": "KAELIS",
+    "at": [
+      "godot/scripts/boss_roster.gd:12"
+    ]
+  },
+  {
+    "id": 332,
+    "source": "MORXA",
+    "at": [
+      "godot/scripts/boss_roster.gd:12"
+    ]
+  },
+  {
+    "id": 333,
+    "source": "VEZHRAN",
+    "at": [
+      "godot/scripts/boss_roster.gd:13"
+    ]
+  },
+  {
+    "id": 334,
+    "source": "IOLEN",
+    "at": [
+      "godot/scripts/boss_roster.gd:13"
+    ]
+  },
+  {
+    "id": 335,
+    "source": "KRAEV",
+    "at": [
+      "godot/scripts/boss_roster.gd:13"
+    ]
+  },
+  {
+    "id": 336,
+    "source": "SERAYA",
+    "at": [
+      "godot/scripts/boss_roster.gd:13"
+    ]
+  },
+  {
+    "id": 337,
+    "source": "THORIX",
+    "at": [
+      "godot/scripts/boss_roster.gd:13"
+    ]
+  },
+  {
+    "id": 338,
+    "source": "UVERA",
+    "at": [
+      "godot/scripts/boss_roster.gd:13"
+    ]
+  },
+  {
+    "id": 339,
+    "source": "MYZEK",
+    "at": [
+      "godot/scripts/boss_roster.gd:13"
+    ]
+  },
+  {
+    "id": 340,
+    "source": "AETHRA",
+    "at": [
+      "godot/scripts/boss_roster.gd:13"
+    ]
+  },
+  {
+    "id": 341,
+    "source": "KORZEL",
+    "at": [
+      "godot/scripts/boss_roster.gd:13"
+    ]
+  },
+  {
+    "id": 342,
+    "source": "NARETH",
+    "at": [
+      "godot/scripts/boss_roster.gd:13"
+    ]
+  },
+  {
+    "id": 343,
+    "source": "ZAREK",
+    "at": [
+      "godot/scripts/boss_roster.gd:14"
+    ]
+  },
+  {
+    "id": 344,
+    "source": "VEYLIN",
+    "at": [
+      "godot/scripts/boss_roster.gd:14"
+    ]
+  },
+  {
+    "id": 345,
+    "source": "GHAROS",
+    "at": [
+      "godot/scripts/boss_roster.gd:14"
+    ]
+  },
+  {
+    "id": 346,
+    "source": "ISSARA",
+    "at": [
+      "godot/scripts/boss_roster.gd:14"
+    ]
+  },
+  {
+    "id": 347,
+    "source": "OZRYN",
+    "at": [
+      "godot/scripts/boss_roster.gd:14"
+    ]
+  },
+  {
+    "id": 348,
+    "source": "TELVAK",
+    "at": [
+      "godot/scripts/boss_roster.gd:14"
+    ]
+  },
+  {
+    "id": 349,
+    "source": "NAERIS",
+    "at": [
+      "godot/scripts/boss_roster.gd:14"
+    ]
+  },
+  {
+    "id": 350,
+    "source": "XORATH",
+    "at": [
+      "godot/scripts/boss_roster.gd:14"
+    ]
+  },
+  {
+    "id": 351,
+    "source": "ARKYRA",
+    "at": [
+      "godot/scripts/boss_roster.gd:14"
+    ]
+  },
+  {
+    "id": 352,
+    "source": "VORAKH",
+    "at": [
+      "godot/scripts/boss_roster.gd:14"
+    ]
+  },
+  {
+    "id": 353,
+    "source": "KIZIL YELPAZE",
+    "at": [
+      "godot/scripts/boss_roster.gd:16"
+    ]
+  },
+  {
+    "id": 354,
+    "source": "PULSAR TARAMASI",
+    "at": [
+      "godot/scripts/boss_roster.gd:16"
+    ]
+  },
+  {
+    "id": 355,
+    "source": "YÖRÜNGE HALKASI",
+    "at": [
+      "godot/scripts/boss_roster.gd:16"
+    ]
+  },
+  {
+    "id": 356,
+    "source": "ÇİFT MAKAS",
+    "at": [
+      "godot/scripts/boss_roster.gd:16"
+    ]
+  },
+  {
+    "id": 357,
+    "source": "İYON MIZRAKLARI",
+    "at": [
+      "godot/scripts/boss_roster.gd:16"
+    ]
+  },
+  {
+    "id": 358,
+    "source": "AVCI TORPİDOLARI",
+    "at": [
+      "godot/scripts/boss_roster.gd:16"
+    ]
+  },
+  {
+    "id": 359,
+    "source": "GEÇİT MAYINLARI",
+    "at": [
+      "godot/scripts/boss_roster.gd:16"
+    ]
+  },
+  {
+    "id": 360,
+    "source": "SARMAL AKINTI",
+    "at": [
+      "godot/scripts/boss_roster.gd:16"
+    ]
+  },
+  {
+    "id": 361,
+    "source": "KORONA KÜRELERİ",
+    "at": [
+      "godot/scripts/boss_roster.gd:16"
+    ]
+  },
+  {
+    "id": 362,
+    "source": "RAY YAYLIMI",
+    "at": [
+      "godot/scripts/boss_roster.gd:16"
+    ]
+  },
+  {
+    "id": 363,
+    "source": "STANDART",
+    "at": [
+      "godot/scripts/boss_roster.gd:17",
+      "godot/scripts/difficulty.gd:7"
+    ]
+  },
+  {
+    "id": 364,
+    "source": "IŞIN DESTEĞİ",
+    "at": [
+      "godot/scripts/boss_roster.gd:17"
+    ]
+  },
+  {
+    "id": 365,
+    "source": "GÜDÜM",
+    "at": [
+      "godot/scripts/boss_roster.gd:17"
+    ]
+  },
+  {
+    "id": 366,
+    "source": "SPİRAL",
+    "at": [
+      "godot/scripts/boss_roster.gd:17"
+    ]
+  },
+  {
+    "id": 367,
+    "source": "AYRIŞMA",
+    "at": [
+      "godot/scripts/boss_roster.gd:17"
+    ]
+  },
+  {
+    "id": 368,
+    "source": "FRENLEME",
+    "at": [
+      "godot/scripts/boss_roster.gd:17"
+    ]
+  },
+  {
+    "id": 369,
+    "source": "ÇAPRAZ",
+    "at": [
+      "godot/scripts/boss_roster.gd:17"
+    ]
+  },
+  {
+    "id": 370,
+    "source": "Dünya’nın son sığınaklarından Meridyen’in arıtma sistemi durmak üzere. Atlas filosu, gezegenin çevresindeki hurda yollarını açarken keşif gemilerinden yardım kargosu bekliyor. Kaptan Varkon, eski maden ruhsatlarını sahiplenip kurtarma koridorunu kapatmış. Önce insanları ve iletişim ağını yeniden bir araya getirmeliyiz.",
+    "at": [
+      "godot/scripts/campaign_story.gd:7"
+    ]
+  },
+  {
+    "id": 371,
+    "source": "Varkon’un kayıtlarında beklenmeyen bir emir bulundu: ‘İnsan gemilerini karantinaya alın.’ Emrin kaynağı Dünya değil. Bir savunma filosu, eski kolonilerin kimliklerini silmiş. Kurtarılan pilotların ve rölelerin verileri ilk uzak koloni koordinatını doğruluyor.",
+    "at": [
+      "godot/scripts/campaign_story.gd:7"
+    ]
+  },
+  {
+    "id": 372,
+    "source": "Varkon’un karteli dağıldı. Atlas ilk kurtarma koridorunu açtı ve Meridyen’e arıtma parçaları taşıyan konvoyu yola çıkardı. Karantina emrini izlemek için filonun bir bölümü arkada kalırken sen uzak savunma hattına yöneliyorsun.",
+    "at": [
+      "godot/scripts/campaign_story.gd:7"
+    ]
+  },
+  {
+    "id": 373,
+    "source": "Orvex’in karantina filosu, mülteci gemilerini salgın taşıyan hedefler sanıyor. Telsizden gelen ret mesajı insan sesine benziyor ama aynı sözcükleri kusursuz biçimde tekrarlıyor. Devriyeleri geçip komuta rölelerini dinleyebilirsek bu emrin neden hiç sona ermediğini öğrenebiliriz.",
+    "at": [
+      "godot/scripts/campaign_story.gd:8"
+    ]
+  },
+  {
+    "id": 374,
+    "source": "Karantina kayıtları bir savaş hilesini ortaya çıkardı. Kolonilerin kaynaklarını ele geçirmek için yazılmış geçici emir, merkezi komutanlık yok olunca kalıcılaşmış. Orvex karar vermiyor; artık var olmayan bir otoriteyi bekliyor. Rölelerin anahtarları onun bazı alt filolarını kapatmamızı sağladı.",
+    "at": [
+      "godot/scripts/campaign_story.gd:8"
+    ]
+  },
+  {
+    "id": 375,
+    "source": "Karantina ağı sustu. Kapanan devriyelerin arasından ilk koloni nakil gemisi geçti. Ancak insanların boşalttığı maden damarları terk edilmemiş: bulutsunun içinden birbirini çağıran canlı sinyaller geliyor. Filonun sıradaki yolu bir makinenin değil, yaşayan bir bölgenin içinden geçiyor.",
+    "at": [
+      "godot/scripts/campaign_story.gd:8"
+    ]
+  },
+  {
+    "id": 376,
+    "source": "Bulutsunun içinde ışık veren sürüler var. Bir canlı zarar gördüğünde diğerleri çevresine toplanıp koruyucu bir ağ kuruyor. Atlas ilk kez silah dışındaki tarayıcılarını da senin atışlarına göre ayarlıyor. Geçidi açarken bu bölgenin bize düşman olmak için yaratılmadığını unutma.",
+    "at": [
+      "godot/scripts/campaign_story.gd:9"
+    ]
+  },
+  {
+    "id": 377,
+    "source": "Sürülerin maden damarlarını koruduğu anlaşıldı. Kayaları parçalayan eski sondalar onların üreme alanlarını yok etmiş. Taşınabilir röleler sürünün göç aralığını izliyor; açılan boşluklardan konvoy geçebilir. Kurtarılan biyologlar, yeni bir gezegeni seçerken yalnızca atmosferi ölçmenin yetmeyeceğini söylüyor.",
+    "at": [
+      "godot/scripts/campaign_story.gd:9"
+    ]
+  },
+  {
+    "id": 378,
+    "source": "Atlas canlı ağın ritmini haritaladı. Filonun ağır gemileri sürüyü takip ederek açılan göç koridorundan geçti. Tarayıcılarda şimdi insan yapısı zayıf bir sinyal var: çok eski bir koloninin yardım çağrısı. Yeni yurda giden yol, önce başkalarının evini ayakta tutmaktan geçecek.",
+    "at": [
+      "godot/scripts/campaign_story.gd:9"
+    ]
+  },
+  {
+    "id": 379,
+    "source": "Nera kolonisi yıldız fırtınalarından korunmak için yeraltına inmiş. Yörüngedeki savunma gemileri çalışıyor fakat yüzeydeki rölelerin gücü bitiyor. Kurtarma kapsülleri, korumasız konvoylar ve kısa ömürlü bağlantılar arasında seçim yapacağız. Dünya’dan kaçarken başka insanları geride bırakmak istemiyoruz.",
+    "at": [
+      "godot/scripts/campaign_story.gd:10"
+    ]
+  },
+  {
+    "id": 380,
+    "source": "Nera’nın arşivinde yaşanabilir bir gezegenin eski keşif görüntüleri bulundu. Koordinatın yarısı eksik. Koloni komutanı veriyi satmak yerine filomuza verdi; karşılığında son tahliye koridorunun açık tutulmasını istedi. Konvoylar yalnızca maden değil, arşivin son tanıklarını da taşıyor.",
+    "at": [
+      "godot/scripts/campaign_story.gd:10"
+    ]
+  },
+  {
+    "id": 381,
+    "source": "Nera’nın tahliye rotası açıldı; geriye kalan nüfus için sığınak vericileri kuruldu. Koloni artık yalnız değil. Atlas arşiv parçasını çözerken yolun büyük bir yıldız patlaması zincirinden geçtiğini gördü. Bulduğumuz dünya gerçek olabilir; ona ulaşan eski haritalar artık güvenilir değil.",
+    "at": [
+      "godot/scripts/campaign_story.gd:10"
+    ]
+  },
+  {
+    "id": 382,
+    "source": "Arka arkaya patlayan yıldızlar geçit haritalarını değiştiriyor. Filonun uzun menzilli motorları bazı koridorlarda çalışamıyor. Sen daha küçük geminle önce işaret fenerlerini yerleştireceksin. Kırmızı enkaz ve mavi ışınım uyarıları aynı anda belirdiğinde maden yerine güvenli boşluğu seç.",
+    "at": [
+      "godot/scripts/campaign_story.gd:11"
+    ]
+  },
+  {
+    "id": 383,
+    "source": "Fırtına yalnızca bir engel değil. Patlamaların yaydığı dalgalar, eski geçitlerin altında saklı ikinci bir hat gösterdi. Atlas bu kısa yolu kullanabilir ama ağır kurtarma gemileri için emniyet röleleri gerekiyor. Dünya’ya gönderilen her kargo şimdi bu rölelerin yedek parçalarını da içeriyor.",
+    "at": [
+      "godot/scripts/campaign_story.gd:11"
+    ]
+  },
+  {
+    "id": 384,
+    "source": "Yıldız fırtınasının içinden güvenilir bir hat açıldı. Ağır filo yeniden peşine takıldı. Fakat yeni koridorun çıkışında madenci gemileri bekliyor. Kartel, fırtınadan kurtulan bütün konvoyların aynı geçidi kullanacağını biliyor; bu kez hedefleri yalnızca gemin değil, bütün yardım zinciri.",
+    "at": [
+      "godot/scripts/campaign_story.gd:11"
+    ]
+  },
+  {
+    "id": 385,
+    "source": "Madenci kartelleri kaynaklarımızı taşıyan gemileri izliyor. Savaşmak yerine bazen maden toplayıp kaçıyorlar; bizi onarım için yeterli kaynak bulamaz hâle getirmek istiyorlar. Çaldıkları yükü taşıyan gemiyi düşürürsen kaynaklarını geri alabilirsin. Koruma gemileri seni yanlış hedefe çekmeye çalışacak.",
+    "at": [
+      "godot/scripts/campaign_story.gd:12"
+    ]
+  },
+  {
+    "id": 386,
+    "source": "Kartelin defterleri karantina hilesinin arkasındaki ticaret ağını ortaya çıkardı. Dünya’nın felaketinden sonra tahliye koordinatları pazarlanmış, muhtaç filolar maden borçlarına bağlanmış. Aynı ağ, yaşanabilir dünyaların arşivini parçalar hâlinde saklıyor. Sonraki hedefimiz artık belli.",
+    "at": [
+      "godot/scripts/campaign_story.gd:12"
+    ]
+  },
+  {
+    "id": 387,
+    "source": "Kartelin ana deposu düştü. Atlas çalınan kaynakların bir bölümünü geri aldı ve borç işaretlerini filo vericilerinden sildi. Açılan arşiv kapısı yeni yurdun koordinatlarını taşıyor; ama veriler farklı muhafızların kasalarına dağıtılmış. Şimdi parçaları birleştirme zamanı.",
+    "at": [
+      "godot/scripts/campaign_story.gd:12"
+    ]
+  },
+  {
+    "id": 388,
+    "source": "Eski keşif arşivi tek bir yer değil; her geçit başka bir kayıt taşıyor. Rölelerde kalıp veriyi toplarken geminin savunması açıkta kalacak. Yaşanabilir dünyalara ait ölçümleri birbirinden ayırmalıyız. Güzel bir gökyüzü görüntüsü, solunabilir hava demek değil.",
+    "at": [
+      "godot/scripts/campaign_story.gd:13"
+    ]
+  },
+  {
+    "id": 389,
+    "source": "Son kayıtlar tek bir gezegen üzerinde örtüştü: sıvı su, dengeli atmosfer, düşük radyasyon. Fakat görüntüler eski. Atlas önce keşif sondası göndermek istiyor. Kurtarılan mühendisler ve koloni verileri, yanlış bir umutla bütün filoyu tehlikeye atmamak için son doğrulamayı hazırlıyor.",
+    "at": [
+      "godot/scripts/campaign_story.gd:13"
+    ]
+  },
+  {
+    "id": 390,
+    "source": "Arşiv tamamlandı ve sonda yeni yurdun yörüngesine girdi. Veriler olumlu; bundan sonraki sorun koordinat değil, filonun oraya dayanabilmesi. Dünya’daki son sığınaklar zamana karşı çalışıyor. Atlas’ın bakım gemileri kendi gövdelerini sökerek keşif gemilerine parça ayırmaya başladı.",
+    "at": [
+      "godot/scripts/campaign_story.gd:13"
+    ]
+  },
+  {
+    "id": 391,
+    "source": "Uzayan sefer filoyu yordu. Atlas’ın güvertesinde eskiden yüzlerce geminin ışığı görünürdü; şimdi bazı motorlar yedek parça oldu. Gövde onarımı, yeni silah ve Dünya’ya yardım aynı kaynakları istiyor. Birini seçmek diğerlerinden vazgeçmek zorunda olduğumuz anlamına gelmesin diye yeni yollar açmalıyız.",
+    "at": [
+      "godot/scripts/campaign_story.gd:14"
+    ]
+  },
+  {
+    "id": 392,
+    "source": "Dünya’dan gecikmeli bir mesaj geldi: bazı sığınaklar ilk yardım kargolarımızı hâlâ saklıyor. Gönderdiğimiz parçalar, yalnızca o günü değil bu uzun bekleyişi de taşıdı. Atlas konvoyu kalan yakıtla son geçitlere ulaşabilecek. Kurtarma ve yardım kayıtlarının önemi artık bir sayıdan ibaret değil.",
+    "at": [
+      "godot/scripts/campaign_story.gd:14"
+    ]
+  },
+  {
+    "id": 393,
+    "source": "Filo yeniden toplandı. Çalışabilir bütün motorlar son sıçrama için paylaştırıldı. Dünya’ya güvenli geçit dizisi gönderildi; tahliye gemileri arkadan geliyor. Yeni yurt doğrulandı, ama önümüzde keşif çağının son muhafızları var. Bu kez koruduğumuz yalnızca kendi gövdemiz değil.",
+    "at": [
+      "godot/scripts/campaign_story.gd:14"
+    ]
+  },
+  {
+    "id": 394,
+    "source": "Yeni yurdun atmosfer ölçümleri kesinleşti. Son geçitler, eski keşif filosunun kimseye devretmediği güçlü muhafızlarla korunuyor. Bize saldırmaları gezegende bir düşman olduğu anlamına gelmiyor; unutulmuş bir güvenlik emrinin son kilitleri bunlar. Dünya’nın tahliye gemileri arkada seni bekliyor.",
+    "at": [
+      "godot/scripts/campaign_story.gd:15"
+    ]
+  },
+  {
+    "id": 395,
+    "source": "Muhafızların anahtarları arşivle aynı yapıda. Her zafer, filonun gerisindeki bir geçidi daha güvenli kılıyor. Atlas artık kapatılan koridorları yeniden açmak için savaş gemisi göndermiyor; yardım gemileri yerleştiriyor. Açtığımız yolun bir daha kapanmaması için son veriler Dünya’ya aktarılıyor.",
+    "at": [
+      "godot/scripts/campaign_story.gd:15"
+    ]
+  },
+  {
+    "id": 396,
+    "source": "Son dış savunma hattı çöktü. Yeni yurdun güneşini ilk kez bütün filo aynı anda gördü. Dünya’dan gelen tahliye kafilesi güvenli hattan yaklaşıyor. Önümüzde yalnızca iç geçit ve onun başmuhafızı kaldı. İlk toprağa inmeden önce kimsenin geride kalmadığından emin olacağız.",
+    "at": [
+      "godot/scripts/campaign_story.gd:15"
+    ]
+  },
+  {
+    "id": 397,
+    "source": "İnsanlığın yeni sabahına yaklaşırken son muhafız geri çekilmiyor. Atlas çocukların bulunduğu nakil gemilerini arkada tutuyor. Sen geçidi açarken keşif sondası kıyıda güvenli bir iniş alanı işaretliyor. Bütün bu yolculuğun sonunda kazanacağımız şey yeni bir savaş değil, silahları susturabileceğimiz bir yer.",
+    "at": [
+      "godot/scripts/campaign_story.gd:16"
+    ]
+  },
+  {
+    "id": 398,
+    "source": "Dünya’dan son uzun menzilli mesaj ulaştı. Tahliye gemileri yolda. Sığınakların ana vericileri kapanmadan önce sefer kayıtlarımız onlara ulaştırıldı: hangi insanlar kurtarıldı, hangi yardımlar yerine vardı, hangi geçitler açıldı. Yeni yurdun ilk arşivi bu yolun gerçek kaydını taşıyacak.",
+    "at": [
+      "godot/scripts/campaign_story.gd:16"
+    ]
+  },
+  {
+    "id": 399,
+    "source": "İç geçit açıldı. Atlas yeni yurdun yörüngesinde bütün gemileri sayıyor; kurtarma listeleri ve yardım kayıtları son kez birleştiriliyor. Birazdan ilk iniş başlayacak. Bu seferin sonucu yalnızca son muhafızın düşmesi değil, birbirimize ulaşmak için açık tuttuğumuz yollar.",
+    "at": [
+      "godot/scripts/campaign_story.gd:16"
+    ]
+  },
+  {
+    "id": 400,
+    "source": "DÜNYA / ATLAS GERİ BİLDİRİMİ\n",
+    "at": [
+      "godot/scripts/campaign_story.gd:24"
+    ]
+  },
+  {
+    "id": 401,
+    "source": "Gönderdiğin %d yardım kargosu Meridyen’deki arıtma ve sığınak sistemlerini ayakta tuttu. Tahliye için bekleyen ailelerin güç kaynağı güvende.",
+    "at": [
+      "godot/scripts/campaign_story.gd:26"
+    ]
+  },
+  {
+    "id": 402,
+    "source": "Gönderdiğin %d yardım kargosu acil onarıma yetti. Arıtma kapasitesi sınırlı; Atlas kalan aileleri öncelikli tahliyeye aldı.",
+    "at": [
+      "godot/scripts/campaign_story.gd:28"
+    ]
+  },
+  {
+    "id": 403,
+    "source": "Bu bölümde Dünya’ya ek yardım kargosu gönderilmedi. Atlas acil stoklarını kullandı; Meridyen’in bazı alanları kapatılıp aileler ortak sığınağa taşındı. Sonraki duraklarda yardım gönderebilirsin.",
+    "at": [
+      "godot/scripts/campaign_story.gd:30"
+    ]
+  },
+  {
+    "id": 404,
+    "source": "\n\nKurtarılan kapsül: %d · Korunan konvoy: %d · Etkin röle: %d. ",
+    "at": [
+      "godot/scripts/campaign_story.gd:31"
+    ]
+  },
+  {
+    "id": 405,
+    "source": "Kurtarma listesine eklediğin insanlar, filonun mühendislik ve tahliye ekiplerine katıldı.",
+    "at": [
+      "godot/scripts/campaign_story.gd:32"
+    ]
+  },
+  {
+    "id": 406,
+    "source": "Yan görevler tamamlanamadı; Atlas otomatik kayıtlardan yolu doğruladı ama kayıp konvoyları aramak için bir ekip ayırdı.",
+    "at": [
+      "godot/scripts/campaign_story.gd:33"
+    ]
+  },
+  {
+    "id": 407,
+    "source": "BÖLÜM %d / KEŞİF",
+    "at": [
+      "godot/scripts/campaign_story.gd:38"
+    ]
+  },
+  {
+    "id": 408,
+    "source": " / SONUÇ",
+    "at": [
+      "godot/scripts/campaign_story.gd:40"
+    ]
+  },
+  {
+    "id": 409,
+    "source": "DÜNYA’DAN MESAJ / BÖLÜM %d",
+    "at": [
+      "godot/scripts/campaign_story.gd:41"
+    ]
+  },
+  {
+    "id": 410,
+    "source": "İZCİ",
+    "at": [
+      "godot/scripts/ship_doctrine.gd:8",
+      "godot/scripts/pilot_log.gd:54",
+      "godot/scripts/data/ship_spec.gd:6",
+      "godot/data/ships/kestrel.tres:8"
+    ]
+  },
+  {
+    "id": 411,
+    "source": "MUHAFIZ",
+    "at": [
+      "godot/scripts/ship_doctrine.gd:9",
+      "godot/scripts/pilot_log.gd:55",
+      "godot/data/ships/aegis.tres:8"
+    ]
+  },
+  {
+    "id": 412,
+    "source": "TAARRUZ",
+    "at": [
+      "godot/scripts/ship_doctrine.gd:10",
+      "godot/scripts/pilot_log.gd:56",
+      "godot/data/ships/ravager.tres:8"
+    ]
+  },
+  {
+    "id": 413,
+    "source": "KAYIT YAZILAMADI · DOSYA ERİŞİMİNİ KONTROL ET",
+    "at": [
+      "godot/scripts/main.gd:106"
+    ]
+  },
+  {
+    "id": 414,
+    "source": "ÖNCEKİ SEFER KORUNDU · UZUN KAMPANYAYA DEVAM",
+    "at": [
+      "godot/scripts/main.gd:125"
+    ]
+  },
+  {
+    "id": 415,
+    "source": "BÜYÜK TEHDİT",
+    "at": [
+      "godot/scripts/main.gd:209"
+    ]
+  },
+  {
+    "id": 416,
+    "source": "BÜYÜK TEHDİT TESPİT EDİLDİ",
+    "at": [
+      "godot/scripts/main.gd:210"
+    ]
+  },
+  {
+    "id": 417,
+    "source": "MADENCİLİK MUHAFIZI",
+    "at": [
+      "godot/scripts/main.gd:210",
+      "godot/scripts/game_ui.gd:224",
+      "godot/scripts/game_ui.gd:253"
+    ]
+  },
+  {
+    "id": 418,
+    "source": "Saldırıların arasındaki boşlukları kullan.",
+    "at": [
+      "godot/scripts/main.gd:210"
+    ]
+  },
+  {
+    "id": 419,
+    "source": "ANA SİLAH GELİŞTİRİLDİ",
+    "at": [
+      "godot/scripts/main.gd:218"
+    ]
+  },
+  {
+    "id": 420,
+    "source": "ATIŞ HIZI GELİŞTİRİLDİ",
+    "at": [
+      "godot/scripts/main.gd:219"
+    ]
+  },
+  {
+    "id": 421,
+    "source": "MANEVRA MOTORU GELİŞTİRİLDİ",
+    "at": [
+      "godot/scripts/main.gd:220"
+    ]
+  },
+  {
+    "id": 422,
+    "source": "SİLAH GÜNCEL ARAŞTIRMAYA KALİBRE EDİLDİ",
+    "at": [
+      "godot/scripts/main.gd:221"
+    ]
+  },
+  {
+    "id": 423,
+    "source": "ÖZEL ÇEKİRDEK GELİŞTİRİLDİ",
+    "at": [
+      "godot/scripts/main.gd:222"
+    ]
+  },
+  {
+    "id": 424,
+    "source": "SİLAH MODÜLÜ GÜNCELLENDİ",
+    "at": [
+      "godot/scripts/main.gd:223"
+    ]
+  },
+  {
+    "id": 425,
+    "source": "KALKAN KRİSTALLE DOLDURULDU",
+    "at": [
+      "godot/scripts/main.gd:224"
+    ]
+  },
+  {
+    "id": 426,
+    "source": "KALKAN KAPASİTESİ ARTIRILDI",
+    "at": [
+      "godot/scripts/main.gd:225"
+    ]
+  },
+  {
+    "id": 427,
+    "source": "GÖVDE TAMAMEN ONARILDI",
+    "at": [
+      "godot/scripts/main.gd:226"
+    ]
+  },
+  {
+    "id": 428,
+    "source": "TAMİR KİTİ HAZIR",
+    "at": [
+      "godot/scripts/main.gd:227"
+    ]
+  },
+  {
+    "id": 429,
+    "source": "GÜDÜMLÜ FÜZE SİSTEMİ HAZIR",
+    "at": [
+      "godot/scripts/main.gd:228"
+    ]
+  },
+  {
+    "id": 430,
+    "source": "MAGNET ALANI GENİŞLETİLDİ",
+    "at": [
+      "godot/scripts/main.gd:229"
+    ]
+  },
+  {
+    "id": 431,
+    "source": "REAKTÖR KALİBRASYONU TAMAM",
+    "at": [
+      "godot/scripts/main.gd:230"
+    ]
+  },
+  {
+    "id": 432,
+    "source": "GÖVDE REFİTİ TAMAMLANDI",
+    "at": [
+      "godot/scripts/main.gd:231"
+    ]
+  },
+  {
+    "id": 433,
+    "source": "%s / %s HAZIR",
+    "at": [
+      "godot/scripts/main.gd:232"
+    ]
+  },
+  {
+    "id": 434,
+    "source": "%s SEÇİLDİ · TAKMAK İÇİN MADEN KULLAN",
+    "at": [
+      "godot/scripts/main.gd:234"
+    ]
+  },
+  {
+    "id": 435,
+    "source": "%s TAKILDI · KAYITLI GELİŞTİRMELER KORUNUYOR",
+    "at": [
+      "godot/scripts/main.gd:236"
+    ]
+  },
+  {
+    "id": 436,
+    "source": "BU GALAKSİ İÇİN SINIRA ULAŞILDI",
+    "at": [
+      "godot/scripts/main.gd:239"
+    ]
+  },
+  {
+    "id": 437,
+    "source": "YETERLİ MADEN YOK",
+    "at": [
+      "godot/scripts/main.gd:240"
+    ]
+  },
+  {
+    "id": 438,
+    "source": "KAYIT OKUNAMADI",
+    "at": [
+      "godot/scripts/main.gd:276"
+    ]
+  },
+  {
+    "id": 439,
+    "source": "YARDIM KARGOSU ATLAS’A TESLİM EDİLDİ",
+    "at": [
+      "godot/scripts/main.gd:301"
+    ]
+  },
+  {
+    "id": 440,
+    "source": "SES AÇIK",
+    "at": [
+      "godot/scripts/main.gd:316",
+      "godot/scripts/main.gd:325",
+      "godot/scripts/game_ui.gd:147",
+      "godot/scripts/game_ui.gd:180"
+    ]
+  },
+  {
+    "id": 441,
+    "source": "SES KAPALI",
+    "at": [
+      "godot/scripts/main.gd:316",
+      "godot/scripts/main.gd:325"
+    ]
+  },
+  {
+    "id": 442,
+    "source": "EKRAN GÖRÜNTÜSÜ KAYDEDİLDİ",
+    "at": [
+      "godot/scripts/main.gd:378"
+    ]
+  },
+  {
+    "id": 443,
+    "source": "EKRAN GÖRÜNTÜSÜ KAYDEDİLEMEDİ",
+    "at": [
+      "godot/scripts/main.gd:378"
+    ]
+  },
+  {
+    "id": 444,
+    "source": "SEFER KAYDI İÇİN HANGARA VEYA BÖLÜM GEÇİŞİNE ULAŞ",
+    "at": [
+      "godot/scripts/main.gd:428"
+    ]
+  },
+  {
+    "id": 445,
+    "source": "SEFER KAYDEDİLDİ · G%03d / STAGE %02d",
+    "at": [
+      "godot/scripts/main.gd:430"
+    ]
+  },
+  {
+    "id": 446,
+    "source": "SEFER KAYDI YAZILAMADI",
+    "at": [
+      "godot/scripts/main.gd:430"
+    ]
+  },
+  {
+    "id": 447,
+    "source": "SEFER KAYDI BULUNAMADI",
+    "at": [
+      "godot/scripts/main.gd:435"
+    ]
+  },
+  {
+    "id": 448,
+    "source": "DEVAM · ",
+    "at": [
+      "godot/scripts/main.gd:449"
+    ]
+  },
+  {
+    "id": 449,
+    "source": "DEVAM",
+    "at": [
+      "godot/scripts/main.gd:449"
+    ]
+  },
+  {
+    "id": 450,
+    "source": "Türkçe",
+    "at": [
+      "godot/scripts/loc.gd:4"
+    ]
+  },
+  {
+    "id": 451,
+    "source": "FERRİT",
+    "at": [
+      "godot/scripts/catalog.gd:23"
+    ]
+  },
+  {
+    "id": 452,
+    "source": "KRİSTAL",
+    "at": [
+      "godot/scripts/catalog.gd:24"
+    ]
+  },
+  {
+    "id": 453,
+    "source": "İRİDYUM",
+    "at": [
+      "godot/scripts/catalog.gd:25"
+    ]
+  },
+  {
+    "id": 454,
+    "source": "KOBALT",
+    "at": [
+      "godot/scripts/catalog.gd:26"
+    ]
+  },
+  {
+    "id": 455,
+    "source": "III",
+    "at": [
+      "godot/scripts/catalog.gd:28"
+    ]
+  },
+  {
+    "id": 456,
+    "source": "DELTA",
+    "at": [
+      "godot/scripts/catalog.gd:46"
+    ]
+  },
+  {
+    "id": 457,
+    "source": "ÇATAL",
+    "at": [
+      "godot/scripts/catalog.gd:46"
+    ]
+  },
+  {
+    "id": 458,
+    "source": "HALKA",
+    "at": [
+      "godot/scripts/catalog.gd:46"
+    ]
+  },
+  {
+    "id": 459,
+    "source": "MADENCİ",
+    "at": [
+      "godot/scripts/catalog.gd:46"
+    ]
+  },
+  {
+    "id": 460,
+    "source": "İKİZ MOTOR",
+    "at": [
+      "godot/scripts/catalog.gd:46"
+    ]
+  },
+  {
+    "id": 461,
+    "source": "SÜPÜRÜCÜ",
+    "at": [
+      "godot/scripts/catalog.gd:46"
+    ]
+  },
+  {
+    "id": 462,
+    "source": "HİLAL",
+    "at": [
+      "godot/scripts/catalog.gd:46"
+    ]
+  },
+  {
+    "id": 463,
+    "source": "KALE",
+    "at": [
+      "godot/scripts/catalog.gd:46"
+    ]
+  },
+  {
+    "id": 464,
+    "source": "ÜÇ AYAK",
+    "at": [
+      "godot/scripts/catalog.gd:46"
+    ]
+  },
+  {
+    "id": 465,
+    "source": "MIZRAK",
+    "at": [
+      "godot/scripts/catalog.gd:46"
+    ]
+  },
+  {
+    "id": 466,
+    "source": "ÇİFT HİLAL",
+    "at": [
+      "godot/scripts/catalog.gd:46"
+    ]
+  },
+  {
+    "id": 467,
+    "source": "ELMAS",
+    "at": [
+      "godot/scripts/catalog.gd:46"
+    ]
+  },
+  {
+    "id": 468,
+    "source": "ÇEKİÇ",
+    "at": [
+      "godot/scripts/catalog.gd:46"
+    ]
+  },
+  {
+    "id": 469,
+    "source": "BİYOGÖVDE",
+    "at": [
+      "godot/scripts/catalog.gd:46"
+    ]
+  },
+  {
+    "id": 470,
+    "source": "ÇİFT KANAT",
+    "at": [
+      "godot/scripts/catalog.gd:46"
+    ]
+  },
+  {
+    "id": 471,
+    "source": "YILDIZ",
+    "at": [
+      "godot/scripts/catalog.gd:46"
+    ]
+  },
+  {
+    "id": 472,
+    "source": "MAVNA",
+    "at": [
+      "godot/scripts/catalog.gd:46"
+    ]
+  },
+  {
+    "id": 473,
+    "source": "MAKAS",
+    "at": [
+      "godot/scripts/catalog.gd:46"
+    ]
+  },
+  {
+    "id": 474,
+    "source": "KATAMARAN",
+    "at": [
+      "godot/scripts/catalog.gd:46"
+    ]
+  },
+  {
+    "id": 475,
+    "source": " SINIFI",
+    "at": [
+      "godot/scripts/catalog.gd:46"
+    ]
+  },
+  {
+    "id": 476,
+    "source": "Galaksi %d ganimeti. Özel silah: %s. %s",
+    "at": [
+      "godot/scripts/catalog.gd:47"
+    ]
+  },
+  {
+    "id": 477,
+    "source": "İLK GEÇİT",
+    "at": [
+      "godot/scripts/pilot_log.gd:5"
+    ]
+  },
+  {
+    "id": 478,
+    "source": "Bir stage tamamla.",
+    "at": [
+      "godot/scripts/pilot_log.gd:5"
+    ]
+  },
+  {
+    "id": 479,
+    "source": "YENİ UFUK",
+    "at": [
+      "godot/scripts/pilot_log.gd:6"
+    ]
+  },
+  {
+    "id": 480,
+    "source": "İlk galaksiyi tamamla.",
+    "at": [
+      "godot/scripts/pilot_log.gd:6"
+    ]
+  },
+  {
+    "id": 481,
+    "source": "YEDİNCİ YILDIZ",
+    "at": [
+      "godot/scripts/pilot_log.gd:7"
+    ]
+  },
+  {
+    "id": 482,
+    "source": "Yedinci galaksiyi tamamla.",
+    "at": [
+      "godot/scripts/pilot_log.gd:7"
+    ]
+  },
+  {
+    "id": 483,
+    "source": "UZAK KAŞİF",
+    "at": [
+      "godot/scripts/pilot_log.gd:8"
+    ]
+  },
+  {
+    "id": 484,
+    "source": "YOLUN YARISI",
+    "at": [
+      "godot/scripts/pilot_log.gd:9"
+    ]
+  },
+  {
+    "id": 485,
+    "source": "SON FİLO",
+    "at": [
+      "godot/scripts/pilot_log.gd:10"
+    ]
+  },
+  {
+    "id": 486,
+    "source": "İZ BIRAKMADAN",
+    "at": [
+      "godot/scripts/pilot_log.gd:11"
+    ]
+  },
+  {
+    "id": 487,
+    "source": "Bir stage'i kalkan dahil hiç hasar almadan tamamla.",
+    "at": [
+      "godot/scripts/pilot_log.gd:11"
+    ]
+  },
+  {
+    "id": 488,
+    "source": "KUSURSUZ GEÇİŞ",
+    "at": [
+      "godot/scripts/pilot_log.gd:12"
+    ]
+  },
+  {
+    "id": 489,
+    "source": "Galaksi 7, stage 2'yi hiç hasar almadan tamamla.",
+    "at": [
+      "godot/scripts/pilot_log.gd:12"
+    ]
+  },
+  {
+    "id": 490,
+    "source": "RÜZGÂRIN ÖNÜNDE",
+    "at": [
+      "godot/scripts/pilot_log.gd:13"
+    ]
+  },
+  {
+    "id": 491,
+    "source": "Bir İzci gemisinin motorunu 10. kademeye getir.",
+    "at": [
+      "godot/scripts/pilot_log.gd:13"
+    ]
+  },
+  {
+    "id": 492,
+    "source": "SARSILMAZ",
+    "at": [
+      "godot/scripts/pilot_log.gd:14"
+    ]
+  },
+  {
+    "id": 493,
+    "source": "Bir Muhafız gemisinde 15 kalkan araştırmasına ulaş.",
+    "at": [
+      "godot/scripts/pilot_log.gd:14"
+    ]
+  },
+  {
+    "id": 494,
+    "source": "ATEŞ USTASI",
+    "at": [
+      "godot/scripts/pilot_log.gd:15"
+    ]
+  },
+  {
+    "id": 495,
+    "source": "Bir Taarruz gemisinde ana silah gücünü 50'ye getir.",
+    "at": [
+      "godot/scripts/pilot_log.gd:15"
+    ]
+  },
+  {
+    "id": 496,
+    "source": "SON KALİBRASYON",
+    "at": [
+      "godot/scripts/pilot_log.gd:16"
+    ]
+  },
+  {
+    "id": 497,
+    "source": "Bir ana silahı G120 / H100 düzeyine getir.",
+    "at": [
+      "godot/scripts/pilot_log.gd:16"
+    ]
+  },
+  {
+    "id": 498,
+    "source": "DAMAR AVCISI",
+    "at": [
+      "godot/scripts/pilot_log.gd:17"
+    ]
+  },
+  {
+    "id": 499,
+    "source": "Tek seferde 10.000 mineral topla.",
+    "at": [
+      "godot/scripts/pilot_log.gd:17"
+    ]
+  },
+  {
+    "id": 500,
+    "source": "BİR HAYAT DAHA",
+    "at": [
+      "godot/scripts/pilot_log.gd:18"
+    ]
+  },
+  {
+    "id": 501,
+    "source": "Bir kurtarma kapsülünü filoya ulaştır.",
+    "at": [
+      "godot/scripts/pilot_log.gd:18"
+    ]
+  },
+  {
+    "id": 502,
+    "source": "DÜNYA'YA UMUT",
+    "at": [
+      "godot/scripts/pilot_log.gd:19"
+    ]
+  },
+  {
+    "id": 503,
+    "source": "Dünya'ya bir yardım kargosu gönder.",
+    "at": [
+      "godot/scripts/pilot_log.gd:19"
+    ]
+  },
+  {
+    "id": 504,
+    "source": "SESSİZ PİLOT",
+    "at": [
+      "godot/scripts/pilot_log.gd:20"
+    ]
+  },
+  {
+    "id": 505,
+    "source": "Ateşsiz asteroid kuşağını geç.",
+    "at": [
+      "godot/scripts/pilot_log.gd:20"
+    ]
+  },
+  {
+    "id": 506,
+    "source": "UMUDUN İZİNDE",
+    "at": [
+      "godot/scripts/pilot_log.gd:21"
+    ]
+  },
+  {
+    "id": 507,
+    "source": "100 galaksiyi Keşif zorluğunda bitir.",
+    "at": [
+      "godot/scripts/pilot_log.gd:21"
+    ]
+  },
+  {
+    "id": 508,
+    "source": "İNSANLIĞIN KAPTANI",
+    "at": [
+      "godot/scripts/pilot_log.gd:22"
+    ]
+  },
+  {
+    "id": 509,
+    "source": "100 galaksiyi Standart zorlukta bitir.",
+    "at": [
+      "godot/scripts/pilot_log.gd:22"
+    ]
+  },
+  {
+    "id": 510,
+    "source": "BOŞLUĞUN EFSANESİ",
+    "at": [
+      "godot/scripts/pilot_log.gd:23"
+    ]
+  },
+  {
+    "id": 511,
+    "source": "100 galaksiyi Usta zorluğunda bitir.",
+    "at": [
+      "godot/scripts/pilot_log.gd:23"
+    ]
+  },
+  {
+    "id": 512,
+    "source": "ARŞİV İZİ · ",
+    "at": [
+      "godot/scripts/flight_world.gd:141"
+    ]
+  },
+  {
+    "id": 513,
+    "source": "BOSS YENİLDİ · GERİ ÇEKİLİYOR",
+    "at": [
+      "godot/scripts/flight_world.gd:212",
+      "godot/scripts/game_ui.gd:529"
+    ]
+  },
+  {
+    "id": 514,
+    "source": "BOSS YOK EDİLDİ · GALAKSİ KURTARILDI",
+    "at": [
+      "godot/scripts/flight_world.gd:212"
+    ]
+  },
+  {
+    "id": 515,
+    "source": " · NADİR NUMUNE / BONUS MADEN",
+    "at": [
+      "godot/scripts/flight_world.gd:238"
+    ]
+  },
+  {
+    "id": 516,
+    "source": "NADİR NOVA ÇEKİRDEĞİ · +1 NOVA",
+    "at": [
+      "godot/scripts/flight_world.gd:246"
+    ]
+  },
+  {
+    "id": 517,
+    "source": "SİLAH ARIZASI %d/3 · HANGARDA BAKIM YAP",
+    "at": [
+      "godot/scripts/flight_world.gd:271"
+    ]
+  },
+  {
+    "id": 518,
+    "source": "NOVA ATEŞLENDİ · KORİDOR TEMİZ",
+    "at": [
+      "godot/scripts/flight_world.gd:288"
+    ]
+  },
+  {
+    "id": 519,
+    "source": "KUŞAKTA TAMİR KAPALI · GEÇİT HANGARINA ULAŞ",
+    "at": [
+      "godot/scripts/flight_world.gd:293"
+    ]
+  },
+  {
+    "id": 520,
+    "source": "TAMİR SOĞUMA SÜRESİ · %d sn",
+    "at": [
+      "godot/scripts/flight_world.gd:294"
+    ]
+  },
+  {
+    "id": 521,
+    "source": "GÖVDE SAĞLAM",
+    "at": [
+      "godot/scripts/flight_world.gd:297"
+    ]
+  },
+  {
+    "id": 522,
+    "source": "KİT VE MADEN GEREKİR · ",
+    "at": [
+      "godot/scripts/flight_world.gd:297"
+    ]
+  },
+  {
+    "id": 523,
+    "source": "TAMİR TAMAMLANDI · +%d GÖVDE",
+    "at": [
+      "godot/scripts/flight_world.gd:301"
+    ]
+  },
+  {
+    "id": 524,
+    "source": "HIZLI ENKAZ · KIRMIZI HATTI BOŞALT",
+    "at": [
+      "godot/scripts/flight_world.gd:592"
+    ]
+  },
+  {
+    "id": 525,
+    "source": "IŞINIM DARBESİ · İŞARETLİ ŞERİTTEN ÇIK",
+    "at": [
+      "godot/scripts/flight_world.gd:610"
+    ]
+  },
+  {
+    "id": 526,
+    "source": "KARTEL MADEN TOPLUYOR · GEMİYİ VURARAK GERİ AL",
+    "at": [
+      "godot/scripts/flight_world.gd:653"
+    ]
+  },
+  {
+    "id": 527,
+    "source": "ATLAS KONVOYU KAYBEDİLDİ · SEFERE DEVAM",
+    "at": [
+      "godot/scripts/flight_world.gd:674"
+    ]
+  },
+  {
+    "id": 528,
+    "source": "GÖREV TAMAMLANDI · ",
+    "at": [
+      "godot/scripts/flight_world.gd:685"
+    ]
+  },
+  {
+    "id": 529,
+    "source": " / TAMAMLANDI",
+    "at": [
+      "godot/scripts/flight_world.gd:689"
+    ]
+  },
+  {
+    "id": 530,
+    "source": " / KAYBEDİLDİ",
+    "at": [
+      "godot/scripts/flight_world.gd:689"
+    ]
+  },
+  {
+    "id": 531,
+    "source": " · KAPSÜLE YAKLAŞ / +1 KREDİ",
+    "at": [
+      "godot/scripts/flight_world.gd:690"
+    ]
+  },
+  {
+    "id": 532,
+    "source": " · YAKININDA KAL %.1f / 4 sn",
+    "at": [
+      "godot/scripts/flight_world.gd:691"
+    ]
+  },
+  {
+    "id": 533,
+    "source": " · KONVOY %d%%",
+    "at": [
+      "godot/scripts/flight_world.gd:692"
+    ]
+  },
+  {
+    "id": 534,
+    "source": "ENKAZ KAPISI · AYDINLIK GEÇİDİ İZLE",
+    "at": [
+      "godot/scripts/flight_world.gd:753"
+    ]
+  },
+  {
+    "id": 535,
+    "source": "SON ASTEROİDLERDEN KAÇIN · YENİ GELİŞ DURDU",
+    "at": [
+      "godot/scripts/flight_world.gd:774"
+    ]
+  },
+  {
+    "id": 536,
+    "source": "SON DALGA · YENİ GELİŞ DURDU / EKRANI TEMİZLE",
+    "at": [
+      "godot/scripts/flight_world.gd:774"
+    ]
+  },
+  {
+    "id": 537,
+    "source": "Bu... mümkün değil. Koridor... artık sizin...",
+    "at": [
+      "godot/scripts/flight_world.gd:784"
+    ]
+  },
+  {
+    "id": 538,
+    "source": "17.813 · SON DÜNYA",
+    "at": [
+      "godot/scripts/story.gd:6"
+    ]
+  },
+  {
+    "id": 539,
+    "source": "Büyük savaşlar Dünya’yı yaşanamaz hâle getirdi. İnsanlığın %97’si savaşlarda, kaynak kıtlığında ve zehirli atmosferde kayboldu. Hayatta kalanlar, gökyüzüne son kez umutla bakıyor.",
+    "at": [
+      "godot/scripts/story.gd:6"
+    ]
+  },
+  {
+    "id": 540,
+    "source": "GALAXY MINER PROJESİ",
+    "at": [
+      "godot/scripts/story.gd:7"
+    ]
+  },
+  {
+    "id": 541,
+    "source": "Kalan kaynaklarla üç keşif gemisi inşa edildi. Görevin: asteroidlerden maden topla, gemini geliştir ve insanlığın yaşayabileceği yeni bir dünya bul. Her mineral, Dünya’da bekleyenler için bir gün daha demek.",
+    "at": [
+      "godot/scripts/story.gd:7"
+    ]
+  },
+  {
+    "id": 542,
+    "source": "YÜZ GALAKSİLİK YOL",
+    "at": [
+      "godot/scripts/story.gd:8"
+    ]
+  },
+  {
+    "id": 543,
+    "source": "Geçitleri koruyan kaptanlar, yabancı yaşam ve karanlık kuşaklar yolunu kesecek. Duraklarda kaynaklarını dikkatle kullan. Kaybettiğin gövdeyi onarmak da yeni silahlar kadar pahalı. İnsanlığın son umudu artık senin ellerinde.",
+    "at": [
+      "godot/scripts/story.gd:8"
+    ]
+  },
+  {
+    "id": 544,
+    "source": "SON DÜNYANIN İZLERİ",
+    "at": [
+      "godot/scripts/story.gd:12"
+    ]
+  },
+  {
+    "id": 545,
+    "source": "Dünya’nın çevresindeki enkazdan çıkış yolu arıyoruz. Kaynak kadar, hayatta kalan her insan da önemli. İlk haberleşme rölesi, beklediğimizden çok daha uzakta bir insan sinyali yakaladı.",
+    "at": [
+      "godot/scripts/story.gd:12"
+    ]
+  },
+  {
+    "id": 546,
+    "source": "KARANTİNA FİLOSU",
+    "at": [
+      "godot/scripts/story.gd:13"
+    ]
+  },
+  {
+    "id": 547,
+    "source": "Yüzyıllardır emir bekleyen savunma makineleri hâlâ geçitleri kapatıyor. Kimlikleri değişmiş, görevleri değişmemiş. İnsan gemilerini tanımayı bırakan bu ağı aşmalıyız.",
+    "at": [
+      "godot/scripts/story.gd:13"
+    ]
+  },
+  {
+    "id": 548,
+    "source": "YAŞAYAN BULUTSU",
+    "at": [
+      "godot/scripts/story.gd:14"
+    ]
+  },
+  {
+    "id": 549,
+    "source": "Gaz bulutlarının içindeki hareketlilik bir arıza değil. Maden damarlarının çevresinde gelişen yaşam, keşif filomuzu kendi dünyasına girmiş bir yabancı olarak görüyor.",
+    "at": [
+      "godot/scripts/story.gd:14"
+    ]
+  },
+  {
+    "id": 550,
+    "source": "KAYIP KOLONİNİN SESİ",
+    "at": [
+      "godot/scripts/story.gd:15"
+    ]
+  },
+  {
+    "id": 551,
+    "source": "Eski bir insan kolonisinin sinyali bulundu. Bizi kurtarmaya geleceklerini sanırken, onların da bizim kadar yardıma muhtaç olduğunu öğrendik.",
+    "at": [
+      "godot/scripts/story.gd:15"
+    ]
+  },
+  {
+    "id": 552,
+    "source": "Birbirini izleyen yıldız patlamaları, bilinen rotaları değiştiriyor. Filonun ağır gemileri aynı yolu izleyemiyor. Önce güvenli geçitleri işaretlemeliyiz.",
+    "at": [
+      "godot/scripts/story.gd:16"
+    ]
+  },
+  {
+    "id": 553,
+    "source": "MADEN SAVAŞLARI",
+    "at": [
+      "godot/scripts/story.gd:17"
+    ]
+  },
+  {
+    "id": 554,
+    "source": "Kıtlığın yalnızca Dünya’ya ait olmadığını öğrendik. Karteller gemilerimizi ve taşıdığımız madenleri izliyor. Bazı yolların bedeli, geri dönmek kadar ağır.",
+    "at": [
+      "godot/scripts/story.gd:17"
+    ]
+  },
+  {
+    "id": 555,
+    "source": "UNUTULMUŞ ARŞİV",
+    "at": [
+      "godot/scripts/story.gd:18"
+    ]
+  },
+  {
+    "id": 556,
+    "source": "Yaşanabilir dünyaların koordinatlarını taşıyan eski bir arşiv bulundu. Veriler parçalanmış; her yeni kayıt insanlığın evine biraz daha yaklaştırıyor.",
+    "at": [
+      "godot/scripts/story.gd:18"
+    ]
+  },
+  {
+    "id": 557,
+    "source": "FİLONUN BEDELİ",
+    "at": [
+      "godot/scripts/story.gd:19"
+    ]
+  },
+  {
+    "id": 558,
+    "source": "Uzayan sefer Dünya’daki zamanı tüketiyor. Atlas filosu parçalarını sökerek keşif gemilerini ayakta tutuyor. Artık her kurtarma, sonrakinin mümkün olup olmayacağını belirliyor.",
+    "at": [
+      "godot/scripts/story.gd:19"
+    ]
+  },
+  {
+    "id": 559,
+    "source": "SON GEÇİTLER",
+    "at": [
+      "godot/scripts/story.gd:20"
+    ]
+  },
+  {
+    "id": 560,
+    "source": "Yeni yurdun atmosferi doğrulandı. Ama aramızdaki son geçitler, keşif çağından kalma güçlü muhafızlar tarafından korunuyor. Filonun tamamı arkamızda bekliyor.",
+    "at": [
+      "godot/scripts/story.gd:20"
+    ]
+  },
+  {
+    "id": 561,
+    "source": "YENİ BİR SABAH",
+    "at": [
+      "godot/scripts/story.gd:21"
+    ]
+  },
+  {
+    "id": 562,
+    "source": "Yolculuğun sonuna yaklaştık. Dünya’ya gönderilecek son koordinatlar hazırlanıyor. Şimdi yalnızca kendi gemimizi değil, arkamızdaki bütün insanları karşıya geçireceğiz.",
+    "at": [
+      "godot/scripts/story.gd:21"
+    ]
+  },
+  {
+    "id": 563,
+    "source": "SON GEÇİT AÇILDI",
+    "at": [
+      "godot/scripts/story.gd:24"
+    ]
+  },
+  {
+    "id": 564,
+    "source": "Son muhafızın ışıkları söndüğünde, telsizde ilk kez düşman sesi duyulmadı. Atlas filosu karanlıktan birer birer çıktı; gövdeleri yara içindeydi ama motorları hâlâ yanıyordu. Önümüzdeki dünyada sıvı su, solunabilir atmosfer ve verimli toprak vardı. Yüz galaksi boyunca toplanan her mineral, kurtarılan her kapsül ve onarılan her gemi bizi bu ana taşımıştı. Keşif görevi tamamlandı. Şimdi insanlığın geri kalanını eve getirme zamanıydı.",
+    "at": [
+      "godot/scripts/story.gd:24"
+    ]
+  },
+  {
+    "id": 565,
+    "source": "DÜNYA’YA SON MESAJ",
+    "at": [
+      "godot/scripts/story.gd:25"
+    ]
+  },
+  {
+    "id": 566,
+    "source": "Dünya, burası Galaxy Miner filosu. Koordinatlar doğrulandı. Yeni bir yurt bulduk. Mesaj, zehirli bulutların altındaki son sığınaklara ulaştığında insanlar ekranların başında toplandı. Bazıları giden pilotların adlarını hatırlıyordu; çocuklar ise Dünya’nın bir zamanlar mavi olduğunu yalnızca hikâyelerden biliyordu. Artık onlara anlatılacak yeni bir hikâye vardı. Kurtarma gemileri hazırlanmaya başladı. Geride bırakılanlar unutulmadı; yolculuk, hayatta kalan herkes için açılmıştı.",
+    "at": [
+      "godot/scripts/story.gd:25"
+    ]
+  },
+  {
+    "id": 567,
+    "source": "İLK GÜNÜN ŞAFAĞI",
+    "at": [
+      "godot/scripts/story.gd:26"
+    ]
+  },
+  {
+    "id": 568,
+    "source": "İlk yerleşimin ışıkları kıyıda yandığında savaş gemilerinin silahları sustu. Hangar, bu kez savaşa hazırlık için değil, yeni gelen aileleri karşılamak için açıldı. Geminin çizilmiş zırhı sökülmedi; ilk meydanın yanında, yolun nereden başladığını hatırlatmak için bırakıldı. İnsanlık kaybettiklerini geri getiremedi. Ama gelecek kuşaklara yaşayabilecekleri bir gökyüzü bıraktı. Sefer defterinin son satırına yalnızca şu yazıldı: Vardık. Bundan sonrasını birlikte kuracağız.",
+    "at": [
+      "godot/scripts/story.gd:26"
+    ]
+  },
+  {
+    "id": 569,
+    "source": "BÖLÜM %d · %s\n\n%s\n\n%s",
+    "at": [
+      "godot/scripts/story.gd:33"
+    ]
+  },
+  {
+    "id": 570,
+    "source": "\n\nSEFER KAYDI: %d yardım · %d kapsül · %d konvoy · %d röle. Dünya / Sefer ekranından kaynak gönderebilirsin.",
+    "at": [
+      "godot/scripts/story.gd:36"
+    ]
+  },
+  {
+    "id": 571,
+    "source": "G%03d · %s",
+    "at": [
+      "godot/scripts/story.gd:37"
+    ]
+  },
+  {
+    "id": 572,
+    "source": "ASTEROİD KUŞAĞI / ATEŞ KAPALI",
+    "at": [
+      "godot/scripts/story.gd:40"
+    ]
+  },
+  {
+    "id": 573,
+    "source": "Bir sonraki galaksiye geçmeden önce yoğun bir asteroid kuşağından geçeceğiz. Bu bölümde ateş edemezsin: yalnızca manevra yap. Farklı hızlarda gelen kayaların arasındaki boşlukları takip et.\n\nÇarpışmalar kalkan ve gövde hasarı verir; gemin patlayabilir. Nova ve saha tamiri de kilitli. Kuşağın çıkışındaki hangarda mineral karşılığında bakım yapabilirsin. Hazır olduğunda DEVAM’a bas. İstersen önce seferini kaydet.",
+    "at": [
+      "godot/scripts/story.gd:40"
+    ]
+  },
+  {
+    "id": 574,
+    "source": "\n\nSEFERİN DÜNYA’DAKİ İZİ: %d yardım kargosu, %d kurtarma kapsülü, %d korunan konvoy. Bu kayıtlar yeni yurdun ilk arşivine işlendi.",
+    "at": [
+      "godot/scripts/story.gd:48"
+    ]
+  },
+  {
+    "id": 575,
+    "source": "KAPSÜLDEKİ HARİTA",
+    "at": [
+      "godot/scripts/story.gd:53"
+    ]
+  },
+  {
+    "id": 576,
+    "source": "Kurtarma kapsülündeki pilot, bir maden kartelinin Dünya çevresindeki geçitleri kapattığını anlattı. Varkon kaynaklarımızı ele geçirmek istiyor. Pilota ulaşamadıysak da kapsülün otomatik kaydı aynı koordinatları gönderdi. Atlas, sıradaki röleye bir mesaj bırakmamızı istiyor.",
+    "at": [
+      "godot/scripts/story.gd:53"
+    ]
+  },
+  {
+    "id": 577,
+    "source": "ATLAS’TAN HABER",
+    "at": [
+      "godot/scripts/story.gd:54"
+    ]
+  },
+  {
+    "id": 578,
+    "source": "Konvoyun taşıdığı arıtma parçaları Dünya’daki son sığınaklar için hazırlanıyor. Bu sefer yalnızca bir kaçış değil. Açtığın yollar, kurtarma filosunun da yolu olacak. Varkon’un gemisinde bulunan bir işaret, ilerideki pulsar geçidine uzanıyor.",
+    "at": [
+      "godot/scripts/story.gd:54"
+    ]
+  },
+  {
+    "id": 579,
+    "source": "GEÇİDİN ÖTESİNDE",
+    "at": [
+      "godot/scripts/story.gd:55"
+    ]
+  },
+  {
+    "id": 580,
+    "source": "Röle, Dünya’dan yıllar önce ayrılmış başka bir filonun sinyalini aldı. Varkon bu rotayı saklıyordu. Son karşılaşmada onu durdurursak pulsar geçidine ulaşacağız. Kuşağa girmeden önce kaydını ve yedek gemi kredilerini kontrol et.",
+    "at": [
+      "godot/scripts/story.gd:55"
+    ]
+  },
+  {
+    "id": 581,
+    "source": "ORVEX’İN İŞARETİ",
+    "at": [
+      "godot/scripts/story.gd:56"
+    ]
+  },
+  {
+    "id": 582,
+    "source": "Kapsüldeki kayıt, pulsar bölgesini koruyan Orvex’in eski bir insan savunma filosundan geldiğini gösteriyor. Otomatik karantina emri hâlâ yürürlükte. Geçit kilidini çözmek için haberleşme rölelerinden sinyal toplamamız gerekiyor.",
+    "at": [
+      "godot/scripts/story.gd:56"
+    ]
+  },
+  {
+    "id": 583,
+    "source": "UZAKTA BİR KOLONİ",
+    "at": [
+      "godot/scripts/story.gd:57"
+    ]
+  },
+  {
+    "id": 584,
+    "source": "Atlas konvoyunun tarayıcıları bir insan kolonisinden gelen zayıf bir yardım çağrısı yakaladı. Orvex’in filosu, geçiş yapan bütün gemilere saldırıyor. Koloniye ulaşmak için önce darbeler arasındaki yolu ve karantina kodunu bulmalıyız.",
+    "at": [
+      "godot/scripts/story.gd:57"
+    ]
+  },
+  {
+    "id": 585,
+    "source": "KARANTİNA KODU",
+    "at": [
+      "godot/scripts/story.gd:58"
+    ]
+  },
+  {
+    "id": 586,
+    "source": "Röle kayıtları ve Atlas’ın uzaktan taraması karantina kodunu tamamladı. Orvex’e dur emri gönderildi ama yıllardır değişen savunma sistemi artık yalnızca kendi kurallarını tanıyor. Geçidi açmak için son kez savaşacağız. Ardından Dünya’ya ilk güvenilir uzak koloni koordinatını gönderebiliriz.",
+    "at": [
+      "godot/scripts/story.gd:58"
+    ]
+  },
+  {
+    "id": 587,
+    "source": "ATLAS / ",
+    "at": [
+      "godot/scripts/story.gd:64"
+    ]
+  },
+  {
+    "id": 588,
+    "source": "\n\nDÜNYA’DAN İLK GÖREV\n",
+    "at": [
+      "godot/scripts/story.gd:70"
+    ]
+  },
+  {
+    "id": 589,
+    "source": "\n\nHangarda Dünya / Sefer ekranından yardım gönderebilirsin.",
+    "at": [
+      "godot/scripts/story.gd:70"
+    ]
+  },
+  {
+    "id": 590,
+    "source": "PULSAR ATIMI · HATTAN ÇIK",
+    "at": [
+      "godot/scripts/space_painter.gd:221"
+    ]
+  },
+  {
+    "id": 591,
+    "source": "HIZLI ENKAZ → KAÇIN",
+    "at": [
+      "godot/scripts/space_painter.gd:221"
+    ]
+  },
+  {
+    "id": 592,
+    "source": "KURTARMA KAPSÜLÜ",
+    "at": [
+      "godot/scripts/space_painter.gd:468"
+    ]
+  },
+  {
+    "id": 593,
+    "source": "RÖLE / YAKININDA KAL",
+    "at": [
+      "godot/scripts/space_painter.gd:468"
+    ]
+  },
+  {
+    "id": 594,
+    "source": "BU GÖVDE İÇİN MAKSİMUM",
+    "at": [
+      "godot/scripts/run_state.gd:100",
+      "godot/scripts/run_state.gd:194"
+    ]
+  },
+  {
+    "id": 595,
+    "source": "%d STAGE TAMAMLA",
+    "at": [
+      "godot/scripts/run_state.gd:102",
+      "godot/scripts/run_state.gd:196"
+    ]
+  },
+  {
+    "id": 596,
+    "source": "GEÇİT KUŞAĞI",
+    "at": [
+      "godot/scripts/run_state.gd:112"
+    ]
+  },
+  {
+    "id": 597,
+    "source": "GEÇİT HANGARI",
+    "at": [
+      "godot/scripts/run_state.gd:112"
+    ]
+  },
+  {
+    "id": 598,
+    "source": "ATEŞ KAPALI · SADECE MANEVRA",
+    "at": [
+      "godot/scripts/run_state.gd:112"
+    ]
+  },
+  {
+    "id": 599,
+    "source": "Silahlar güvenlik kilidinde. Boş koridorları izle; kuşağı geçince hangarda bakım yap.",
+    "at": [
+      "godot/scripts/run_state.gd:112"
+    ]
+  },
+  {
+    "id": 600,
+    "source": "EN YÜKSEK SEVİYE",
+    "at": [
+      "godot/scripts/run_state.gd:241",
+      "godot/scripts/run_state.gd:257",
+      "godot/scripts/run_state.gd:287"
+    ]
+  },
+  {
+    "id": 601,
+    "source": "%d STAGE GEREKİR (%d/%d)",
+    "at": [
+      "godot/scripts/run_state.gd:243",
+      "godot/scripts/run_state.gd:259",
+      "godot/scripts/run_state.gd:289",
+      "godot/scripts/armory.gd:34"
+    ]
+  },
+  {
+    "id": 602,
+    "source": "BU GÖVDE TEMEL SİLAH AR-GE’SİNİ KULLANIR",
+    "at": [
+      "godot/scripts/run_state.gd:490"
+    ]
+  },
+  {
+    "id": 603,
+    "source": "ÖZEL ÇEKİRDEK TAMAM",
+    "at": [
+      "godot/scripts/run_state.gd:491"
+    ]
+  },
+  {
+    "id": 604,
+    "source": "%d STAGE GEREKİR",
+    "at": [
+      "godot/scripts/run_state.gd:493"
+    ]
+  },
+  {
+    "id": 605,
+    "source": "Helvetica Neue",
+    "at": [
+      "godot/scripts/game_ui.gd:28",
+      "godot/scripts/game_ui.gd:29"
+    ]
+  },
+  {
+    "id": 606,
+    "source": "GALAXY\nM I N E R",
+    "at": [
+      "godot/scripts/game_ui.gd:142"
+    ]
+  },
+  {
+    "id": 607,
+    "source": "GALAXY MINER PROJECT   /   17.813",
+    "at": [
+      "godot/scripts/game_ui.gd:143"
+    ]
+  },
+  {
+    "id": 608,
+    "source": "AYARLAR",
+    "at": [
+      "godot/scripts/game_ui.gd:144",
+      "godot/scripts/game_ui.gd:177"
+    ]
+  },
+  {
+    "id": 609,
+    "source": "HİKÂYE",
+    "at": [
+      "godot/scripts/game_ui.gd:145",
+      "godot/scripts/game_ui.gd:178"
+    ]
+  },
+  {
+    "id": 610,
+    "source": "UÇUŞ REHBERİ  ↗",
+    "at": [
+      "godot/scripts/game_ui.gd:146"
+    ]
+  },
+  {
+    "id": 611,
+    "source": "────   İNSANLIĞIN SON KEŞİF GÖREVİ",
+    "at": [
+      "godot/scripts/game_ui.gd:148"
+    ]
+  },
+  {
+    "id": 612,
+    "source": "KARANLIĞIN",
+    "at": [
+      "godot/scripts/game_ui.gd:150"
+    ]
+  },
+  {
+    "id": 613,
+    "source": "ÖTESİNDE",
+    "at": [
+      "godot/scripts/game_ui.gd:150"
+    ]
+  },
+  {
+    "id": 614,
+    "source": "BİR GELECEK.",
+    "at": [
+      "godot/scripts/game_ui.gd:150"
+    ]
+  },
+  {
+    "id": 615,
+    "source": "Dünya geride kaldı. Umut, henüz keşfedilmedi.\nGemini seç. Kaynakları topla. Yeni bir yol aç.",
+    "at": [
+      "godot/scripts/game_ui.gd:151"
+    ]
+  },
+  {
+    "id": 616,
+    "source": "SEFERE BAŞLA     →",
+    "at": [
+      "godot/scripts/game_ui.gd:152"
+    ]
+  },
+  {
+    "id": 617,
+    "source": "OTURUMA DEVAM",
+    "at": [
+      "godot/scripts/game_ui.gd:153",
+      "godot/scripts/game_ui.gd:186"
+    ]
+  },
+  {
+    "id": 618,
+    "source": "SEFER KAYDINI YÜKLE",
+    "at": [
+      "godot/scripts/game_ui.gd:154"
+    ]
+  },
+  {
+    "id": 619,
+    "source": "FİLO / GEMİLER",
+    "at": [
+      "godot/scripts/game_ui.gd:155"
+    ]
+  },
+  {
+    "id": 620,
+    "source": "W A S D  /  OKLAR   HAREKET    ·    OTOMATİK ATEŞ",
+    "at": [
+      "godot/scripts/game_ui.gd:156"
+    ]
+  },
+  {
+    "id": 621,
+    "source": "●  GEMİNİ SEÇ",
+    "at": [
+      "godot/scripts/game_ui.gd:158"
+    ]
+  },
+  {
+    "id": 622,
+    "source": "GM–0%d  /  %s",
+    "at": [
+      "godot/scripts/game_ui.gd:166"
+    ]
+  },
+  {
+    "id": 623,
+    "source": "100 GALAKSİ   /   1.000 STAGE",
+    "at": [
+      "godot/scripts/game_ui.gd:170"
+    ]
+  },
+  {
+    "id": 624,
+    "source": "V.1.0  ·  GALAKSİ SEFERİ",
+    "at": [
+      "godot/scripts/game_ui.gd:171"
+    ]
+  },
+  {
+    "id": 625,
+    "source": "GALAXY MINER",
+    "at": [
+      "godot/scripts/game_ui.gd:176"
+    ]
+  },
+  {
+    "id": 626,
+    "source": "REHBER",
+    "at": [
+      "godot/scripts/game_ui.gd:179"
+    ]
+  },
+  {
+    "id": 627,
+    "source": "İNSANLIĞIN SON KEŞİF GÖREVİ / 17.813",
+    "at": [
+      "godot/scripts/game_ui.gd:181"
+    ]
+  },
+  {
+    "id": 628,
+    "source": "KARANLIĞIN ÖTESİNDE\nBİR GELECEK.",
+    "at": [
+      "godot/scripts/game_ui.gd:182"
+    ]
+  },
+  {
+    "id": 629,
+    "source": "Gemini seç. Madenleri topla. İnsanlık için bir yol aç.",
+    "at": [
+      "godot/scripts/game_ui.gd:183"
+    ]
+  },
+  {
+    "id": 630,
+    "source": "YENİ SEFER",
+    "at": [
+      "godot/scripts/game_ui.gd:185"
+    ]
+  },
+  {
+    "id": 631,
+    "source": "KAYDI YÜKLE",
+    "at": [
+      "godot/scripts/game_ui.gd:187"
+    ]
+  },
+  {
+    "id": 632,
+    "source": "FİLO",
+    "at": [
+      "godot/scripts/game_ui.gd:188"
+    ]
+  },
+  {
+    "id": 633,
+    "source": "1.0 / UZMAN FİLO",
+    "at": [
+      "godot/scripts/game_ui.gd:202"
+    ]
+  },
+  {
+    "id": 634,
+    "source": "KALKAN",
+    "at": [
+      "godot/scripts/game_ui.gd:218",
+      "godot/scripts/game_ui.gd:244"
+    ]
+  },
+  {
+    "id": 635,
+    "source": "GÖVDE",
+    "at": [
+      "godot/scripts/game_ui.gd:219",
+      "godot/scripts/game_ui.gd:245"
+    ]
+  },
+  {
+    "id": 636,
+    "source": "ANA SİLAH",
+    "at": [
+      "godot/scripts/game_ui.gd:226",
+      "godot/scripts/game_ui.gd:284"
+    ]
+  },
+  {
+    "id": 637,
+    "source": "●  GÜVENLİ BÖLGE / BAKIM VE DONANIM",
+    "at": [
+      "godot/scripts/game_ui.gd:271"
+    ]
+  },
+  {
+    "id": 638,
+    "source": "SİLAHLAR",
+    "at": [
+      "godot/scripts/game_ui.gd:280"
+    ]
+  },
+  {
+    "id": 639,
+    "source": "ATIŞ",
+    "at": [
+      "godot/scripts/game_ui.gd:280"
+    ]
+  },
+  {
+    "id": 640,
+    "source": "MANEVRA",
+    "at": [
+      "godot/scripts/game_ui.gd:280"
+    ]
+  },
+  {
+    "id": 641,
+    "source": "MODÜL",
+    "at": [
+      "godot/scripts/game_ui.gd:280"
+    ]
+  },
+  {
+    "id": 642,
+    "source": "DESTEK",
+    "at": [
+      "godot/scripts/game_ui.gd:280"
+    ]
+  },
+  {
+    "id": 643,
+    "source": "BAKIM",
+    "at": [
+      "godot/scripts/game_ui.gd:280",
+      "godot/scripts/game_ui.gd:618"
+    ]
+  },
+  {
+    "id": 644,
+    "source": "REFİT",
+    "at": [
+      "godot/scripts/game_ui.gd:280"
+    ]
+  },
+  {
+    "id": 645,
+    "source": "KALKAN MATRİSİ",
+    "at": [
+      "godot/scripts/game_ui.gd:284"
+    ]
+  },
+  {
+    "id": 646,
+    "source": "GÖVDE BAKIMI",
+    "at": [
+      "godot/scripts/game_ui.gd:284"
+    ]
+  },
+  {
+    "id": 647,
+    "source": "GÜDÜMLÜ FÜZE",
+    "at": [
+      "godot/scripts/game_ui.gd:284"
+    ]
+  },
+  {
+    "id": 648,
+    "source": "YAN SİLAH YUVASI",
+    "at": [
+      "godot/scripts/game_ui.gd:284"
+    ]
+  },
+  {
+    "id": 649,
+    "source": "MADEN MAGNETİ",
+    "at": [
+      "godot/scripts/game_ui.gd:284"
+    ]
+  },
+  {
+    "id": 650,
+    "source": "REAKTÖR KALİBRASYONU",
+    "at": [
+      "godot/scripts/game_ui.gd:284"
+    ]
+  },
+  {
+    "id": 651,
+    "source": "GÖVDE REFİTİ",
+    "at": [
+      "godot/scripts/game_ui.gd:284"
+    ]
+  },
+  {
+    "id": 652,
+    "source": "ATIŞ TEMPOSU",
+    "at": [
+      "godot/scripts/game_ui.gd:284"
+    ]
+  },
+  {
+    "id": 653,
+    "source": "SİLAH KILAVUZU",
+    "at": [
+      "godot/scripts/game_ui.gd:284"
+    ]
+  },
+  {
+    "id": 654,
+    "source": "DESTEK → FÜZE TAK / 3 KADEME",
+    "at": [
+      "godot/scripts/game_ui.gd:308"
+    ]
+  },
+  {
+    "id": 655,
+    "source": "DAHA AZ KAYIP / DAHA RAHAT MANEVRA",
+    "at": [
+      "godot/scripts/game_ui.gd:309"
+    ]
+  },
+  {
+    "id": 656,
+    "source": "HER KADEME +%2,5 TEMEL ATEŞ GÜCÜ",
+    "at": [
+      "godot/scripts/game_ui.gd:310"
+    ]
+  },
+  {
+    "id": 657,
+    "source": "HIZ VE GÜÇ AYRI GELİŞİR",
+    "at": [
+      "godot/scripts/game_ui.gd:311"
+    ]
+  },
+  {
+    "id": 658,
+    "source": "SİLAH DEĞİŞSE DE SEVİYELER KALIR",
+    "at": [
+      "godot/scripts/game_ui.gd:312"
+    ]
+  },
+  {
+    "id": 659,
+    "source": "MEVCUT GÖVDEYLE İLERLEME SEÇENEĞİ",
+    "at": [
+      "godot/scripts/game_ui.gd:313"
+    ]
+  },
+  {
+    "id": 660,
+    "source": "DÜNYA / SEFER",
+    "at": [
+      "godot/scripts/game_ui.gd:316"
+    ]
+  },
+  {
+    "id": 661,
+    "source": "ROTAYA DEVAM  →",
+    "at": [
+      "godot/scripts/game_ui.gd:318"
+    ]
+  },
+  {
+    "id": 662,
+    "source": "SİNYAL KORUNUYOR",
+    "at": [
+      "godot/scripts/game_ui.gd:337",
+      "godot/scripts/game_ui.gd:346"
+    ]
+  },
+  {
+    "id": 663,
+    "source": "UÇUŞ DURAKLATILDI.",
+    "at": [
+      "godot/scripts/game_ui.gd:338"
+    ]
+  },
+  {
+    "id": 664,
+    "source": "İki taraftan sürükleyebilirsin.\nDiğer parmağınla Nova ve tamir kullan.",
+    "at": [
+      "godot/scripts/game_ui.gd:339"
+    ]
+  },
+  {
+    "id": 665,
+    "source": "UÇUŞA DÖN  →",
+    "at": [
+      "godot/scripts/game_ui.gd:342"
+    ]
+  },
+  {
+    "id": 666,
+    "source": "OTURUMU KORU / MENÜ",
+    "at": [
+      "godot/scripts/game_ui.gd:343",
+      "godot/scripts/game_ui.gd:352"
+    ]
+  },
+  {
+    "id": 667,
+    "source": "UÇUŞ\nDURAKLATILDI.",
+    "at": [
+      "godot/scripts/game_ui.gd:347"
+    ]
+  },
+  {
+    "id": 668,
+    "source": "Gemin ve kaynakların güvende.\nHazır olduğunda yoluna devam et.",
+    "at": [
+      "godot/scripts/game_ui.gd:348"
+    ]
+  },
+  {
+    "id": 669,
+    "source": "UÇUŞA DÖN     →",
+    "at": [
+      "godot/scripts/game_ui.gd:351"
+    ]
+  },
+  {
+    "id": 670,
+    "source": "ANA MENÜYE DÖN",
+    "at": [
+      "godot/scripts/game_ui.gd:365",
+      "godot/scripts/game_ui.gd:374"
+    ]
+  },
+  {
+    "id": 671,
+    "source": "UÇUŞ REHBERİ",
+    "at": [
+      "godot/scripts/game_ui.gd:380"
+    ]
+  },
+  {
+    "id": 672,
+    "source": "GÖREVİN",
+    "at": [
+      "godot/scripts/game_ui.gd:385"
+    ]
+  },
+  {
+    "id": 673,
+    "source": "Dünya'yı geride bırakan keşif filosuna yol aç. Asteroidlerden mineral topla, gemini geliştir ve 100 galaksinin sonunda insanlık için yeni bir yurda ulaş.",
+    "at": [
+      "godot/scripts/game_ui.gd:385"
+    ]
+  },
+  {
+    "id": 674,
+    "source": "UÇUŞ VE ÇATIŞMA",
+    "at": [
+      "godot/scripts/game_ui.gd:386"
+    ]
+  },
+  {
+    "id": 675,
+    "source": "Ekranın sol veya sağ boş alanında sürükle; bırakınca gemi yavaşlayarak durur. Bilgisayarda WASD veya oklar. Takılı silahlar otomatik ateş eder. Küçük kırmızı atışlardan kaçın; halkalı minerallere yaklaşarak topla.",
+    "at": [
+      "godot/scripts/game_ui.gd:386"
+    ]
+  },
+  {
+    "id": 676,
+    "source": "NOVA VE BAKIM",
+    "at": [
+      "godot/scripts/game_ui.gd:387"
+    ]
+  },
+  {
+    "id": 677,
+    "source": "Nova acil durum silahıdır; sayısı sınırlıdır. Saha tamiri bir kit ve mineral tüketir. Bilgisayarda N / boşluk Nova, R tamir, Esc duraklatma. Hangarda kalkan dolumu ve onarım da mineral ister.",
+    "at": [
+      "godot/scripts/game_ui.gd:387"
+    ]
+  },
+  {
+    "id": 678,
+    "source": "İLERLEME",
+    "at": [
+      "godot/scripts/game_ui.gd:388"
+    ]
+  },
+  {
+    "id": 679,
+    "source": "Her galakside 10 stage, her stage'de üç bakım durağı var. Son düşmanlar ve asteroidler temizlenince devam edilir. Boss ilk dokuz yenilgide kaçar; onuncu stage'de tamamen yok olur ve yeni gemi açılır.",
+    "at": [
+      "godot/scripts/game_ui.gd:388"
+    ]
+  },
+  {
+    "id": 680,
+    "source": "GEMİNİ GELİŞTİR",
+    "at": [
+      "godot/scripts/game_ui.gd:389"
+    ]
+  },
+  {
+    "id": 681,
+    "source": "Atış sekmesi silahın ateş temposunu, Manevra sekmesi geminin hızını artırır. İzci motor, Muhafız kalkan, Taarruz ateş gücünde üstündür. Araştırmalar gemi değişiminde korunur; her gövde kendi sınırına kadar kullanır. Füzeler Destek sekmesindedir.",
+    "at": [
+      "godot/scripts/game_ui.gd:389"
+    ]
+  },
+  {
+    "id": 682,
+    "source": "KAYIT VE YEDEK GEMİ",
+    "at": [
+      "godot/scripts/game_ui.gd:390"
+    ]
+  },
+  {
+    "id": 683,
+    "source": "Bölüm geçişlerinde SEFERİ KAYDET'e bas. Oturum kaydı kaldığın ekranı korur; ölümden önceki güvenli noktaya otomatik dönüş değildir. Kaybolan geminin yerine 1 krediyle yedek alırsın. Kredi biterse son sefer kaydını yükle veya yeniden başla.",
+    "at": [
+      "godot/scripts/game_ui.gd:390"
+    ]
+  },
+  {
+    "id": 684,
+    "source": "GALAKSİLER ARASI KUŞAK",
+    "at": [
+      "godot/scripts/game_ui.gd:391"
+    ]
+  },
+  {
+    "id": 685,
+    "source": "Geçiş kuşağında silah, Nova ve saha tamiri kapalıdır. Yalnızca boşluklardan manevra yaparak geç; çarpışmalar gemini yok edebilir. Çıkıştaki hangarda ücretli bakım yapabilirsin.",
+    "at": [
+      "godot/scripts/game_ui.gd:391"
+    ]
+  },
+  {
+    "id": 686,
+    "source": "ZORLUK VE BAŞARIMLAR",
+    "at": [
+      "godot/scripts/game_ui.gd:392"
+    ]
+  },
+  {
+    "id": 687,
+    "source": "Ayarlar'dan yeni seferin zorluğunu ve dilini seç. Kaptan Sicili toplam puanını, zorluk rekorlarını ve açılan başarımları gösterir. Kayıttaki sefer kendi zorluğunu korur.",
+    "at": [
+      "godot/scripts/game_ui.gd:392"
+    ]
+  },
+  {
+    "id": 688,
+    "source": "GALAKSİ GÜVENCE ALTINDA / YENİ GÖVDE",
+    "at": [
+      "godot/scripts/game_ui.gd:408"
+    ]
+  },
+  {
+    "id": 689,
+    "source": "MEVCUT GEMİYLE DEVAM",
+    "at": [
+      "godot/scripts/game_ui.gd:421"
+    ]
+  },
+  {
+    "id": 690,
+    "source": "YENİ GEMİYLE DEVAM →",
+    "at": [
+      "godot/scripts/game_ui.gd:422"
+    ]
+  },
+  {
+    "id": 691,
+    "source": "FİLO HANGARI / AÇILAN GEMİLER",
+    "at": [
+      "godot/scripts/game_ui.gd:428"
+    ]
+  },
+  {
+    "id": 692,
+    "source": "KAPAT",
+    "at": [
+      "godot/scripts/game_ui.gd:429",
+      "godot/scripts/game_ui.gd:739"
+    ]
+  },
+  {
+    "id": 693,
+    "source": "BU GEMİYİ SEÇ",
+    "at": [
+      "godot/scripts/game_ui.gd:438"
+    ]
+  },
+  {
+    "id": 694,
+    "source": "YENİ SEFER BAŞLATILSIN MI?",
+    "at": [
+      "godot/scripts/game_ui.gd:444"
+    ]
+  },
+  {
+    "id": 695,
+    "source": "Aktif seferin yerine yeni bir kampanya kaydı oluşturulacak. Açtığın gemiler ve kalıcı ilerlemen korunur. Devam etmek için menüde Oturuma Devam’ı kullanabilirsin. Elle oluşturduğun sefer kaydı korunur.",
+    "at": [
+      "godot/scripts/game_ui.gd:445"
+    ]
+  },
+  {
+    "id": 696,
+    "source": "VAZGEÇ",
+    "at": [
+      "godot/scripts/game_ui.gd:447"
+    ]
+  },
+  {
+    "id": 697,
+    "source": "YENİ SEFERE BAŞLA",
+    "at": [
+      "godot/scripts/game_ui.gd:448"
+    ]
+  },
+  {
+    "id": 698,
+    "source": "%s\nHIZ %d · GÖVDE %d · KALKAN %d\nATEŞ ×%.2f\n\nMOTOR %d / KALKAN %d / REAKTÖR %d\nTEMEL SİLAH: EN ÇOK %d YÖN\n\n%s",
+    "at": [
+      "godot/scripts/game_ui.gd:455"
+    ]
+  },
+  {
+    "id": 699,
+    "source": "%d / %d GÖVDE · YENİ GEMİLER GALAKSİ SONLARINDA AÇILIR",
+    "at": [
+      "godot/scripts/game_ui.gd:456"
+    ]
+  },
+  {
+    "id": 700,
+    "source": "BOSS GERİ ÇEKİLDİ.",
+    "at": [
+      "godot/scripts/game_ui.gd:462"
+    ]
+  },
+  {
+    "id": 701,
+    "source": "%s: “%s”\n\nKoridor açıldı, maden ödülü alındı. İstersen şimdi seferini kaydet. Sonraki durakta onarım için mineral ayır.",
+    "at": [
+      "godot/scripts/game_ui.gd:463"
+    ]
+  },
+  {
+    "id": 702,
+    "source": "SONRAKİ: STAGE %02d · %s",
+    "at": [
+      "godot/scripts/game_ui.gd:464"
+    ]
+  },
+  {
+    "id": 703,
+    "source": "SONRAKİ STAGE →",
+    "at": [
+      "godot/scripts/game_ui.gd:465"
+    ]
+  },
+  {
+    "id": 704,
+    "source": "%s TAMAMLANDI.",
+    "at": [
+      "godot/scripts/game_ui.gd:468"
+    ]
+  },
+  {
+    "id": 705,
+    "source": "%s yenildi. Gemini seç, ateşsiz kuşağı aş. Çıkış hangarında mineral karşılığı bakım yap.",
+    "at": [
+      "godot/scripts/game_ui.gd:469"
+    ]
+  },
+  {
+    "id": 706,
+    "source": "GÖVDE %d / KALKAN %d\nGÜÇ ×%.2f",
+    "at": [
+      "godot/scripts/game_ui.gd:472"
+    ]
+  },
+  {
+    "id": 707,
+    "source": "GÖVDE %d / KALKAN %d\nGÜÇ ×%.2f · %s",
+    "at": [
+      "godot/scripts/game_ui.gd:473"
+    ]
+  },
+  {
+    "id": 708,
+    "source": "%s · %s / %d HIZ · %d KALKAN · ATEŞ ×%.2f",
+    "at": [
+      "godot/scripts/game_ui.gd:506"
+    ]
+  },
+  {
+    "id": 709,
+    "source": "G%03d · STAGE %02d · %s",
+    "at": [
+      "godot/scripts/game_ui.gd:512"
+    ]
+  },
+  {
+    "id": 710,
+    "source": "BOSS",
+    "at": [
+      "godot/scripts/game_ui.gd:512"
+    ]
+  },
+  {
+    "id": 711,
+    "source": "ROTA %d/3",
+    "at": [
+      "godot/scripts/game_ui.gd:512"
+    ]
+  },
+  {
+    "id": 712,
+    "source": "YEDEK KREDİ %d",
+    "at": [
+      "godot/scripts/game_ui.gd:518"
+    ]
+  },
+  {
+    "id": 713,
+    "source": "%s\n%sG%d / H%d",
+    "at": [
+      "godot/scripts/game_ui.gd:522"
+    ]
+  },
+  {
+    "id": 714,
+    "source": "BOSS YOK EDİLDİ",
+    "at": [
+      "godot/scripts/game_ui.gd:529"
+    ]
+  },
+  {
+    "id": 715,
+    "source": "GEÇİT KUŞAĞI · ATEŞ KAPALI",
+    "at": [
+      "godot/scripts/game_ui.gd:531"
+    ]
+  },
+  {
+    "id": 716,
+    "source": "MUHAFIZ ETKİSİZLEŞTİRİLİYOR",
+    "at": [
+      "godot/scripts/game_ui.gd:538"
+    ]
+  },
+  {
+    "id": 717,
+    "source": "ROTADA İLERLENİYOR",
+    "at": [
+      "godot/scripts/game_ui.gd:538"
+    ]
+  },
+  {
+    "id": 718,
+    "source": "SON ASTEROİDLERDEN KAÇIN",
+    "at": [
+      "godot/scripts/game_ui.gd:540"
+    ]
+  },
+  {
+    "id": 719,
+    "source": "YENİ GELİŞ DURDU · EKRANI TEMİZLE",
+    "at": [
+      "godot/scripts/game_ui.gd:540"
+    ]
+  },
+  {
+    "id": 720,
+    "source": "SON DALGA TEMİZLENİYOR",
+    "at": [
+      "godot/scripts/game_ui.gd:541"
+    ]
+  },
+  {
+    "id": 721,
+    "source": "TAMİR %d KİT\n%s",
+    "at": [
+      "godot/scripts/game_ui.gd:542"
+    ]
+  },
+  {
+    "id": 722,
+    "source": "✧ NOVA\n%d HAK",
+    "at": [
+      "godot/scripts/game_ui.gd:543"
+    ]
+  },
+  {
+    "id": 723,
+    "source": "✧ NOVA  %d\nN / BOŞLUK",
+    "at": [
+      "godot/scripts/game_ui.gd:543"
+    ]
+  },
+  {
+    "id": 724,
+    "source": "YAN SİLAH / BOŞ",
+    "at": [
+      "godot/scripts/game_ui.gd:544"
+    ]
+  },
+  {
+    "id": 725,
+    "source": "GÜDÜMLÜ FÜZE %s",
+    "at": [
+      "godot/scripts/game_ui.gd:545"
+    ]
+  },
+  {
+    "id": 726,
+    "source": "FÜZE YUVASI / BOŞ",
+    "at": [
+      "godot/scripts/game_ui.gd:545"
+    ]
+  },
+  {
+    "id": 727,
+    "source": "\nMAGNET %s / %dm",
+    "at": [
+      "godot/scripts/game_ui.gd:546"
+    ]
+  },
+  {
+    "id": 728,
+    "source": "BAZ",
+    "at": [
+      "godot/scripts/game_ui.gd:546",
+      "godot/scripts/game_ui.gd:605"
+    ]
+  },
+  {
+    "id": 729,
+    "source": "TAMAMLANDI",
+    "at": [
+      "godot/scripts/game_ui.gd:549"
+    ]
+  },
+  {
+    "id": 730,
+    "source": " · BAKIM %d/3 · SEFER KAYDI MANUEL",
+    "at": [
+      "godot/scripts/game_ui.gd:554"
+    ]
+  },
+  {
+    "id": 731,
+    "source": "SEFER HANGARI",
+    "at": [
+      "godot/scripts/game_ui.gd:556"
+    ]
+  },
+  {
+    "id": 732,
+    "source": " · ÖNCEKİ SEFERDEN DEVAM",
+    "at": [
+      "godot/scripts/game_ui.gd:557"
+    ]
+  },
+  {
+    "id": 733,
+    "source": "%s / GÜÇ %d/%d",
+    "at": [
+      "godot/scripts/game_ui.gd:564"
+    ]
+  },
+  {
+    "id": 734,
+    "source": "GÜÇ +1",
+    "at": [
+      "godot/scripts/game_ui.gd:568"
+    ]
+  },
+  {
+    "id": 735,
+    "source": "SONRAKİ: %s",
+    "at": [
+      "godot/scripts/game_ui.gd:570"
+    ]
+  },
+  {
+    "id": 736,
+    "source": "%s / HIZ %d/%d",
+    "at": [
+      "godot/scripts/game_ui.gd:572"
+    ]
+  },
+  {
+    "id": 737,
+    "source": "%.2f sn/atış · %d atış yönü\nArıza %d/3 · Hangarda bakım yap.",
+    "at": [
+      "godot/scripts/game_ui.gd:573"
+    ]
+  },
+  {
+    "id": 738,
+    "source": "ATIŞ HIZI +1",
+    "at": [
+      "godot/scripts/game_ui.gd:574"
+    ]
+  },
+  {
+    "id": 739,
+    "source": "GÜÇ + HIZ",
+    "at": [
+      "godot/scripts/game_ui.gd:576"
+    ]
+  },
+  {
+    "id": 740,
+    "source": "Güç: hasar ve yayılım. Hız: atış aralığı. İleri kademeler kobalt ister.",
+    "at": [
+      "godot/scripts/game_ui.gd:577"
+    ]
+  },
+  {
+    "id": 741,
+    "source": "TOPLU KALİBRASYON / G%d · H%d",
+    "at": [
+      "godot/scripts/game_ui.gd:578"
+    ]
+  },
+  {
+    "id": 742,
+    "source": "120 güç / 100 hız, son galaksiye dek.\nToplu ücret: ",
+    "at": [
+      "godot/scripts/game_ui.gd:580"
+    ]
+  },
+  {
+    "id": 743,
+    "source": "KALKAN %d/%d · %d",
+    "at": [
+      "godot/scripts/game_ui.gd:583"
+    ]
+  },
+  {
+    "id": 744,
+    "source": "Darbeleri önce kalkan karşılar.\n8 sn sonra yalnızca %35’e kadar yenilenir.",
+    "at": [
+      "godot/scripts/game_ui.gd:584"
+    ]
+  },
+  {
+    "id": 745,
+    "source": "Önce kalkan hasar alır. 8 sn sonra %35’e dek yavaş yenilenir.",
+    "at": [
+      "godot/scripts/game_ui.gd:585"
+    ]
+  },
+  {
+    "id": 746,
+    "source": "KALKAN +1",
+    "at": [
+      "godot/scripts/game_ui.gd:586"
+    ]
+  },
+  {
+    "id": 747,
+    "source": "KRİSTALLE DOLDUR",
+    "at": [
+      "godot/scripts/game_ui.gd:588"
+    ]
+  },
+  {
+    "id": 748,
+    "source": "%d / %d GÖVDE",
+    "at": [
+      "godot/scripts/game_ui.gd:589"
+    ]
+  },
+  {
+    "id": 749,
+    "source": "Onarım gövdeyi ve silah arızasını düzeltir. Uçuş tamiri de mineral tüketir.",
+    "at": [
+      "godot/scripts/game_ui.gd:590"
+    ]
+  },
+  {
+    "id": 750,
+    "source": "Onarım arızayı giderir. Uçuş tamiri: kit + mineral.",
+    "at": [
+      "godot/scripts/game_ui.gd:591"
+    ]
+  },
+  {
+    "id": 751,
+    "source": "TAM ONARIM",
+    "at": [
+      "godot/scripts/game_ui.gd:592"
+    ]
+  },
+  {
+    "id": 752,
+    "source": "TAMİR KİTİ / %d FE (%d/4)",
+    "at": [
+      "godot/scripts/game_ui.gd:593"
+    ]
+  },
+  {
+    "id": 753,
+    "source": "YUVA BOŞ",
+    "at": [
+      "godot/scripts/game_ui.gd:594"
+    ]
+  },
+  {
+    "id": 754,
+    "source": "FÜZE / %s",
+    "at": [
+      "godot/scripts/game_ui.gd:594"
+    ]
+  },
+  {
+    "id": 755,
+    "source": "Hedefe otomatik yönelir.\nGeliştikçe takip, güç ve adet artar.",
+    "at": [
+      "godot/scripts/game_ui.gd:595"
+    ]
+  },
+  {
+    "id": 756,
+    "source": "FÜZE TAK",
+    "at": [
+      "godot/scripts/game_ui.gd:596"
+    ]
+  },
+  {
+    "id": 757,
+    "source": "GELİŞTİR",
+    "at": [
+      "godot/scripts/game_ui.gd:596"
+    ]
+  },
+  {
+    "id": 758,
+    "source": "KİLİTLİ\n",
+    "at": [
+      "godot/scripts/game_ui.gd:597",
+      "godot/scripts/game_ui.gd:603",
+      "godot/scripts/game_ui.gd:608"
+    ]
+  },
+  {
+    "id": 759,
+    "source": "BOŞ",
+    "at": [
+      "godot/scripts/game_ui.gd:598"
+    ]
+  },
+  {
+    "id": 760,
+    "source": "Kanatlardan hızlı, açılı Pulse atışları.",
+    "at": [
+      "godot/scripts/game_ui.gd:600"
+    ]
+  },
+  {
+    "id": 761,
+    "source": "Yana açılı ışınlar. III. seviyede iki hedefi deler.",
+    "at": [
+      "godot/scripts/game_ui.gd:600"
+    ]
+  },
+  {
+    "id": 762,
+    "source": "SİLAHI TAK",
+    "at": [
+      "godot/scripts/game_ui.gd:601"
+    ]
+  },
+  {
+    "id": 763,
+    "source": "GELİŞTİR → %s",
+    "at": [
+      "godot/scripts/game_ui.gd:601"
+    ]
+  },
+  {
+    "id": 764,
+    "source": "%s SEÇ%s",
+    "at": [
+      "godot/scripts/game_ui.gd:604"
+    ]
+  },
+  {
+    "id": 765,
+    "source": " / SEVİYE KORUNUR",
+    "at": [
+      "godot/scripts/game_ui.gd:604"
+    ]
+  },
+  {
+    "id": 766,
+    "source": "ALAN %dm / %s",
+    "at": [
+      "godot/scripts/game_ui.gd:605"
+    ]
+  },
+  {
+    "id": 767,
+    "source": "Madenleri daha uzaktan çeker. Her kademede alan +35m.",
+    "at": [
+      "godot/scripts/game_ui.gd:606"
+    ]
+  },
+  {
+    "id": 768,
+    "source": "MAGNET GELİŞTİR",
+    "at": [
+      "godot/scripts/game_ui.gd:607"
+    ]
+  },
+  {
+    "id": 769,
+    "source": "GÜÇ ×%.2f / K%d:%d",
+    "at": [
+      "godot/scripts/game_ui.gd:609"
+    ]
+  },
+  {
+    "id": 770,
+    "source": "Ana, yan silah ve füze gücünü artırır. Galaksi ilerledikçe yeni kademeler açılır.",
+    "at": [
+      "godot/scripts/game_ui.gd:610"
+    ]
+  },
+  {
+    "id": 771,
+    "source": "REAKTÖR GELİŞTİR",
+    "at": [
+      "godot/scripts/game_ui.gd:611"
+    ]
+  },
+  {
+    "id": 772,
+    "source": "GALAKSİ KADEMESİ TAMAM",
+    "at": [
+      "godot/scripts/game_ui.gd:612",
+      "godot/scripts/game_ui.gd:616"
+    ]
+  },
+  {
+    "id": 773,
+    "source": "REFİT %d / +%d GÖVDE",
+    "at": [
+      "godot/scripts/game_ui.gd:613"
+    ]
+  },
+  {
+    "id": 774,
+    "source": "Her refit +%.1f gövde. %s uzmanlığı, eski geminle ilerlerken de korunur.",
+    "at": [
+      "godot/scripts/game_ui.gd:614"
+    ]
+  },
+  {
+    "id": 775,
+    "source": "GÖVDEYİ GÜÇLENDİR",
+    "at": [
+      "godot/scripts/game_ui.gd:615"
+    ]
+  },
+  {
+    "id": 776,
+    "source": "STAGE %02d · %s",
+    "at": [
+      "godot/scripts/game_ui.gd:617"
+    ]
+  },
+  {
+    "id": 777,
+    "source": "BAKIM · !",
+    "at": [
+      "godot/scripts/game_ui.gd:618"
+    ]
+  },
+  {
+    "id": 778,
+    "source": "100 GALAKSİ / 1.000 STAGE TAMAMLANDI",
+    "at": [
+      "godot/scripts/game_ui.gd:621"
+    ]
+  },
+  {
+    "id": 779,
+    "source": "BAĞLANTI KESİLDİ / GEMİ KAYBEDİLDİ",
+    "at": [
+      "godot/scripts/game_ui.gd:621"
+    ]
+  },
+  {
+    "id": 780,
+    "source": "YENİ BİR YURT.",
+    "at": [
+      "godot/scripts/game_ui.gd:622"
+    ]
+  },
+  {
+    "id": 781,
+    "source": "UMUT HÂLÂ VAR.",
+    "at": [
+      "godot/scripts/game_ui.gd:622"
+    ]
+  },
+  {
+    "id": 782,
+    "source": "Yüz galaksinin geçitleri açıldı. Yaşanabilir dünyaya ulaşan keşif filosu, insanlığın yeni yurdunu kuruyor. Son gövde de filona katıldı. Bu uzun yolculuk tamamlandı.",
+    "at": [
+      "godot/scripts/game_ui.gd:623"
+    ]
+  },
+  {
+    "id": 783,
+    "source": "Elle kaydettiğin son seferi yükleyerek o andaki gemini, madenlerini ve geliştirmelerini geri alabilirsin.",
+    "at": [
+      "godot/scripts/game_ui.gd:623"
+    ]
+  },
+  {
+    "id": 784,
+    "source": "PUAN %06d    MADEN %d    SÜRE %s",
+    "at": [
+      "godot/scripts/game_ui.gd:624"
+    ]
+  },
+  {
+    "id": 785,
+    "source": "YENİ SEFER     →",
+    "at": [
+      "godot/scripts/game_ui.gd:625"
+    ]
+  },
+  {
+    "id": 786,
+    "source": "YEDEK GEMİ AL · 1 KREDİ     →",
+    "at": [
+      "godot/scripts/game_ui.gd:625"
+    ]
+  },
+  {
+    "id": 787,
+    "source": "TİTREŞİM: ",
+    "at": [
+      "godot/scripts/game_ui.gd:638"
+    ]
+  },
+  {
+    "id": 788,
+    "source": "AÇIK",
+    "at": [
+      "godot/scripts/game_ui.gd:638",
+      "godot/scripts/game_ui.gd:639"
+    ]
+  },
+  {
+    "id": 789,
+    "source": "KAPALI",
+    "at": [
+      "godot/scripts/game_ui.gd:638",
+      "godot/scripts/game_ui.gd:639"
+    ]
+  },
+  {
+    "id": 790,
+    "source": "DERİNLİK: ",
+    "at": [
+      "godot/scripts/game_ui.gd:639"
+    ]
+  },
+  {
+    "id": 791,
+    "source": "DEVAM  →",
+    "at": [
+      "godot/scripts/game_ui.gd:666"
+    ]
+  },
+  {
+    "id": 792,
+    "source": "ATLA",
+    "at": [
+      "godot/scripts/game_ui.gd:668"
+    ]
+  },
+  {
+    "id": 793,
+    "source": "GALAXY MINER / GÖREV ARŞİVİ · %d / %d",
+    "at": [
+      "godot/scripts/game_ui.gd:672"
+    ]
+  },
+  {
+    "id": 794,
+    "source": "SEFERİ KAYDET / F5",
+    "at": [
+      "godot/scripts/game_ui.gd:677"
+    ]
+  },
+  {
+    "id": 795,
+    "source": "MOTOR %d / %d",
+    "at": [
+      "godot/scripts/game_ui.gd:712"
+    ]
+  },
+  {
+    "id": 796,
+    "source": "%d HIZ · İVME %d\nTemel hız: %d. Motor hızı ve tepkiyi artırır.\nFilo motor araştırması: %d.",
+    "at": [
+      "godot/scripts/game_ui.gd:713"
+    ]
+  },
+  {
+    "id": 797,
+    "source": "MANEVRA +1",
+    "at": [
+      "godot/scripts/game_ui.gd:714"
+    ]
+  },
+  {
+    "id": 798,
+    "source": " UZMANLIĞI",
+    "at": [
+      "godot/scripts/game_ui.gd:716"
+    ]
+  },
+  {
+    "id": 799,
+    "source": "GÖVDE SINIRLARI\nMotor %d · Kalkan %d\nReaktör %d · Temel silah %d yön\nRefit başına +%.1f gövde\n\nAraştırma filoda korunur; bu gövde kendi sınırını uygular. Özel çekirdeğin atış biçimi korunur.",
+    "at": [
+      "godot/scripts/game_ui.gd:717"
+    ]
+  },
+  {
+    "id": 800,
+    "source": "ETKİ GÜÇLENDİRİCİ",
+    "at": [
+      "godot/scripts/game_ui.gd:720"
+    ]
+  },
+  {
+    "id": 801,
+    "source": "Çekirdek hasarı +%6. Ek hasar, zincir, yankı ve çekim etkileri +%20 güçlenir. Atış biçimi korunur.",
+    "at": [
+      "godot/scripts/game_ui.gd:721"
+    ]
+  },
+  {
+    "id": 802,
+    "source": "6 mayın",
+    "at": [
+      "godot/scripts/game_ui.gd:723"
+    ]
+  },
+  {
+    "id": 803,
+    "source": "8 mayın",
+    "at": [
+      "godot/scripts/game_ui.gd:723"
+    ]
+  },
+  {
+    "id": 804,
+    "source": "MODÜLÜ KAPAT",
+    "at": [
+      "godot/scripts/game_ui.gd:725"
+    ]
+  },
+  {
+    "id": 805,
+    "source": "MODÜLÜ ETKİNLEŞTİR",
+    "at": [
+      "godot/scripts/game_ui.gd:725"
+    ]
+  },
+  {
+    "id": 806,
+    "source": "MODÜLÜ TAK · ",
+    "at": [
+      "godot/scripts/game_ui.gd:725"
+    ]
+  },
+  {
+    "id": 807,
+    "source": "3 TAMAMLANMIŞ STAGE GEREKİR",
+    "at": [
+      "godot/scripts/game_ui.gd:727"
+    ]
+  },
+  {
+    "id": 808,
+    "source": "ÖZEL ÇEKİRDEK %d / 3",
+    "at": [
+      "godot/scripts/game_ui.gd:728"
+    ]
+  },
+  {
+    "id": 809,
+    "source": "KLASİK GÖVDE AR-GE",
+    "at": [
+      "godot/scripts/game_ui.gd:728"
+    ]
+  },
+  {
+    "id": 810,
+    "source": "İlk geminle devam edebilirsin. Bütün temel silahlar 120 güç / 100 hıza kadar gelişir. Yeni araştırma kademeleri son galaksiye dek açılır; reaktör ve refit de devam eder.",
+    "at": [
+      "godot/scripts/game_ui.gd:729"
+    ]
+  },
+  {
+    "id": 811,
+    "source": "ÇEKİRDEK +1\n",
+    "at": [
+      "godot/scripts/game_ui.gd:730"
+    ]
+  },
+  {
+    "id": 812,
+    "source": "TEMEL SİLAH AR-GE’Sİ\nG120 / H100",
+    "at": [
+      "godot/scripts/game_ui.gd:732"
+    ]
+  },
+  {
+    "id": 813,
+    "source": "BÖLÜM %d / %s",
+    "at": [
+      "godot/scripts/game_ui.gd:746"
+    ]
+  },
+  {
+    "id": 814,
+    "source": "DÜNYA’YA YARDIM / %d KARGO\nKapsül %d · Konvoy %d · Röle %d\n\n%s\n\nBu galakside bir yardım kargosu gönderebilirsin. Bir bölümde üç kargo, Meridyen’in tam arıtma kapasitesini korur. Her 10. galaksi sonunda Dünya’dan sonuç mesajı gelir.",
+    "at": [
+      "godot/scripts/game_ui.gd:748"
+    ]
+  },
+  {
+    "id": 815,
+    "source": "BU GALAKSİNİN YARDIM KARGOSU GÖNDERİLDİ",
+    "at": [
+      "godot/scripts/game_ui.gd:750"
+    ]
+  },
+  {
+    "id": 816,
+    "source": "YARDIM KARGOSU GÖNDER · ",
+    "at": [
+      "godot/scripts/game_ui.gd:750"
+    ]
+  },
+  {
+    "id": 817,
+    "source": "YEDEK GEMİ AL · 1 KREDİ",
+    "at": [
+      "godot/scripts/game_ui.gd:764"
+    ]
+  },
+  {
+    "id": 818,
+    "source": "SON SEFER KAYDINI YÜKLE",
+    "at": [
+      "godot/scripts/game_ui.gd:765"
+    ]
+  },
+  {
+    "id": 819,
+    "source": "BAŞTAN BAŞLA",
+    "at": [
+      "godot/scripts/game_ui.gd:766"
+    ]
+  },
+  {
+    "id": 820,
+    "source": "ANA MENÜ",
+    "at": [
+      "godot/scripts/game_ui.gd:767"
+    ]
+  },
+  {
+    "id": 821,
+    "source": "GAME OVER",
+    "at": [
+      "godot/scripts/game_ui.gd:770"
+    ]
+  },
+  {
+    "id": 822,
+    "source": "GEMİ KAYBEDİLDİ",
+    "at": [
+      "godot/scripts/game_ui.gd:770"
+    ]
+  },
+  {
+    "id": 823,
+    "source": "Yedek gemi kredisi: %d\n%s",
+    "at": [
+      "godot/scripts/game_ui.gd:771"
+    ]
+  },
+  {
+    "id": 824,
+    "source": "Kredi tükendi. Son sefer kaydını yükle veya yeni sefere başla.",
+    "at": [
+      "godot/scripts/game_ui.gd:771"
+    ]
+  },
+  {
+    "id": 825,
+    "source": "1 krediyle yedek gemi alıp bu uçuşu yeniden dene. Donanım korunur; taşınan madenlerin %25’i kaybolur.",
+    "at": [
+      "godot/scripts/game_ui.gd:771"
+    ]
+  },
+  {
+    "id": 826,
+    "source": "HIZ %d · KALKAN %d · ATEŞ ×%.2f",
+    "at": [
+      "godot/scripts/game_ui.gd:783"
+    ]
+  },
+  {
+    "id": 827,
+    "source": "DİL / LANGUAGE",
+    "at": [
+      "godot/scripts/game_ui.gd:789"
+    ]
+  },
+  {
+    "id": 828,
+    "source": "YENİ SEFER ZORLUĞU",
+    "at": [
+      "godot/scripts/game_ui.gd:795"
+    ]
+  },
+  {
+    "id": 829,
+    "source": "KAPTAN SİCİLİ / BAŞARIMLAR",
+    "at": [
+      "godot/scripts/game_ui.gd:800"
+    ]
+  },
+  {
+    "id": 830,
+    "source": " Yeni seçim kayıtlı seferini değiştirmez.",
+    "at": [
+      "godot/scripts/game_ui.gd:805"
+    ]
+  },
+  {
+    "id": 831,
+    "source": "YENİ · %s",
+    "at": [
+      "godot/scripts/game_ui.gd:806"
+    ]
+  },
+  {
+    "id": 832,
+    "source": "KAPTAN SİCİLİ",
+    "at": [
+      "godot/scripts/game_ui.gd:812"
+    ]
+  },
+  {
+    "id": 833,
+    "source": "TOPLAM PUAN %s · REKOR %s · BAŞARIM %d/%d\n%s",
+    "at": [
+      "godot/scripts/game_ui.gd:824"
+    ]
+  },
+  {
+    "id": 834,
+    "source": "MAKSİMUM KADEME",
+    "at": [
+      "godot/scripts/armory.gd:32"
+    ]
+  },
+  {
+    "id": 835,
+    "source": "Hızlı kapasitör",
+    "at": [
+      "godot/scripts/armory.gd:63"
+    ]
+  },
+  {
+    "id": 836,
+    "source": "Güçlü sekme",
+    "at": [
+      "godot/scripts/armory.gd:63"
+    ]
+  },
+  {
+    "id": 837,
+    "source": "Çift sekme",
+    "at": [
+      "godot/scripts/armory.gd:63"
+    ]
+  },
+  {
+    "id": 838,
+    "source": "Delme +1",
+    "at": [
+      "godot/scripts/armory.gd:63"
+    ]
+  },
+  {
+    "id": 839,
+    "source": "Delme +2",
+    "at": [
+      "godot/scripts/armory.gd:63"
+    ]
+  },
+  {
+    "id": 840,
+    "source": "Delme +3",
+    "at": [
+      "godot/scripts/armory.gd:63"
+    ]
+  },
+  {
+    "id": 841,
+    "source": "Uzun zincir",
+    "at": [
+      "godot/scripts/armory.gd:63"
+    ]
+  },
+  {
+    "id": 842,
+    "source": "Çift zincir",
+    "at": [
+      "godot/scripts/armory.gd:63"
+    ]
+  },
+  {
+    "id": 843,
+    "source": "Üçlü zincir",
+    "at": [
+      "godot/scripts/armory.gd:63"
+    ]
+  },
+  {
+    "id": 844,
+    "source": "Geniş patlama",
+    "at": [
+      "godot/scripts/armory.gd:63"
+    ]
+  },
+  {
+    "id": 845,
+    "source": "Uzun mayın",
+    "at": [
+      "godot/scripts/armory.gd:63"
+    ]
+  },
+  {
+    "id": 846,
+    "source": "Sıcak şok",
+    "at": [
+      "godot/scripts/armory.gd:63"
+    ]
+  },
+  {
+    "id": 847,
+    "source": "Geniş dalga",
+    "at": [
+      "godot/scripts/armory.gd:63"
+    ]
+  },
+  {
+    "id": 848,
+    "source": "Yavaşlatıcı dalga",
+    "at": [
+      "godot/scripts/armory.gd:63"
+    ]
+  },
+  {
+    "id": 849,
+    "source": "Derin delme",
+    "at": [
+      "godot/scripts/armory.gd:63"
+    ]
+  },
+  {
+    "id": 850,
+    "source": "Özel çekirdek",
+    "at": [
+      "godot/scripts/armory.gd:63",
+      "godot/scripts/armory.gd:63",
+      "godot/scripts/armory.gd:63"
+    ]
+  },
+  {
+    "id": 851,
+    "source": "AR-GE: ",
+    "at": [
+      "godot/scripts/armory.gd:65"
+    ]
+  },
+  {
+    "id": 852,
+    "source": "Sonraki AR-GE: G50 / ",
+    "at": [
+      "godot/scripts/armory.gd:65"
+    ]
+  },
+  {
+    "id": 853,
+    "source": "KEŞİF",
+    "at": [
+      "godot/scripts/difficulty.gd:6"
+    ]
+  },
+  {
+    "id": 854,
+    "source": "Daha hafif darbeler ve daha yavaş düşman ateşi. Hikâyeyi ve rotaları öğren.",
+    "at": [
+      "godot/scripts/difficulty.gd:6"
+    ]
+  },
+  {
+    "id": 855,
+    "source": "Kaynak, manevra ve ateş gücü arasında dengeli bir sefer.",
+    "at": [
+      "godot/scripts/difficulty.gd:7"
+    ]
+  },
+  {
+    "id": 856,
+    "source": "USTA",
+    "at": [
+      "godot/scripts/difficulty.gd:8"
+    ]
+  },
+  {
+    "id": 857,
+    "source": "Daha sert darbeler ve daha sık ateş. Maden kazancı ve bakım bedelleri aynı.",
+    "at": [
+      "godot/scripts/difficulty.gd:8"
+    ]
+  },
+  {
+    "id": 858,
+    "source": "SIDE PULSE",
+    "at": [
+      "godot/scripts/data/side_weapon_spec.gd:5",
+      "godot/data/weapons/side_pulse.tres:6"
+    ]
+  },
+  {
+    "id": 859,
+    "source": "İki yandan açılı savunma atışı.",
+    "at": [
+      "godot/scripts/data/side_weapon_spec.gd:6"
+    ]
+  },
+  {
+    "id": 860,
+    "source": "PULSE",
+    "at": [
+      "godot/scripts/data/weapon_spec.gd:5",
+      "godot/data/weapons/pulse.tres:6"
+    ]
+  },
+  {
+    "id": 861,
+    "source": "Hızlı enerji mermileri.",
+    "at": [
+      "godot/scripts/data/weapon_spec.gd:6"
+    ]
+  },
+  {
+    "id": 862,
+    "source": "KESTREL",
+    "at": [
+      "godot/scripts/data/ship_spec.gd:5",
+      "godot/data/ships/kestrel.tres:7"
+    ]
+  },
+  {
+    "id": 863,
+    "source": "Hafif gövde. Keskin manevralar.",
+    "at": [
+      "godot/scripts/data/ship_spec.gd:7"
+    ]
+  },
+  {
+    "id": 864,
+    "source": "RAVAGER",
+    "at": [
+      "godot/data/ships/ravager.tres:7"
+    ]
+  },
+  {
+    "id": 865,
+    "source": "Yüksek ilk ateş gücü. Hassas savunma.",
+    "at": [
+      "godot/data/ships/ravager.tres:11"
+    ]
+  },
+  {
+    "id": 866,
+    "source": "AEGIS",
+    "at": [
+      "godot/data/ships/aegis.tres:7"
+    ]
+  },
+  {
+    "id": 867,
+    "source": "Güçlü kalkan. Hataları affeden ağır gövde.",
+    "at": [
+      "godot/data/ships/aegis.tres:10"
+    ]
+  },
+  {
+    "id": 868,
+    "source": "Çevik keşif gemisi. Geniş maden toplama alanı.",
+    "at": [
+      "godot/data/ships/kestrel.tres:9"
+    ]
+  },
+  {
+    "id": 869,
+    "source": "SIDE PLASMA",
+    "at": [
+      "godot/data/weapons/side_plasma.tres:6"
+    ]
+  },
+  {
+    "id": 870,
+    "source": "Kanatlardan ağır plazma topları. Kristal, iridyum ve kobaltla geliştirilir.",
+    "at": [
+      "godot/data/weapons/side_plasma.tres:7"
+    ]
+  },
+  {
+    "id": 871,
+    "source": "MICROWAVE",
+    "at": [
+      "godot/data/weapons/microwave.tres:6"
+    ]
+  },
+  {
+    "id": 872,
+    "source": "Konik enerji dalgaları. Geniş dalga cephesi; kobalt gerekir.",
+    "at": [
+      "godot/data/weapons/microwave.tres:7"
+    ]
+  },
+  {
+    "id": 873,
+    "source": "LASER",
+    "at": [
+      "godot/data/weapons/laser.tres:6"
+    ]
+  },
+  {
+    "id": 874,
+    "source": "Uzun, delici ışın darbeleri. Çoklu atış ilerleyen araştırmalarda açılır.",
+    "at": [
+      "godot/data/weapons/laser.tres:7"
+    ]
+  },
+  {
+    "id": 875,
+    "source": "Hızlı enerji mermileri. Geliştikçe genişleyen ateş düzeni.",
+    "at": [
+      "godot/data/weapons/pulse.tres:7"
+    ]
+  },
+  {
+    "id": 876,
+    "source": "PLASMA",
+    "at": [
+      "godot/data/weapons/plasma.tres:6"
+    ]
+  },
+  {
+    "id": 877,
+    "source": "Ağır, parlak plazma küreleri. Kristal ve iridyum tüketir.",
+    "at": [
+      "godot/data/weapons/plasma.tres:7"
+    ]
+  },
+  {
+    "id": 878,
+    "source": "MAGMA",
+    "at": [
+      "godot/data/weapons/magma.tres:6"
+    ]
+  },
+  {
+    "id": 879,
+    "source": "Yavaş, yıkıcı eriyik topları. Ferrit ağırlıklı ağır silah.",
+    "at": [
+      "godot/data/weapons/magma.tres:7"
+    ]
+  },
+  {
+    "id": 880,
+    "source": "Plasma küresi ve delici Laser birlikte ateşlenir. Galaksi gemilerinin prizma reaktörünü kullanır.",
+    "at": [
+      "godot/data/weapons/hybrid.tres:7"
+    ]
+  },
+  {
+    "id": 881,
+    "source": "Üst ve alt kanadı koruyan hızlı, açılı enerji mermileri. Ana silahı destekler.",
+    "at": [
+      "godot/data/weapons/side_pulse.tres:7"
+    ]
+  },
+  {
+    "id": 882,
+    "source": "SIDE LASER",
+    "at": [
+      "godot/data/weapons/side_laser.tres:6"
+    ]
+  },
+  {
+    "id": 883,
+    "source": "Yan koridorlara kısa ışın darbeleri. III. kademede iki hedefi deler; daha yavaş ateş eder.",
+    "at": [
+      "godot/data/weapons/side_laser.tres:7"
+    ]
+  },
+  {
+    "id": 884,
+    "source": "%s %s",
+    "at": [
+      "godot/scripts/campaign.gd:38",
+      "godot/scripts/game_ui.gd:516",
+      "godot/scripts/game_ui.gd:544",
+      "godot/scripts/game_ui.gd:823"
+    ]
+  },
+  {
+    "id": 885,
+    "source": "%s · %s",
+    "at": [
+      "godot/scripts/campaign.gd:45",
+      "godot/scripts/game_ui.gd:513",
+      "godot/scripts/game_ui.gd:514",
+      "godot/scripts/game_ui.gd:720"
+    ]
+  },
+  {
+    "id": 886,
+    "source": "%d %s",
+    "at": [
+      "godot/scripts/catalog.gd:67"
+    ]
+  },
+  {
+    "id": 887,
+    "source": "25 galaksi tamamla.",
+    "at": [
+      "godot/scripts/pilot_log.gd:8"
+    ]
+  },
+  {
+    "id": 888,
+    "source": "50 galaksi tamamla.",
+    "at": [
+      "godot/scripts/pilot_log.gd:9"
+    ]
+  },
+  {
+    "id": 889,
+    "source": "75 galaksi tamamla.",
+    "at": [
+      "godot/scripts/pilot_log.gd:10"
+    ]
+  },
+  {
+    "id": 890,
+    "source": "+%d %s",
+    "at": [
+      "godot/scripts/flight_world.gd:534"
+    ]
+  },
+  {
+    "id": 891,
+    "source": "0%d / %s",
+    "at": [
+      "godot/scripts/game_ui.gd:295"
+    ]
+  },
+  {
+    "id": 892,
+    "source": "%s · %d%%",
+    "at": [
+      "godot/scripts/game_ui.gd:535"
+    ]
+  },
+  {
+    "id": 893,
+    "source": "%s   %d%%",
+    "at": [
+      "godot/scripts/game_ui.gd:538"
+    ]
+  },
+  {
+    "id": 894,
+    "source": "%d  %s",
+    "at": [
+      "godot/scripts/game_ui.gd:559"
+    ]
+  },
+  {
+    "id": 895,
+    "source": "%s / %s",
+    "at": [
+      "godot/scripts/game_ui.gd:598"
+    ]
+  }
+]

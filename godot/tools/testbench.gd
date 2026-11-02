@@ -180,6 +180,7 @@ func ensure_run() -> void:
 		main.set_phase("flight")
 
 func prepare_at(g: int, s: int, route: int) -> void:
+	if main.run!=null: main.run.practice=true
 	ensure_run()
 	main.run.galaxy = clampi(g, 0, 99); main.run.stage = clampi(s, 0, 9); main.run.route = clampi(route, 0, 3)
 	main.run.route_time = 0; main.run.stage_resolved = false; main.run.campaign_complete = false
@@ -195,6 +196,7 @@ func heal_run() -> void:
 	main.world.repair_cooldown = 0
 
 func apply_loadout(maximum: bool) -> void:
+	main.run.practice=true
 	ensure_run()
 	main.run.equip_ship(ship_ids[ships.selected]); main.selected_ship = main.run.ship_id
 	main.run.store_weapon(); main.run.weapon_id = Armory.ORDER[weapons.selected]
@@ -222,6 +224,7 @@ func kill_boss() -> void:
 	main.world.hit(main.world.get_boss(), 1000000000)
 
 func execute(command: String) -> void:
+	if main.run!=null: main.run.practice=true
 	if main.quitting: return
 	if command == "toggle":
 		close_panel() if opened else open_panel(); return

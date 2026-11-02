@@ -14,5 +14,4 @@ speed = 390.0
 magnet = 155.0
 starting_level = 1
 accent = Color(0.65, 0.77, 0.94, 1)
-ratings = PackedInt32Array(2, 5, 3)
 art = ExtResource("2")

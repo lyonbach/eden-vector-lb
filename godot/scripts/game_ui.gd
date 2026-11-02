@@ -22,6 +22,7 @@ var hangar_pages: Dictionary = {}
 var hangar_tabs: Dictionary = {}
 var comms_left: float = 0.0
 var save_buttons: Array = []
+var localized_nodes: Array = []
 
 func _ready() -> void:
 	normal_font = SystemFont.new(); normal_font.font_names = PackedStringArray(["Helvetica Neue", "Arial"])
@@ -53,10 +54,11 @@ func text(parent: Control, value: String, rect: Rect2, size: int = 16, color: Co
 	label.clip_text = true
 	label.add_theme_font_size_override("font_size", size); label.add_theme_color_override("font_color", color)
 	label.add_theme_font_override("font", bold_font if bold else normal_font)
-	parent.add_child(label); return label
+	label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	parent.add_child(label); localized_nodes.append(label); return label
 
 func button(parent: Control, value: String, rect: Rect2, command: String, argument: String = "", primary: bool = false) -> Button:
-	var b = TouchActionButton.new(); b.text = value; b.position = rect.position; b.size = rect.size
+	var b = TouchActionButton.new(); b.clip_text = true; b.text = value; b.position = rect.position; b.size = rect.size
 	b.add_theme_font_size_override("font_size", 17 if phone else 14); b.add_theme_font_override("font", bold_font)
 	b.add_theme_color_override("font_color", Color("0a2922") if primary else TEXT)
 	b.add_theme_color_override("font_hover_color", Color("082219") if primary else MINT)
@@ -72,7 +74,8 @@ func button(parent: Control, value: String, rect: Rect2, command: String, argume
 		for state in ["normal", "hover", "pressed", "disabled", "focus"]:
 			b.get_theme_stylebox(state).set_content_margin_all(6)
 	b.pressed.connect(func(): b.release_focus(); action.emit(command, argument))
-	parent.add_child(b); return b
+	b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	parent.add_child(b); b.size=rect.size; localized_nodes.append(b); return b
 
 func box(parent: Control, rect: Rect2, bg: Color = Color("0b1925f5")) -> Panel:
 	var p = Panel.new(); p.position = rect.position; p.size = rect.size; p.add_theme_stylebox_override("panel", style(bg)); parent.add_child(p); return p
@@ -98,7 +101,7 @@ func meter(parent: Control, rect: Rect2, color: Color) -> ProgressBar:
 
 func build() -> void:
 	var s = area()
-	build_menu(s); build_hud(s); build_hangar(s); build_pause(s); build_result(s); build_help(s); build_galaxy_clear(s); build_fleet(s); build_new_confirmation(s); build_story(s); build_loss(s); build_operations(s)
+	build_menu(s); build_hud(s); build_hangar(s); build_pause(s); build_result(s); build_help(s); build_galaxy_clear(s); build_fleet(s); build_new_confirmation(s); build_story(s); build_loss(s); build_operations(s); build_settings(s); build_records(s)
 	for label in screens.hud.find_children("*","Label",true,false):
 		label.add_theme_color_override("font_outline_color",Color("030912")); label.add_theme_constant_override("outline_size",2)
 		label.add_theme_color_override("font_shadow_color",Color("030912")); label.add_theme_constant_override("shadow_offset_y",1)
@@ -127,7 +130,7 @@ func rebuild() -> void:
 	layout_root()
 	for child in root.get_children():
 		root.remove_child(child); child.queue_free()
-	save_buttons.clear(); screens.clear(); widgets.clear(); ship_cards.clear(); hangar_pages.clear(); hangar_tabs.clear(); build(); select_ship(selected)
+	localized_nodes.clear(); save_buttons.clear(); screens.clear(); widgets.clear(); ship_cards.clear(); hangar_pages.clear(); hangar_tabs.clear(); build(); select_ship(selected)
 	action.emit("refresh", "")
 
 func build_menu(s: Vector2) -> void:
@@ -138,6 +141,7 @@ func build_menu(s: Vector2) -> void:
 	logo(menu, Vector2(92, 30), 44)
 	text(menu, "GALAXY\nM I N E R", Rect2(151, 30, 220, 60), 22, TEXT, true)
 	text(menu, "GALAXY MINER PROJECT   /   17.813", Rect2(s.x * 0.36, 42, 580, 30), 12, MUTED)
+	button(menu, "AYARLAR", Rect2(s.x - 635, 30, 110, 44), "settings")
 	button(menu, "HİKÂYE", Rect2(s.x - 510, 30, 110, 44), "story_replay")
 	button(menu, "UÇUŞ REHBERİ  ↗", Rect2(s.x - 385, 30, 190, 44), "help")
 	widgets.sound = button(menu, "SES AÇIK", Rect2(s.x - 175, 30, 100, 44), "sound")
@@ -145,7 +149,7 @@ func build_menu(s: Vector2) -> void:
 	for i in 3:
 		text(menu, ["KARANLIĞIN", "ÖTESİNDE", "BİR GELECEK."][i], Rect2(96, 205 + i * 85, 790, 100), 82, MINT if i == 2 else TEXT, true)
 	text(menu, "Dünya geride kaldı. Umut, henüz keşfedilmedi.\nGemini seç. Kaynakları topla. Yeni bir yol aç.", Rect2(100, 492, 710, 60), 18, MUTED)
-	button(menu, "SEFERE BAŞLA     →", Rect2(100, 575, 200, 60), "start", "", true)
+	widgets.start_button = button(menu, "SEFERE BAŞLA     →", Rect2(100, 575, 200, 60), "start", "", true)
 	widgets.continue_button = button(menu, "OTURUMA DEVAM", Rect2(315, 575, 220, 60), "continue")
 	widgets.manual_load = button(menu, "SEFER KAYDINI YÜKLE", Rect2(550, 575, 220, 60), "load_manual")
 	button(menu, "FİLO / GEMİLER", Rect2(785, 575, 190, 60), "fleet")
@@ -161,15 +165,16 @@ func build_menu(s: Vector2) -> void:
 		var art = TextureRect.new(); art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; art.texture = ship.art; art.position = Vector2(12, 16); art.size = Vector2(115, 90); art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED; art.mouse_filter = Control.MOUSE_FILTER_IGNORE; card.add_child(art)
 		text(card, "GM–0%d  /  %s" % [i + 1, ship.role], Rect2(144, 15, card_width - 160, 24), 12, MUTED)
 		text(card, ship.title, Rect2(144, 43, card_width - 160, 32), 24, TEXT, true)
-		text(card, "HIZ %d     KALKAN %d     SİLAH %d" % [ship.ratings[0], ship.ratings[1], ship.ratings[2]], Rect2(144, 85, card_width - 155, 22), 10, ship.accent)
+		text(card, starter_readout(ship), Rect2(144, 85, card_width - 155, 22), 10, ship.accent)
 		ship_cards[id] = card; i += 1
 	text(menu, "100 GALAKSİ   /   1.000 STAGE", Rect2(100, s.y - 48, 700, 25), 11, MUTED)
-	text(menu, "V.0.11  ·  GALAKSİ SEFERİ", Rect2(s.x - 300, s.y - 48, 230, 25), 11, MUTED)
+	text(menu, "V.1.0  ·  GALAKSİ SEFERİ", Rect2(s.x - 300, s.y - 48, 230, 25), 11, MUTED)
 
 func build_phone_menu(s: Vector2) -> void:
 	var menu = screen("menu")
 	logo(menu, Vector2(20, 12), 30)
-	text(menu, "GALAXY MINER", Rect2(70, 16, 360, 32), 20, TEXT, true)
+	text(menu, "GALAXY MINER", Rect2(70, 16, 230, 32), 20, TEXT, true)
+	button(menu, "AYARLAR", Rect2(s.x - 455, 10, 105, 56), "settings")
 	button(menu, "HİKÂYE", Rect2(s.x - 340, 10, 105, 56), "story_replay")
 	button(menu, "REHBER", Rect2(s.x - 225, 10, 100, 56), "help")
 	widgets.sound = button(menu, "SES AÇIK", Rect2(s.x - 115, 10, 95, 56), "sound")
@@ -177,7 +182,7 @@ func build_phone_menu(s: Vector2) -> void:
 	text(menu, "KARANLIĞIN ÖTESİNDE\nBİR GELECEK.", Rect2(20, 102, 650, 94), 37, TEXT, true)
 	text(menu, "Gemini seç. Madenleri topla. İnsanlık için bir yol aç.", Rect2(22, 194, 620, 28), 15, MUTED)
 	var menu_width = (s.x - 74) / 4
-	button(menu, "YENİ SEFER", Rect2(22, 232, menu_width, 56), "start", "", true)
+	widgets.start_button = button(menu, "YENİ SEFER", Rect2(22, 232, menu_width, 56), "start", "", true)
 	widgets.continue_button = button(menu, "OTURUMA DEVAM", Rect2(32 + menu_width, 232, menu_width, 56), "continue")
 	widgets.manual_load = button(menu, "KAYDI YÜKLE", Rect2(42 + menu_width * 2, 232, menu_width, 56), "load_manual")
 	button(menu, "FİLO", Rect2(52 + menu_width * 3, 232, menu_width, 56), "fleet")
@@ -191,10 +196,10 @@ func build_phone_menu(s: Vector2) -> void:
 		art.position = Vector2(8, 15); art.size = Vector2(90, 55); art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED; art.mouse_filter = Control.MOUSE_FILTER_IGNORE; card.add_child(art)
 		text(card, spec.role, Rect2(100, 12, width - 108, 24), 11, spec.accent)
 		text(card, spec.title, Rect2(100, 38, width - 108, 30), 20, TEXT, true)
-		text(card, "HIZ %d  ·  KALKAN %d  ·  SİLAH %d" % [spec.ratings[0], spec.ratings[1], spec.ratings[2]], Rect2(12, 73, width - 24, 22), 12, MUTED)
+		text(card, starter_readout(spec), Rect2(12, 73, width - 24, 22), 12, MUTED)
 		ship_cards[id] = card
 		index += 1
-	text(menu, "0.11 / UZMAN FİLO", Rect2(s.x - 190, 434, 170, 16), 10, MUTED)
+	text(menu, "1.0 / UZMAN FİLO", Rect2(s.x - 190, 434, 170, 16), 10, MUTED)
 
 func build_hud(s: Vector2) -> void:
 	if phone:
@@ -208,7 +213,7 @@ func build_hud(s: Vector2) -> void:
 		var key = Catalog.MINERALS.keys()[i]
 		widgets["cargo_" + key] = text(hud, "", Rect2(s.x * 0.44 + i * 104, 35, 100, 38), 20, Catalog.MINERALS[key].color, true)
 	widgets.score = text(hud, "000000", Rect2(s.x - 285, 31, 160, 40), 22)
-	widgets.credits = text(hud, "", Rect2(s.x - 285, 77, 200, 24), 13, Color("ffd08a"))
+	widgets.credits = text(hud, "", Rect2(s.x - 285, 70, 200, 24), 13, Color("ffd08a"))
 	button(hud, "Ⅱ", Rect2(s.x - 95, 28, 48, 48), "pause")
 	text(hud, "KALKAN", Rect2(55, 108, 77, 22), 11, MUTED)
 	text(hud, "GÖVDE", Rect2(55, 136, 77, 22), 11, MUTED)
@@ -244,7 +249,7 @@ func build_phone_hud(s: Vector2) -> void:
 	widgets.hull_value = text(hud, "", Rect2(226, 95, 55, 24), 13, MUTED)
 	widgets.score = text(hud, "", Rect2(s.x - 175, 75, 150, 28), 18, MUTED)
 	widgets.score.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	widgets.credits = text(hud, "", Rect2(s.x - 215, 105, 195, 26), 12, Color("ffd08a"))
+	widgets.credits = text(hud, "", Rect2(s.x - 262, 49, 180, 22), 12, Color("ffd08a"))
 	widgets.boss_title = text(hud, "MADENCİLİK MUHAFIZI", Rect2(s.x * 0.39, 71, s.x * 0.34, 24), 11, Color("eeb482"))
 	widgets.boss_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	widgets.boss_bar = meter(hud, Rect2(s.x * 0.39, 105, s.x * 0.34, 4), Color("eeb482"))
@@ -369,25 +374,25 @@ func build_result(s: Vector2) -> void:
 	button(p, "ANA MENÜYE DÖN", Rect2(42, 501, 636, 48), "menu")
 
 func build_help(s: Vector2) -> void:
-	var overlay = screen("help", true)
-	if phone:
-		var p = box(overlay, Rect2(12, 6, s.x - 24, 438))
-		text(p, "PİLOT BRİFİNGİ / UZUN SEFER", Rect2(22, 12, p.size.x - 44, 28), 15, MINT)
-		text(p, "Her galakside 10 stage, her stage’de 3 bakım durağı.\nBoss ilk 9 yenilgide kaçar; 10. karşılaşmada düşer.", Rect2(22, 51, p.size.x - 44, 60), 21, TEXT, true)
-		var lines = ["01  Sol veya sağ alanda sürükle. Parmağını bırakınca gemi durur.", "02  Ana ve yan silahlar otomatik ateş eder. Madenlere yaklaş.", "03  Hareket ederken diğer parmağınla NOVA veya TAMİR kullan.", "04  Hangarda sekmelerden ana silah, yan silah ve füze geliştir.", "05  Güç ve hız ayrıdır. Çoklu atış G11 / G23’te açılır.", "06  Geçişte SEFERİ KAYDET. Yedek gemi: 1 kredi. Kredin biterse Game Over."]
-		for i in lines.size():
-			text(p, lines[i], Rect2(22, 125 + i * 33, p.size.x - 44, 30), 16, MUTED)
-		button(p, "ANLAŞILDI  →", Rect2(22, 365, p.size.x - 44, 56), "close_help", "", true)
-		return
-	var p = box(overlay, Rect2(s.x * 0.5 - 390, s.y * 0.5 - 330, 780, 660))
-	text(p, "PİLOT BRİFİNGİ", Rect2(42, 28, 650, 30), 13, MINT)
-	text(p, "GALAKSİ SEFERİ.", Rect2(38, 76, 700, 65), 46, TEXT, true)
-	text(p, "Her galakside 10 stage, her stage’de 3 bakım durağı.\nBoss ilk 9 yenilgide kaçar; 10. karşılaşmada düşer.", Rect2(42, 157, 700, 65), 19, MUTED)
-	var lines = ["01   WASD / OKLAR · Hareket. Telefonda sol veya sağ alanda sürükle.", "02   ANA SİLAH · Otomatik ateş. Madenlere yaklaşarak topla.", "03   N / BOŞLUK · Nova. R · Tamir kiti. ESC · Duraklat.", "04   YAN SİLAH / FÜZE · Ayrı yuvalarda, otomatik çalışır.", "05   GÜÇ / HIZ · Ayrı kademeler. Tamir: kit + mineral."]
-	for i in lines.size():
-		text(p, lines[i], Rect2(42, 252 + i * 45, 700, 40), 16, TEXT)
-	text(p, "İri, halkalı madenleri topla. Küçük kırmızı atışlardan kaçın.\nF5: geçişte sefer kaydı. Yedek gemi: 1 kredi. Kredi biterse Game Over.", Rect2(42, 491, 700, 65), 14, MUTED)
-	button(p, "ANLAŞILDI     →", Rect2(42, 580, 696, 48), "close_help", "", true)
+	var overlay=screen("help",true)
+	var size=Vector2(minf(s.x-24,900),438 if phone else minf(s.y-24,720))
+	var panel=box(overlay,Rect2((s-size)*.5,size))
+	text(panel,"UÇUŞ REHBERİ",Rect2(22,12,size.x-110,28),20,MINT,true)
+	button(panel,"×",Rect2(size.x-78,8,56,56),"close_help")
+	var scroll=ScrollContainer.new();scroll.position=Vector2(22,70);scroll.size=size-Vector2(44,84);scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;panel.add_child(scroll)
+	var body=VBoxContainer.new();body.size_flags_horizontal=Control.SIZE_EXPAND_FILL;body.add_theme_constant_override("separation",14);scroll.add_child(body)
+	var entries=[
+		["GÖREVİN","Dünya'yı geride bırakan keşif filosuna yol aç. Asteroidlerden mineral topla, gemini geliştir ve 100 galaksinin sonunda insanlık için yeni bir yurda ulaş."],
+		["UÇUŞ VE ÇATIŞMA","Ekranın sol veya sağ boş alanında sürükle; bırakınca gemi yavaşlayarak durur. Bilgisayarda WASD veya oklar. Takılı silahlar otomatik ateş eder. Küçük kırmızı atışlardan kaçın; halkalı minerallere yaklaşarak topla."],
+		["NOVA VE BAKIM","Nova acil durum silahıdır; sayısı sınırlıdır. Saha tamiri bir kit ve mineral tüketir. Bilgisayarda N / boşluk Nova, R tamir, Esc duraklatma. Hangarda kalkan dolumu ve onarım da mineral ister."],
+		["İLERLEME","Her galakside 10 stage, her stage'de üç bakım durağı var. Son düşmanlar ve asteroidler temizlenince devam edilir. Boss ilk dokuz yenilgide kaçar; onuncu stage'de tamamen yok olur ve yeni gemi açılır."],
+		["GEMİNİ GELİŞTİR","Atış sekmesi silahın ateş temposunu, Manevra sekmesi geminin hızını artırır. İzci motor, Muhafız kalkan, Taarruz ateş gücünde üstündür. Araştırmalar gemi değişiminde korunur; her gövde kendi sınırına kadar kullanır. Füzeler Destek sekmesindedir."],
+		["KAYIT VE YEDEK GEMİ","Bölüm geçişlerinde SEFERİ KAYDET'e bas. Oturum kaydı kaldığın ekranı korur; ölümden önceki güvenli noktaya otomatik dönüş değildir. Kaybolan geminin yerine 1 krediyle yedek alırsın. Kredi biterse son sefer kaydını yükle veya yeniden başla."],
+		["GALAKSİLER ARASI KUŞAK","Geçiş kuşağında silah, Nova ve saha tamiri kapalıdır. Yalnızca boşluklardan manevra yaparak geç; çarpışmalar gemini yok edebilir. Çıkıştaki hangarda ücretli bakım yapabilirsin."],
+		["ZORLUK VE BAŞARIMLAR","Ayarlar'dan yeni seferin zorluğunu ve dilini seç. Kaptan Sicili toplam puanını, zorluk rekorlarını ve açılan başarımları gösterir. Kayıttaki sefer kendi zorluğunu korur."]]
+	for entry in entries:
+		var title=Label.new();title.text=entry[0];title.add_theme_font_size_override("font_size",16 if phone else 19);title.add_theme_color_override("font_color",MINT);body.add_child(title);localized_nodes.append(title)
+		var paragraph=Label.new();paragraph.text=entry[1];paragraph.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;paragraph.size_flags_horizontal=Control.SIZE_EXPAND_FILL;paragraph.add_theme_font_size_override("font_size",15 if phone else 17);body.add_child(paragraph);localized_nodes.append(paragraph)
 
 func ship_image(parent: Control, rect: Rect2) -> TextureRect:
 	var image = TextureRect.new(); image.position = rect.position; image.size = rect.size
@@ -509,7 +514,7 @@ func update_hud(run: RunState, world: FlightWorld) -> void:
 	widgets.boss_title.text = "%s · %s" % [Campaign.boss(run.galaxy).short_name,BossRoster.PRIMARY_NAMES[run.galaxy%10]]
 	for key in Catalog.MINERALS:
 		widgets["cargo_" + key].text = "%s %s" % [Catalog.MINERALS[key].symbol, Catalog.amount_text(int(run.cargo.get(key, 0)))]
-	widgets.score.text = "%06d" % run.score
+	widgets.score.text = "%06d" % Difficulty.score_for(run)
 	widgets.credits.text = "YEDEK KREDİ %d" % run.credits
 	widgets.shield_bar.value = run.shield / run.max_shield() * 100
 	widgets.hull_bar.value = run.hull / run.max_hull() * 100
@@ -517,12 +522,17 @@ func update_hud(run: RunState, world: FlightWorld) -> void:
 	widgets.weapon.text = "%s\n%sG%d / H%d" % [SignatureArsenal.FORMS[SignatureArsenal.profile(run.ship().generation).form] if run.weapon_id == "hybrid" else run.weapon().title, SignatureArsenal.TRAITS[SignatureArsenal.profile(run.ship().generation).trait] + " · " if run.weapon_id == "hybrid" else "", run.level, run.speed_level]
 	for i in 5: widgets["pip_%d" % i].color = MINT if i < ceili(run.level / 24.0) else Color("61848a3b")
 	var boss = world.get_boss()
-	widgets.boss_bar.visible = not boss.is_empty(); widgets.boss_title.visible = not boss.is_empty()
+	var boss_defeated = world.boss_spawned and (not world.defeated_boss.is_empty() or not world.escape_actor.is_empty() or run.stage_resolved)
+	widgets.boss_bar.visible = not boss.is_empty() or boss_defeated; widgets.boss_title.visible = widgets.boss_bar.visible
+	if boss_defeated:
+		widgets.boss_bar.value = 0
+		widgets.boss_title.text = "BOSS YENİLDİ · GERİ ÇEKİLİYOR" if run.stage < 9 else "BOSS YOK EDİLDİ"
 	if not world.mission.is_empty(): widgets.objective.text = world.mission_label()
 	if run.in_belt: widgets.route.text = "GEÇİT KUŞAĞI · ATEŞ KAPALI"
 	var progress = clampf(run.route_time / route.duration, 0, 1)
 	if not boss.is_empty():
 		widgets.boss_bar.value = maxf(0, boss.hp / boss.max_hp * 100)
+		widgets.boss_title.text = "%s · %d%%" % [Campaign.boss(run.galaxy).short_name,ceili(boss.hp/boss.max_hp*100)]
 		progress = 1 - boss.hp / boss.max_hp
 	widgets.progress.value = progress * 100
 	widgets.progress_label.text = "%s   %d%%" % ["MUHAFIZ ETKİSİZLEŞTİRİLİYOR" if not boss.is_empty() else "ROTADA İLERLENİYOR", int(progress * 100)]
@@ -610,8 +620,8 @@ func update_hangar(run: RunState) -> void:
 func show_result(won: bool, run: RunState) -> void:
 	widgets.result_kicker.text = "100 GALAKSİ / 1.000 STAGE TAMAMLANDI" if won else "BAĞLANTI KESİLDİ / GEMİ KAYBEDİLDİ"
 	widgets.result_title.text = "YENİ BİR YURT." if won else "UMUT HÂLÂ VAR."
-	widgets.result_description.text = "Yüz galaksinin geçitleri açıldı. Yaşanabilir dünyaya ulaşan keşif filosu, insanlığın yeni yurdunu kuruyor. Son gövde de filona katıldı. Bu uzun yolculuk tamamlandı." if won else "Son güvenli durağa dönebilirsin. O noktadaki gemin, kaynakların ve geliştirmelerin korunur."
-	widgets.result_stats.text = "PUAN %06d    MADEN %d    SÜRE %s" % [run.score, run.mined, Catalog.time_text(run.time)]
+	widgets.result_description.text = "Yüz galaksinin geçitleri açıldı. Yaşanabilir dünyaya ulaşan keşif filosu, insanlığın yeni yurdunu kuruyor. Son gövde de filona katıldı. Bu uzun yolculuk tamamlandı." if won else "Elle kaydettiğin son seferi yükleyerek o andaki gemini, madenlerini ve geliştirmelerini geri alabilirsin."
+	widgets.result_stats.text = "PUAN %06d    MADEN %d    SÜRE %s" % [Difficulty.score_for(run), run.mined, Catalog.time_text(run.time)]
 	widgets.result_retry.text = "YENİ SEFER     →" if won else "YEDEK GEMİ AL · 1 KREDİ     →"
 
 func toast(message: String) -> void:
@@ -650,7 +660,7 @@ func build_story(s: Vector2) -> void:
 	widgets.story_page = text(overlay, "", Rect2(left, margin + 4, available, 24), 12, MINT)
 	widgets.story_title = text(overlay, "", Rect2(left, margin + 40, available, 90), 26 if phone else 40, TEXT, true)
 	widgets.story_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var body = RichTextLabel.new(); body.position = Vector2(left, margin + 135); body.size = Vector2(available, s.y - margin * 2 - 215)
+	var body = RichTextLabel.new(); localized_nodes.append(body); body.auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED; body.position = Vector2(left, margin + 135); body.size = Vector2(available, s.y - margin * 2 - 215)
 	body.add_theme_font_override("normal_font", normal_font); body.add_theme_font_size_override("normal_font_size", 17 if phone else 23); body.add_theme_color_override("default_color", TEXT)
 	body.scroll_active = true; body.bbcode_enabled = false; overlay.add_child(body); widgets.story_body = body
 	button(overlay, "DEVAM  →", Rect2(left, s.y - margin - 60, available * 0.60, 56), "story_next", "", true)
@@ -672,7 +682,7 @@ func update_save_state(allowed: bool, available: bool) -> void:
 	if widgets.has("manual_load"): widgets.manual_load.disabled = not available
 
 func story_text(parent: Control, rect: Rect2, font_size: int) -> RichTextLabel:
-	var body = RichTextLabel.new(); body.position = rect.position; body.size = rect.size; body.scroll_active = true
+	var body = RichTextLabel.new(); localized_nodes.append(body); body.auto_translate_mode=Node.AUTO_TRANSLATE_MODE_DISABLED; body.position = rect.position; body.size = rect.size; body.scroll_active = true
 	body.add_theme_font_size_override("normal_font_size",font_size); body.add_theme_color_override("default_color",TEXT); parent.add_child(body); return body
 
 func build_module_page(page: Control) -> void:
@@ -768,3 +778,67 @@ func show_loss(run: RunState, owned: Array, manual_available: bool) -> void:
 
 func replacement_ship_id() -> String:
 	return str(widgets.loss_ship.get_item_metadata(widgets.loss_ship.selected)) if widgets.loss_ship.item_count > 0 else ""
+
+func starter_readout(spec: ShipSpec) -> String:
+	return "HIZ %d · KALKAN %d · ATEŞ ×%.2f" % [spec.speed,ceili(ShipDoctrine.shield_capacity(spec,0)),spec.weapon_power]
+
+func build_settings(s: Vector2) -> void:
+	var overlay=screen("settings",true)
+	var size=Vector2(minf(s.x-24,920),438 if phone else 510)
+	var p=box(overlay,Rect2((s-size)*.5,size))
+	text(p,"DİL / LANGUAGE",Rect2(20,12,size.x-110,26),18,MINT,true)
+	button(p,"×",Rect2(size.x-76,6,56,56),"settings_close")
+	var i=0;var width=(size.x-70)/4
+	for code in Loc.LANGUAGES:
+		var b=button(p,Loc.LANGUAGES[code],Rect2(20+(i%4)*(width+10),52+(i/4)*64,width,56),"language",code)
+		b.set_meta("language_code",code);widgets["language_"+code]=b;i+=1
+	text(p,"YENİ SEFER ZORLUĞU",Rect2(20,184,size.x-40,24),14,MINT,true)
+	for n in Difficulty.ORDER.size():
+		var id=Difficulty.ORDER[n]
+		widgets["difficulty_"+id]=button(p,Difficulty.rules(id).title,Rect2(20+n*(size.x-30)/3,213,(size.x-60)/3,56),"difficulty",id)
+	widgets.difficulty_info=text(p,"",Rect2(20,278,size.x-40,57),14,MUTED);widgets.difficulty_info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	button(p,"KAPTAN SİCİLİ / BAŞARIMLAR",Rect2(20,size.y-76,size.x-40,56),"records","",true)
+
+func update_settings(mode: String) -> void:
+	for code in Loc.LANGUAGES: widgets["language_"+code].disabled=code==Loc.locale
+	for id in Difficulty.ORDER: widgets["difficulty_"+id].disabled=id==mode
+	widgets.difficulty_info.text=Difficulty.rules(mode).description+" Yeni seçim kayıtlı seferini değiştirmez."
+	widgets.start_button.text="YENİ · %s" % Difficulty.rules(mode).title
+
+func build_records(s: Vector2) -> void:
+	var overlay=screen("records",true)
+	var size=Vector2(minf(s.x-24,1000),438 if phone else minf(s.y-24,760))
+	var p=box(overlay,Rect2((s-size)*.5,size))
+	text(p,"KAPTAN SİCİLİ",Rect2(20,12,size.x-110,28),21,MINT,true)
+	button(p,"×",Rect2(size.x-76,6,56,56),"records_close")
+	widgets.records_summary=text(p,"",Rect2(20,51,size.x-40,61),14,TEXT);widgets.records_summary.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	var scroll=ScrollContainer.new();scroll.position=Vector2(20,118);scroll.size=Vector2(size.x-40,size.y-132);scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;p.add_child(scroll)
+	var body=VBoxContainer.new();body.size_flags_horizontal=Control.SIZE_EXPAND_FILL;body.add_theme_constant_override("separation",12);scroll.add_child(body)
+	widgets.badges={}
+	for badge in PilotLog.BADGES:
+		var row=Label.new();row.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;row.size_flags_horizontal=Control.SIZE_EXPAND_FILL;row.add_theme_font_size_override("font_size",15 if phone else 17);body.add_child(row);localized_nodes.append(row);widgets.badges[badge[0]]=row
+
+func show_records(profile: Dictionary) -> void:
+	var replays: PackedStringArray=[]
+	for id in Difficulty.ORDER: replays.append("%s %s" % [Loc.t(Difficulty.rules(id).title),Catalog.amount_text(int(profile.get("difficulty_records",{}).get(id,{}).get("best",0)))])
+	widgets.records_summary.text="TOPLAM PUAN %s · REKOR %s · BAŞARIM %d/%d\n%s" % [Catalog.amount_text(int(profile.get("total_score",0))),Catalog.amount_text(int(profile.get("best_score",0))),profile.get("achievements",{}).size(),PilotLog.BADGES.size()," / ".join(replays)]
+	for badge in PilotLog.BADGES:
+		var unlocked=profile.get("achievements",{}).has(badge[0])
+		var row: Label=widgets.badges[badge[0]];row.text=("✓ " if unlocked else "○ ")+badge[1]+"\n"+badge[2];row.add_theme_color_override("font_color",MINT if unlocked else MUTED)
+	screens.records.show();localize_visible()
+
+func localize_visible() -> void:
+	for node in localized_nodes:
+		if not is_instance_valid(node) or not node.is_visible_in_tree(): continue
+		if node.has_meta("localized_last") and node.get_meta("localized_last")==node.text: continue
+		var source: String=node.text
+		var result=Loc.t(source)
+		node.text=result;node.set_meta("localized_last",result)
+		if node is Button or (node is Label and node.autowrap_mode==TextServer.AUTOWRAP_OFF):
+			var f=node.get_theme_font("font")
+			var original=int(node.get_meta("original_font_size",node.get_theme_font_size("font_size")))
+			node.set_meta("original_font_size",original)
+			var widest=0.0
+			for line in result.split("\n"): widest=maxf(widest,f.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,original).x)
+			var fit=mini(original,maxi(11 if phone else 10,int(original*(node.size.x-(14 if node is Button else 2))/maxf(1,widest))))
+			node.add_theme_font_size_override("font_size",fit)

@@ -7,5 +7,5 @@ func launch() -> void:
 	var main=load("res://scenes/main.tscn").instantiate(); root.add_child(main); current_scene=main
 	await process_frame
 	root.close_requested.connect(main.request_quit)
-	DisplayServer.window_set_title("Galaxy Miner 0.11 · DENGE DENEMESİ / HİLESİZ AYRI KAYIT")
+	DisplayServer.window_set_title("Galaxy Miner 1.0 · DENGE DENEMESİ / HİLESİZ AYRI KAYIT")
 	if not main.load_game(): main.start_run()

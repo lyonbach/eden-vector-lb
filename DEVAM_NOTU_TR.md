@@ -1,6 +1,16 @@
 # Galaxy Miner — Devam notu
 
-2 Kasım 2026. Güncel sürüm **Godot 0.11 / Uzman Filo**, dal `codex/yeni-ufuk-06`. Önceki 0.7 commit: `e155a50debe07197bf57838af11e8b69d79df2c1`. Kullanıcı geliştirme kararlarını ve bu dalda GitHub’a yüklemeyi yetkilendirdi; gereksiz tekrar izin isteme. Hedef iPhone; Mac native sürümü çalışır. İmzalı 0.11.0/build9 fiziksel iPhone’a güncellendi ve başlatıldı. 0.10 kontrollerini kullanıcı test etti; yeni katmanlar/uzmanlık hissi bekleniyor.
+2 Kasım2026. Güncel sürüm **Godot1.0 / Son Sefer**, dal **`codex/final-1-0`**. Kullanıcı bütün revizyonu, testten sonra iPhone kurulumunu, Android APK'sini ve AYRI final dalına GitHub yüklemesini açıkça yetkilendirdi. 1.0.0/build10 cihazın üstüne kuruldu ve açıldı; eski kayıt silinmedi. Önceki dal `codex/yeni-ufuk-06` korunur. Aşağıdaki0.8–0.11 notları tarihseldir.
+
+## 1.0 son tur
+
+`godot/REVISION_FINAL_TR.md`, `BALANCE_FINAL_TR.md` güncel kapsam. Yeni Difficulty3sabitmod; RunStateşema7(difficulty/run_id/stage_damage/practice), profilşema3(PilotLog:19badge,total/best/perdifficultyrecords). Manuel geri dönüşte yüksek su işareti puanı çoğaltmaz; eski kayıtta hasarsızstage bilinmiyor=-1; testmodu practice,puan/badge yok. Yeni zorluk başlangıç bankası/araştırması ayrıdır;filo ortak.
+
+Loc:TR/EN/IT/DE/ES/RU;670çeviri+226özelad/teknikbiçim; frozen locale_sources.json kimliklerini değiştirme. locale_rows.tsv→build_locales.py JSON; heriki export include_filter data/locales/*.json şart. Derleme sırasında kişisel Team ID geçici; depopresetboş. Ayarlar/rehber/sicil/hikâye/HUD çevrilir. SceneryCourse100galaksipaleti+stageilerlemesi+stage10arena;4mevcutresim+ikiresimparallaxkatmanı. Kestrelorijinal;Aegis/RavagerayrıSVG,build_starter_art.py üreticiye bağlı.
+
+Doğrulama:820eski+722yeni=1542Godotkontrol,4PCM;162ekonomisenaryosu/162000stage/16200checkpoint,repairshortfall0;hiççiftmax100öncesiyok.300bosscleanup0hata,tepe66/160;60fire0hata,min.949model,80/200.47nativeekranaltıdil/galaksiler;PCK200boss+sonscene+5localeJSON+testtoolshariç. Android147106344bayt;SHA256 0ed7d706631db972f725dd9766504e85c43ca1d643496d2efb3f1dec2f4163d5;v2/v3,CRC,16KB,ARM7/64,API24/36,VIBRATEonly. GerçekAndroidcihaztestiyok;insan80saatturuveFPSölçümüiddiasıyok.
+
+MobilçıktılarGitdışı:godot/exports/iphone-final veexports/android/GalaxyMiner-1.0.0-test.apk. Yerelaraçlarartifacts/toolchain,keystore/cihaz/imzabilgileriniGit'ealma. Artifacts/final-*.png görselkanıt; /tmp/gmf-* günlükleri. ReleaseAPKekidir,kaynakGitblobunadeğil.
 
 ## Önce okunacaklar
 

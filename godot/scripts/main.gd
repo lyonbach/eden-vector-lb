@@ -6,6 +6,7 @@ var ui: GameUI
 var audio: SoundSystem
 var haptics: HapticFeedback
 var preferences: Dictionary = {"haptics": true, "parallax": true}
+var selected_difficulty: String = "standard"
 var run: RunState
 var phase: String = "menu"
 var selected_ship: String = "kestrel"
@@ -29,7 +30,10 @@ func _ready() -> void:
 	get_tree().auto_accept_quit = false
 	profile = CampaignProfile.normalize(SaveStore.read("profile"))
 	var saved_preferences = SaveStore.read("preferences")
-	for key in preferences: preferences[key] = bool(saved_preferences.get(key, true))
+	for key in ["haptics","parallax"]: preferences[key] = bool(saved_preferences.get(key, true))
+	Loc.configure(str(saved_preferences.get("language","tr")))
+	selected_difficulty = Difficulty.valid(str(saved_preferences.get("difficulty","standard")))
+	preferences.language = Loc.locale; preferences.difficulty = selected_difficulty
 	world = FlightWorld.new(); add_child(world)
 	painter = SpacePainter.new(); painter.world = world; add_child(painter)
 	painter.parallax_enabled = preferences.parallax
@@ -64,6 +68,7 @@ func set_phase(next: String) -> void:
 		painter.selected_ship = selected_ship
 		audio.set_track("menu")
 		update_continue_label()
+		ui.update_settings(selected_difficulty)
 		ui.select_ship(selected_ship)
 	elif next == "hangar":
 		audio.set_track("hangar"); ui.update_hangar(run)
@@ -79,10 +84,10 @@ func set_phase(next: String) -> void:
 	elif next in ["stage_clear", "galaxy_clear"]:
 		audio.set_track("hangar"); ui.show_clear(run)
 	if run != null: ui.update_hud(run, world)
-	ui.update_save_state(can_manual_save(), has_manual_save())
+	ui.update_save_state(can_manual_save(), has_manual_save());ui.localize_visible()
 
 func start_run() -> void:
-	run = RunState.create(selected_ship, profile)
+	run = RunState.create(selected_ship, PilotLog.seed_profile(profile,selected_difficulty),selected_difficulty)
 	world.begin(run)
 	autosave = 0
 	story_index = 0; story_kind = "intro"; story_target = "flight"; set_phase("story")
@@ -95,6 +100,7 @@ func show_route_banner() -> void:
 func save_game(_checkpoint: bool = false) -> void:
 	if run == null or phase == "menu": return
 	if phase == "story" and story_target == "menu": return
+	record_progress()
 	var snapshot = snapshot_data()
 	if not SaveStore.write("active", snapshot):
 		ui.toast("KAYIT YAZILAMADI · DOSYA ERİŞİMİNİ KONTROL ET")
@@ -154,6 +160,7 @@ func _on_victory() -> void:
 	run.campaign_complete = run.galaxy == Campaign.GALAXIES - 1 and run.stage == Campaign.STAGES - 1
 	profile.routes = maxi(int(profile.get("routes", 0)), run.cleared_routes)
 	CampaignProfile.claim(profile, run)
+	PilotLog.observe(profile,run,true)
 	SaveStore.write("profile", profile)
 	outcome_left = 2.8
 	set_phase("boss_exit"); save_game(true)
@@ -233,7 +240,7 @@ func purchase(command: String) -> void:
 		ui.toast(lock if not lock.is_empty() else "YETERLİ MADEN YOK")
 		return
 	audio.effect("upgrade"); ui.toast(message)
-	ui.update_hangar(run); ui.update_hud(run, world); save_game(true)
+	ui.update_hangar(run); ui.update_hud(run, world);ui.localize_visible(); save_game(true)
 
 func _on_action(command: String, argument: String) -> void:
 	if quitting: return
@@ -292,7 +299,19 @@ func _on_action(command: String, argument: String) -> void:
 		"operations_close": ui.screens.operations.hide()
 		"send_aid":
 			if phase == "hangar" and run.send_aid(): audio.effect("upgrade"); save_game(); ui.show_operations(run); ui.update_hangar(run); ui.toast("YARDIM KARGOSU ATLAS’A TESLİM EDİLDİ")
-		"help": ui.screens.help.show()
+		"settings":
+			ui.update_settings(selected_difficulty);ui.screens.settings.show();ui.localize_visible()
+		"settings_close": ui.screens.settings.hide()
+		"language":
+			if phase != "menu" or not Loc.LANGUAGES.has(argument): return
+			Loc.configure(argument);preferences.language=argument;SaveStore.write("preferences",preferences)
+			ui.rebuild();ui.update_settings(selected_difficulty);ui.screens.settings.show();ui.localize_visible()
+		"difficulty":
+			if phase != "menu": return
+			selected_difficulty=Difficulty.valid(argument);preferences.difficulty=selected_difficulty;SaveStore.write("preferences",preferences);ui.update_settings(selected_difficulty);ui.localize_visible()
+		"records": ui.show_records(profile)
+		"records_close": ui.screens.records.hide()
+		"help": ui.screens.help.show();ui.localize_visible()
 		"close_help": ui.screens.help.hide()
 		"sound": ui.widgets.sound.text = "SES AÇIK" if audio.toggle() else "SES KAPALI"
 		"haptics", "parallax":
@@ -302,6 +321,7 @@ func _on_action(command: String, argument: String) -> void:
 			ui.update_preferences(preferences.haptics, preferences.parallax)
 		"refresh":
 			update_continue_label()
+			ui.update_settings(selected_difficulty)
 			ui.widgets.sound.text = "SES AÇIK" if audio.enabled else "SES KAPALI"
 			ui.update_preferences(preferences.haptics, preferences.parallax)
 			if run != null:
@@ -314,13 +334,14 @@ func _on_action(command: String, argument: String) -> void:
 			ui.update_save_state(can_manual_save(), has_manual_save())
 
 func _process(dt: float) -> void:
-	if run == null or quitting: return
+	if quitting: return
+	if run == null: return
 	if phase == "boss_exit":
 		outcome_left -= dt
 		if outcome_left <= 0: finish_boss_exit()
 	hud_timer += dt
 	if hud_timer > 0.10:
-		hud_timer = 0; ui.update_hud(run, world)
+		hud_timer = 0; ui.update_hud(run, world);ui.localize_visible()
 	if phase == "flight":
 		autosave += dt
 		if autosave > 8.0:
@@ -425,3 +446,8 @@ func update_continue_label() -> void:
 	ui.widgets.continue_button.disabled = active.is_empty()
 	var id = str(active.get("run",{}).get("ship_id",""))
 	ui.widgets.continue_button.text = "DEVAM · " + Catalog.ship_spec(id).title if Catalog.valid_ship(id) else "DEVAM"
+
+func record_progress() -> void:
+	if run==null: return
+	PilotLog.observe(profile,run)
+	SaveStore.write("profile",profile)

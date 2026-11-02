@@ -43,6 +43,8 @@ def ships():
 <path d="M-81-5h8m-8 3h8" stroke="{accent}" stroke-width="1"/>
 <g fill="#d9e6d9"><circle cx="-83" cy="16" r="1.1"/><circle cx="-30" cy="25" r="1.1"/><circle cx="38" cy="15" r="1.1"/><circle cx="-88" cy="-38" r="1"/><circle cx="-88" cy="38" r="1"/></g>{fins}</svg>'''
         (ROOT / 'assets/ships' / f'{name}.svg').write_text(text)
+    from build_starter_art import specialize_starters
+    specialize_starters()
     shutil.copyfile(ROOT.parent / 'assets/mark.svg', ROOT / 'assets/mark.svg')
 
 
