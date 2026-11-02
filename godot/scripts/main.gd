@@ -63,7 +63,7 @@ func set_phase(next: String) -> void:
 	if next == "menu":
 		painter.selected_ship = selected_ship
 		audio.set_track("menu")
-		ui.widgets.continue_button.disabled = SaveStore.read("active").is_empty()
+		update_continue_label()
 		ui.select_ship(selected_ship)
 	elif next == "hangar":
 		audio.set_track("hangar"); ui.update_hangar(run)
@@ -210,6 +210,7 @@ func purchase(command: String) -> void:
 	match command:
 		"upgrade_weapon": success = run.upgrade_weapon(); message = "ANA SİLAH GELİŞTİRİLDİ"
 		"upgrade_speed": success = run.upgrade_speed(); message = "ATIŞ HIZI GELİŞTİRİLDİ"
+		"upgrade_engine": success = run.upgrade_engine(); message = "MANEVRA MOTORU GELİŞTİRİLDİ"
 		"calibrate_weapon": success = run.calibrate_weapon(); message = "SİLAH GÜNCEL ARAŞTIRMAYA KALİBRE EDİLDİ"
 		"upgrade_signature": success = run.upgrade_signature(); message = "ÖZEL ÇEKİRDEK GELİŞTİRİLDİ"
 		"weapon_mod": success = run.toggle_mod(); message = "SİLAH MODÜLÜ GÜNCELLENDİ"
@@ -227,7 +228,7 @@ func purchase(command: String) -> void:
 		"switch_weapon":
 			run.switch_weapon(); success = true; message = "%s TAKILDI · KAYITLI GELİŞTİRMELER KORUNUYOR" % run.weapon().title
 	if not success:
-		var lock = run.speed_lock() if command == "upgrade_speed" else run.upgrade_lock() if command == "upgrade_weapon" else run.side_lock() if command == "upgrade_side" else run.magnet_lock() if command == "upgrade_magnet" else run.missile_lock() if command == "upgrade_missile" else ""
+		var lock = run.engine_lock() if command == "upgrade_engine" else run.shield_lock() if command == "upgrade_shield" else run.speed_lock() if command == "upgrade_speed" else run.upgrade_lock() if command == "upgrade_weapon" else run.side_lock() if command == "upgrade_side" else run.magnet_lock() if command == "upgrade_magnet" else run.missile_lock() if command == "upgrade_missile" else ""
 		if (command == "upgrade_reactor" and run.reactor_level >= run.reactor_limit()) or (command == "upgrade_refit" and run.hull_refit >= 3 + run.galaxy): lock = "BU GALAKSİ İÇİN SINIRA ULAŞILDI"
 		ui.toast(lock if not lock.is_empty() else "YETERLİ MADEN YOK")
 		return
@@ -280,7 +281,7 @@ func _on_action(command: String, argument: String) -> void:
 			set_phase("flight"); save_game(); show_route_banner()
 		"repair_kit": world.repair_kit(); save_game()
 		"nova": world.nova(); save_game()
-		"upgrade_weapon", "upgrade_speed", "weapon_mod", "upgrade_signature", "calibrate_weapon", "recharge", "upgrade_shield", "repair_hull", "buy_kit", "switch_weapon", "upgrade_missile", "upgrade_side", "switch_side", "upgrade_magnet", "upgrade_reactor", "upgrade_refit": purchase(command)
+		"upgrade_weapon", "upgrade_speed", "upgrade_engine", "weapon_mod", "upgrade_signature", "calibrate_weapon", "recharge", "upgrade_shield", "repair_hull", "buy_kit", "switch_weapon", "upgrade_missile", "upgrade_side", "switch_side", "upgrade_magnet", "upgrade_reactor", "upgrade_refit": purchase(command)
 		"hangar_tab": ui.select_hangar_tab(argument)
 		"retry", "result_continue":
 			if phase == "stage_clear": next_stage()
@@ -300,7 +301,7 @@ func _on_action(command: String, argument: String) -> void:
 			SaveStore.write("preferences", preferences)
 			ui.update_preferences(preferences.haptics, preferences.parallax)
 		"refresh":
-			ui.widgets.continue_button.disabled = SaveStore.read("active").is_empty()
+			update_continue_label()
 			ui.widgets.sound.text = "SES AÇIK" if audio.enabled else "SES KAPALI"
 			ui.update_preferences(preferences.haptics, preferences.parallax)
 			if run != null:
@@ -418,3 +419,9 @@ func buy_replacement() -> bool:
 	if not run.buy_replacement(id, profile.ships): return false
 	selected_ship = id; world.begin(run); set_phase("flight"); save_game(); show_route_banner()
 	return true
+
+func update_continue_label() -> void:
+	var active = SaveStore.read("active")
+	ui.widgets.continue_button.disabled = active.is_empty()
+	var id = str(active.get("run",{}).get("ship_id",""))
+	ui.widgets.continue_button.text = "DEVAM · " + Catalog.ship_spec(id).title if Catalog.valid_ship(id) else "DEVAM"

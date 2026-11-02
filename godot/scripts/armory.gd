@@ -13,7 +13,7 @@ const RECIPES = {
 
 static func stats(state) -> Dictionary:
 	var spec = state.weapon()
-	var rays = 1 + int(state.level >= 11) + int(state.level >= 23)
+	var rays = ShipDoctrine.rays(state)
 	var fault = 1.0 - state.weapon_fault * 0.08
 	var result = {"damage": spec.damage[0] * (1 + (mini(state.level, 30) - 1) * 0.07 + maxi(0, state.level - 30) * 0.035) / (1 + (rays - 1) * 0.65) * state.damage_power() * fault,
 		"interval": spec.intervals[0] / (1 + (mini(state.speed_level, 24) - 1) * 0.022 + maxi(0, state.speed_level - 24) * 0.0115) * (1 + state.weapon_fault * 0.06),
@@ -46,7 +46,8 @@ static func cost(state, speed: bool = false) -> Dictionary:
 static func angles(state) -> Array[float]:
 	var result: Array[float] = []
 	var count = stats(state).rays
-	for i in count: result.append((i - (count - 1) * 0.5) * (0.17 if state.weapon_id == "microwave" else 0.085))
+	var spacing = minf(0.17 if state.weapon_id == "microwave" else 0.085, (0.42 if state.weapon_id == "microwave" else 0.22) / maxf(1,count-1))
+	for i in count: result.append((i - (count - 1) * 0.5) * spacing)
 	return result
 
 static func required_progress(tier: int, speed: bool = false) -> int:

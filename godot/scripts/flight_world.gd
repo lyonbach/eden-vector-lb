@@ -303,6 +303,7 @@ func fire_weapon() -> void:
 	if run.weapon_id == "hybrid" and run.ship().generation > 0: SignatureArsenal.emit(self); return
 	var stats = run.weapon_stats()
 	for angle in Armory.angles(run):
+		if shots.size() >= 200: break
 		var kind = "laser" if run.weapon_id == "hybrid" else run.weapon_id
 		var speed = 2050.0 if kind == "laser" else 650.0 if kind == "magma" else 880.0 if kind == "microwave" else 1150.0 * (1.1 if kind == "pulse" and run.level >= 50 else 1.0)
 		var origin = player + Vector2(48, 0)
@@ -312,6 +313,7 @@ func fire_weapon() -> void:
 			"length": stats.length, "travel": 0.0, "previous_travel": 0.0,
 			"remaining": stats.pierce, "hits": [], "life": 1.7, "dead": false})
 		if run.weapon_id == "hybrid":
+			if shots.size() >= 200: break
 			var plasma = shots[-1].duplicate(true)
 			plasma.kind = "plasma"; plasma.v = Vector2.from_angle(angle) * 1100
 			plasma.damage = stats.damage * (0.55 if run.mod_active() else 0.45); plasma.width = 7.0; plasma.length = 32.0
@@ -324,6 +326,7 @@ func fire_side_weapons() -> void:
 	var spec = run.side_weapon()
 	var tier = run.side_level - 1
 	for side in [-1, 1]:
+		if shots.size() >= 200: break
 		var origin = player + Vector2(-7, side * 30)
 		shots.append({"p": origin, "previous": origin, "v": Vector2.from_angle(side * spec.angle) * (1600 if spec.id == "laser" else 1050),
 			"kind": spec.id, "source": "side", "color": spec.color, "damage": spec.damage[tier] * run.damage_power(), "width": 2.0 + run.side_level * 0.65,
@@ -410,7 +413,7 @@ func tick(dt: float) -> void:
 	var movement = Vector2(float(Input.is_physical_key_pressed(KEY_D) or Input.is_physical_key_pressed(KEY_RIGHT)) - float(Input.is_physical_key_pressed(KEY_A) or Input.is_physical_key_pressed(KEY_LEFT)), float(Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN)) - float(Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_UP)))
 	if dragging:
 		movement = (drag_origin + (drag_current - drag_start) * 1.35 - player) / 30.0
-	velocity = velocity.move_toward(movement.limit_length(1.0) * run.ship().speed, run.ship().speed * (7.0 if movement.length() < 0.1 else 4.5) * dt)
+	velocity = velocity.move_toward(movement.limit_length(1.0) * run.maneuver_speed(), run.maneuver_acceleration(movement.length() < 0.1) * dt)
 	player += velocity * dt
 	var flight_area = ViewportLayout.flight_rect(get_viewport())
 	player = player.clamp(flight_area.position, flight_area.end)

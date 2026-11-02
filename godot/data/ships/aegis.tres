@@ -6,6 +6,7 @@ script = ExtResource("1")
 id = "aegis"
 title = "AEGIS"
 role = "MUHAFIZ"
+specialty = "shield"
 description = "Güçlü kalkan. Hataları affeden ağır gövde."
 hull = 145.0
 shield = 125.0

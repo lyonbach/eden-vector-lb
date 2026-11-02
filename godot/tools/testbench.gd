@@ -204,7 +204,7 @@ func apply_loadout(maximum: bool) -> void:
 	main.run.side_id = "plasma" if maximum else "pulse" if side.selected == 0 else ["pulse", "laser", "plasma"][(side.selected - 1) / 3]
 	main.run.missile_level = 3 if maximum else int(missile.value)
 	if maximum:
-		main.run.magnet_level = 5; main.run.shield_level = 3; main.run.reactor_level = main.run.reactor_limit(); main.run.hull_refit = 3 + main.run.galaxy
+		main.run.magnet_level = 5; main.run.shield_level = main.run.doctrine().shield; main.run.engine_level = main.run.doctrine().engine; main.run.reactor_level = main.run.reactor_limit(); main.run.hull_refit = 3 + main.run.galaxy
 	heal_run(); main.world.shots.clear(); main.world.missiles.clear()
 	main.ui.update_hud(main.run, main.world)
 	if main.phase == "hangar": main.ui.update_hangar(main.run)

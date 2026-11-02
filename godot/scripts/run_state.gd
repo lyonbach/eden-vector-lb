@@ -24,6 +24,7 @@ var missile_level: int = 0
 var magnet_level: int = 0
 var reactor_level: int = 0
 var hull_refit: int = 0
+var engine_level: int = 0
 var side_id: String = "pulse"
 var side_level: int = 0
 var side_spent: Dictionary = Catalog.inventory()
@@ -70,10 +71,32 @@ func weapon() -> WeaponSpec:
 	return weapon_for(weapon_id)
 
 func max_hull() -> float:
-	return ship().hull + hull_refit * 5.0
+	return ship().hull + hull_refit * doctrine().refit
 
 func max_shield() -> float:
-	return ship().shield * 0.45 + shield_level * 8.0
+	return ShipDoctrine.shield_capacity(ship(), shield_level)
+
+func doctrine() -> Dictionary:
+	return ShipDoctrine.profile(ship())
+
+func maneuver_speed() -> float:
+	return ship().speed * ShipDoctrine.engine_multiplier(ship(), engine_level)
+
+func maneuver_acceleration(braking: bool = false) -> float:
+	return maneuver_speed() * (doctrine().brake if braking else doctrine().accel) * (1.0 + mini(engine_level,doctrine().engine) * 0.004)
+
+func engine_cost() -> Dictionary:
+	if engine_level >= doctrine().engine: return {}
+	return {"ferrite":20+engine_level*8, "crystal":8+engine_level*4, "iridium":engine_level/8}
+
+func engine_lock() -> String:
+	if engine_level >= doctrine().engine: return "BU GÖVDE İÇİN MAKSİMUM"
+	var required = ceili(engine_level * 990.0 / (doctrine().engine - 1))
+	return "%d STAGE TAMAMLA" % required if engine_level >= ShipDoctrine.engine_tiers(ship(),total_progress()) else ""
+
+func upgrade_engine() -> bool:
+	if not engine_lock().is_empty() or not pay(engine_cost()): return false
+	engine_level += 1; return true
 
 func total_progress() -> int:
 	return maxi(milestone_base, cleared_stages)
@@ -83,7 +106,7 @@ func route_spec() -> Dictionary:
 	return Campaign.route(galaxy, stage, route)
 
 func damage_power() -> float:
-	return ship().weapon_power + reactor_level * 0.025
+	return ship().weapon_power + mini(reactor_level,doctrine().reactor) * 0.025
 
 func magnet_radius() -> float:
 	return minf(420, ship().magnet + magnet_level * 35)
@@ -152,13 +175,23 @@ func switch_weapon() -> Dictionary:
 	return Catalog.inventory()
 
 func shield_cost() -> Dictionary:
-	return {"ferrite": 8 + 6 * shield_level, "crystal": 9 + 5 * shield_level} if shield_level < 3 else {}
+	if shield_level >= doctrine().shield: return {}
+	var cost = {"ferrite":8+6*shield_level,"crystal":9+5*shield_level}
+	if shield_level >= 8: cost.iridium = shield_level / 4
+	if shield_level >= 20: cost.cobalt = shield_level / 12
+	return cost
+
+func shield_lock() -> String:
+	if shield_level >= doctrine().shield: return "BU GÖVDE İÇİN MAKSİMUM"
+	var required = ceili((shield_level - 2) * 990.0 / (doctrine().shield - 3))
+	return "%d STAGE TAMAMLA" % required if shield_level >= ShipDoctrine.shield_tiers(ship(),total_progress()) else ""
 
 func upgrade_shield() -> bool:
-	if shield_level >= 3 or not pay(shield_cost()):
+	if not shield_lock().is_empty() or not pay(shield_cost()):
 		return false
+	var capacity = max_shield()
 	shield_level += 1
-	shield = minf(max_shield(), shield + 8)
+	shield = minf(max_shield(), shield + max_shield() - capacity)
 	return true
 
 func repair_cost() -> Dictionary:
@@ -252,7 +285,7 @@ func upgrade_magnet() -> bool:
 	return true
 
 func reactor_limit() -> int:
-	return 2 + galaxy * 2 + stage / 5
+	return mini(doctrine().reactor, 2 + galaxy * 2 + stage / 5 + int((doctrine().reactor - 201) * galaxy / 99.0))
 
 func reactor_cost() -> Dictionary:
 	return {"ferrite": 26 + reactor_level * 5, "crystal": 12 + reactor_level * 3, "iridium": 2 + reactor_level / 4}
@@ -267,7 +300,8 @@ func refit_cost() -> Dictionary:
 
 func upgrade_refit() -> bool:
 	if hull_refit >= 3 + galaxy or not pay(refit_cost()): return false
-	hull_refit += 1; hull = minf(max_hull(), hull + 5)
+	var capacity = max_hull()
+	hull_refit += 1; hull = minf(max_hull(), hull + max_hull() - capacity)
 	return true
 
 func take_damage(amount: float) -> bool:
@@ -289,7 +323,7 @@ func collect(type: String, amount: int) -> void:
 
 func serialize() -> Dictionary:
 	store_weapon()
-	return {"schema": 5, "signature_bank": signature_bank.duplicate(), "story_state": story_state.duplicate(true), "credits": credits, "deaths": deaths, "mission_records": mission_records.duplicate(), "weapon_mods": weapon_mods.duplicate(), "mods_enabled": mods_enabled.duplicate(),
+	return {"schema": 6, "engine_level": engine_level, "signature_bank": signature_bank.duplicate(), "story_state": story_state.duplicate(true), "credits": credits, "deaths": deaths, "mission_records": mission_records.duplicate(), "weapon_mods": weapon_mods.duplicate(), "mods_enabled": mods_enabled.duplicate(),
 		"speed_level": speed_level, "weapon_fault": weapon_fault, "damage_wear": damage_wear,
 		"weapon_bank": weapon_bank.duplicate(true), "side_bank": side_bank.duplicate(true), "in_belt": in_belt,
 		"belt_completed": belt_completed, "discoveries": discoveries.duplicate(),
@@ -328,7 +362,8 @@ static func restore(data: Dictionary) -> RunState:
 	state.side_bank = data.get("side_bank", {}).duplicate(true)
 	state.in_belt = bool(data.get("in_belt", false)); state.belt_completed = bool(data.get("belt_completed", false))
 	state.discoveries = data.get("discoveries", []).duplicate()
-	state.shield_level = clampi(int(data.get("shield_level", 0)), 0, 3)
+	state.shield_level = clampi(int(data.get("shield_level", 0)), 0, ShipDoctrine.MAX_SHIELD)
+	state.engine_level = clampi(int(data.get("engine_level", 0)), 0, ShipDoctrine.MAX_ENGINE)
 	state.missile_level = clampi(int(data.get("missile_level", 0)), 0, 3)
 	state.galaxy = clampi(int(data.get("galaxy", 0)), 0, Campaign.GALAXIES - 1)
 	state.stage = clampi(int(data.get("stage", 0)), 0, Campaign.STAGES - 1)
@@ -336,11 +371,14 @@ static func restore(data: Dictionary) -> RunState:
 	state.campaign_complete = bool(data.get("campaign_complete", false))
 	state.cleared_stages = clampi(int(data.get("cleared_stages", int(data.get("cleared_routes", 0)) / 3)), 0, Campaign.GALAXIES * Campaign.STAGES)
 	state.magnet_level = clampi(int(data.get("magnet_level", 0)), 0, 5)
-	state.reactor_level = clampi(int(data.get("reactor_level", 0)), 0, 201)
+	state.reactor_level = clampi(int(data.get("reactor_level", 0)), 0, ShipDoctrine.MAX_REACTOR)
 	state.hull_refit = clampi(int(data.get("hull_refit", 0)), 0, 102)
 	state.side_id = data.get("side_id", "pulse") if Catalog.SIDE_WEAPONS.has(data.get("side_id", "pulse")) else "pulse"
 	state.side_level = clampi(int(data.get("side_level", 0)), 0, 3)
 	state.hull = clampf(float(data.get("hull", state.max_hull())), 0.0, state.max_hull())
+	if int(data.get("schema",1)) < 6:
+		var legacy_capacity = state.ship().hull + state.hull_refit * 5.0
+		state.hull = clampf(float(data.get("hull",legacy_capacity)) / legacy_capacity,0,1) * state.max_hull()
 	state.shield = clampf(float(data.get("shield", state.max_shield())), 0.0, state.max_shield())
 	for key in Catalog.MINERALS:
 		state.cargo[key] = clampi(int(data.get("cargo", {}).get(key, 0)), 0, 2000000)

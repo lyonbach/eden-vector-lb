@@ -2,7 +2,7 @@ extends SceneTree
 
 # Economic projection, not a claim that a bot played the 70-hour campaign.
 # Samples actual asteroid drops, then models destruction/pickup rates and paid upgrades.
-var rows: Array[String] = ["profile,seed,fleet,galaxy,power,speed,reactor,refit,ferrite,crystal,iridium,cobalt,boss_seconds,repair_shortfalls"]
+var rows: Array[String] = ["profile,seed,start,fleet,galaxy,power,speed,reactor,refit,ferrite,crystal,iridium,cobalt,boss_seconds,repair_shortfalls"]
 var summaries: Array = []
 var drops: Dictionary = {}
 var world: FlightWorld
@@ -23,16 +23,17 @@ func audit() -> void:
 		for key in total: drops[g][key] = total[key] / 200.0
 	for profile in [{"name":"temkinli","destroy":.35,"pickup":.40,"damage":.30,"mission":.45},{"name":"orta","destroy":.55,"pickup":.60,"damage":.18,"mission":.65},{"name":"usta","destroy":.75,"pickup":.75,"damage":.10,"mission":.85}]:
 		for seed in [17813,91441,77383]:
-			for keep in [true,false]: simulate(profile,seed,keep)
-	var folder = ProjectSettings.globalize_path("res://tests/.tmp/economy08"); DirAccess.make_dir_recursive_absolute(folder)
+			for keep in [true,false]:
+				for starter in ["kestrel","aegis","ravager"]: simulate(profile,seed,keep,starter)
+	var folder = ProjectSettings.globalize_path("res://tests/.tmp/economy11"); DirAccess.make_dir_recursive_absolute(folder)
 	var file = FileAccess.open(folder.path_join("economy.csv"),FileAccess.WRITE); file.store_string("\n".join(rows)); file.close()
 	file = FileAccess.open(folder.path_join("summary.json"),FileAccess.WRITE); file.store_string(JSON.stringify({"method":"actual loot samples; assumed destruction/pickup, damage and optional mission success; potential boss DPS with shape coverage; no movement or human playtime simulation", "scenarios":summaries},"  ")); file.close()
 	for summary in summaries: print(JSON.stringify(summary))
 	print("ECONOMY AUDIT: %d scenarios, %d galaxy checkpoints" % [summaries.size(),rows.size()-1])
 	world.queue_free(); await process_frame; Catalog.ship_cache.clear(); SignatureArsenal.cache.clear(); quit()
 
-func simulate(profile: Dictionary, seed: int, keep: bool) -> void:
-	var state = RunState.create(); var fractions = {"ferrite":0.0,"crystal":0.0,"iridium":0.0,"cobalt":0.0}
+func simulate(profile: Dictionary, seed: int, keep: bool, starter: String) -> void:
+	var state = RunState.create(starter); var fractions = {"ferrite":0.0,"crystal":0.0,"iridium":0.0,"cobalt":0.0}
 	var random = RandomNumberGenerator.new(); random.seed = seed
 	var low = INF; var high = 0.0; var shortfalls = 0; var first_max = -1; var checkpoints = []
 	for g in 100:
@@ -66,6 +67,7 @@ func simulate(profile: Dictionary, seed: int, keep: bool) -> void:
 			while state.upgrade_side(): pass
 			while state.upgrade_magnet(): pass
 			while state.upgrade_shield(): pass
+			while state.upgrade_engine(): pass
 			while state.upgrade_reactor(): pass
 			if s%3 == 0: state.upgrade_refit()
 			if not keep: state.upgrade_signature()
@@ -78,7 +80,7 @@ func simulate(profile: Dictionary, seed: int, keep: bool) -> void:
 			low = minf(low,seconds); high = maxf(high,seconds)
 			if state.level == Armory.MAX_POWER and state.speed_level == Armory.MAX_SPEED and first_max < 0: first_max = g+1
 			if s == 9:
-				rows.append("%s,%d,%s,%d,%d,%d,%d,%d,%d,%d,%d,%d,%.2f,%d" % [profile.name,seed,"original" if keep else "rewards",g+1,state.level,state.speed_level,state.reactor_level,state.hull_refit,state.cargo.ferrite,state.cargo.crystal,state.cargo.iridium,state.cargo.cobalt,seconds,shortfalls])
-				if g in [0,9,24,49,74,98,99]: checkpoints.append({"g":g+1,"power":state.level,"speed":state.speed_level,"reactor":state.reactor_level,"ttk":snappedf(seconds,.1)})
-	var summary = {"profile":profile.name,"seed":seed,"fleet":"original" if keep else "rewards","boss_min":snappedf(low,.1),"boss_max":snappedf(high,.1),"repair_shortfalls":shortfalls,"first_full_weapon_galaxy":first_max,"checkpoints":checkpoints}
+				rows.append("%s,%d,%s,%s,%d,%d,%d,%d,%d,%d,%d,%d,%d,%.2f,%d" % [profile.name,seed,starter,"original" if keep else "rewards",g+1,state.level,state.speed_level,state.reactor_level,state.hull_refit,state.cargo.ferrite,state.cargo.crystal,state.cargo.iridium,state.cargo.cobalt,seconds,shortfalls])
+				if g in [0,9,24,49,74,98,99]: checkpoints.append({"g":g+1,"power":state.level,"speed":state.speed_level,"reactor":state.reactor_level,"engine":state.engine_level,"shield":state.shield_level,"ttk":snappedf(seconds,.1)})
+	var summary = {"profile":profile.name,"seed":seed,"fleet":"original" if keep else "rewards","starter":starter,"boss_min":snappedf(low,.1),"boss_max":snappedf(high,.1),"repair_shortfalls":shortfalls,"first_full_weapon_galaxy":first_max,"checkpoints":checkpoints}
 	summaries.append(summary)

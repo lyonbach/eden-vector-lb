@@ -47,7 +47,8 @@ static func ship_spec(id: String) -> ShipSpec:
 	spec.description = "Galaksi %d ganimeti. Özel silah: %s. %s" % [generation, SignatureArsenal.profile(generation).title, SignatureArsenal.profile(generation).description]
 	spec.hull = roundf(base.hull * (1.0 + generation * 0.015))
 	spec.shield = roundf(base.shield * (1.0 + generation * 0.015))
-	spec.weapon_power = 1.0 + generation * 0.02
+	spec.weapon_power = base.weapon_power * (1.0 + generation * 0.02)
+	spec.role += " · " + ShipDoctrine.profile(spec).title
 	spec.speed = minf(560, base.speed + generation * 0.3)
 	spec.magnet = base.magnet + generation * 0.3
 	spec.accent = Color.from_hsv(fposmod(0.43 + generation * 0.087, 1), 0.40, 0.96)

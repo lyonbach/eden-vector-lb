@@ -2,7 +2,7 @@ class_name ParallaxField
 extends RefCounted
 
 # Deterministic ambient geometry; never shares the gameplay/loot random stream.
-const DEPTHS = [0.20, 0.85, 2.10]
+const DEPTHS = [0.18, 1.20, 3.00]
 var focus: Vector2 = Vector2.ZERO
 var enabled: bool = true
 var dust: Array[Vector4] = []
@@ -24,3 +24,10 @@ func position_at(point: Vector2, layer: int, size: Vector2, travel: float, rate:
 	var span = size + Vector2(192, 160)
 	var at = point * span + offset(layer) - Vector2(travel * rate * DEPTHS[layer] * size.x, 0)
 	return Vector2(fposmod(at.x, span.x), fposmod(at.y, span.y)) - Vector2(96, 80)
+
+func object_position(point: Vector2, layer: int, size: Vector2, travel: float, rate: float, extent: float) -> Vector2:
+	# Large images only wrap once their entire silhouette is outside the viewport.
+	var span = size.x + extent * 2.0
+	var at = point * size + offset(layer)
+	at.x = fposmod(at.x + extent - travel * rate * DEPTHS[layer] * size.x, span) - extent
+	return at

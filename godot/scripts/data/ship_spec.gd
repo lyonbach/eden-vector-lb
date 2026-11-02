@@ -15,3 +15,4 @@ extends Resource
 @export var art: Texture2D
 @export var generation: int = 0
 @export var weapon_power: float = 1.0
+@export var specialty: String = "scout"

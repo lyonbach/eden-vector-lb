@@ -11,6 +11,8 @@ var stars: Array = []
 var light: GradientTexture2D
 var shade: GradientTexture2D
 var planet = preload("res://assets/planet.svg")
+var ring_world = preload("res://assets/backgrounds/parallax/ring-world-v1.png")
+var orbital_ruin = preload("res://assets/backgrounds/parallax/orbital-ruin-v1.png")
 var fireball = preload("res://assets/fx/fireball-v1.png")
 var rock_art = {
 	"carbon": preload("res://assets/asteroids/carbon.svg"), "metal": preload("res://assets/asteroids/metal.svg"),
@@ -77,6 +79,19 @@ func draw_depth_clouds(size: Vector2, travel: float, tint: Color, galaxy: int, r
 		draw_line(at, at + Vector2(7 * dust.z, 0), Color("9cc7d2", dust.w), dust.z, true)
 		if i % 8 == 0: glow(at, 28, gas, 0.10)
 
+func draw_depth_landmarks(size: Vector2, travel: float, galaxy: int) -> void:
+	var scale_y = size.y
+	var world_size = Vector2(scale_y * 0.91, scale_y * 0.607)
+	var point = Vector2(0.76,0.28 + (galaxy % 3) * 0.05)
+	var at = depth.object_position(point,1,size,travel,0.003,world_size.x * 0.75)
+	var color = Color.from_hsv(fposmod(galaxy * 0.09 + 0.58,1),0.13,0.82,0.74)
+	draw_texture_rect(ring_world,Rect2(at-world_size*.5,world_size),false,color)
+	var ruin_size = Vector2(scale_y * 1.36,scale_y * 0.907)
+	at = depth.object_position(Vector2(0.91,0.91),2,size,travel,0.006,ruin_size.x*0.75)
+	draw_set_transform(at, -0.12 + (galaxy % 4) * 0.08)
+	draw_texture_rect(orbital_ruin,Rect2(-ruin_size*.5,ruin_size),false,Color(0.56,0.65,0.71,0.59))
+	draw_set_transform(Vector2.ZERO)
+
 func poly(points: Array, color: Color, outline: Color = Color.TRANSPARENT, width: float = 1.0) -> void:
 	var p = PackedVector2Array(points)
 	draw_colored_polygon(p, color)
@@ -102,6 +117,7 @@ func _draw() -> void:
 	var art_tint = Color("9abfe0") if region == 4 else Color("635c91") if region == 5 else Color.WHITE
 	draw_texture_rect(background, Rect2((size - art_size) * 0.5 + drift, art_size), false, art_tint)
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.015, 0.025, 0.055, 0.43 if mode == "flight" else 0.60))
+	if parallax_enabled: draw_depth_landmarks(size,travel,galaxy)
 	var speed = 0.0008 if mode == "menu" else 0.040 if world != null and world.run != null and world.run.in_belt else 0.016
 	# Far image, middle gas filaments, and near stardust react at separate depths.
 	if parallax_enabled: draw_depth_clouds(size, travel, tint, galaxy, speed)

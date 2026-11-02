@@ -1,16 +1,16 @@
-# Galaxy Miner — Godot 0.10 / Mobil Derinlik
+# Galaxy Miner — Godot 0.11 / Uzman Filo
 
 Godot 4.7.2 / GDScript / Compatibility. **Asıl kampanya:** kökteki `play-godot.command`. **Ayrı deneme:** `yeni-surum-deneme.command`, resimli girişten başlar; oyuncu kayıtlarını değiştirmez. `boss-deneme.command` hızlı boss denemesi, `preview-iphone.command` ayrı telefon hangarıdır.
 
 Düzenleyicide `project.godot` projesini açıp çalıştır. Mac başlatıcı gerekli kaynakları içe aktarır; tarayıcı veya web sunucusu gerekmez.
 
-Hilesiz gerçek ekonomi denemesi: kökteki `denge-deneme.command`. Ayrı seferini saklar; F2 veya bedava kaynak yoktur. Denge varsayımları ve ölçümler: `BALANCE_08_TR.md`.
+Hilesiz gerçek ekonomi denemesi: kökteki `denge-deneme.command`. Ayrı seferini saklar; F2 veya bedava kaynak yoktur. Denge varsayımları ve ölçümler: `BALANCE_11_TR.md`.
 
 ## Kontroller
 
 | Eylem | Kontrol |
 |---|---|
-| İvmeli hareket | WASD / oklar / sol uçuş alanında sürükle |
+| İvmeli hareket | WASD / oklar / sol veya sağ uçuş alanında sürükle |
 | Ana, yan silah ve füze | Takılıysa otomatik; kuşakta hepsi kapalı |
 | Nova | N / boşluk / sağ alt |
 | Uçuş tamiri | R / sağ alt; kit + ferrit + kristal; 12 sn soğuma |
@@ -19,6 +19,8 @@ Hilesiz gerçek ekonomi denemesi: kökteki `denge-deneme.command`. Ayrı seferin
 | Tam ekran / görüntü | F11 / F12 |
 
 ## Bu sürüm
+
+**0.11:** Uzak gökyüzü, orta halka gezegen ve hızlı yakın yörünge enkazı ayrı görüntü katmanlarıdır. Bütün 103 gövde İzci/Muhafız/Taarruz uzmanlığı taşır; motor/kalkan/reaktör ve temel atış sınırları farklıdır. Hangarda yeni **Manevra** sekmesi var; silah temposunun eski Hız sekmesi **Atış** oldu. Satın alınmış filo araştırması gemi değişiminde korunur; uygulanan kademe mevcut gövdenin sınırına bağlıdır. [Sürüm notları](./REVISION_11_TR.md), [denge ölçümleri](./BALANCE_11_TR.md).
 
 **0.10:** İki taraftan sürükleme, küçük/dokunuş geçiren bildirimler, hasar ve büyük patlamalarda kısa titreşim, üç derinlikte parallax. Duraklatmada Titreşim/Derinlik tercihleri saklanır. İmzalı Android test APK’si üretildi; fiziksel Android testi henüz yok. [Android notları](./ANDROID_BUILD_TR.md).
 
@@ -30,13 +32,13 @@ Hilesiz gerçek ekonomi denemesi: kökteki `denge-deneme.command`. Ayrı seferin
 
 Pulse / Laser / Plasma / Magma / Microwave / Prizma: **120 güç ve 100 hız kademesi**. Çoklu atış G11/G23; seviyeler silah değişiminde korunur. Ödül gövdelerinin her birinde farklı bir özel silah eşleşmesi, üç çekirdek kademesi ve ayrı kayıt vardır. Yeni gövde mevcut kalibrasyonla başlar. Yan Pulse/Laser/Plasma ve güdümlü füze ayrı yuvalarda üçer kademe. Magnet, reaktör ve gövde refiti mevcut.
 
-Hangar **Silahlar / Hız / Modül / Destek / Bakım / Refit** olarak ayrılır. Füzeyi Destek sekmesinden tak/geliştir. Dört mineralin tarifleri farklıdır; kobalt nadirdir. Kalkanlar zayıflatıldı; tam dolum ve tüm onarımlar mineral ister. Ağır gövde hasarı geçici silah arızası doğurur; hangar onarımı giderir.
+Hangar **Silahlar / Atış / Manevra / Modül / Destek / Bakım / Refit** olarak ayrılır. Füzeyi Destek sekmesinden tak/geliştir. Dört mineralin tarifleri farklıdır; kobalt nadirdir. Kalkanlar zayıflatıldı; tam dolum ve tüm onarımlar mineral ister. Ağır gövde hasarı geçici silah arızası doğurur; hangar onarımı giderir.
 
-Ayrıntı: [sürüm notları](./REVISION_10_TR.md), [kampanya](./CAMPAIGN_TR.md), [denge](./BALANCE_TR.md), [asteroid kaynakları](./ASTEROIDS_TR.md). İmzalı 0.10.0/build8 iPhone’a güncellendi ve başlatıldı; cihaz turu: [iOS hazırlığı](./IOS_BUILD_TR.md).
+Ayrıntı: [sürüm notları](./REVISION_11_TR.md), [kampanya](./CAMPAIGN_TR.md), [denge](./BALANCE_11_TR.md), [asteroid kaynakları](./ASTEROIDS_TR.md). İmzalı 0.11.0/build9 iPhone’a güncellendi ve başlatıldı; cihaz turu: [iOS hazırlığı](./IOS_BUILD_TR.md).
 
 ## Kayıt ve kaynaklar
 
-`user://galaxy_miner`: otomatik **active** oturumu, elle oluşturulan **manual** sefer kaydı ve profil. Oturum kaydı kapanınca kaldığın ekranı korur; ölümden geri dönmek için otomatik güvenli nokta oluşturmaz. Bölüm geçişinde **SEFERİ KAYDET / F5** kullan. Kayıt yüklemesi, kayıt anındaki kredileri ve kaynakları geri getirir. Eski 0.6 kontrol noktası elle yüklenebilir; kayıtlar şema5’e uyarlanır.
+`user://galaxy_miner`: otomatik **active** oturumu, elle oluşturulan **manual** sefer kaydı ve profil. Oturum kaydı kapanınca kaldığın ekranı korur; ölümden geri dönmek için otomatik güvenli nokta oluşturmaz. Bölüm geçişinde **SEFERİ KAYDET / F5** kullan. Kayıt yüklemesi, kayıt anındaki kredileri ve kaynakları geri getirir. Eski 0.6 kontrol noktası elle yüklenebilir; kayıtlar şema6’ya uyarlanır.
 
 Başlangıçta 3 yedek gemi kredisi var. Gemin kaybolunca filodan seçtiğin yedek gövdeyi 1 krediyle al; satın alınmış donanım korunur, taşınan madenlerin %25’i gider, yalnızca içinde bulunduğun uçuş yeniden başlar. Son yedek de kaybedilirse **Game Over**: son sefer kaydını yükle veya yeni sefere başla. Kurtarma görevi ve galaksi zaferi birer kredi kazandırır. `hileli-deneme.command` bütün bunları ayrı kayıtta denetmek içindir.
 
@@ -59,6 +61,7 @@ godot --headless --path godot --script res://tests/test_revision08.gd
 godot --headless --path godot --script res://tests/test_wave_cleanup.gd
 godot --headless --path godot --script res://tests/test_revision09.gd
 godot --headless --path godot --script res://tests/test_revision10.gd -- --phone-preview
+godot --headless --path godot --script res://tests/test_revision11.gd -- --phone-preview
 godot --headless --path godot --script res://tests/test_cheats.gd
 python3 godot/tests/test_sound_assets.py
 ```

@@ -1,6 +1,6 @@
 # Galaxy Miner — iPhone hazırlığı
 
-Güncel sürüm **0.10.0 / build 8**. 2 Kasım 2026'da uygulama fiziksel **iPhone Air / iOS 26.6.2** için derlendi, imzalandı, USB ile kuruldu ve başlatıldı. Cihazda GalaxyMiner sürecinin çalıştığı doğrulandı. Menü görünümü, dokunmatik his ve yoğun çatışma performansı oyuncunun cihaz turuyla değerlendirilecek; kurulum başarısı tüm oynanışın doğrulandığı anlamına gelmez.
+Güncel sürüm **0.11.0 / build 9**. 2 Kasım 2026'da uygulama fiziksel **iPhone Air / iOS 26.6.2** için derlendi, imzalandı, USB ile kuruldu ve başlatıldı. Cihazda GalaxyMiner sürecinin çalıştığı doğrulandı. Menü görünümü, dokunmatik his ve yoğun çatışma performansı oyuncunun cihaz turuyla değerlendirilecek; kurulum başarısı tüm oynanışın doğrulandığı anlamına gelmez.
 
 ## Mac'te hemen dene
 
@@ -20,7 +20,7 @@ Bu Mac'te **Xcode 27.1 / iOS SDK 27.1** kullanıldı. Resmi Godot **4.7.2.stable
 
 Mobil dışa aktarma için `rendering/textures/vram_compression/import_etc2_astc=true` eklendi. Bu ayar olmadan Godot 4.7.2 iOS dışa aktarma doğrulaması açıklamasız başarısız oluyordu.
 
-Yerel proje: `godot/exports/iphone10/GalaxyMiner.xcodeproj`. Yerel uygulama: `godot/exports/iphone10/DerivedData/Build/Products/Debug-iphoneos/GalaxyMiner.app` (yaklaşık192 MB). `xcodebuild` Debug derlemesi ve `codesign --verify --deep --strict` geçti. Apple takım kodu yalnızca dışa aktarma sırasında kullanıldı; depodaki preset boş kalır. Sertifika, profil, cihaz kimliği ve üretilen Xcode dosyaları Git'e alınmaz.
+Yerel proje: `godot/exports/iphone11/GalaxyMiner.xcodeproj`. Yerel uygulama: `godot/exports/iphone11/DerivedData/Build/Products/Debug-iphoneos/GalaxyMiner.app` . `xcodebuild` Debug derlemesi ve `codesign --verify --deep --strict` geçti. Apple takım kodu yalnızca dışa aktarma sırasında kullanıldı; depodaki preset boş kalır. Sertifika, profil, cihaz kimliği ve üretilen Xcode dosyaları Git'e alınmaz.
 
 1. Godot'un **Manage Export Templates / Dışa Aktarma Şablonlarını Yönet** ekranından motorla aynı sürümün şablonlarını yükle.
 2. **Project → Export → iOS** altında kendi Apple **Team ID** değerini seç/gir ve Bundle Identifier'ı eşleştir. Team ID ve imzalama seçimi bu dosyada boş bırakıldı.
@@ -38,6 +38,6 @@ Ayarlar Godot'un [iOS dışa aktarma rehberine](https://docs.godotengine.org/en/
 
 Bu geri bildirimler alınmadan iPhone kontrolünün veya performansının tamamlandığı varsayılmaz. Kurulu uygulama **normal kampanya modudur**; masaüstündeki F2/hile araçları bu pakete dahil değildir. Telefonda kayıtlar Mac seferinden bağımsızdır. Ana ekrandaki **Galaxy Miner** simgesiyle tekrar açılabilir.
 
-Önceki PCK veri paketi denetiminde 200 boss görseli ve son galaksi sahnesi yüklenmiş, test/hile araçlarının dışarıda kaldığı doğrulanmıştı. Artık imzalı uygulama da fiziksel cihaza kuruldu. Telefon arayüzü/girdi testleri son mobil ayarla yeniden çalıştırıldı: **122 geçti, 0 hata**. Fiziksel oynanış ve performans turu ayrı takip edilir. App Store/TestFlight yayını yapılmadı.
+Önceki PCK veri paketi denetiminde 200 boss görseli ve son galaksi sahnesi yüklenmiş, test/hile araçlarının dışarıda kaldığı doğrulanmıştı. Artık imzalı uygulama da fiziksel cihaza kuruldu. Telefon arayüzü/girdi testleri son mobil ayarla yeniden çalıştırıldı: **127 geçti, 0 hata**. Fiziksel oynanış ve performans turu ayrı takip edilir. App Store/TestFlight yayını yapılmadı.
 
-0.10 güncellemesi önceki kurulumun üzerine yapıldı ve başlatıldı. İki taraftan hareket, küçük bildirimler, titreşim ve parallax bu pakette var. Duraklatmadaki Titreşim/Derinlik tercihleri kalıcıdır. 34yeni +641önceki oyun kontrolü geçti; yeni cihaz hissi/performans turu bekleniyor.
+0.11 güncellemesi önceki kurulumun üzerine yapıldı ve başlatıldı. İzci/Muhafız/Taarruz sınırları, motor geliştirmesi ve iki şeffaf parallax görüntüsü bu pakette var. Duraklatmadaki Titreşim/Derinlik tercihleri kalıcıdır. 820 oyun kontrolü ve 4 PCM testi geçti; yeni cihaz hissi/performans turu bekleniyor. Kayıt şeması6 eski kayıtlardaki hasar oranını ve satın alınmış araştırmayı korur.

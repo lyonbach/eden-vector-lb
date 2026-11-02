@@ -1,6 +1,6 @@
 # Galaxy Miner — Devam notu
 
-2 Kasım 2026. Güncel sürüm **Godot 0.10 / Mobil Derinlik**, dal `codex/yeni-ufuk-06`. Önceki 0.7 commit: `e155a50debe07197bf57838af11e8b69d79df2c1`. Kullanıcı geliştirme kararlarını ve bu dalda GitHub’a yüklemeyi yetkilendirdi; gereksiz tekrar izin isteme. Hedef iPhone; Mac native sürümü çalışır. İmzalı 0.10.0/build8 fiziksel iPhone’a güncellendi ve başlatıldı. 0.9 ana menüsünü kullanıcı doğruladı; yeni dokunmatik/titreşim/parallax turu bekleniyor.
+2 Kasım 2026. Güncel sürüm **Godot 0.11 / Uzman Filo**, dal `codex/yeni-ufuk-06`. Önceki 0.7 commit: `e155a50debe07197bf57838af11e8b69d79df2c1`. Kullanıcı geliştirme kararlarını ve bu dalda GitHub’a yüklemeyi yetkilendirdi; gereksiz tekrar izin isteme. Hedef iPhone; Mac native sürümü çalışır. İmzalı 0.11.0/build9 fiziksel iPhone’a güncellendi ve başlatıldı. 0.10 kontrollerini kullanıcı test etti; yeni katmanlar/uzmanlık hissi bekleniyor.
 
 ## Önce okunacaklar
 
@@ -58,3 +58,12 @@ Resmi 4.7.2.stable iOS şablonu kuruldu (yalnız iOS dosyaları, HTTPS kaynak + 
 ## Mobil0.10 — 2 Kasım2026
 
 Sol/sağ uçuş dokunuşu ve fare hareketi açık; ilk parmak sahibi korunur. Bildirim/kaptan arka panelleri kaldırıldı, kısa başlık üstte, hangar mesajı ilk satırda ve bütün notification Controls mouse_ignore. `HapticFeedback` world.tactile sinyaline bağlı;48/78/120ms, aynı karede öncelik+soğuma, focus/pause kuyruğu temizler. `ParallaxField`0,20/0,85/2,10 derinlik ve üstel gemi takibi; oyun RNG’sinden ayrı24toz izi. Pause Titreşim/Derinlik tercihi `preferences.sav` içinde, kayıt şeması aynı.675Godot+4PCM geçti, native telefon görselleri artifacts/godot-10-*. iOS0.10.0/b8 Xcode/imza geçip fiziksel iPhone’a üzerine kuruldu/başlatıldı; log/tmp/gm10-ios-run.log. Android143.782.888bayt debugAPK, ARMv7/ARM64,API24/target36,GLES3,yalnızVIBRATE;v2/v3,16KB,CRC doğrulandı, Android gerçek cihaz testi yok. SDK/JDK artifacts/toolchain ve Godot şablonları yerelde; SDK lisansını kullanıcı açıkça kabul etti. `.gdignore` exports altında zorunlu: üretilen app/Xcode dosyaları mobil kaynaklara girmesin. Kişisel imza/cihaz kimliklerini, SDK’yı ve keystore’u commit etme. APK GitHub Release eki; kaynak branch codex/yeni-ufuk-06. Ayrıntı REVISION_10_TR/ANDROID_BUILD_TR/IOS_BUILD_TR.
+
+
+## 0.11 — Uzman Filo / 2 Kasım2026
+
+`REVISION_11_TR.md`, `BALANCE_11_TR.md` güncel. `ShipDoctrine`103gövdeyi3aileye ayırır: Scout motor50/kalkan36/reaktör220/ray4; Guard30/50/201/3; Assault36/30/250/6. Ravager×1,18taban ateş artık ödül gövdesinde korunur. Guard refit+6,5, diğer+5; eski schema<6Guard can yüzdesi aktarılır. Araştırma filo genelinde kalır, etkin değer gövde sınırına göre hesaplanır. Yeni engine_level şema6; hangar Manevra sekmesi, eski Hız adı Atış. Devam düğmesi kayıtlı gövdeyi adlandırır. İlave yönler G60/90/115, hasar normalizasyonu ve dar yay; özel çekirdek3yön.200shot per-appendcap.
+
+Built-in imagegen ile iki1536×1024RGBA saydam görüntü, `assets/backgrounds/parallax` ve tam istemler aynı dizininGENERATED_ASSETS.md dosyasında. Gezegen orta1,2katman; enkaz yakın3katman, ileri kayma5kat hızlı; uzak.18. Büyük objelerde tamamen ekran dışı wrap. Depth tercihi korunur. NativeQA artifacts/godot-11-*.png.
+
+820Godot+4PCM geçti.54ekonomi senaryosu/54.000stage/5.400checkpoint:repairshortfall0,nominalboss16,9–55,3sn,52/54G120H100ilkgalaksi100,2temkinliG120H99.60sustainedfire senaryosu:min%94,9nominal,tepe80/200. Son Guard gövde ayarı ateşi değiştirmedi. İnsan80saat veya mobilFPS testi iddiası yok. Araçlar audit_campaign.gd/audit_fleet_fire.gd;hamçıktılar tests/.tmp/economy11. build9 iPhone ve APK üretildi; Android fiziksel test yok. SDK/imza gizlileri Git dışında. Kaynak branch aynı, APK Release eki, mağaza/TestFlight değil.

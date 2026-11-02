@@ -1,6 +1,8 @@
 # Galaxy Miner · İlk Sefer
 
-**Ana geliştirme artık Godot projesinde:** [yerel oyun rehberi](./godot/README_TR.md). Mac'te `play-godot.command` ile oyunu açabilir veya Godot'ta `godot/project.godot` dosyasını içe aktarabilirsin. Godot **0.9 — Kaptanlar**; 100 × 10 stage kampanya, resimli hikâye, altı ana silah ailesi, ayrı güç/hız kademeleri, kobalt, mineral tüketen tamir ve ateşsiz galaksi kuşağı içerir. [Sürüm notları](./godot/REVISION_10_TR.md), [kampanya](./godot/CAMPAIGN_TR.md), [denge](./godot/BALANCE_TR.md).
+**Ana geliştirme artık Godot projesinde:** [yerel oyun rehberi](./godot/README_TR.md). Mac'te `play-godot.command` ile oyunu açabilir veya Godot'ta `godot/project.godot` dosyasını içe aktarabilirsin. Godot **0.11 — Uzman Filo**; 100 × 10 stage kampanya, resimli hikâye, altı ana silah ailesi, ayrı güç/hız kademeleri, kobalt, mineral tüketen tamir ve ateşsiz galaksi kuşağı içerir. [Sürüm notları](./godot/REVISION_11_TR.md), [kampanya](./godot/CAMPAIGN_TR.md), [denge](./godot/BALANCE_11_TR.md).
+
+**0.11 yenilikleri:** Gerçek görüntü katmanlarıyla parallax, tüm filoya uygulanan İzci/Muhafız/Taarruz uzmanlıkları ve ayrı motor geliştirmesi. [Denge raporu](./godot/BALANCE_11_TR.md).
 
 **0.9 yenilikleri:** 100 kaptan portresi ve boss gövdesi, farklı silah düzenleri, son karşılaşmaya kadar patlamasız hasarlı kaçış, küçük asteroid kırıntıları ve rakamsız gemi adları. Önceki içerik: 100 farklı ödül gövdesi ve 100 özel silah eşleşmesi; son galaksiye kadar 120 güç / 100 hız araştırması; on hikâye bölümü ve Dünya’ya yardım sonuçları; hareketli enkaz kapıları, destekleşen sürüler ve kuşak öncesi bilgilendirme. [Denge raporu](./godot/BALANCE_08_TR.md).
 
@@ -10,7 +12,7 @@
 
 **Geçici hile/test paneli:** `hileli-deneme.command` ile aç. F2 veya TEST düğmesi; galaksi/stage, gemi/silah ve bütün hikâye geçişlerini ayrı kayıtta dene. [Kullanım ve süre hesabı](./TEST_MODU_TR.md).
 
-**iPhone önizlemesi:** `preview-iphone.command` ayrı kayıtlarla örnek hangarı açar. Gerçek cihaz kurulumu için [iPhone hazırlık rehberi](./godot/IOS_BUILD_TR.md). 0.10.0/build8 fiziksel iPhone’a güncellendi ve başlatıldı; yeni kontrol/titreşim/derinlik cihaz turu sürüyor.
+**iPhone önizlemesi:** `preview-iphone.command` ayrı kayıtlarla örnek hangarı açar. Gerçek cihaz kurulumu için [iPhone hazırlık rehberi](./godot/IOS_BUILD_TR.md). 0.11.0/build9 fiziksel iPhone’a güncellendi ve başlatıldı. Yeni gemi uzmanlığı ve görüntü katmanlarının hissi cihazda değerlendirilecek.
 
 Aşağıdaki bölüm karşılaştırma için korunan tarayıcı prototipini anlatır.
 

@@ -1,12 +1,12 @@
 # Galaxy Miner — Android denemesi
 
-Güncel paket **0.10.0 / build8**, `com.setamod.galaxyminer`. Dosya: `godot/exports/android/GalaxyMiner-0.10.0-test.apk`. GitHub sürümünün APK eki üzerinden de paylaşılır. Android7.0+ (API24), OpenGL ES3.0 ve ARM64/ARMv7 cihaz gerekir. Boyut143.782.888bayt (yaklaşık144MB).
+Güncel paket **0.11.0 / build9**, `com.setamod.galaxyminer`. Dosya: `godot/exports/android/GalaxyMiner-0.11.0-test.apk`. GitHub sürümünün APK eki üzerinden de paylaşılır. Android7.0+ (API24), OpenGL ES3.0 ve ARM64/ARMv7 cihaz gerekir. Boyut146.962.007bayt (yaklaşık147MB).
 
 ## Doğrulama ve sınır
 
 APK geliştirme imzasıyla üretildi; v2/v3 imzaları, arşiv CRC’leri,16KB hizalama, iki ARM mimarisi ve manifest doğrulandı. Yalnızca normal `android.permission.VIBRATE` izni var; internet izni yok. Fiziksel Android testi henüz yapılmadı. Bu APK mağaza için imzalanmış yayın değildir. Titreşim/Derinlik duraklatma ekranından kapatılır; sistem titreşim ayarı da sonucu etkileyebilir.
 
-SHA-256: `d4083a1d39cc6d01a708b7750e560145917794fda937ef8b36a458a0f228667b`.
+SHA-256: `a051a3952e75cf3d283077e66a4517835e5100b65d3b86fa99c98b551a43bb5e`.
 
 ## Bu Mac’te derleme
 
@@ -20,7 +20,7 @@ Proje kökünden:
 
 ```sh
 godot --headless --editor --path godot --import --quit
-godot --headless --path godot --export-debug Android exports/android/GalaxyMiner-0.10.0-test.apk
+godot --headless --path godot --export-debug Android exports/android/GalaxyMiner-0.11.0-test.apk
 ```
 
 `export_presets.cfg` Android ayarı titreşimi açar ve test/araç/üretilmiş çıktı dizinlerini dışarıda tutar. APK çıktısı Git'e normal kaynak dosyası olarak eklenmez; GitHub Release eki olarak paylaşılır.

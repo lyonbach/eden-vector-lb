@@ -39,7 +39,7 @@ func tests() -> void:
 		check(speed.interval < power.interval and speed.damage == power.damage, id + " speed changes interval independently")
 		while state.level < Armory.MAX_POWER: state.upgrade_weapon()
 		while state.speed_level < Armory.MAX_SPEED: state.upgrade_speed()
-		check(not state.upgrade_weapon() and not state.upgrade_speed() and state.weapon_stats().rays == 3, id + " enforces both long-term caps")
+		check(not state.upgrade_weapon() and not state.upgrade_speed() and state.weapon_stats().rays == (3 if id == "hybrid" else 4), id + " enforces research caps and the scout late-game direction limit")
 	state = RunState.create("relic_001"); rich(state); state.cleared_stages = 100
 	state.weapon_id = "hybrid"; state.level = 12; state.speed_level = 8
 	state.switch_weapon()
