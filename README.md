@@ -10,7 +10,7 @@
 
 **Geçici hile/test paneli:** `hileli-deneme.command` ile aç. F2 veya TEST düğmesi; galaksi/stage, gemi/silah ve bütün hikâye geçişlerini ayrı kayıtta dene. [Kullanım ve süre hesabı](./TEST_MODU_TR.md).
 
-**iPhone önizlemesi:** `preview-iphone.command` ayrı kayıtlarla örnek hangarı açar. Gerçek cihaz kurulumu için [iPhone hazırlık rehberi](./godot/IOS_BUILD_TR.md). iPhone paketi henüz üretilmedi.
+**iPhone önizlemesi:** `preview-iphone.command` ayrı kayıtlarla örnek hangarı açar. Gerçek cihaz kurulumu için [iPhone hazırlık rehberi](./godot/IOS_BUILD_TR.md). 0.9.0/build7 fiziksel iPhone’a kuruldu ve başlatıldı; oynanış/performans turu sürüyor.
 
 Aşağıdaki bölüm karşılaştırma için korunan tarayıcı prototipini anlatır.
 

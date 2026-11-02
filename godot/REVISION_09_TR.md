@@ -52,4 +52,4 @@ Asteroid patlaması ve çarpışmasında 8–18 küçük, 0,7–2,3 piksel taş 
 
 Yatay dokunmatik oyun, iki parmak, güvenli alan, kayıt ve telefon arayüzü hazır ve masaüstü girdi/yerleşim testlerinden geçti. Fiziksel iPhone performansı henüz ölçülmedi.
 
-Mac’te Xcode27.1 ve iOS SDK27.1 mevcut. Godot4.7.2 iOS dışa aktarma şablonları kurulu değil; iOS ayarındaki Apple Team ID boş. İmzalı uygulama, gerçek cihaz kurulumu ve cihaz turu tamamlanmadan iPhone sürümü hazır denemez. Ayrıntılar: `IOS_BUILD_TR.md`.
+**2 Kasım cihaz güncellemesi:** Resmi Godot4.7.2 iOS şablonu kuruldu; mobil doku içe aktarma ayarı eklendi. Xcode27.1 ile imzalı 0.9.0/build7 üretildi ve fiziksel iPhone Air’e kurulup başlatıldı. Depodaki Team ID boş kalır. Menü/dokunmatik/performans cihaz turu ayrıca takip edilir. Ayrıntılar: `IOS_BUILD_TR.md`.

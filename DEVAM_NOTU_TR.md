@@ -1,6 +1,6 @@
 # Galaxy Miner — Devam notu
 
-1 Kasım 2026. Güncel sürüm **Godot 0.9 / Kaptanlar**, dal `codex/yeni-ufuk-06`. Önceki 0.7 commit: `e155a50debe07197bf57838af11e8b69d79df2c1`. Kullanıcı geliştirme kararlarını ve bu dalda GitHub’a yüklemeyi yetkilendirdi; gereksiz tekrar izin isteme. Hedef iPhone; Mac native sürümü çalışır, fiziksel iPhone / imzalı paket henüz yok.
+2 Kasım 2026. Güncel sürüm **Godot 0.9 / Kaptanlar**, dal `codex/yeni-ufuk-06`. Önceki 0.7 commit: `e155a50debe07197bf57838af11e8b69d79df2c1`. Kullanıcı geliştirme kararlarını ve bu dalda GitHub’a yüklemeyi yetkilendirdi; gereksiz tekrar izin isteme. Hedef iPhone; Mac native sürümü çalışır. İmzalı 0.9.0/build7 fiziksel iPhone’a kuruldu ve başlatıldı; oyuncunun cihaz turu bekleniyor.
 
 ## Önce okunacaklar
 
@@ -33,7 +33,7 @@
 
 `lb/music` kaynağı `d0a7040` commitinden gelen 10 WAV değiştirilmedi. Manifest `assets/audio/music_sources.json`, üretici koruması ve PCM testleri korunmalı. Eski web prototipi arşivdir.
 
-Gerçek ilk15–30 dakika ve kaynak/hasar/ölüm oranı oyuncuyla ölçülmeli. 67–80 saat önceki/nominal rota modelidir; yeni potansiyel Pulse+füze hesabı da yaklaşık67,4–80,3saat; okuma/ölüm/isabet hatası hariç. Tüm kampanya insan tarafından bitirilmedi. 100 el yapımı hikâye galaksisi, iki kişilik mod, bulut kayıt ve iPhone paketi tamamlanmış değildir.
+Gerçek ilk15–30 dakika ve kaynak/hasar/ölüm oranı oyuncuyla ölçülmeli. 67–80 saat önceki/nominal rota modelidir; yeni potansiyel Pulse+füze hesabı da yaklaşık67,4–80,3saat; okuma/ölüm/isabet hatası hariç. Tüm kampanya insan tarafından bitirilmedi. 100 el yapımı hikâye galaksisi, iki kişilik mod ve bulut kayıt tamamlanmış değildir. iPhone paketi cihaza kuruldu; tüm oynanış/performans henüz onaylanmadı.
 
 ## 0.8.1 son dalga düzeltmesi
 
@@ -48,3 +48,8 @@ HUD ‘Son dalga temizleniyor’. Kendi atışları, maden ve dost görev nesnel
 İlk9 stage boss ateş topu çıkarmaz:hasarlı gövde,duman,ark ve kaçış. `defeated_boss.retreating` saklanır ve beklerken çizilir. Yalnızca stage10 tam patlar. Stage başına mevcut can/hasar eğrisi korunur. Gemilerin100 yeni gösterim adı `fleet_names.gd`; `relic_NNN` kayıt kimlikleri sabit. Asteroidlerde çarpışmasız0,7–2,3px kırıntı/toz;450 efekt sınırı ve ayrı fx RNG.
 
 Yeni120 +önceki521=641 oyun kontrolü;4 PCM testi.100 öfkeli boss temizliği:0 hata,tepe66/160mermi,8,05sn üst temizlenme. Native desktop/phone görüntüleri `artifacts/godot-09-*`. iOS preset PCK’sinde200 görsel ve son galaksi sahnesi çalıştı;test araçları dışarıda. Bu iPhone uygulaması değil. Xcode27.1/iOS SDK27.1 var;Godot4.7.2 export şablonları yok,Team ID boş,imza/cihaz kurulumu/test bekliyor. `IOS_BUILD_TR.md` güncellendi.
+
+
+## İlk fiziksel iPhone kurulumu — 2 Kasım 2026
+
+Resmi 4.7.2.stable iOS şablonu kuruldu (yalnız iOS dosyaları, HTTPS kaynak + ZIP CRC doğrulaması). `project.godot` ETC2/ASTC içe aktarma açık olmalı; aksi hâlde CLI iOS dışa aktarma boş hata verir. Xcode27.1 / SDK27.1 ile Debug 0.9.0/build7 derleme ve imza kontrolü geçti. `godot/exports/iphone09/GalaxyMiner.xcodeproj` ve DerivedData altındaki191,6MB app Git dışında. Fiziksel iPhone Air / iOS26.6.2 USB üzerinden bağlı; geliştirici modu zaten açıktı. `devicectl` kurulum ve başlatma başarılı, GalaxyMiner süreci çalışıyor. İlk görsel/kontrol oyuncu onayı bekleniyor; kapsamlı cihaz performansı ölçülmedi. Telefon hilesiz normal kampanya; Mac’ten bağımsız kayıt. Kişisel Team ID yalnız geçici export ayarında kullanıldı; tracked preset boş, cihaz/hesap bilgilerini commit etme. Mobil122 test yeniden geçti. Günlükler `/tmp/gm-ios-{export,build,install,run}.log`.

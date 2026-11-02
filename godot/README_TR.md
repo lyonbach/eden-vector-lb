@@ -30,7 +30,7 @@ Pulse / Laser / Plasma / Magma / Microwave / Prizma: **120 güç ve 100 hız kad
 
 Hangar **Silahlar / Hız / Modül / Destek / Bakım / Refit** olarak ayrılır. Füzeyi Destek sekmesinden tak/geliştir. Dört mineralin tarifleri farklıdır; kobalt nadirdir. Kalkanlar zayıflatıldı; tam dolum ve tüm onarımlar mineral ister. Ağır gövde hasarı geçici silah arızası doğurur; hangar onarımı giderir.
 
-Ayrıntı: [sürüm notları](./REVISION_09_TR.md), [kampanya](./CAMPAIGN_TR.md), [denge](./BALANCE_TR.md), [asteroid kaynakları](./ASTEROIDS_TR.md). Gerçek iPhone testi ve imzalı uygulama henüz yok: [iOS hazırlığı](./IOS_BUILD_TR.md).
+Ayrıntı: [sürüm notları](./REVISION_09_TR.md), [kampanya](./CAMPAIGN_TR.md), [denge](./BALANCE_TR.md), [asteroid kaynakları](./ASTEROIDS_TR.md). İmzalı 0.9.0/build7 iPhone’a kuruldu ve başlatıldı; cihaz turu: [iOS hazırlığı](./IOS_BUILD_TR.md).
 
 ## Kayıt ve kaynaklar
 
