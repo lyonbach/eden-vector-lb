@@ -112,8 +112,15 @@ func _unhandled_input(event: InputEvent) -> void:
 			start_drag(event.index, event.position)
 		elif not event.pressed and event.index == drag_index:
 			cancel_drag()
-	elif event is InputEventScreenDrag and event.index == drag_index:
-		drag_current = event.position
+	elif event is InputEventScreenDrag:
+		# iOS may deliver the first motion after focus/flight begins without its
+		# original press. Only unhandled motion can acquire flight control: GUI
+		# buttons and dialogs keep their own fingers, and a second finger cannot
+		# replace the pilot's current finger.
+		if not dragging:
+			start_drag(event.index, event.position - event.relative)
+		if event.index == drag_index:
+			drag_current = event.position
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.device == InputEvent.DEVICE_ID_EMULATION:
 			return

@@ -13,19 +13,15 @@ func _gui_input(event: InputEvent) -> void:
 	# checks also claimed touches on buttons hidden underneath the guide/log.
 	if not disabled and touch_index < 0 and event is InputEventScreenTouch and event.pressed and not event.canceled:
 		touch_index=event.index;accept_event()
-
-func _input(event: InputEvent) -> void:
-	if not is_visible_in_tree() or disabled:
-		touch_index = -1
-		return
-	if event is InputEventScreenTouch:
+	elif event is InputEventScreenTouch:
 		if event.index == touch_index and (not event.pressed or event.canceled):
 			touch_index = -1
-			get_viewport().set_input_as_handled()
-			if not event.canceled and contains_touch(event.position):
+			# Release through the GUI so the viewport also clears its touch focus.
+			accept_event()
+			if not disabled and not event.canceled and contains_touch(get_global_transform_with_canvas() * event.position):
 				pressed.emit()
 	elif event is InputEventScreenDrag and event.index == touch_index:
-		get_viewport().set_input_as_handled()
+		accept_event()
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT or (what == NOTIFICATION_VISIBILITY_CHANGED and not is_visible_in_tree()):

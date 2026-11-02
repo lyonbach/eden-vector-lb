@@ -24,7 +24,7 @@ Hilesiz gerçek ekonomi denemesi: kökteki `denge-deneme.command`. Ayrı seferin
 
 **1.0.1:** Yeni logo menü, uçuş amblemi ve açılış ekranında; iPhone/Android simgeleri ve Android temalı simgesi de aynı tasarımı kullanır. [Notlar](REVISION_1_0_1_TR.md).
 
-**1.0:** Altı dil, yeni seferde üç zorluk, Kaptan Sicili ve 19 başarım. Gerçek başlangıç istatistikleri ve farklı ilk gemi siluetleri; boss can yüzdesi/hasarlı kaçış; stage boyunca ilerleyen manzara ve son arena; kısa anlaşılır rehber. [Sürüm notları](REVISION_FINAL_TR.md), [denge/test raporu](BALANCE_FINAL_TR.md). Android ve iPhone 1.0.2/build12. Kaynak dalı `codex/final-1-0`.
+**1.0:** Altı dil, yeni seferde üç zorluk, Kaptan Sicili ve 19 başarım. Gerçek başlangıç istatistikleri ve farklı ilk gemi siluetleri; boss can yüzdesi/hasarlı kaçış; stage boyunca ilerleyen manzara ve son arena; kısa anlaşılır rehber. [Sürüm notları](REVISION_FINAL_TR.md), [denge/test raporu](BALANCE_FINAL_TR.md). Android ve iPhone 1.0.3/build13. Kaynak dalı `codex/final-1-0`.
 
 **0.11:** Uzak gökyüzü, orta halka gezegen ve hızlı yakın yörünge enkazı ayrı görüntü katmanlarıdır. Bütün 103 gövde İzci/Muhafız/Taarruz uzmanlığı taşır; motor/kalkan/reaktör ve temel atış sınırları farklıdır. Hangarda yeni **Manevra** sekmesi var; silah temposunun eski Hız sekmesi **Atış** oldu. Satın alınmış filo araştırması gemi değişiminde korunur; uygulanan kademe mevcut gövdenin sınırına bağlıdır. [Sürüm notları](./REVISION_11_TR.md), [denge ölçümleri](./BALANCE_11_TR.md).
 

@@ -23,6 +23,8 @@ var hangar_tabs: Dictionary = {}
 var comms_left: float = 0.0
 var save_buttons: Array = []
 var localized_nodes: Array = []
+var loss_selected_ship: String = ""
+var loss_source_ship: String = ""
 
 func _ready() -> void:
 	normal_font = SystemFont.new(); normal_font.font_names = PackedStringArray(["Helvetica Neue", "Arial"])
@@ -432,16 +434,16 @@ func build_fleet(s: Vector2) -> void:
 	var size = Vector2(minf(1000, s.x - 24), 438 if phone else 700)
 	var p = box(overlay, Rect2((s - size) * 0.5, size))
 	text(p, "FİLO HANGARI / AÇILAN GEMİLER", Rect2(22, 12, size.x - 160, 30), 14, MINT)
-	button(p, "KAPAT", Rect2(size.x - 125, 10, 103, 56), "fleet_close")
+	widgets.fleet_close = button(p, "KAPAT", Rect2(size.x - 125, 10, 103, 56), "fleet_close")
 	widgets.fleet_title = text(p, "", Rect2(22, 62 if phone else 88, size.x - 44, 44), 30 if phone else 42, TEXT, true)
 	widgets.fleet_art = ship_image(p, Rect2(22, 112 if phone else 170, size.x * 0.5 - 30, 190 if phone else 315))
 	widgets.fleet_detail = story_text(p, Rect2(size.x * 0.5, 127 if phone else 205, size.x * 0.5 - 26, 177 if phone else 260), 16 if phone else 21)
 	widgets.fleet_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var control_y = size.y - 126
-	button(p, "←", Rect2(22, control_y, 64, 56), "fleet_shift", "-1")
-	button(p, "→", Rect2(96, control_y, 64, 56), "fleet_shift", "1")
+	widgets.fleet_previous = button(p, "←", Rect2(22, control_y, 64, 56), "fleet_shift", "-1")
+	widgets.fleet_next = button(p, "→", Rect2(96, control_y, 64, 56), "fleet_shift", "1")
 	widgets.fleet_count = text(p, "", Rect2(180, control_y + 8, size.x - 210, 40), 17, MINT)
-	button(p, "BU GEMİYİ SEÇ", Rect2(22, size.y - 62, size.x - 44, 56), "fleet_select", "", true)
+	widgets.fleet_select = button(p, "BU GEMİYİ SEÇ", Rect2(22, size.y - 62, size.x - 44, 56), "fleet_select", "", true)
 
 func build_new_confirmation(s: Vector2) -> void:
 	var overlay = screen("confirm_new", true)
@@ -460,6 +462,8 @@ func show_fleet(ids: Array, index: int) -> void:
 	var specialty = ShipDoctrine.profile(spec)
 	widgets.fleet_detail.text = "%s\nHIZ %d · GÖVDE %d · KALKAN %d\nATEŞ ×%.2f\n\nMOTOR %d / KALKAN %d / REAKTÖR %d\nTEMEL SİLAH: EN ÇOK %d YÖN\n\n%s" % [spec.role,spec.speed,spec.hull,ceilf(spec.shield*.45),spec.weapon_power,specialty.engine,specialty.shield,specialty.reactor,specialty.rays,spec.description]
 	widgets.fleet_count.text = "%d / %d GÖVDE · YENİ GEMİLER GALAKSİ SONLARINDA AÇILIR" % [index + 1, ids.size()]
+	# The fleet can also cover the loss screen, which is built later in the tree.
+	root.move_child(screens.fleet, root.get_child_count() - 1)
 	screens.fleet.show()
 
 func show_clear(run: RunState) -> void:
@@ -765,8 +769,7 @@ func build_loss(s: Vector2) -> void:
 	widgets.loss_detail = text(p, "", Rect2(22, 68, size.x - 44, 74 if phone else 108), 17, TEXT)
 	widgets.loss_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var top = 147.0 if phone else 218.0
-	var ships = OptionButton.new(); ships.position = Vector2(22, top); ships.size = Vector2(size.x - 44, 56); ships.fit_to_longest_item = false
-	ships.add_theme_font_size_override("font_size", 18); p.add_child(ships); widgets.loss_ship = ships
+	widgets.loss_ship = button(p, "", Rect2(22, top, size.x - 44, 56), "replacement_fleet")
 	widgets.replacement = button(p, "YEDEK GEMİ AL · 1 KREDİ", Rect2(22, top + 64, size.x - 44, 56), "replacement", "", true)
 	widgets.loss_load = button(p, "SON SEFER KAYDINI YÜKLE", Rect2(22, top + 128, (size.x - 54) * 0.5, 56), "load_manual")
 	button(p, "BAŞTAN BAŞLA", Rect2(32 + (size.x - 54) * 0.5, top + 128, (size.x - 54) * 0.5, 56), "loss_start")
@@ -775,15 +778,19 @@ func build_loss(s: Vector2) -> void:
 func show_loss(run: RunState, owned: Array, manual_available: bool) -> void:
 	widgets.loss_title.text = "GAME OVER" if run.credits == 0 else "GEMİ KAYBEDİLDİ"
 	widgets.loss_detail.text = "Yedek gemi kredisi: %d\n%s" % [run.credits, "Kredi tükendi. Son sefer kaydını yükle veya yeni sefere başla." if run.credits == 0 else "1 krediyle yedek gemi alıp bu uçuşu yeniden dene. Donanım korunur; taşınan madenlerin %25’i kaybolur."]
-	widgets.loss_ship.clear()
-	for id in owned:
-		widgets.loss_ship.add_item(Catalog.ship_spec(id).title); widgets.loss_ship.set_item_metadata(widgets.loss_ship.item_count - 1, id)
-		if id == run.ship_id: widgets.loss_ship.select(widgets.loss_ship.item_count - 1)
+	if loss_source_ship != run.ship_id or not owned.has(loss_selected_ship):
+		loss_source_ship = run.ship_id
+		loss_selected_ship = run.ship_id if owned.has(run.ship_id) else str(owned[0]) if not owned.is_empty() else ""
+	select_replacement_ship(loss_selected_ship)
 	widgets.replacement.disabled = run.credits == 0; widgets.loss_ship.disabled = run.credits == 0
 	widgets.loss_load.disabled = not manual_available
 
 func replacement_ship_id() -> String:
-	return str(widgets.loss_ship.get_item_metadata(widgets.loss_ship.selected)) if widgets.loss_ship.item_count > 0 else ""
+	return loss_selected_ship
+
+func select_replacement_ship(id: String) -> void:
+	loss_selected_ship = id
+	widgets.loss_ship.text = Catalog.ship_spec(id).title + "   ›" if Catalog.valid_ship(id) else ""
 
 func starter_readout(spec: ShipSpec) -> String:
 	return "HIZ %d · KALKAN %d · ATEŞ ×%.2f" % [spec.speed,ceili(ShipDoctrine.shield_capacity(spec,0)),spec.weapon_power]

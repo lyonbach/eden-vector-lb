@@ -15,6 +15,7 @@ var autosave: float = 0.0
 var hud_timer: float = 0.0
 var outcome_left: float = 0.0
 var fleet_index: int = 0
+var replacement_fleet: bool = false
 var window_focused: bool = true
 var quitting: bool = false
 var story_index: int = 0
@@ -53,6 +54,7 @@ func _ready() -> void:
 	set_phase("menu")
 
 func set_phase(next: String) -> void:
+	replacement_fleet = false
 	phase = next
 	world.active = next == "flight"
 	world.effects_paused = next in ["paused", "menu", "story"]
@@ -265,13 +267,25 @@ func _on_action(command: String, argument: String) -> void:
 		"next_stage": next_stage()
 		"next_galaxy": next_galaxy(argument)
 		"fleet":
+			if phase != "menu": return
+			replacement_fleet = false
 			fleet_index = maxi(0, profile.ships.find(selected_ship)); ui.show_fleet(profile.ships, fleet_index)
+		"replacement_fleet":
+			if phase != "defeat" or run.credits <= 0 or profile.ships.is_empty(): return
+			replacement_fleet = true
+			fleet_index = maxi(0, profile.ships.find(ui.replacement_ship_id())); ui.show_fleet(profile.ships, fleet_index)
 		"fleet_shift":
+			if not ui.screens.fleet.visible or profile.ships.is_empty(): return
 			fleet_index = posmod(fleet_index + int(argument), profile.ships.size()); ui.show_fleet(profile.ships, fleet_index)
 		"fleet_select":
-			if phase != "menu": return
-			selected_ship = profile.ships[fleet_index]; painter.selected_ship = selected_ship; ui.select_ship(selected_ship); ui.screens.fleet.hide()
-		"fleet_close": ui.screens.fleet.hide()
+			if not ui.screens.fleet.visible or profile.ships.is_empty(): return
+			if replacement_fleet and phase == "defeat":
+				ui.select_replacement_ship(profile.ships[fleet_index])
+			elif phase == "menu":
+				selected_ship = profile.ships[fleet_index]; painter.selected_ship = selected_ship; ui.select_ship(selected_ship)
+			else: return
+			close_fleet()
+		"fleet_close": close_fleet()
 		"continue":
 			if not load_game(): ui.toast("KAYIT OKUNAMADI")
 		"manual_save": manual_save()
@@ -355,7 +369,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_ESCAPE, KEY_P:
 			if ui.screens.help.visible: ui.screens.help.hide()
 			elif ui.screens.operations.visible: ui.screens.operations.hide()
-			elif ui.screens.fleet.visible: ui.screens.fleet.hide()
+			elif ui.screens.fleet.visible: close_fleet()
 			elif ui.screens.confirm_new.visible: ui.screens.confirm_new.hide()
 			elif phase == "flight": pause_game()
 			elif phase == "paused": resume_game()
@@ -435,11 +449,15 @@ func load_manual() -> bool:
 	save_game(); return true
 
 func buy_replacement() -> bool:
-	if phase != "defeat": return false
+	if phase != "defeat" or ui.screens.fleet.visible: return false
 	var id = ui.replacement_ship_id()
 	if not run.buy_replacement(id, profile.ships): return false
 	selected_ship = id; world.begin(run); set_phase("flight"); save_game(); show_route_banner()
 	return true
+
+func close_fleet() -> void:
+	replacement_fleet = false
+	ui.screens.fleet.hide()
 
 func update_continue_label() -> void:
 	var active = SaveStore.read("active")
