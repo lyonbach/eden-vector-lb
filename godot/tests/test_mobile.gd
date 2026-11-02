@@ -28,7 +28,10 @@ func check_buttons(ui: GameUI, label: String) -> void:
 		if not node.is_visible_in_tree(): continue
 		if not safe.encloses(node.get_global_rect()): violations.append(node.text.replace("\n", "/"))
 		if ui.phone and node.size.y < 56: violations.append("small: " + node.text)
-	check(violations.is_empty(), label + " visible buttons fit safe area: " + ", ".join(violations))
+	for node in ui.root.find_children("*", "TextureRect", true, false):
+		if not node.is_visible_in_tree() or node.texture == null: continue
+		if node.texture.resource_path.begins_with("res://assets/branding/") and not safe.encloses(node.get_global_rect()): violations.append("logo outside safe area")
+	check(violations.is_empty(), label + " visible controls fit safe area: " + ", ".join(violations))
 
 func run_tests() -> void:
 	SaveStore.directory_override = "res://tests/.tmp/mobile"

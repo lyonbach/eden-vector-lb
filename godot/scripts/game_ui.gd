@@ -88,8 +88,14 @@ func screen(key: String, dim: bool = false) -> Control:
 	return control
 
 func logo(parent: Control, at: Vector2, size: float = 44) -> void:
-	var image = TextureRect.new(); image.texture = preload("res://assets/mark.svg"); image.position = at; image.size = Vector2.ONE * size
-	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED; image.mouse_filter = Control.MOUSE_FILTER_IGNORE; parent.add_child(image)
+	var image = TextureRect.new(); image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	image.texture = preload("res://assets/branding/galaxy-miner-emblem-v1.png"); image.position = at; image.size = Vector2.ONE * size
+	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED; image.mouse_filter = Control.MOUSE_FILTER_IGNORE; parent.add_child(image)
+
+func title_logo(parent: Control, rect: Rect2) -> void:
+	var image = TextureRect.new(); image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	image.texture = preload("res://assets/branding/galaxy-miner-logo-v1.png"); image.position = rect.position; image.size = rect.size
+	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED; image.mouse_filter = Control.MOUSE_FILTER_IGNORE; parent.add_child(image)
 
 func meter(parent: Control, rect: Rect2, color: Color) -> ProgressBar:
 	var bar = ProgressBar.new(); bar.show_percentage = false; bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -145,9 +151,8 @@ func build_menu(s: Vector2) -> void:
 	button(menu, "HİKÂYE", Rect2(s.x - 510, 30, 110, 44), "story_replay")
 	button(menu, "UÇUŞ REHBERİ  ↗", Rect2(s.x - 385, 30, 190, 44), "help")
 	widgets.sound = button(menu, "SES AÇIK", Rect2(s.x - 175, 30, 100, 44), "sound")
-	text(menu, "────   İNSANLIĞIN SON KEŞİF GÖREVİ", Rect2(100, 162, 700, 30), 13, MINT)
-	for i in 3:
-		text(menu, ["KARANLIĞIN", "ÖTESİNDE", "BİR GELECEK."][i], Rect2(96, 205 + i * 85, 790, 100), 82, MINT if i == 2 else TEXT, true)
+	text(menu, "────   İNSANLIĞIN SON KEŞİF GÖREVİ", Rect2(100, 145, 700, 30), 13, MINT)
+	title_logo(menu, Rect2(90, 178, 590, 300))
 	text(menu, "Dünya geride kaldı. Umut, henüz keşfedilmedi.\nGemini seç. Kaynakları topla. Yeni bir yol aç.", Rect2(100, 492, 710, 60), 18, MUTED)
 	widgets.start_button = button(menu, "SEFERE BAŞLA     →", Rect2(100, 575, 200, 60), "start", "", true)
 	widgets.continue_button = button(menu, "OTURUMA DEVAM", Rect2(315, 575, 220, 60), "continue")
@@ -172,15 +177,16 @@ func build_menu(s: Vector2) -> void:
 
 func build_phone_menu(s: Vector2) -> void:
 	var menu = screen("menu")
-	logo(menu, Vector2(20, 12), 30)
+	logo(menu, Vector2(17, 12), 42)
 	text(menu, "GALAXY MINER", Rect2(70, 16, 230, 32), 20, TEXT, true)
 	button(menu, "AYARLAR", Rect2(s.x - 455, 10, 105, 56), "settings")
 	button(menu, "HİKÂYE", Rect2(s.x - 340, 10, 105, 56), "story_replay")
 	button(menu, "REHBER", Rect2(s.x - 225, 10, 100, 56), "help")
 	widgets.sound = button(menu, "SES AÇIK", Rect2(s.x - 115, 10, 95, 56), "sound")
-	text(menu, "İNSANLIĞIN SON KEŞİF GÖREVİ / 17.813", Rect2(22, 73, 500, 24), 12, MINT)
-	text(menu, "KARANLIĞIN ÖTESİNDE\nBİR GELECEK.", Rect2(20, 102, 650, 94), 37, TEXT, true)
-	text(menu, "Gemini seç. Madenleri topla. İnsanlık için bir yol aç.", Rect2(22, 194, 620, 28), 15, MUTED)
+	title_logo(menu, Rect2(18, 77, 286, 142))
+	text(menu, "İNSANLIĞIN SON KEŞİF GÖREVİ / 17.813", Rect2(325, 81, s.x - 345, 24), 11, MINT)
+	text(menu, "KARANLIĞIN ÖTESİNDE\nBİR GELECEK.", Rect2(325, 111, minf(540, s.x - 345), 70), 27, TEXT, true)
+	text(menu, "Gemini seç. Madenleri topla. İnsanlık için bir yol aç.", Rect2(325, 187, s.x - 345, 28), 13, MUTED)
 	var menu_width = (s.x - 74) / 4
 	widgets.start_button = button(menu, "YENİ SEFER", Rect2(22, 232, menu_width, 56), "start", "", true)
 	widgets.continue_button = button(menu, "OTURUMA DEVAM", Rect2(32 + menu_width, 232, menu_width, 56), "continue")

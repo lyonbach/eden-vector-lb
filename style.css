@@ -15,3 +15,6 @@
 @media(max-height:350px) and (orientation:landscape){.hero-copy p{display:none}h1{font-size:26px}.ship-card{min-height:70px}.ship-annotation{display:none}}
 @media(orientation:portrait) and (max-width:700px){.rotate-screen{position:fixed;inset:0;background:radial-gradient(ellipse at 70% 25%,#15343d,#060d14 65%);z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:35px;text-align:center}.rotate-screen>img{width:50px;position:absolute;top:65px}.rotate-icon{font-size:80px;color:var(--mint);font-weight:200}.rotate-screen h2{font-size:28px;margin:20px 0 12px}.rotate-screen p{font-size:13px;color:#94adb7}.rotate-screen>span{position:absolute;bottom:60px;font:8px var(--mono);letter-spacing:2px;color:var(--muted)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.screen-grain{display:none}}
+
+/* Shared branding with the native game; the archived web prototype keeps its controls. */
+.game-title-logo{display:block;width:min(100%,470px);height:clamp(130px,29vh,300px);object-fit:contain;object-position:left center}.brand img,.hud-mission img,.rotate-screen>img{object-fit:contain}

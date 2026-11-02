@@ -1,6 +1,12 @@
 # Galaxy Miner — Devam notu
 
-2 Kasım2026. Güncel sürüm **Godot1.0 / Son Sefer**, dal **`codex/final-1-0`**. Kullanıcı bütün revizyonu, testten sonra iPhone kurulumunu, Android APK'sini ve AYRI final dalına GitHub yüklemesini açıkça yetkilendirdi. 1.0.0/build10 cihazın üstüne kuruldu ve açıldı; eski kayıt silinmedi. Önceki dal `codex/yeni-ufuk-06` korunur. Aşağıdaki0.8–0.11 notları tarihseldir.
+2 Kasım2026. Güncel sürüm **Godot1.0.1 / Logolu Son Sefer**, dal **`codex/final-1-0`**. Kullanıcı bütün revizyonu, testten sonra iPhone kurulumunu, Android APK'sini ve AYRI final dalına GitHub yüklemesini açıkça yetkilendirdi. 1.0.1/build11 cihazın üstüne kuruldu ve açıldı; eski kayıt silinmedi. Önceki dal `codex/yeni-ufuk-06` korunur. Aşağıdaki0.8–0.11 notları tarihseldir.
+
+## 1.0.1 marka uygulaması
+
+Kullanıcı yeni logoyu onayladı ve telefona/her yere uygulanmasını istedi. Logo/emblem PNG +kare opak1024 appicon Imagegen ile üretildi;tam istemler assets/branding içindekiMarkdown dosyalarında. tools/build_branding.gd platform boyutları/adaptive264güvenli alan/monochrome/splash üretir. Ana menü title_logo, logo helperPNG; EXPAND_IGNORE_SIZE texture atanmasındanÖNCE gelmeli yoksa1537px minimuma büyür. Mobil menü gemisi küçültülüp sağa alındı;UIkontrolleri değişmez. Web eski prototip başlık/favicon/apple-touch-icon veREADME aynılogoda.
+
+849 ilgili kontrol (722final+127mobile),12native altıdil menü görüntüsü,opakicon/264px güvenlidisk, PCK200boss+sonscene+5locale+branding+testtoolshariç geçti. Android152297739bayt;SHA2568db9cfaa59b410667bf27cf19c90b3e12c6aef09c12e72ab15f0c3b48c192bb4;v2/v3/CRC/16KB/API24/36,VIBRATEonly. Normal/adaptive/themed/sistem açılışikonlarıAPK'dan kontrol edildi. Beyaz monokromWebP'nin görünümü beyaz fon üzerinde beyaz olabilir;gerçek alpha0 köşe ve248x120 usedrect ile doğrulandı. iOS exportikon1024RGB+1600x900SplashImage byte/metadata doğrulandı, Xcode/codesign geçti. Çıktı klasörüexports/iphone-branding.1.0.0etiketini değiştirme;1.0.1içinyeniRelease kullan.
 
 ## 1.0 son tur
 

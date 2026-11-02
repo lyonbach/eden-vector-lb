@@ -168,7 +168,8 @@ func _draw() -> void:
 			draw_arc(Vector2(size.x * 0.79, size.y * 0.43) + depth.offset(1), size.y * (0.12 + wave * 0.65), 0, TAU, 90, Color(1, 0.57, 0.3, (1 - wave) * 0.08), 2, true)
 	if mode == "menu":
 		draw_texture_rect(shade, Rect2(Vector2.ZERO, Vector2(size.x * 0.72, size.y)), false)
-		ship(selected_ship, Vector2(size.x * 0.755, size.y * 0.455 + sin(clock * 0.6) * 6), 2.4, -0.12)
+		var phone = ViewportLayout.phone_mode()
+		ship(selected_ship, Vector2(size.x * (0.84 if phone else 0.755), size.y * (0.37 if phone else 0.455) + sin(clock * 0.6) * 6), 1.6 if phone else 2.4, -0.12)
 		return
 	if world == null or world.run == null:
 		return
