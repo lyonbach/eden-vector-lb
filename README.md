@@ -4,6 +4,8 @@
 
 **Ana geliştirme artık Godot projesinde:** [yerel oyun rehberi](./godot/README_TR.md). Mac'te `play-godot.command` ile oyunu açabilir veya Godot'ta `godot/project.godot` dosyasını içe aktarabilirsin. Godot **1.0 — Son Sefer**; 100 × 10 stage kampanya, resimli hikâye, altı ana silah ailesi, ayrı güç/hız kademeleri, kobalt, mineral tüketen tamir ve ateşsiz galaksi kuşağı içerir. [Sürüm notları](./godot/REVISION_FINAL_TR.md), [kampanya](./godot/CAMPAIGN_TR.md), [denge](./godot/BALANCE_FINAL_TR.md).
 
+**1.0.4:** Açılmış ödül gemileri, yeniden seçildiğinde kendilerine ait özel silah ve kayıtlı geliştirmeleriyle döner. [Düzeltme notları](./godot/REVISION_1_0_4_TR.md).
+
 **1.0.3:** Yedek gemi seçimi dokunmatik filo ekranına taşındı; ilk hareket ve düğme bırakma düzeltildi. [Düzeltme notları](./godot/REVISION_1_0_3_TR.md).
 
 **1.0.2:** Rehber/sicil/hikâye/uzun hangar metinleri dokunarak kaydırılır; üstteki panelin altından düğme seçilmesi önlenir. [Düzeltme](./godot/REVISION_1_0_2_TR.md), [arkadaşlarla paylaşım](./TEST_PAYLASIM_TR.md).
@@ -22,7 +24,7 @@
 
 **Geçici hile/test paneli:** `hileli-deneme.command` ile aç. F2 veya TEST düğmesi; galaksi/stage, gemi/silah ve bütün hikâye geçişlerini ayrı kayıtta dene. [Kullanım ve süre hesabı](./TEST_MODU_TR.md).
 
-**iPhone önizlemesi:** `preview-iphone.command` ayrı kayıtlarla örnek hangarı açar. Gerçek cihaz kurulumu için [iPhone hazırlık rehberi](./godot/IOS_BUILD_TR.md). 1.0.3/build13 fiziksel iPhone’a güncellendi ve başlatıldı. Android test APK’si: `godot/exports/android/GalaxyMiner-1.0.3-test.apk`. [Mobil paket notları](./godot/ANDROID_BUILD_TR.md).
+**iPhone önizlemesi:** `preview-iphone.command` ayrı kayıtlarla örnek hangarı açar. Gerçek cihaz kurulumu için [iPhone hazırlık rehberi](./godot/IOS_BUILD_TR.md). 1.0.4/build14 fiziksel iPhone’a güncellendi ve başlatıldı. Android test APK’si: `godot/exports/android/GalaxyMiner-1.0.4-test.apk`. [Mobil paket notları](./godot/ANDROID_BUILD_TR.md).
 
 Aşağıdaki bölüm karşılaştırma için korunan tarayıcı prototipini anlatır.
 

@@ -1,10 +1,10 @@
 # Galaxy Miner — Arkadaşlarla deneme
 
-Güncel deneme:1.0.3/build13. Android APK, GitHub sürümünün ekindedir. Depo özel olduğundan sürüm sayfası herkese açık bir indirme bağlantısı değildir.
+Güncel deneme:1.0.4/build14. Android APK, GitHub sürümünün ekindedir. Depo özel olduğundan sürüm sayfası herkese açık bir indirme bağlantısı değildir.
 
 ## Android
 
-`godot/exports/android/GalaxyMiner-1.0.3-test.apk` dosyasını indirip özel bir dosya paylaşım bağlantısıyla arkadaşına gönderebilirsin. Kaynak kodunu paylaşmak gerekmez. Telefonda APK'yi açıp kurulumu tamamlar. Android dosyayı açan tarayıcı/dosya uygulaması için bu kaynaktan kurulum izni isteyebilir. Sonraki güncellemeler aynı uygulama kimliği ve imza ile mevcut kurulumun üzerine yapılır; oyunu kaldırmadan güncellemek kayıtları korur.
+`godot/exports/android/GalaxyMiner-1.0.4-test.apk` dosyasını indirip özel bir dosya paylaşım bağlantısıyla arkadaşına gönderebilirsin. Kaynak kodunu paylaşmak gerekmez. Telefonda APK'yi açıp kurulumu tamamlar. Android dosyayı açan tarayıcı/dosya uygulaması için bu kaynaktan kurulum izni isteyebilir. Sonraki güncellemeler aynı uygulama kimliği ve imza ile mevcut kurulumun üzerine yapılır; oyunu kaldırmadan güncellemek kayıtları korur.
 
 Android7.0+, ARMv7/ARM64 ve OpenGL ES3.0 gerekir. Bu bir geliştirme/test paketidir. Fiziksel Android geri bildirimi henüz alınmadı. [Android'in resmi dosyadan dağıtım açıklaması](https://developer.android.com/distribute/marketing-tools/alternative-distribution).
 

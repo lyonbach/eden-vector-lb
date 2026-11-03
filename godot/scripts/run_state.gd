@@ -143,7 +143,11 @@ func equip_ship(id: String) -> bool:
 	var hull_ratio = hull / max_hull()
 	var shield_ratio = shield / max_shield()
 	ship_id = id
-	if weapon_id == "hybrid" and ship().generation == 0:
+	# Each reward hull owns its signature. Replacements must mount it too,
+	# regardless of the generic weapon carried by the previous hull.
+	if ship().generation > 0:
+		weapon_id = "hybrid"
+	elif weapon_id == "hybrid":
 		weapon_id = "pulse"
 	load_weapon()
 	hull = maxf(1, max_hull() * hull_ratio); shield = max_shield() * shield_ratio

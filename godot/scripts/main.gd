@@ -193,7 +193,7 @@ func next_galaxy(choice: String) -> void:
 	if phase != "galaxy_clear" or not run.stage_resolved: return
 	var reward = Campaign.reward_id(run.galaxy)
 	if choice == "reward" and profile.ships.has(reward):
-		run.equip_ship(reward); run.store_weapon(); run.weapon_id = "hybrid"; run.load_weapon(); selected_ship = reward
+		run.equip_ship(reward); selected_ship = reward
 	run.in_belt = true; run.route_time = 0
 	world.reset_field(); story_kind = "belt_warning"; story_index = 0; story_payload = Story.belt_warning(run); story_target = "flight"; set_phase("story"); save_game(true)
 

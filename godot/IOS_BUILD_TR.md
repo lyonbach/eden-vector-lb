@@ -1,6 +1,6 @@
 # Galaxy Miner — iPhone hazırlığı
 
-Güncel sürüm **1.0.3 / build 13**. 2 Kasım 2026'da uygulama fiziksel **iPhone Air / iOS 26.6.2** için derlendi, imzalandı, USB ile kuruldu ve başlatıldı. Cihazda GalaxyMiner sürecinin çalıştığı doğrulandı. Menü görünümü, dokunmatik his ve yoğun çatışma performansı oyuncunun cihaz turuyla değerlendirilecek; kurulum başarısı tüm oynanışın doğrulandığı anlamına gelmez.
+Güncel sürüm **1.0.4 / build 14**. 3 Kasım 2026'da uygulama fiziksel **iPhone Air / iOS 26.6.2** için derlendi, imzalandı, USB ile kuruldu ve başlatıldı. Cihazda GalaxyMiner sürecinin çalıştığı doğrulandı. Menü görünümü, dokunmatik his ve yoğun çatışma performansı oyuncunun cihaz turuyla değerlendirilecek; kurulum başarısı tüm oynanışın doğrulandığı anlamına gelmez.
 
 ## Mac'te hemen dene
 
@@ -20,7 +20,7 @@ Bu Mac'te **Xcode 27.1 / iOS SDK 27.1** kullanıldı. Resmi Godot **4.7.2.stable
 
 Mobil dışa aktarma için `rendering/textures/vram_compression/import_etc2_astc=true` eklendi. Bu ayar olmadan Godot 4.7.2 iOS dışa aktarma doğrulaması açıklamasız başarısız oluyordu.
 
-Yerel proje: `godot/exports/iphone-touchfix/GalaxyMiner.xcodeproj`. Yerel uygulama: `godot/exports/iphone-touchfix/DerivedData/Build/Products/Debug-iphoneos/GalaxyMiner.app` . `xcodebuild` Debug derlemesi ve `codesign --verify --deep --strict` geçti. Apple takım kodu yalnızca dışa aktarma sırasında kullanıldı; depodaki preset boş kalır. Sertifika, profil, cihaz kimliği ve üretilen Xcode dosyaları Git'e alınmaz.
+Yerel proje: `godot/exports/iphone-signature/GalaxyMiner.xcodeproj`. Yerel uygulama: `godot/exports/iphone-signature/DerivedData/Build/Products/Debug-iphoneos/GalaxyMiner.app` . `xcodebuild` Debug derlemesi ve `codesign --verify --deep --strict` geçti. Apple takım kodu yalnızca dışa aktarma sırasında kullanıldı; depodaki preset boş kalır. Sertifika, profil, cihaz kimliği ve üretilen Xcode dosyaları Git'e alınmaz.
 
 1. Godot'un **Manage Export Templates / Dışa Aktarma Şablonlarını Yönet** ekranından motorla aynı sürümün şablonlarını yükle.
 2. **Project → Export → iOS** altında kendi Apple **Team ID** değerini seç/gir ve Bundle Identifier'ı eşleştir. Team ID ve imzalama seçimi bu dosyada boş bırakıldı.
@@ -51,3 +51,6 @@ Bu geri bildirimler alınmadan iPhone kontrolünün veya performansının tamaml
 
 
 1.0.3/build13: yedek gemi seçimi ve ilk dokunuş düzeltmesi.1849 oyun+4PCM kontrolü, gerçek Godot penceresinde filo seçimi/geri dönüş ve paket kaynak denetimi geçti. Sefer kayıtları korunarak güncellenir.
+
+
+1.0.4/build14: ödül gemisine dönüşte kendi özel silahı ve satın alınmış geliştirmeleri geri yüklenir.2358 oyun+4PCM kontrolü geçti.509 yeni kontrol, gerçek iOS PCK kaynakları üzerinde de geçti.

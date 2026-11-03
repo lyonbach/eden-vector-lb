@@ -68,6 +68,7 @@ godot --headless --path godot --script res://tests/test_wave_cleanup.gd
 godot --headless --path godot --script res://tests/test_revision09.gd
 godot --headless --path godot --script res://tests/test_revision10.gd -- --phone-preview
 godot --headless --path godot --script res://tests/test_revision11.gd -- --phone-preview
+godot --headless --path godot --script res://tests/test_signature_return.gd -- --phone-preview
 godot --headless --path godot --script res://tests/test_cheats.gd
 python3 godot/tests/test_sound_assets.py
 ```

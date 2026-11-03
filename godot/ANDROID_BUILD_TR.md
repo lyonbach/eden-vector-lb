@@ -1,6 +1,6 @@
 # Galaxy Miner — Android denemesi
 
-Güncel paket **1.0.3 / build13**, `com.setamod.galaxyminer`. Dosya: `godot/exports/android/GalaxyMiner-1.0.3-test.apk`. GitHub sürümünün APK eki üzerinden de paylaşılır. Android7.0+ (API24), OpenGL ES3.0 ve ARM64/ARMv7 cihaz gerekir. Boyut152.302.002bayt (yaklaşık152MB).
+Güncel paket **1.0.4 / build14**, `com.setamod.galaxyminer`. Dosya: `godot/exports/android/GalaxyMiner-1.0.4-test.apk`. GitHub sürümünün APK eki üzerinden de paylaşılır. Android7.0+ (API24), OpenGL ES3.0 ve ARM64/ARMv7 cihaz gerekir. Boyut152.302.002bayt (yaklaşık152MB).
 
 Altı dil JSON dosyası pakette doğrulandı; test/hile/üretilmiş çıktı kaynakları hariçtir. Kaynak dalı `codex/final-1-0`.
 
@@ -8,7 +8,7 @@ Altı dil JSON dosyası pakette doğrulandı; test/hile/üretilmiş çıktı kay
 
 APK geliştirme imzasıyla üretildi; v2/v3 imzaları, arşiv CRC’leri,16KB hizalama, iki ARM mimarisi ve manifest doğrulandı. Yalnızca normal `android.permission.VIBRATE` izni var; internet izni yok. Fiziksel Android testi henüz yapılmadı. Bu APK mağaza için imzalanmış yayın değildir. Titreşim/Derinlik duraklatma ekranından kapatılır; sistem titreşim ayarı da sonucu etkileyebilir.
 
-SHA-256: `4f6e5e6dff9116ef6ece442bad221b4a4bcc10f44285d676b9da073aa6c87446`.
+SHA-256: `0b4a4e3379892ca398f25216a4c8045d247189dbdf397faa7f8de84ed1052032`.
 
 ## Bu Mac’te derleme
 
@@ -22,7 +22,7 @@ Proje kökünden:
 
 ```sh
 godot --headless --editor --path godot --import --quit
-godot --headless --path godot --export-debug Android exports/android/GalaxyMiner-1.0.3-test.apk
+godot --headless --path godot --export-debug Android exports/android/GalaxyMiner-1.0.4-test.apk
 ```
 
 `export_presets.cfg` Android ayarı titreşimi açar ve test/araç/üretilmiş çıktı dizinlerini dışarıda tutar. APK çıktısı Git'e normal kaynak dosyası olarak eklenmez; GitHub Release eki olarak paylaşılır.
@@ -37,3 +37,6 @@ Başka bilgisayarda kurulum için [Godot Android rehberi](https://docs.godotengi
 
 
 1.0.3: yedek gemi dokunmatik filo seçimi, GUI bırakma ve ilk hareket toparlama düzeltildi.1849 oyun+4PCM testi geçti. Ayrıntılar: [revizyon notu](REVISION_1_0_3_TR.md).
+
+
+1.0.4: gemi değişiminde gövdeye ait özel silah yeniden takılır; kayıtlı güç/hız/çekirdek/modül yatırımı korunur.2358 oyun+4PCM kontrolü geçti. [Revizyon notu](REVISION_1_0_4_TR.md).
