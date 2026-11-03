@@ -24,7 +24,7 @@
 
 **Geçici hile/test paneli:** `hileli-deneme.command` ile aç. F2 veya TEST düğmesi; galaksi/stage, gemi/silah ve bütün hikâye geçişlerini ayrı kayıtta dene. [Kullanım ve süre hesabı](./TEST_MODU_TR.md).
 
-**iPhone önizlemesi:** `preview-iphone.command` ayrı kayıtlarla örnek hangarı açar. Gerçek cihaz kurulumu için [iPhone hazırlık rehberi](./godot/IOS_BUILD_TR.md). 1.0.4/build14 fiziksel iPhone’a güncellendi ve başlatıldı. Android test APK’si: `godot/exports/android/GalaxyMiner-1.0.4-test.apk`. [Mobil paket notları](./godot/ANDROID_BUILD_TR.md).
+**iPhone önizlemesi:** `preview-iphone.command` ayrı kayıtlarla örnek hangarı açar. Gerçek cihaz kurulumu için [iPhone hazırlık rehberi](./godot/IOS_BUILD_TR.md). 1.0.4/build14 fiziksel iPhone’a kuruldu. Android test APK’si: `godot/exports/android/GalaxyMiner-1.0.4-test.apk`. [Mobil paket notları](./godot/ANDROID_BUILD_TR.md).
 
 Aşağıdaki bölüm karşılaştırma için korunan tarayıcı prototipini anlatır.
 

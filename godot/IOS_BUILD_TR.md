@@ -1,6 +1,6 @@
 # Galaxy Miner — iPhone hazırlığı
 
-Güncel sürüm **1.0.4 / build 14**. 3 Kasım 2026'da uygulama fiziksel **iPhone Air / iOS 26.6.2** için derlendi, imzalandı, USB ile kuruldu ve başlatıldı. Cihazda GalaxyMiner sürecinin çalıştığı doğrulandı. Menü görünümü, dokunmatik his ve yoğun çatışma performansı oyuncunun cihaz turuyla değerlendirilecek; kurulum başarısı tüm oynanışın doğrulandığı anlamına gelmez.
+Güncel sürüm **1.0.4 / build 14**. 3 Kasım 2026'da uygulama fiziksel **iPhone Air / iOS 26.6.2** için derlendi, imzalandı, USB ile kuruldu. Telefonun kilidi açıldıktan sonra Galaxy Miner simgesinden çalıştırılabilir. Menü görünümü, dokunmatik his ve yoğun çatışma performansı oyuncunun cihaz turuyla değerlendirilecek; kurulum başarısı tüm oynanışın doğrulandığı anlamına gelmez.
 
 ## Mac'te hemen dene
 
