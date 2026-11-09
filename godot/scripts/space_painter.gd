@@ -174,6 +174,7 @@ func _draw() -> void:
 	if world == null or world.run == null:
 		return
 	if mode == "story": return
+	ExpeditionArt.background(self)
 	var displacement = Vector2(sin(clock * 155), cos(clock * 173) * 0.6) * world.shake
 	draw_set_transform(displacement)
 	for entity in world.entities:
@@ -304,6 +305,7 @@ func _draw() -> void:
 			draw_line(tail, particle.p, Color(particle.color, opacity), maxf(1, particle.size * 0.5), true)
 			draw_circle(particle.p, particle.size * 0.4, Color(Color("fff4d4"), opacity))
 		else: draw_rect(Rect2(particle.p, Vector2.ONE * particle.size), Color(particle.color, opacity))
+	ExpeditionArt.objectives(self)
 	for floater in world.floaters:
 		draw_string(font, floater.p, floater.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(floater.color, minf(1, floater.life * 2)))
 	if world.shock >= 0:
@@ -359,12 +361,19 @@ func asteroid(entity: Dictionary) -> void:
 	draw_set_transform(entity.p, entity.angle)
 	var type = str(entity.get("rock_type", "carbon"))
 	var r: float = entity.r
+	var outline=PackedVector2Array()
+	for i in entity.shape.size():
+		var at=Vector2.from_angle(float(i)*TAU/entity.shape.size())*entity.r*entity.shape[i]
+		if type in ["peanut","bilobe","shard"]:at*=Vector2(1.18,.73)
+		outline.append(at)
+	draw_colored_polygon(outline,Color("29313b"))
+	draw_polyline(outline,Color("647481"),2,true)
 	var art = rock_art.get(type, rock_art.carbon)
 	var stretch = Vector2(1.0, 1.0)
 	if type in ["peanut", "bilobe", "shard"]: stretch = Vector2(1.12, 0.85)
 	draw_texture_rect(art, Rect2(-Vector2.ONE * r * 1.28 * stretch, Vector2.ONE * r * 2.56 * stretch), false, Color.WHITE.lerp(Color("fff7ce"), entity.hit * 3))
 	var color: Color = Catalog.MINERALS[entity.ore].color
-	draw_polyline(PackedVector2Array([Vector2(-0.45, -0.4) * r, Vector2(-0.1, -0.12) * r, Vector2(0.18, -0.3) * r, Vector2(0.4, 0.2) * r]), Color(color, 0.52), maxf(1, r / 30), true)
+	draw_polyline(PackedVector2Array([Vector2(-0.45, -0.4) * r, Vector2(-0.1, -0.12) * r, Vector2(0.18, -0.3) * r, Vector2(0.4, 0.2) * r]), Color(color,.75 if entity.get("vein",1)>=3 else .38 if entity.get("vein",1)>0 else .08), maxf(1, r / 30), true)
 	draw_set_transform(Vector2.ZERO)
 	var special = int(entity.get("special", -1))
 	if special >= 0:
@@ -428,6 +437,11 @@ func boss(entity: Dictionary) -> void:
 		glow(Vector2(145, side * 65), 65, accent, 0.45)
 		poly([Vector2(143, side * 65 - 8), Vector2(209 + sin(clock * 22) * 10, side * 65), Vector2(143, side * 65 + 8)], Color(accent, 0.6))
 	draw_texture_rect(BossRoster.ship_art(identity), Rect2(-180, -130, 360, 260), false, Color.WHITE.lerp(Color("ffe6bb"), entity.hit * 3))
+	if int(entity.get("rank",0))>=3 and not entity.get("retreating",false):
+		var armored=BossArsenal.armor(entity)<1
+		for i in 3:
+			var angle=PI*.65+i*.3
+			draw_arc(Vector2.ZERO,118,angle,angle+.24,14,Color("8cb9ed") if armored else Color("ffd28c55"),5 if armored else 2,true)
 	var health = clampf(float(entity.get("hp",0))/maxf(1,float(entity.get("max_hp",1))),0,1)
 	if entity.hit > 0: glow(Vector2.ZERO,135,Color("ffe6b0"),entity.hit*2.0)
 	if health < 0.72 or entity.get("retreating",false):

@@ -39,7 +39,7 @@ static func cost(state, speed: bool = false) -> Dictionary:
 	var result = {}
 	var recipe = SignatureArsenal.profile(state.ship().generation).recipe if state.weapon_id == "hybrid" and state.ship().generation > 0 else RECIPES[state.weapon_id]
 	var research_cost = 1 + maxi(0, tier - (24 if speed else 30)) * .016
-	for key in recipe: result[key] = ceili(recipe[key] * (1 + tier * 0.22) * (0.8 if speed else 1.0) * research_cost)
+	for key in recipe: result[key] = ceili(recipe[key] * (1 + tier * 0.22) * (0.8 if speed else 1.0) * research_cost * Economy.research_price(tier))
 	if tier >= 10: result.cobalt = result.get("cobalt", 0) + ceili((1 + tier / 8) * research_cost)
 	return result
 
@@ -51,8 +51,11 @@ static func angles(state) -> Array[float]:
 	return result
 
 static func required_progress(tier: int, speed: bool = false) -> int:
-	if speed: return (tier - 1) * 5 if tier < 24 else 115 + ceili((tier - 23) * 884.0 / 76)
-	return (tier - 1) * 4 if tier < 30 else 116 + ceili((tier - 29) * 882.0 / 90)
+	if speed:
+		if tier<10: return ceili((tier-1)*1.5)
+		return 14+(tier-10)*6 if tier<24 else 98+ceili((tier-23)*901.0/76)
+	if tier<12: return tier-1
+	return 10+(tier-11)*5 if tier<30 else 100+ceili((tier-29)*898.0/90)
 
 static func unlocked_tier(progress: int, speed: bool = false) -> int:
 	var tier = 1

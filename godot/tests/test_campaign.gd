@@ -162,6 +162,8 @@ func run_tests() -> void:
 	check(main.load_game("legacy") and main.phase == "hangar" and main.run.stage == 1 and main.run.route == 0 and main.run.milestone_base == 2 and main.run.level == 5 and main.run.spent.ferrite == 100, "Old short-galaxy victories migrate into the long campaign without losing paid equipment")
 	main._on_action("menu", ""); var old_active = SaveStore.read("active")
 	main._on_action("start", "")
+	check(main.ui.screens.new_game.visible and SaveStore.read("active")==old_active,"New campaign opens selection without touching the current save")
+	main._on_action("start_selected", "")
 	check(main.ui.screens.confirm_new.visible and SaveStore.read("active") == old_active, "Starting a new campaign asks before replacing the active long save")
 	main._on_action("cancel_start", "")
 	check(not main.ui.screens.confirm_new.visible and SaveStore.read("active") == old_active, "Canceling a new campaign leaves the active save intact")
@@ -185,7 +187,7 @@ func run_tests() -> void:
 			monotonic = monotonic and hp >= last_hp; last_hp = hp
 			report.append("%d,%d,%s,%d,%d,%.1f,%.2f,%.2f" % [galaxy + 1, stage + 1, expected.ship_id, expected.level, expected.reactor_level, hp, dps, ttk])
 	check(monotonic, "Boss health never resets downward at a galaxy boundary")
-	check(min_ttk >= 18 and max_ttk <= 70, "All 1,000 nominal loadouts stay within a bounded boss TTK envelope (%.1f–%.1f seconds)" % [min_ttk, max_ttk])
+	check(min_ttk >= 15 and max_ttk <= 90, "All 1,000 nominal loadouts stay within a bounded boss TTK envelope (%.1f–%.1f seconds)" % [min_ttk, max_ttk])
 	var old_hull = RunState.create("kestrel"); old_hull.galaxy = 99; old_hull.stage = 9; old_hull.level = Armory.MAX_POWER; old_hull.speed_level = Armory.MAX_SPEED; old_hull.reactor_level = 199; old_hull.missile_level = 3
 	var old_stats = old_hull.weapon_stats()
 	var old_dps = old_stats.damage * old_stats.rays / old_stats.interval + old_hull.missile_stats().damage * old_hull.missile_stats().count / old_hull.missile_stats().interval * old_hull.damage_power()

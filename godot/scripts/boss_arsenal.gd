@@ -7,6 +7,8 @@ static func fire(world, entity: Dictionary) -> void:
 	var state=world.run
 	var loadout=BossRoster.loadout(int(entity.get("identity",state.galaxy)))
 	var primary=int(loadout.primary); var system=int(loadout.system)
+	var phase=int(entity.get("combat_phase",0))
+	if state.stage>=4:primary=(primary+phase*3)%10
 	entity.volley=int(entity.get("volley",0))+1
 	var aim=(world.player-entity.p).angle()
 	var enraged=entity.hp<entity.max_hp*.45
@@ -56,6 +58,7 @@ static func fire(world, entity: Dictionary) -> void:
 		if primary==6:offset.x-=160
 		if system==7:offset.y=(-58 if i%2==0 else 58)
 		var delay=i*.065 if primary==9 else .55 if primary==6 else .0
+		if entity.get("phase_warning",0)>0:delay=maxf(delay,.65)
 		if system==8 and i%2==1:delay+=.34
 		if system==9:delay+=.28
 		world.enemy_shots.append({"p":entity.p+offset,"v":Vector2.from_angle(angle)*speed,"r":9.0 if look in ["orb","mine"] or system==6 else 7.0,
@@ -81,3 +84,16 @@ static func beam(world, entity: Dictionary, y: float) -> void:
 	var count=world.hazards.size()
 	world.spawn_pulsar_beam(y)
 	if world.hazards.size()>count:world.hazards[-1].owner=entity.id
+
+static func armor(entity: Dictionary) -> float:
+	if int(entity.get("rank",0))<3:return 1.0
+	return .68 if fposmod(float(entity.get("age",0))+int(entity.get("identity",0))*.3,7.0)<2.2 else 1.14
+
+static func phase_tick(world,entity: Dictionary,dt: float) -> void:
+	entity.phase_warning=maxf(0,float(entity.get("phase_warning",0))-dt)
+	var phase=2 if entity.hp/entity.max_hp<.35 else 1 if entity.hp/entity.max_hp<.70 else 0
+	if phase>int(entity.get("combat_phase",0)):
+		entity.combat_phase=phase;entity.phase_warning=1.0
+		entity.cooldown=maxf(1.0,entity.cooldown)
+		world.burst(entity.p,Color("e7b1fc"),20,150);world.sound.emit("warning")
+		if int(entity.get("rank",0))>=3:world.notice.emit(ExpeditionText.t("armor"))

@@ -1,3 +1,5 @@
+1.1 Keşif dalı şu an bilgisayar denemesidir. Aşağıdaki telefon paylaşım dosyaları son doğrulanmış 1.0.4 sürümüdür; 1.1 için yeni APK bu turda yayımlanmadı.
+
 # Galaxy Miner — Arkadaşlarla deneme
 
 Güncel deneme:1.0.4/build14. Android APK, GitHub sürümünün ekindedir. Depo özel olduğundan sürüm sayfası herkese açık bir indirme bağlantısı değildir.

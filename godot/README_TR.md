@@ -1,3 +1,5 @@
+**1.1 bilgisayar önizlemesi:** `kesif-deneme.command` / F2. [Keşif sürümü](REVISION_1_1_TR.md), [denge raporu](BALANCE_1_1_TR.md). Önceki 1.0.4 kaynak yedeği ve telefon paketi korunur.
+
 # Galaxy Miner — Godot 1.0 / Son Sefer
 
 Godot 4.7.2 / GDScript / Compatibility. **Asıl kampanya:** kökteki `play-godot.command`. **Ayrı deneme:** `yeni-surum-deneme.command`, resimli girişten başlar; oyuncu kayıtlarını değiştirmez. `boss-deneme.command` hızlı boss denemesi, `preview-iphone.command` ayrı telefon hangarıdır.

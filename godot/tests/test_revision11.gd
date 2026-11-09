@@ -85,8 +85,8 @@ func tests():
 		var image=load("res://assets/backgrounds/parallax/"+path).get_image()
 		check(image!=null and image.get_pixel(0,0).a==0 and image.get_width()==1536,path+" is a separately renderable transparent image")
 	var main=load("res://scenes/main.tscn").instantiate();root.add_child(main);await process_frame
-	main._on_action("ship","ravager");main.start_run();check(main.run.ship_id=="ravager","New campaign really starts with the selected assault hull")
-	main._on_action("menu","");main._on_action("ship","aegis")
+	main._on_action("start", "");main._on_action("ship","ravager");main.start_run();check(main.run.ship_id=="ravager","New campaign really starts with the selected assault hull")
+	main._on_action("menu","");main._on_action("start", "");main._on_action("ship","aegis")
 	check(main.ui.widgets.continue_button.text.contains("RAVAGER"),"Continue identifies the saved hull even when a different new-game hull is selected")
 	main.finish_story();main.run.cargo={"ferrite":1000,"crystal":1000,"iridium":1000,"cobalt":1000};main.set_phase("hangar");main.ui.select_hangar_tab("maneuver")
 	main.purchase("upgrade_engine")

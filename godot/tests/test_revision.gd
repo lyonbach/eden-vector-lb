@@ -66,7 +66,7 @@ func tests() -> void:
 	check(world.velocity == snap.velocity, "Acceleration velocity persists across save and restore")
 	state.in_belt = false; world.begin(state); world.entities.clear()
 	for i in AsteroidCatalog.SPECIAL.size(): world.spawn_asteroid(700 + i * 130, {"special": i})
-	check(world.entities.size() == 5 and world.entities.all(func(e): return e.get("special", -1) >= 0), "All five researched named asteroid encounters are spawnable")
+	check(world.entities.size() == AsteroidCatalog.SPECIAL.size() and world.entities.all(func(e): return e.get("special", -1) >= 0), "All researched named asteroid encounters are spawnable")
 	var special = world.entities[0]; world.destroy(special)
 	check(state.discoveries.has("bennu") and world.minerals.any(func(m): return m.type == "cobalt" and m.value >= 4), "Named asteroid destruction creates its distinct rare bonus")
 	world.entities.clear(); world.hazards.clear(); world.spawn_hazard()

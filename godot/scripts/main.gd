@@ -16,6 +16,10 @@ var hud_timer: float = 0.0
 var outcome_left: float = 0.0
 var fleet_index: int = 0
 var replacement_fleet: bool = false
+var fleet_preview: bool = false
+var selected_fleet_risk: bool = false
+var gear_index: int = 0
+var excursion_return: Dictionary = {}
 var window_focused: bool = true
 var quitting: bool = false
 var story_index: int = 0
@@ -80,7 +84,8 @@ func set_phase(next: String) -> void:
 		audio.set_track("menu" if story_kind == "intro" else "hangar")
 		show_story_page()
 	elif next in ["defeat", "game_over"]:
-		audio.set_track("menu"); ui.show_loss(run, profile.ships, has_manual_save())
+		audio.set_track("menu"); ui.show_loss(run, ExpeditionLog.fleet(run,profile.ships), has_manual_save())
+		if next=="game_over" and not run.story_state.get("gameover_seen",false):ui.show_gameover(run,ExpeditionLog.no_fleet(run,profile.ships))
 	elif next == "victory":
 		audio.set_track("menu"); ui.show_result(next == "victory", run)
 	elif next in ["stage_clear", "galaxy_clear"]:
@@ -89,7 +94,10 @@ func set_phase(next: String) -> void:
 	ui.update_save_state(can_manual_save(), has_manual_save());ui.localize_visible()
 
 func start_run() -> void:
-	run = RunState.create(selected_ship, PilotLog.seed_profile(profile,selected_difficulty),selected_difficulty)
+	var seed_profile=PilotLog.seed_profile(profile,selected_difficulty)
+	seed_profile.bank=Catalog.inventory();seed_profile.stages=0;seed_profile.routes=0
+	run = RunState.create(selected_ship,seed_profile,selected_difficulty)
+	run.fleet_risk=selected_fleet_risk;excursion_return.clear()
 	world.begin(run)
 	autosave = 0
 	story_index = 0; story_kind = "intro"; story_target = "flight"; set_phase("story")
@@ -97,6 +105,8 @@ func start_run() -> void:
 
 func show_route_banner() -> void:
 	ui.clear_comms()
+	if ExpeditionLog.active(run):
+		ui.banner(str(run.exploration.activity.name),ExpeditionText.t(run.exploration.activity.type),"");return
 	ui.banner(Campaign.position_text(run.galaxy, run.stage), Campaign.stage_name(run.stage), run.route_spec().subtitle)
 
 func save_game(_checkpoint: bool = false) -> void:
@@ -113,6 +123,7 @@ func load_game(slot: String = "active") -> bool:
 	var loaded = RunState.restore(data.run)
 	if loaded == null: return false
 	run = loaded; selected_ship = run.ship_id
+	excursion_return=data.get("excursion_return",{}).duplicate(true) if data.get("excursion_return") is Dictionary else {}
 	var saved_phase = str(data.get("phase", "flight"))
 	var legacy = int(data.run.get("schema", 1)) < 2
 	if legacy and bool(data.world.get("boss_spawned", false)): run.route = Campaign.LEGS - 1
@@ -136,6 +147,8 @@ func resume_game() -> void:
 	set_phase("flight")
 
 func _on_route_finished() -> void:
+	if phase=="flight" and ExpeditionLog.active(run):
+		finish_expedition(bool(world.mission.get("done",false)) and not bool(world.mission.get("failed",false)));return
 	if phase == "flight" and run.in_belt:
 		run.in_belt = false
 		run.advance_galaxy(); run.belt_completed = true
@@ -148,6 +161,8 @@ func _on_route_finished() -> void:
 	run.route += 1; run.route_time = 0
 	world.reset_field()
 	set_phase("hangar"); save_game(true); audio.effect("upgrade")
+	var arrival=ExpeditionLog.arrive(run)
+	if not arrival.is_empty():custom_story("arrival",ExpeditionText.t("rescue"),ExpeditionText.t("arrived") % arrival,4,"hangar")
 
 func _on_victory() -> void:
 	if phase != "flight" or run.stage_resolved: return
@@ -158,7 +173,7 @@ func _on_victory() -> void:
 	run.collect("crystal", 8 * run.mineral_yield())
 	run.collect("iridium", 2 * run.mineral_yield())
 	if run.stage == Campaign.STAGES - 1: run.collect("cobalt", 3 * run.mineral_yield())
-	if run.stage == Campaign.STAGES - 1: run.credits = mini(99, run.credits + 1)
+	if run.stage == Campaign.STAGES - 1:run.award_credit()
 	run.campaign_complete = run.galaxy == Campaign.GALAXIES - 1 and run.stage == Campaign.STAGES - 1
 	profile.routes = maxi(int(profile.get("routes", 0)), run.cleared_routes)
 	CampaignProfile.claim(profile, run)
@@ -203,9 +218,15 @@ func _on_comms(speaker: String, line: String) -> void:
 
 func _on_defeat() -> void:
 	if phase != "flight": return
+	if ExpeditionLog.active(run):
+		ExpeditionLog.finish(run,false)
+		if not excursion_return.is_empty():world.restore(run,excursion_return)
+		excursion_return.clear()
+	if run.fleet_risk and not run.lost_ships.has(run.ship_id):run.lost_ships.append(run.ship_id)
+	run.exploration.passenger.clear()
 	run.deaths += 1
 	world.explosion(world.player, 100, true)
-	set_phase("game_over" if run.credits == 0 else "defeat"); save_game(); audio.effect("explosion_large")
+	set_phase("game_over" if run.credits == 0 or ExpeditionLog.no_fleet(run,profile.ships) else "defeat"); save_game(); audio.effect("explosion_large")
 
 func _on_notice(message: String) -> void:
 	if message.begins_with("BÜYÜK TEHDİT"):
@@ -248,11 +269,16 @@ func _on_action(command: String, argument: String) -> void:
 	if quitting: return
 	match command:
 		"ship":
-			if not profile.ships.has(argument): return
+			if phase!="menu" or not ui.screens.new_game.visible or not profile.ships.has(argument): return
 			selected_ship = argument; painter.selected_ship = argument; ui.select_ship(argument)
-		"start":
+		"start": ui.show_new_game(selected_fleet_risk)
+		"new_game_close": ui.screens.new_game.hide();update_continue_label()
+		"fleet_risk":
+			selected_fleet_risk=argument=="on";ui.show_new_game(selected_fleet_risk)
+		"start_selected":
 			if SaveStore.read("active").is_empty(): start_run()
-			else: ui.screens.confirm_new.show()
+			else:
+				ui.root.move_child(ui.screens.confirm_new,ui.root.get_child_count()-1);ui.screens.confirm_new.show()
 		"confirm_start": start_run()
 		"story_next":
 			if phase != "story": return
@@ -268,31 +294,38 @@ func _on_action(command: String, argument: String) -> void:
 		"next_galaxy": next_galaxy(argument)
 		"fleet":
 			if phase != "menu": return
-			replacement_fleet = false
-			fleet_index = maxi(0, profile.ships.find(selected_ship)); ui.show_fleet(profile.ships, fleet_index)
+			replacement_fleet = false;fleet_preview=not ui.screens.new_game.visible
+			var ids=fleet_ids()
+			if ids.is_empty():return
+			fleet_index=maxi(0,ids.find(selected_ship));ui.show_fleet(ids,fleet_index);ui.widgets.fleet_select.disabled=fleet_preview
 		"replacement_fleet":
-			if phase != "defeat" or run.credits <= 0 or profile.ships.is_empty(): return
-			replacement_fleet = true
-			fleet_index = maxi(0, profile.ships.find(ui.replacement_ship_id())); ui.show_fleet(profile.ships, fleet_index)
+			if phase != "defeat" or run.credits <= 0 or ExpeditionLog.fleet(run,profile.ships).is_empty(): return
+			replacement_fleet = true;fleet_preview=false
+			var ids=fleet_ids();fleet_index=maxi(0,ids.find(ui.replacement_ship_id()));ui.show_fleet(ids,fleet_index);ui.widgets.fleet_select.disabled=false
 		"fleet_shift":
-			if not ui.screens.fleet.visible or profile.ships.is_empty(): return
-			fleet_index = posmod(fleet_index + int(argument), profile.ships.size()); ui.show_fleet(profile.ships, fleet_index)
+			if not ui.screens.fleet.visible or fleet_ids().is_empty(): return
+			fleet_index=posmod(fleet_index+int(argument),fleet_ids().size());ui.show_fleet(fleet_ids(),fleet_index)
 		"fleet_select":
-			if not ui.screens.fleet.visible or profile.ships.is_empty(): return
+			if not ui.screens.fleet.visible or fleet_ids().is_empty(): return
 			if replacement_fleet and phase == "defeat":
-				ui.select_replacement_ship(profile.ships[fleet_index])
-			elif phase == "menu":
-				selected_ship = profile.ships[fleet_index]; painter.selected_ship = selected_ship; ui.select_ship(selected_ship)
+				ui.select_replacement_ship(fleet_ids()[fleet_index])
+			elif phase == "menu" and not fleet_preview:
+				selected_ship = fleet_ids()[fleet_index]; painter.selected_ship = selected_ship; ui.select_ship(selected_ship)
 			else: return
 			close_fleet()
 		"fleet_close": close_fleet()
 		"continue":
 			if not load_game(): ui.toast("KAYIT OKUNAMADI")
-		"manual_save": manual_save()
-		"load_manual": load_manual()
+		"manual_save", "load_manual":show_saves()
+		"load_quick":load_manual()
+		"saves_close":ui.screens.saves.hide()
+		"save_named":save_named(argument.to_int())
+		"load_named":
+			var index=argument.to_int()
+			if index>=0 and index<SaveSlots.COUNT and load_game(SaveSlots.key(index)):save_game()
 		"replacement": buy_replacement()
 		"loss_start":
-			if phase in ["defeat", "game_over"]: ui.screens.confirm_new.show()
+			if phase in ["defeat","game_over"]:set_phase("menu");ui.show_new_game(selected_fleet_risk)
 		"pause": pause_game()
 		"resume": resume_game()
 		"menu":
@@ -309,10 +342,26 @@ func _on_action(command: String, argument: String) -> void:
 			elif phase == "victory": start_run()
 			elif phase == "defeat":
 				buy_replacement()
+		"gameover_close":
+			run.story_state.gameover_seen=true;ui.screens.gameover_story.hide();save_game()
+		"exploration":
+			if phase=="hangar":ui.show_exploration(run,gear_index)
+		"exploration_close":ui.screens.exploration.hide()
+		"expedition_start":begin_expedition(false)
+		"expedition_abort":
+			if phase=="paused" and ExpeditionLog.active(run):finish_expedition(false)
+		"gear_shift":
+			gear_index=posmod(gear_index+int(argument),ExpeditionLog.GEARS.size());ui.show_exploration(run,gear_index)
+		"gear_equip", "gear_upgrade", "gear_off":
+			if phase!="hangar":return
+			var id=ExpeditionLog.GEARS[gear_index]
+			if command=="gear_upgrade":ExpeditionLog.upgrade_gear(run,id)
+			else:ExpeditionLog.equip_gear(run,"" if command=="gear_off" else id)
+			save_game();ui.update_hangar(run);ui.show_exploration(run,gear_index)
 		"operations": ui.show_operations(run)
 		"operations_close": ui.screens.operations.hide()
 		"send_aid":
-			if phase == "hangar" and run.send_aid(): audio.effect("upgrade"); save_game(); ui.show_operations(run); ui.update_hangar(run); ui.toast("YARDIM KARGOSU ATLAS’A TESLİM EDİLDİ")
+			begin_expedition(true)
 		"settings":
 			ui.update_settings(selected_difficulty);ui.screens.settings.show();ui.localize_visible()
 		"settings_close": ui.screens.settings.hide()
@@ -344,7 +393,7 @@ func _on_action(command: String, argument: String) -> void:
 				if phase in ["victory", "defeat", "game_over"]: ui.show_result(phase == "victory", run)
 				if phase in ["stage_clear", "galaxy_clear"]: ui.show_clear(run)
 			if phase == "story": show_story_page()
-			if phase in ["defeat", "game_over"]: ui.show_loss(run, profile.ships, has_manual_save())
+			if phase in ["defeat", "game_over"]: ui.show_loss(run, ExpeditionLog.fleet(run,profile.ships), has_manual_save())
 			ui.update_save_state(can_manual_save(), has_manual_save())
 
 func _process(dt: float) -> void:
@@ -367,12 +416,16 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	var key = event.physical_keycode if event.physical_keycode != 0 else event.keycode
 	match key:
 		KEY_ESCAPE, KEY_P:
-			if ui.screens.help.visible: ui.screens.help.hide()
-			elif ui.screens.operations.visible: ui.screens.operations.hide()
-			elif ui.screens.fleet.visible: close_fleet()
-			elif ui.screens.confirm_new.visible: ui.screens.confirm_new.hide()
-			elif phase == "flight": pause_game()
-			elif phase == "paused": resume_game()
+			if ui.screens.saves.visible:ui.screens.saves.hide()
+			elif ui.screens.exploration.visible:ui.screens.exploration.hide()
+			elif ui.screens.fleet.visible:close_fleet()
+			elif ui.screens.confirm_new.visible:ui.screens.confirm_new.hide()
+			elif ui.screens.new_game.visible:ui.screens.new_game.hide();update_continue_label()
+			elif ui.screens.gameover_story.visible:_on_action("gameover_close","")
+			elif ui.screens.help.visible:ui.screens.help.hide()
+			elif ui.screens.operations.visible:ui.screens.operations.hide()
+			elif phase=="flight":pause_game()
+			elif phase=="paused":resume_game()
 		KEY_N, KEY_SPACE:
 			if phase == "flight": world.nova(); save_game()
 		KEY_R:
@@ -423,17 +476,17 @@ func story_page_count() -> int:
 	return 3 if story_kind in ["intro", "ending"] else story_payload.get("pages", []).size() if story_kind == "chapter" else 1
 
 func show_story_page() -> void:
-	var page = Story.intro_page(story_index) if story_kind == "intro" else Story.ending_page(story_index, run) if story_kind == "ending" else story_payload.pages[story_index] if story_kind == "chapter" else story_payload if story_kind in ["event", "belt_warning"] else Story.transmission(run.galaxy, run)
+	var page = Story.intro_page(story_index) if story_kind == "intro" else Story.ending_page(story_index, run) if story_kind == "ending" else story_payload.pages[story_index] if story_kind == "chapter" else story_payload if story_kind in ["event", "belt_warning","expedition_brief","expedition_result","arrival"] else Story.transmission(run.galaxy, run)
 	ui.show_story(page, story_index + 1, story_page_count())
 
 func snapshot_data() -> Dictionary:
-	return {"phase": "flight" if phase == "paused" else phase, "run": run.serialize(), "world": world.snapshot(), "story_index": story_index, "story_kind": story_kind, "story_target": story_target, "story_payload": story_payload.duplicate()}
+	return {"phase": "flight" if phase == "paused" else phase, "run": run.serialize(), "world": world.snapshot(), "story_index": story_index, "story_kind": story_kind, "story_target": story_target, "story_payload": story_payload.duplicate(),"excursion_return":excursion_return.duplicate(true)}
 
 func can_manual_save() -> bool:
-	return run != null and (phase in ["hangar", "stage_clear", "galaxy_clear"] or (phase == "story" and story_kind == "belt_warning"))
+	return run != null and (phase in ["paused","hangar", "stage_clear", "galaxy_clear"] or (phase == "story" and story_kind in ["belt_warning","expedition_brief","expedition_result","arrival"]))
 
 func has_manual_save() -> bool:
-	if not SaveStore.read("manual").is_empty(): return true
+	if not SaveStore.read("manual").is_empty() or not SaveSlots.latest().is_empty(): return true
 	var old = SaveStore.read("checkpoint")
 	return not old.is_empty() and int(old.get("run", {}).get("schema", 0)) < 4
 
@@ -444,28 +497,83 @@ func manual_save() -> bool:
 	ui.update_save_state(can_manual_save(), has_manual_save()); return ok
 
 func load_manual() -> bool:
-	var slot = "manual" if not SaveStore.read("manual").is_empty() else "checkpoint"
+	var slot = "manual" if not SaveStore.read("manual").is_empty() else SaveSlots.latest() if not SaveSlots.latest().is_empty() else "checkpoint"
 	if not has_manual_save() or not load_game(slot): ui.toast("SEFER KAYDI BULUNAMADI"); return false
 	save_game(); return true
 
 func buy_replacement() -> bool:
 	if phase != "defeat" or ui.screens.fleet.visible: return false
 	var id = ui.replacement_ship_id()
-	if not run.buy_replacement(id, profile.ships): return false
+	if not run.buy_replacement(id, ExpeditionLog.fleet(run,profile.ships)): return false
 	selected_ship = id; world.begin(run); set_phase("flight"); save_game(); show_route_banner()
 	return true
 
 func close_fleet() -> void:
 	replacement_fleet = false
-	ui.screens.fleet.hide()
+	ui.screens.fleet.hide();fleet_preview=false
 
 func update_continue_label() -> void:
 	var active = SaveStore.read("active")
+	ui.update_campaign_preview(active)
 	ui.widgets.continue_button.disabled = active.is_empty()
 	var id = str(active.get("run",{}).get("ship_id",""))
+	if phase=="menu" and Catalog.valid_ship(id):painter.selected_ship=id
 	ui.widgets.continue_button.text = "DEVAM · " + Catalog.ship_spec(id).title if Catalog.valid_ship(id) else "DEVAM"
 
 func record_progress() -> void:
 	if run==null: return
 	PilotLog.observe(profile,run)
 	SaveStore.write("profile",profile)
+
+func fleet_ids() -> Array:
+	if replacement_fleet and run!=null:return ExpeditionLog.fleet(run,profile.ships)
+	if fleet_preview:
+		var active=SaveStore.read("active")
+		if active.get("run") is Dictionary:
+			var state=RunState.restore(active.run)
+			if state!=null:return ExpeditionLog.fleet(state,profile.ships)
+	return profile.ships
+
+func show_saves() -> void:
+	var legacy=not SaveStore.read("manual").is_empty() or not SaveStore.read("checkpoint").is_empty()
+	ui.show_saves(can_manual_save(),legacy)
+
+func save_named(index: int) -> bool:
+	if not can_manual_save() or index<0 or index>=SaveSlots.COUNT:return false
+	var ok=SaveSlots.write(index,ui.widgets.save_names[index].text,snapshot_data())
+	if ok:ui.save_name_drafts.erase(index)
+	ui.toast(ExpeditionText.t("saved") if ok else Loc.t("KAYIT YAZILAMADI · DOSYA ERİŞİMİNİ KONTROL ET"))
+	ui.update_save_state(can_manual_save(),has_manual_save());show_saves()
+	return ok
+
+func custom_story(kind: String,title: String,body: String,image: int,target: String) -> void:
+	story_kind=kind;story_index=0;story_target=target;story_payload={"title":title,"text":body,"image":image}
+	set_phase("story");save_game()
+
+func begin_expedition(probe: bool) -> bool:
+	if phase!="hangar" or ExpeditionLog.active(run) or run.in_belt:return false
+	var proposal=ExpeditionLog.offer(run)
+	if probe:
+		if not ExpeditionLog.reserve_contract(run):return false
+		var key=ExpeditionLog.contract_key(run)
+		proposal={"key":"probe:"+key,"type":"probe","contract":key,"duration":36.0,"seed":Campaign.encounter_seed(run.galaxy,run.stage,8),"name":"ATLAS"}
+	if proposal.is_empty():return false
+	excursion_return=world.snapshot()
+	if not ExpeditionLog.start(run,proposal):excursion_return.clear();return false
+	world.begin(run)
+	custom_story("expedition_brief",str(proposal.name)+" / "+ExpeditionText.t(proposal.type),ExpeditionText.t(proposal.type+"_help"),4 if proposal.type=="surface" else 5 if proposal.type=="cave" else 1,"flight")
+	return true
+
+func finish_expedition(success: bool) -> void:
+	if not ExpeditionLog.active(run):return
+	var event=ExpeditionLog.finish(run,success)
+	if not excursion_return.is_empty():world.restore(run,excursion_return)
+	else:world.reset_field()
+	excursion_return.clear()
+	var body=ExpeditionText.t("success_help" if success else "failure_help")
+	if event.type=="probe":body=ExpeditionText.t("probe_result_ok" if success else "probe_result_fail")
+	if success:
+		var gear={"surface":"wingmate","cave":"lattice","rescue":"ion","probe":"broadside"}[event.type]
+		gear_index=ExpeditionLog.GEARS.find(gear)
+		body+="\n\n"+ExpeditionText.t(gear)+"\n"+ExpeditionText.t(gear+"_help")
+	custom_story("expedition_result",ExpeditionText.t("success" if success else "failure"),body,4 if success else 1,"hangar")

@@ -109,7 +109,7 @@ func tests() -> void:
 	var escape = InputEventKey.new(); escape.physical_keycode = KEY_ESCAPE; escape.pressed = true
 	root.push_input(escape, true)
 	check(not main.ui.screens.fleet.visible and main.phase == "defeat" and main.run.credits == 1, "Escape cancels the replacement fleet without charging")
-	main.set_phase("menu"); main._on_action("fleet", "")
+	main.set_phase("menu"); main._on_action("start", ""); main._on_action("fleet", "")
 	tap(main.ui.widgets.fleet_next); tap(main.ui.widgets.fleet_select)
 	check(main.selected_ship == "aegis" and not main.ui.screens.fleet.visible, "The menu fleet still selects the starting ship")
 	main.queue_free(); await process_frame

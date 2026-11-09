@@ -58,6 +58,8 @@ var drag_index: int = -1
 var drag_start: Vector2
 var drag_current: Vector2
 var drag_origin: Vector2
+var support_timer: float = 0.0
+var lattice_cooldown: float = 0.0
 
 func _ready() -> void:
 	rng.seed = 17813
@@ -72,13 +74,14 @@ func begin(state: RunState) -> void:
 	next_id = 1
 	reset_field()
 	for i in 5:
-		if not run.in_belt: spawn_asteroid(900.0 + i * 190.0)
+		if not run.in_belt and not ExpeditionLog.active(run): spawn_asteroid(900.0 + i * 190.0)
 	active = true
 
 func reset_field() -> void:
 	entities.clear(); shots.clear(); enemy_shots.clear(); minerals.clear(); missiles.clear()
 	hazards.clear(); player_mines.clear(); mission.clear(); status_effects.clear(); signature_hits = 0; gate_timer = 13.0; velocity = Vector2.ZERO; hazard_timer = 12.0; repair_cooldown = 0.0
 	particles.clear(); floaters.clear(); explosions.clear(); escape_actor.clear()
+	support_timer=0; lattice_cooldown=0
 	rng.seed = Campaign.encounter_seed(run.galaxy, run.stage, run.route)
 	player = Vector2(285, bounds().y * 0.5)
 	cancel_drag()
@@ -136,11 +139,12 @@ func start_drag(index: int, at: Vector2) -> void:
 
 func spawn_asteroid(x: float = -1.0, extra: Dictionary = {}) -> void:
 	if entities.size() >= 42: return
-	var radius = float(extra.get("r", rng.randf_range(25, 65)))
+	var motherlode = not run.in_belt and not ExpeditionLog.active(run) and not extra.has("r") and (run.galaxy>0 or run.stage>=2) and special_delay<0 and rng.randf()<.045
+	var radius = float(extra.get("r", rng.randf_range(98,126) if motherlode else rng.randf_range(25,65)))
 	var roll = rng.randf()
 	var ore = extra.get("ore", "ferrite" if roll < 0.50 else "crystal" if roll < 0.83 else "iridium" if roll < 0.97 else "cobalt")
 	var special = int(extra.get("special", -1))
-	if special < 0 and not run.in_belt and not extra.get("split", false) and special_delay <= 0 and rng.randf() < 0.018: special = rng.randi_range(0, AsteroidCatalog.SPECIAL.size() - 1)
+	if special < 0 and not run.in_belt and not motherlode and not extra.get("split", false) and special_delay <= 0 and rng.randf() < 0.035: special = AsteroidCatalog.pick(rng,run.discoveries)
 	var rock_type = ["carbon", "metal", "ice", "shard"][rng.randi_range(0, 3)]
 	if special >= 0:
 		rock_type = AsteroidCatalog.SPECIAL[special].shape; ore = AsteroidCatalog.SPECIAL[special].ore
@@ -149,11 +153,13 @@ func spawn_asteroid(x: float = -1.0, extra: Dictionary = {}) -> void:
 	var shape = AsteroidCatalog.outline(rock_type, 20, rng)
 	var y = extra.get("y", rng.randf_range(150 + radius, maxf(150 + radius, bounds().y - 145 - radius)))
 	var health = Difficulty.rules(run.difficulty_id).health * radius * (0.75 + run.route * 0.08) * Campaign.pressure(run.galaxy, run.stage, run.route) * sqrt(Campaign.research_pressure(run.galaxy * 10 + run.stage)) * (2.5 if special >= 0 else 1)
+	if motherlode:
+		health*=4.2;special_delay=24;notice.emit(ExpeditionText.t("motherlode"))
 	entities.append({"id": next_id, "kind": "asteroid", "p": Vector2(x if x >= 0 else bounds().x + 100, y),
-		"v": Vector2(-rng.randf_range(115, 205) * (1.0 + minf(0.35, run.stage * 0.018 + run.galaxy * 0.004)), extra.get("vy", rng.randf_range(-12, 12))),
+		"v": Vector2(-rng.randf_range(55,75) if motherlode else -rng.randf_range(115, 205) * (1.0 + minf(0.35, run.stage * 0.018 + run.galaxy * 0.004)), extra.get("vy", rng.randf_range(-12, 12))),
 		"r": radius, "hp": health, "max_hp": health, "angle": rng.randf() * TAU,
 		"spin": rng.randf_range(-0.45, 0.45), "ore": ore, "shape": shape, "rock_type": rock_type, "special": special,
-		"detail_seed": rng.randi(), "hit": 0.0, "dead": false, "split": extra.get("split", false)})
+		"detail_seed": rng.randi(), "vein":3 if motherlode or special>=0 else Economy.grade(rng),"motherlode":motherlode,"hit": 0.0, "dead": false, "split": extra.get("split", false)})
 	next_id += 1
 
 func spawn_drone(forced: String = "") -> void:
@@ -243,9 +249,8 @@ func destroy(entity: Dictionary, split: bool = true) -> void:
 			for key in record.bonus: loot(entity.p, key, record.bonus[key])
 			if not run.discoveries.has(record.id): run.discoveries.append(record.id)
 			run.score += 1500; notice.emit(record.name + " · NADİR NUMUNE / BONUS MADEN")
-		for i in (3 if entity.r > 45 else 2):
-			loot(entity.p, entity.ore, 2 if entity.r > 45 else 1)
-		if split and entity.r > 55 and not entity.split:
+		Economy.asteroid_loot(self,entity)
+		if split and entity.r > 55 and not entity.split and not entity.get("motherlode",false):
 			for side in [-1, 1]:
 				spawn_asteroid(entity.p.x + 20, {"r": entity.r * 0.37, "y": entity.p.y + side * entity.r * 0.45, "vy": side * 45, "ore": entity.ore, "split": true})
 		if entity.r > 45 and run.novas < 2 and rng.randf() < 0.007:
@@ -262,6 +267,7 @@ func hit(entity: Dictionary, amount: float, source: String = "") -> void:
 		return
 	if Scenario.region(run.galaxy) == "swarm" and entity.kind in ["manta", "leech"] and not entity.get("flock_broken",false) and entities.any(func(e): return not e.dead and e.id != entity.id and e.get("flock", -1) == entity.get("flock", -2) and e.p.distance_to(entity.p) < 120): amount *= .75
 	if entity.kind == "bulwark" and sin(entity.get("age", 0.0) * 1.4) > 0 and source not in ["laser", "microwave"]: amount *= 0.4
+	if entity.kind=="boss":amount*=BossArsenal.armor(entity)
 	entity.hp -= amount; entity.hit = 0.16
 	if entity.hp <= 0:
 		destroy(entity)
@@ -269,6 +275,9 @@ func hit(entity: Dictionary, amount: float, source: String = "") -> void:
 func hurt(amount: float) -> void:
 	if invulnerable > 0 or not active:
 		return
+	if run.exploration.active_gear=="lattice" and ExpeditionLog.gear_tier(run)>0 and lattice_cooldown<=0:
+		amount*=1-(.30+ExpeditionLog.gear_tier(run)*.012);lattice_cooldown=28
+		sound.emit("repair")
 	invulnerable = 0.85; shield_delay = 8.0; shake = 8.0; flash = 0.13
 	flash_color = Color("ff7966")
 	sound.emit("impact"); burst(player, Color("79edcb") if run.shield > 0 else Color("ff9479"), 12)
@@ -393,6 +402,7 @@ func tick_effects(dt: float) -> void:
 
 func enemy_attack(entity: Dictionary) -> void:
 	var aim = (player - entity.p).angle()
+	if ExpeditionLog.active(run) and run.exploration.activity.type in ["probe","rescue"] and rng.randf()<.45:aim=(mission.p-entity.p).angle()
 	var angles: Array[float] = []
 	var speed = 275.0
 	if mission.get("type") == "escort" and not mission.get("done", false) and rng.randf() < 0.35: aim = (mission.p - entity.p).angle()
@@ -426,6 +436,9 @@ func tick(dt: float) -> void:
 	player += velocity * dt
 	var flight_area = ViewportLayout.flight_rect(get_viewport())
 	player = player.clamp(flight_area.position, flight_area.end)
+	ExpeditionFlight.after_move(self)
+	if not active:return
+	ExpeditionFlight.gear_tick(self,dt)
 	bank = lerpf(bank, clampf(movement.y, -1, 1) * 0.11, minf(1.0, dt * 9))
 	fire_timer -= dt; missile_timer -= dt; side_timer -= dt; pickup_sound_timer -= dt
 	if fire_timer <= 0:
@@ -441,6 +454,8 @@ func tick(dt: float) -> void:
 		pass
 	elif run.in_belt:
 		if spawn_timer <= 0: spawn_belt_wall(); spawn_timer = maxf(0.85, 1.4 - run.galaxy * 0.004)
+	elif ExpeditionLog.active(run):
+		ExpeditionFlight.spawn(self)
 	elif not boss_spawned:
 		if hazard_timer <= 0 and (run.stage >= 1 or run.galaxy > 0):
 			if run.galaxy % 6 == 1 or mission.get("type") == "pulsar": spawn_pulsar_beam(rng.randf_range(180, area.y - 180))
@@ -464,7 +479,7 @@ func tick(dt: float) -> void:
 		else:
 			entity.age += dt; entity.cooldown -= dt * Difficulty.rules(run.difficulty_id).tempo
 			if entity.kind == "boss":
-				move_boss(entity, entity_dt)
+				move_boss(entity, entity_dt);BossArsenal.phase_tick(self,entity,dt)
 			else:
 				entity.p = Vector2(entity.p.x - (85 if entity.kind == "carrier" else 180 if entity.kind == "interceptor" else 120) * entity_dt, entity.base_y + sin(entity.age * 1.6 + entity.phase) * (75 if entity.kind == "interceptor" else 45))
 				if entity.kind == "scavenger": scavenge(entity, entity_dt)
@@ -472,8 +487,11 @@ func tick(dt: float) -> void:
 				if entity.kind == "leech":
 					entity.base_y = move_toward(entity.base_y, player.y, 70 * dt)
 					entity.p.x -= 45 * dt
+			ExpeditionFlight.adjust_enemy(self,entity)
 			if entity.cooldown <= 0 and entity.p.x > player.x + 75 and entity.p.x < area.x:
 				enemy_attack(entity)
+		if entity.kind=="asteroid" and ExpeditionFlight.friendly_hit(self,previous_entity,entity.p,22,float(entity.r)):
+			entity.dead=true;explosion(entity.p,entity.r*.7)
 		if Geometry2D.get_closest_point_to_segment(Vector2.ZERO, previous_entity - previous_player, entity.p - player).length() < entity.r * 0.84 + 17:
 			hurt((38 + entity.r * 0.15 if run.in_belt else 28 if entity.kind == "boss" else 23 if entity.r > 45 else 17) * Campaign.damage_scale(run.galaxy, run.stage))
 			if entity.kind != "boss":
@@ -487,6 +505,7 @@ func tick(dt: float) -> void:
 		shot.previous = shot.p; shot.previous_travel = shot.travel
 		if shot.has("form"): SignatureArsenal.steer(self, shot, dt)
 		shot.p += shot.v * dt; shot.travel += shot.v.length() * dt; shot.life -= dt
+		if not ExpeditionFlight.inside(self,shot.p):shot.dead=true;continue
 		if shot.kind == "microwave": shot.width = (18.0 + minf(80 if run.level >= 50 else 65, shot.travel * 0.065)) * (0.6 if run.mod_active() else 1.0)
 		var tail = shot.previous
 		if shot.kind == "laser":
@@ -526,7 +545,9 @@ func tick(dt: float) -> void:
 		var previous = missile.p
 		missile.p += Vector2.from_angle(missile.angle) * (570 + run.missile_level * 35) * dt
 		if not target.is_empty() and Geometry2D.get_closest_point_to_segment(target.p, previous, missile.p).distance_to(target.p) < target.r + 8:
-			hit(target, run.missile_stats().damage * run.damage_power()); missile.dead = true
+			var ion = run.exploration.active_gear=="ion" and ExpeditionLog.gear_tier(run)>0
+			hit(target, run.missile_stats().damage * run.damage_power() * (.80+ExpeditionLog.gear_tier(run)*.005 if ion else 1)); missile.dead = true
+			if ion:target.slow=.6+ExpeditionLog.gear_tier(run)*.05
 			if not target.dead: explosion(missile.p, 24); sound.emit("impact")
 		if not active:
 			return
@@ -549,6 +570,8 @@ func tick(dt: float) -> void:
 		if shot.dead:continue
 		var previous: Vector2 = shot.p
 		shot.p += shot.v * dt * Difficulty.rules(run.difficulty_id).projectile; shot.life -= dt
+		if not ExpeditionFlight.inside(self,shot.p):shot.dead=true;continue
+		if ExpeditionFlight.friendly_hit(self,previous,shot.p,float(shot.get("damage",14))):shot.dead=true
 		if mission.get("type") == "escort" and not mission.get("done", false) and Geometry2D.get_closest_point_to_segment(mission.p, previous, shot.p).distance_to(mission.p) < 38:
 			mission.hp -= shot.get("damage", 14); shot.dead = true
 		if not shot.dead and Geometry2D.get_closest_point_to_segment(player, previous, shot.p).distance_to(player) < shot.r + 16:
@@ -563,7 +586,7 @@ func tick(dt: float) -> void:
 	finish_transition_if_clear()
 
 func snapshot() -> Dictionary:
-	return {"player": player, "velocity": velocity, "hazards": hazards.duplicate(true), "hazard_timer": hazard_timer, "special_delay": special_delay, "repair_cooldown": repair_cooldown, "belt_gap": belt_gap, "bank": bank, "invulnerable": invulnerable, "shield_delay": shield_delay,
+	return {"support_timer":support_timer,"lattice_cooldown":lattice_cooldown,"player": player, "velocity": velocity, "hazards": hazards.duplicate(true), "hazard_timer": hazard_timer, "special_delay": special_delay, "repair_cooldown": repair_cooldown, "belt_gap": belt_gap, "bank": bank, "invulnerable": invulnerable, "shield_delay": shield_delay,
 		"entities": entities.duplicate(true), "shots": shots.duplicate(true), "enemy_shots": enemy_shots.duplicate(true),
 		"minerals": minerals.duplicate(true), "missiles": missiles.duplicate(true), "next_id": next_id,
 		"fire_timer": fire_timer, "missile_timer": missile_timer, "side_timer": side_timer, "spawn_timer": spawn_timer, "drone_timer": drone_timer,
@@ -571,6 +594,7 @@ func snapshot() -> Dictionary:
 
 func restore(state: RunState, data: Dictionary) -> void:
 	run = state
+	support_timer=float(data.get("support_timer",0));lattice_cooldown=float(data.get("lattice_cooldown",0))
 	defeated_boss = data.get("defeated_boss", {}).duplicate(true); cleanup_announced = bool(data.get("cleanup_announced", false))
 	status_effects = valid_list(data.get("status_effects", [])); signature_hits = int(data.get("signature_hits", 0)); gate_timer = float(data.get("gate_timer", 13))
 	mission = data.get("mission", {}).duplicate(true); player_mines = valid_list(data.get("player_mines", []))
@@ -660,11 +684,13 @@ func scavenge(entity: Dictionary, dt: float) -> void:
 		burst(entity.p, Color("ffcc87"), 5); notice.emit("KARTEL MADEN TOPLUYOR · GEMİYİ VURARAK GERİ AL")
 
 func setup_mission() -> void:
+	if ExpeditionLog.active(run):ExpeditionFlight.setup(self);return
 	if run.in_belt or run.route != 1: return
 	var type = Scenario.mission(run.galaxy, run.stage)
 	mission = {"type": type, "p": Vector2(bounds().x * 0.64, bounds().y * 0.5), "age": 0.0, "hp": 180.0, "progress": 0.0, "done": false, "failed": false}
 
 func tick_mission(dt: float) -> void:
+	if ExpeditionLog.active(run):ExpeditionFlight.tick(self,dt);return
 	if mission.is_empty() or mission.done or mission.failed: return
 	mission.age += dt
 	match mission.type:
@@ -687,11 +713,14 @@ func complete_mission() -> void:
 	var key = Scenario.mission_key(run)
 	if not run.mission_records.has(key):
 		run.mission_records[key] = true; run.collect("ferrite", 12 * run.mineral_yield()); run.collect("crystal", 8 * run.mineral_yield())
-		if mission.type == "rescue": run.credits = mini(99, run.credits + 1)
+		if mission.type=="rescue":run.award_credit()
 		run.record_story_task(mission.type)
 	notice.emit("GÖREV TAMAMLANDI · " + Scenario.TITLES[mission.type]); sound.emit("upgrade")
 
 func mission_label() -> String:
+	if ExpeditionLog.active(run):
+		if run.exploration.activity.type=="rescue":return ExpeditionText.t("evacuation") % float(mission.get("progress",0))
+		return ExpeditionText.t("probe_hp") % maxi(0,int(mission.get("hp",0))) if run.exploration.activity.type=="probe" else ExpeditionText.t("scans") % int(mission.get("taken",0))
 	if mission.is_empty(): return ""
 	var suffix = " / TAMAMLANDI" if mission.done else " / KAYBEDİLDİ" if mission.failed else ""
 	if mission.type == "rescue": suffix += " · KAPSÜLE YAKLAŞ / +1 KREDİ"
@@ -700,6 +729,7 @@ func mission_label() -> String:
 	return Scenario.TITLES[mission.type] + suffix
 
 func apply_mod_hit(shot: Dictionary, entity: Dictionary) -> void:
+	if shot.get("source","")=="support":return
 	if not run.mod_active() or shot.get("source", "") != "": return
 	var candidates = entities.filter(func(e): return not e.dead and e.id != entity.id and not shot.hits.has(e.id) and e.p.distance_to(entity.p) < (260 if run.level >= 50 else 180))
 	if shot.kind == "pulse" and not candidates.is_empty() and shots.size() < 200:
@@ -752,7 +782,7 @@ func move_flock(entity: Dictionary) -> void:
 			entity.base_y = entity.p.y; return
 
 func tick_gates(dt: float) -> void:
-	if run.in_belt: return
+	if run.in_belt or ExpeditionLog.active(run): return
 	if not boss_spawned and not clearing_field() and Scenario.region(run.galaxy) == "wreck" and (run.galaxy > 0 or run.stage >= 2):
 		gate_timer -= dt
 		if gate_timer <= 0 and hazards.filter(func(h): return h.get("kind") == "gate").size() < 2:
@@ -790,7 +820,7 @@ func finish_transition_if_clear() -> void:
 			comms.emit(spec.name, Campaign.ESCAPES[run.stage])
 		else: comms.emit(spec.name, "Bu... mümkün değil. Koridor... artık sizin...")
 		active = false; cancel_drag(); victory.emit()
-	elif run.route == Campaign.LEGS - 1 and not run.in_belt:
+	elif run.route == Campaign.LEGS - 1 and not run.in_belt and not ExpeditionLog.active(run):
 		spawn_boss()
 	else:
 		active = false; cancel_drag(); route_finished.emit()

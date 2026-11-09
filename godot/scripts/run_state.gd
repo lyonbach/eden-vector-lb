@@ -5,6 +5,9 @@ var difficulty_id: String = "standard"
 var run_id: String = ""
 var stage_damage: int = 0
 var practice: bool = false
+var exploration: Dictionary = ExpeditionLog.empty()
+var fleet_risk: bool = false
+var lost_ships: Array = []
 
 var ship_id: String = "kestrel"
 var weapon_id: String = "pulse"
@@ -109,6 +112,9 @@ func total_progress() -> int:
 	return maxi(milestone_base, cleared_stages)
 
 func route_spec() -> Dictionary:
+	if ExpeditionLog.active(self):
+		var event: Dictionary = exploration.activity
+		return {"title":ExpeditionText.t(event.type),"duration":float(event.duration),"color":Color("c5a6ff"),"station":"ATLAS","objective":ExpeditionText.t("probe") if event.type=="probe" else ExpeditionText.t("scans") % 0,"subtitle":ExpeditionText.t(event.type+"_help")}
 	if in_belt: return {"title": "GEÇİT KUŞAĞI", "duration": 32.0 + minf(12, galaxy * 0.4), "color": Color("ff9a7d"), "station": "GEÇİT HANGARI", "objective": "ATEŞ KAPALI · SADECE MANEVRA", "subtitle": "Silahlar güvenlik kilidinde. Boş koridorları izle; kuşağı geçince hangarda bakım yap."}
 	return Campaign.route(galaxy, stage, route)
 
@@ -335,9 +341,14 @@ func collect(type: String, amount: int) -> void:
 	mined += amount
 	score += amount * 15
 
+func award_credit() -> bool:
+	# Existing saves keep earned credits; new awards do not grow beyond six.
+	if credits>=6:return false
+	credits+=1;return true
+
 func serialize() -> Dictionary:
 	store_weapon()
-	return {"schema": 7, "difficulty_id":difficulty_id, "run_id":run_id, "stage_damage":stage_damage, "practice":practice, "engine_level": engine_level, "signature_bank": signature_bank.duplicate(), "story_state": story_state.duplicate(true), "credits": credits, "deaths": deaths, "mission_records": mission_records.duplicate(), "weapon_mods": weapon_mods.duplicate(), "mods_enabled": mods_enabled.duplicate(),
+	return {"schema": 8, "exploration":exploration.duplicate(true),"fleet_risk":fleet_risk,"lost_ships":lost_ships.duplicate(),"difficulty_id":difficulty_id, "run_id":run_id, "stage_damage":stage_damage, "practice":practice, "engine_level": engine_level, "signature_bank": signature_bank.duplicate(), "story_state": story_state.duplicate(true), "credits": credits, "deaths": deaths, "mission_records": mission_records.duplicate(), "weapon_mods": weapon_mods.duplicate(), "mods_enabled": mods_enabled.duplicate(),
 		"speed_level": speed_level, "weapon_fault": weapon_fault, "damage_wear": damage_wear,
 		"weapon_bank": weapon_bank.duplicate(true), "side_bank": side_bank.duplicate(true), "in_belt": in_belt,
 		"belt_completed": belt_completed, "discoveries": discoveries.duplicate(),
@@ -354,6 +365,9 @@ static func restore(data: Dictionary) -> RunState:
 		return null
 	var state = create(data.ship_id)
 	state.weapon_id = data.weapon_id
+	state.exploration = ExpeditionLog.restore(data.get("exploration",{}))
+	state.fleet_risk = bool(data.get("fleet_risk",false))
+	state.lost_ships = data.get("lost_ships",[]).filter(func(id):return id is String and Catalog.valid_ship(id)) if data.get("lost_ships") is Array else []
 	state.difficulty_id = Difficulty.valid(str(data.get("difficulty_id","standard")))
 	state.run_id = str(data.get("run_id","legacy-campaign"))
 	state.stage_damage = maxi(-1,int(data.get("stage_damage",-1)))
@@ -471,7 +485,7 @@ func toggle_mod() -> bool:
 	weapon_mods[weapon_key()] = true; mods_enabled[weapon_key()] = true; return true
 
 func buy_replacement(id: String, owned: Array) -> bool:
-	if hull > 0 or credits <= 0 or not owned.has(id) or not Catalog.valid_ship(id): return false
+	if hull > 0 or credits <= 0 or not ExpeditionLog.fleet(self,owned).has(id) or not Catalog.valid_ship(id): return false
 	credits -= 1
 	stage_damage = maxi(1,stage_damage) # A lost hull cannot earn a clean-stage badge on retry.
 	equip_ship(id)
@@ -501,15 +515,14 @@ func upgrade_signature() -> bool:
 	signature_bank[ship_id] = signature_tier() + 1; return true
 
 func aid_cost() -> Dictionary:
-	return {"ferrite": 24 * mineral_yield(), "crystal": 10 * mineral_yield(), "iridium": mineral_yield()}
+	return ExpeditionLog.contract_cost(self)
 
 func aid_sent() -> bool:
-	return bool(story_state.get("aid", {}).get(str(galaxy), false))
+	return ExpeditionLog.contract_done(self)
 
 func send_aid() -> bool:
-	if aid_sent() or not pay(aid_cost()): return false
-	var deliveries = story_state.get("aid", {})
-	deliveries[str(galaxy)] = true; story_state.aid = deliveries; return true
+	if not ExpeditionLog.reserve_contract(self): return false
+	return ExpeditionLog.finish_contract(self,ExpeditionLog.contract_key(self),true)
 
 func record_story_task(type: String) -> void:
 	var tasks = story_state.get("tasks", {})

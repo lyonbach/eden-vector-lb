@@ -44,10 +44,10 @@ def build():
                 if index: x += variant * (3 if index % 2 else -4); y += (1 if y>0 else -1)*variant*1.7
                 coordinates.append(f'{x*sx:.1f},{y*sy:.1f}')
             poly=' '.join(coordinates)
-            pieces.append(f'<polygon points="{poly}" fill="url(#metal)" stroke="#b5c6cf" stroke-width="1.0"/><clipPath id="p{index}"><polygon points="{poly}"/></clipPath><g clip-path="url(#p{index})">')
-            for n in range(18):
+            pieces.append(f'<polygon points="{poly}" fill="#07121d" opacity=".7" transform="translate(3 4)"/><polygon points="{poly}" fill="url(#metal)" stroke="#c4d7df" stroke-width="1.2"/><clipPath id="p{index}"><polygon points="{poly}"/></clipPath><g clip-path="url(#p{index})">')
+            for n in range(24):
                 x,y=rng.randint(-133,125),rng.randint(-85,80)
-                pieces.append(f'<path d="M{x} {y}h{rng.randint(12,36)}l9 7-17 3" fill="none" stroke="#081b2d" stroke-width="2.4"/><path d="M{x} {y+2}h17" stroke="#e5eef2" stroke-opacity=".5" stroke-width=".5"/>')
+                pieces.append(f'<path d="M{x} {y}h{rng.randint(12,36)}l9 7-17 3" fill="none" stroke="#081b2d" stroke-width="2.4"/><path d="M{x} {y+2}h17" stroke="#e5eef2" stroke-opacity=".65" stroke-width=".55"/>')
             for n in range(7):
                 x,y=rng.randint(-100,80),rng.randint(-65,65)
                 pieces.append(f'<path d="M{x} {y}h17l8 4h-18z" fill="{accent}"/><path d="M{x} {y+7}h17" stroke="#081b2d" stroke-width="2"/>')
@@ -78,7 +78,7 @@ def build():
         for sign in [-1,1]:
             for n in range(3):
                 pieces.append(f'<rect x="{-102+n*8}" y="{sign*16-4}" width="4" height="8" fill="#071522"/><path d="M{-102+n*8} {sign*16-3}v6" stroke="{accent}" stroke-width="1.5"/>')
-        art=f'''<svg xmlns="http://www.w3.org/2000/svg" width="660" height="400" viewBox="-160 -100 330 200"><defs><linearGradient id="metal" x2=".3" y2="1"><stop stop-color="#d4e0e3"/><stop offset=".28" stop-color="#8299aa"/><stop offset=".52" stop-color="#213e53"/><stop offset=".74" stop-color="#9ab0bc"/><stop offset="1" stop-color="#253c52"/></linearGradient><linearGradient id="glass" x2=".4" y2="1"><stop stop-color="#e5fff9"/><stop offset=".4" stop-color="{accent}"/><stop offset="1" stop-color="#18495d"/></linearGradient></defs>{''.join(pieces)}</svg>'''
+        art=f'''<svg xmlns="http://www.w3.org/2000/svg" width="660" height="400" viewBox="-160 -100 330 200"><defs><linearGradient id="metal" x2=".3" y2="1"><stop stop-color="#d4e0e3"/><stop offset=".28" stop-color="#8299aa"/><stop offset=".48" stop-color="#193248"/><stop offset=".53" stop-color="#4c6c80"/><stop offset=".74" stop-color="#9ab0bc"/><stop offset="1" stop-color="#253c52"/></linearGradient><linearGradient id="glass" x2=".4" y2="1"><stop stop-color="#e5fff9"/><stop offset=".4" stop-color="{accent}"/><stop offset="1" stop-color="#18495d"/></linearGradient></defs>{''.join(pieces)}</svg>'''
         (ROOT/f'relic_{generation:03d}.svg').write_text(art)
     print('100 structurally distinct reward hulls: 20 architectures × 5 configurations.')
 

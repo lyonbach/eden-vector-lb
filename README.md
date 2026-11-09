@@ -4,6 +4,8 @@
 
 **Ana geliştirme artık Godot projesinde:** [yerel oyun rehberi](./godot/README_TR.md). Mac'te `play-godot.command` ile oyunu açabilir veya Godot'ta `godot/project.godot` dosyasını içe aktarabilirsin. Godot **1.0 — Son Sefer**; 100 × 10 stage kampanya, resimli hikâye, altı ana silah ailesi, ayrı güç/hız kademeleri, kobalt, mineral tüketen tamir ve ateşsiz galaksi kuşağı içerir. [Sürüm notları](./godot/REVISION_FINAL_TR.md), [kampanya](./godot/CAMPAIGN_TR.md), [denge](./godot/BALANCE_FINAL_TR.md).
 
+**1.1 Keşif / bilgisayar denemesi:** `kesif-deneme.command` ayrı kayıtla açılır. F2 ile gezegen, mağara, kurtarma ve yardım sondasına atlanır. İsimli dört kayıt, isteğe bağlı Filo Riski, Xenit donanımları ve yeni ekonomi bu daldadır. [Değişiklikler](./godot/REVISION_1_1_TR.md), [ölçüm ve denge](./godot/BALANCE_1_1_TR.md). 1.0.4 yedeği `artifacts/backups/GalaxyMiner-1.0.4-baseline-2026-11-10.zip` dosyasında; son telefon paketi 1.0.4 olarak ayrı durur.
+
 **1.0.4:** Açılmış ödül gemileri, yeniden seçildiğinde kendilerine ait özel silah ve kayıtlı geliştirmeleriyle döner. [Düzeltme notları](./godot/REVISION_1_0_4_TR.md).
 
 **1.0.3:** Yedek gemi seçimi dokunmatik filo ekranına taşındı; ilk hareket ve düğme bırakma düzeltildi. [Düzeltme notları](./godot/REVISION_1_0_3_TR.md).

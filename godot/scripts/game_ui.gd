@@ -25,6 +25,7 @@ var save_buttons: Array = []
 var localized_nodes: Array = []
 var loss_selected_ship: String = ""
 var loss_source_ship: String = ""
+var save_name_drafts: Dictionary = {}
 
 func _ready() -> void:
 	normal_font = SystemFont.new(); normal_font.font_names = PackedStringArray(["Helvetica Neue", "Arial"])
@@ -109,7 +110,9 @@ func meter(parent: Control, rect: Rect2, color: Color) -> ProgressBar:
 
 func build() -> void:
 	var s = area()
+	build_new_game(s)
 	build_menu(s); build_hud(s); build_hangar(s); build_pause(s); build_result(s); build_help(s); build_galaxy_clear(s); build_fleet(s); build_new_confirmation(s); build_story(s); build_loss(s); build_operations(s); build_settings(s); build_records(s)
+	build_exploration(s); build_saves(s); build_gameover(s)
 	for label in screens.hud.find_children("*","Label",true,false):
 		label.add_theme_color_override("font_outline_color",Color("030912")); label.add_theme_constant_override("outline_size",2)
 		label.add_theme_color_override("font_shadow_color",Color("030912")); label.add_theme_constant_override("shadow_offset_y",1)
@@ -135,6 +138,8 @@ func notification_text(parent: Control, value: String, rect: Rect2, size: int, c
 	return label
 
 func rebuild() -> void:
+	if screens.has("saves") and screens.saves.visible and widgets.has("save_names"):
+		for i in widgets.save_names.size():save_name_drafts[i]=widgets.save_names[i].text
 	layout_root()
 	for child in root.get_children():
 		root.remove_child(child); child.queue_free()
@@ -161,21 +166,22 @@ func build_menu(s: Vector2) -> void:
 	widgets.manual_load = button(menu, "SEFER KAYDINI YÜKLE", Rect2(550, 575, 220, 60), "load_manual")
 	button(menu, "FİLO / GEMİLER", Rect2(785, 575, 190, 60), "fleet")
 	text(menu, "W A S D  /  OKLAR   HAREKET    ·    OTOMATİK ATEŞ", Rect2(100, 642, 700, 28), 12, MUTED)
-	widgets.hero_ship = text(menu, "", Rect2(s.x * 0.66, s.y * 0.65, 430, 60), 13, MUTED)
-	text(menu, "●  GEMİNİ SEÇ", Rect2(100, s.y - 242, 500, 28), 12, MINT)
+	widgets.hero_ship=text(menu,"",Rect2(100,s.y-198,s.x-200,104),21,MINT)
+	widgets.hero_ship.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	text(menu, ExpeditionText.t("current_run"), Rect2(100, s.y - 242, 500, 28), 12, MINT)
 	var card_width = (s.x - 236) / 3.0
 	var i = 0
 	for id in Catalog.SHIPS:
 		var ship: ShipSpec = Catalog.SHIPS[id]
-		var card = button(menu, "", Rect2(100 + i * (card_width + 18), s.y - 205, card_width, 125), "ship", id)
+		var card = button(widgets.new_game_cards, "", Rect2(22+i*(s.x-44)/3,115,(s.x-64)/3,105), "ship", id)
 		card.clip_contents = true
 		var art = TextureRect.new(); art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; art.texture = ship.art; art.position = Vector2(12, 16); art.size = Vector2(115, 90); art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED; art.mouse_filter = Control.MOUSE_FILTER_IGNORE; card.add_child(art)
-		text(card, "GM–0%d  /  %s" % [i + 1, ship.role], Rect2(144, 15, card_width - 160, 24), 12, MUTED)
-		text(card, ship.title, Rect2(144, 43, card_width - 160, 32), 24, TEXT, true)
-		text(card, starter_readout(ship), Rect2(144, 85, card_width - 155, 22), 10, ship.accent)
+		text(card, "GM–0%d  /  %s" % [i + 1, ship.role], Rect2(130,8,card.size.x-140,24), 12, MUTED)
+		text(card, ship.title, Rect2(130,35,card.size.x-140,32), 24, TEXT, true)
+		text(card, starter_readout(ship), Rect2(12,78,card.size.x-24,22), 10, ship.accent)
 		ship_cards[id] = card; i += 1
 	text(menu, "100 GALAKSİ   /   1.000 STAGE", Rect2(100, s.y - 48, 700, 25), 11, MUTED)
-	text(menu, "V.1.0  ·  GALAKSİ SEFERİ", Rect2(s.x - 300, s.y - 48, 230, 25), 11, MUTED)
+	text(menu, Loc.t("V.1.0  ·  GALAKSİ SEFERİ").replace("1.0",str(ProjectSettings.get_setting("application/config/version"))), Rect2(s.x - 300, s.y - 48, 230, 25), 11, MUTED)
 
 func build_phone_menu(s: Vector2) -> void:
 	var menu = screen("menu")
@@ -194,12 +200,13 @@ func build_phone_menu(s: Vector2) -> void:
 	widgets.continue_button = button(menu, "OTURUMA DEVAM", Rect2(32 + menu_width, 232, menu_width, 56), "continue")
 	widgets.manual_load = button(menu, "KAYDI YÜKLE", Rect2(42 + menu_width * 2, 232, menu_width, 56), "load_manual")
 	button(menu, "FİLO", Rect2(52 + menu_width * 3, 232, menu_width, 56), "fleet")
-	widgets.hero_ship = text(menu, "", Rect2(22, 295, s.x - 44, 28), 13, MINT)
+	widgets.hero_ship = text(menu,"",Rect2(22,295,s.x-44,90),17,MINT)
+	widgets.hero_ship.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	var width = (s.x - 64) / 3.0
 	var index = 0
 	for id in Catalog.SHIPS:
 		var spec: ShipSpec = Catalog.SHIPS[id]
-		var card = button(menu, "", Rect2(22 + index * (width + 10), 330, width, 100), "ship", id)
+		var card = button(widgets.new_game_cards, "", Rect2(22+index*(width+10),115,width,100), "ship", id)
 		var art = TextureRect.new(); art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; art.texture = spec.art
 		art.position = Vector2(8, 15); art.size = Vector2(90, 55); art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED; art.mouse_filter = Control.MOUSE_FILTER_IGNORE; card.add_child(art)
 		text(card, spec.role, Rect2(100, 12, width - 108, 24), 11, spec.accent)
@@ -207,7 +214,7 @@ func build_phone_menu(s: Vector2) -> void:
 		text(card, starter_readout(spec), Rect2(12, 73, width - 24, 22), 12, MUTED)
 		ship_cards[id] = card
 		index += 1
-	text(menu, "1.0 / UZMAN FİLO", Rect2(s.x - 190, 434, 170, 16), 10, MUTED)
+	text(menu, Loc.t("1.0 / UZMAN FİLO").replace("1.0",str(ProjectSettings.get_setting("application/config/version"))), Rect2(s.x - 190, 434, 170, 16), 10, MUTED)
 
 func build_hud(s: Vector2) -> void:
 	if phone:
@@ -320,10 +327,15 @@ func build_hangar(s: Vector2) -> void:
 			9: text(card, "SİLAH DEĞİŞSE DE SEVİYELER KALIR", secondary, 11, MINT)
 			7: text(card, "MEVCUT GÖVDEYLE İLERLEME SEÇENEĞİ", secondary, 11 if phone else 12, MUTED)
 	var footer_y = size.y - (64 if phone else 88)
-	add_save_button(panel, Rect2(margin, footer_y, 190, 56))
-	button(panel, "DÜNYA / SEFER", Rect2(margin + 200, footer_y, 140, 56), "operations")
-	widgets.next_route = text(panel, "", Rect2(margin + 350, footer_y + 12, width - 650, 36), 12 if phone else 15, MUTED)
-	widgets.depart_button = button(panel, "ROTAYA DEVAM  →", Rect2(size.x - margin - 280, footer_y, 280, 56 if phone else 64), "depart", "", true)
+	var save_w=170.0 if phone else 190.0
+	var earth_w=130.0 if phone else 140.0
+	var explore_w=minf(210,width*.24)
+	var depart_x=margin+save_w+earth_w+explore_w+30
+	add_save_button(panel,Rect2(margin,footer_y,save_w,56))
+	button(panel,"DÜNYA / SEFER",Rect2(margin+save_w+10,footer_y,earth_w,56),"operations")
+	widgets.next_route=text(panel,"",Rect2(margin,footer_y,0,0),12,MUTED)
+	widgets.explore_button=button(panel,ExpeditionText.t("expedition"),Rect2(margin+save_w+earth_w+20,footer_y,explore_w,56),"exploration")
+	widgets.depart_button=button(panel,"ROTAYA DEVAM  →",Rect2(depart_x,footer_y,size.x-margin-depart_x,56 if phone else 64),"depart","",true)
 	build_module_page(hangar_pages.modules)
 	build_maneuver_page(hangar_pages.maneuver)
 	select_hangar_tab(hangar_tab)
@@ -344,20 +356,24 @@ func build_pause(s: Vector2) -> void:
 		var p = box(overlay, Rect2((s.x - 620) * 0.5, 12, 620, 426))
 		text(p, "SİNYAL KORUNUYOR", Rect2(26, 20, 568, 26), 13, MINT)
 		text(p, "UÇUŞ DURAKLATILDI.", Rect2(26, 67, 568, 60), 35, TEXT, true)
-		text(p, "İki taraftan sürükleyebilirsin.\nDiğer parmağınla Nova ve tamir kullan.", Rect2(26, 133, 568, 48), 17, MUTED)
+		widgets.pause_hint=text(p, "İki taraftan sürükleyebilirsin.\nDiğer parmağınla Nova ve tamir kullan.", Rect2(26, 133, 568, 48), 17, MUTED)
+		widgets.abort_expedition=button(p,ExpeditionText.t("abort"),Rect2(26,133,568,56),"expedition_abort");widgets.abort_expedition.hide()
 		widgets.haptics = button(p, "", Rect2(26, 191, 278, 56), "haptics")
 		widgets.parallax = button(p, "", Rect2(316, 191, 278, 56), "parallax")
 		button(p, "UÇUŞA DÖN  →", Rect2(26, 259, 568, 64), "resume", "", true)
-		button(p, "OTURUMU KORU / MENÜ", Rect2(26, 344, 568, 56), "menu")
+		button(p,ExpeditionText.t("slots"),Rect2(26,344,278,56),"load_manual")
+		button(p,"OTURUMU KORU / MENÜ",Rect2(316,344,278,56),"menu")
 		return
 	var p = box(overlay, Rect2(s.x * 0.5 - 325, s.y * 0.5 - 238, 650, 476))
 	text(p, "SİNYAL KORUNUYOR", Rect2(42, 30, 570, 30), 13, MINT)
 	text(p, "UÇUŞ\nDURAKLATILDI.", Rect2(38, 78, 570, 120), 46, TEXT, true)
-	text(p, "Gemin ve kaynakların güvende.\nHazır olduğunda yoluna devam et.", Rect2(42, 204, 570, 48), 18, MUTED)
+	widgets.pause_hint=text(p,"Gemin ve kaynakların güvende.\nHazır olduğunda yoluna devam et.",Rect2(42,204,570,48),18,MUTED)
+	widgets.abort_expedition=button(p,ExpeditionText.t("abort"),Rect2(42,196,566,56),"expedition_abort");widgets.abort_expedition.hide()
 	widgets.haptics = button(p, "", Rect2(42, 260, 276, 48), "haptics")
 	widgets.parallax = button(p, "", Rect2(332, 260, 276, 48), "parallax")
 	button(p, "UÇUŞA DÖN     →", Rect2(42, 325, 566, 58), "resume", "", true)
-	button(p, "OTURUMU KORU / MENÜ", Rect2(42, 399, 566, 48), "menu")
+	button(p,ExpeditionText.t("slots"),Rect2(42,399,276,48),"load_manual")
+	button(p,"OTURUMU KORU / MENÜ",Rect2(332,399,276,48),"menu")
 
 func build_result(s: Vector2) -> void:
 	var overlay = screen("result", true)
@@ -398,6 +414,9 @@ func build_help(s: Vector2) -> void:
 		["KAYIT VE YEDEK GEMİ","Bölüm geçişlerinde SEFERİ KAYDET'e bas. Oturum kaydı kaldığın ekranı korur; ölümden önceki güvenli noktaya otomatik dönüş değildir. Kaybolan geminin yerine 1 krediyle yedek alırsın. Kredi biterse son sefer kaydını yükle veya yeniden başla."],
 		["GALAKSİLER ARASI KUŞAK","Geçiş kuşağında silah, Nova ve saha tamiri kapalıdır. Yalnızca boşluklardan manevra yaparak geç; çarpışmalar gemini yok edebilir. Çıkıştaki hangarda ücretli bakım yapabilirsin."],
 		["ZORLUK VE BAŞARIMLAR","Ayarlar'dan yeni seferin zorluğunu ve dilini seç. Kaptan Sicili toplam puanını, zorluk rekorlarını ve açılan başarımları gösterir. Kayıttaki sefer kendi zorluğunu korur."]]
+	entries.append([ExpeditionText.t("expedition"),ExpeditionText.t("no_signal")])
+	entries.append([ExpeditionText.t("slots"),ExpeditionText.t("save_here")])
+	entries.append([ExpeditionText.t("fleet_risk"),ExpeditionText.t("risk_help")])
 	for entry in entries:
 		var title=Label.new();title.mouse_filter=Control.MOUSE_FILTER_IGNORE;title.text=entry[0];title.add_theme_font_size_override("font_size",16 if phone else 19);title.add_theme_color_override("font_color",MINT);body.add_child(title);localized_nodes.append(title)
 		var paragraph=Label.new();paragraph.mouse_filter=Control.MOUSE_FILTER_IGNORE;paragraph.text=entry[1];paragraph.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;paragraph.size_flags_horizontal=Control.SIZE_EXPAND_FILL;paragraph.add_theme_font_size_override("font_size",15 if phone else 17);body.add_child(paragraph);localized_nodes.append(paragraph)
@@ -513,7 +532,7 @@ func select_ship(id: String) -> void:
 	for key in ship_cards:
 		ship_cards[key].add_theme_stylebox_override("normal", style(Color("143b3cbb") if key == id else Color("0d1c27cc"), Catalog.SHIPS[key].accent if key == id else Color("8db6c039"), 2 if key == id else 1))
 	var spec = Catalog.ship_spec(id); var specialty = ShipDoctrine.profile(spec)
-	widgets.hero_ship.text = "%s · %s / %d HIZ · %d KALKAN · ATEŞ ×%.2f" % [spec.title,specialty.title,spec.speed,ceilf(spec.shield*.45),spec.weapon_power]
+	widgets.new_ship_detail.text = "%s · %s / %d HIZ · %d KALKAN · ATEŞ ×%.2f" % [spec.title,specialty.title,spec.speed,ceilf(spec.shield*.45),spec.weapon_power]
 
 func update_hud(run: RunState, world: FlightWorld) -> void:
 	if run == null:
@@ -524,6 +543,8 @@ func update_hud(run: RunState, world: FlightWorld) -> void:
 	widgets.boss_title.text = "%s · %s" % [Campaign.boss(run.galaxy).short_name,BossRoster.PRIMARY_NAMES[run.galaxy%10]]
 	for key in Catalog.MINERALS:
 		widgets["cargo_" + key].text = "%s %s" % [Catalog.MINERALS[key].symbol, Catalog.amount_text(int(run.cargo.get(key, 0)))]
+	widgets.abort_expedition.visible=ExpeditionLog.active(run) and phase=="paused"
+	widgets.pause_hint.visible=not widgets.abort_expedition.visible
 	widgets.score.text = "%06d" % Difficulty.score_for(run)
 	widgets.credits.text = "YEDEK KREDİ %d" % run.credits
 	widgets.shield_bar.value = run.shield / run.max_shield() * 100
@@ -755,9 +776,9 @@ func show_operations(run: RunState) -> void:
 	var chapter = CampaignStory.chapter(run); var stats = run.chapter_stats(chapter)
 	widgets.ops_title.text = "BÖLÜM %d / %s" % [chapter+1,Story.CHAPTERS[chapter][0]]
 	widgets.ops_art.texture = Story.IMAGES[CampaignStory.ARCS[chapter].image]
-	widgets.ops_body.text = "DÜNYA’YA YARDIM / %d KARGO\nKapsül %d · Konvoy %d · Röle %d\n\n%s\n\nBu galakside bir yardım kargosu gönderebilirsin. Bir bölümde üç kargo, Meridyen’in tam arıtma kapasitesini korur. Her 10. galaksi sonunda Dünya’dan sonuç mesajı gelir." % [stats.aid,stats.rescue,stats.escort,stats.relay,run.story_state.get("outcomes",{}).get(str(chapter),CampaignStory.ARCS[chapter].open)]
+	widgets.ops_body.text=ExpeditionText.t("request_help")+"\n\n"+Loc.t("BÖLÜM %d / %s") % [chapter+1,Story.CHAPTERS[chapter][0]]+"\n"+Loc.t("DÜNYA’YA YARDIM / %d KARGO") % stats.aid
 	widgets.ops_body.scroll_to_line(0)
-	widgets.send_aid.text = "BU GALAKSİNİN YARDIM KARGOSU GÖNDERİLDİ" if run.aid_sent() else "YARDIM KARGOSU GÖNDER · " + Catalog.cost_text(run.aid_cost())
+	widgets.send_aid.text=ExpeditionText.t("delivered") if run.aid_sent() else ExpeditionText.t("dispatch")+" · "+Catalog.cost_text(run.aid_cost())
 	widgets.send_aid.disabled = run.aid_sent() or not run.affordable(run.aid_cost())
 	screens.operations.show()
 
@@ -776,13 +797,14 @@ func build_loss(s: Vector2) -> void:
 	button(p, "ANA MENÜ", Rect2(22, size.y - 62, size.x - 44, 56), "menu")
 
 func show_loss(run: RunState, owned: Array, manual_available: bool) -> void:
-	widgets.loss_title.text = "GAME OVER" if run.credits == 0 else "GEMİ KAYBEDİLDİ"
+	widgets.loss_title.text = "GAME OVER" if run.credits == 0 or owned.is_empty() else "GEMİ KAYBEDİLDİ"
 	widgets.loss_detail.text = "Yedek gemi kredisi: %d\n%s" % [run.credits, "Kredi tükendi. Son sefer kaydını yükle veya yeni sefere başla." if run.credits == 0 else "1 krediyle yedek gemi alıp bu uçuşu yeniden dene. Donanım korunur; taşınan madenlerin %25’i kaybolur."]
+	if owned.is_empty():widgets.loss_detail.text=ExpeditionText.t("no_fleet")
 	if loss_source_ship != run.ship_id or not owned.has(loss_selected_ship):
 		loss_source_ship = run.ship_id
 		loss_selected_ship = run.ship_id if owned.has(run.ship_id) else str(owned[0]) if not owned.is_empty() else ""
 	select_replacement_ship(loss_selected_ship)
-	widgets.replacement.disabled = run.credits == 0; widgets.loss_ship.disabled = run.credits == 0
+	widgets.replacement.disabled = run.credits == 0 or owned.is_empty(); widgets.loss_ship.disabled = widgets.replacement.disabled
 	widgets.loss_load.disabled = not manual_available
 
 func replacement_ship_id() -> String:
@@ -855,3 +877,111 @@ func localize_visible() -> void:
 			for line in result.split("\n"): widest=maxf(widest,f.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,original).x)
 			var fit=mini(original,maxi(11 if phone else 10,int(original*(node.size.x-(14 if node is Button else 2))/maxf(1,widest))))
 			node.add_theme_font_size_override("font_size",fit)
+
+func build_new_game(s: Vector2) -> void:
+	var overlay=screen("new_game",true)
+	var p=box(overlay,Rect2(Vector2.ZERO,s))
+	text(p,ExpeditionText.t("new_run"),Rect2(22,12,s.x-160,36),27,MINT,true)
+	button(p,ExpeditionText.t("back"),Rect2(s.x-130,10,108,56),"new_game_close")
+	text(p,ExpeditionText.t("new_help"),Rect2(22,60,s.x-44,44),16,MUTED).autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	var cards=Control.new();cards.mouse_filter=Control.MOUSE_FILTER_IGNORE;cards.size=s;p.add_child(cards);widgets.new_game_cards=cards
+	widgets.new_ship_detail=text(p,"",Rect2(22,224,s.x-44,28),14,MINT)
+	button(p,ExpeditionText.t("choose"),Rect2(22,260,170,56),"fleet")
+	widgets.risk_classic=button(p,ExpeditionText.t("classic"),Rect2(202,260,(s.x-234)*.5,56),"fleet_risk","off")
+	widgets.risk_fleet=button(p,ExpeditionText.t("fleet_risk"),Rect2(212+(s.x-234)*.5,260,(s.x-234)*.5,56),"fleet_risk","on")
+	text(p,ExpeditionText.t("risk_help"),Rect2(22,322,s.x-44,58),14,MUTED).autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	button(p,ExpeditionText.t("start"),Rect2(22,s.y-64,s.x-44,56),"start_selected","",true)
+
+func show_new_game(risk: bool) -> void:
+	widgets.risk_classic.modulate=Color.WHITE if not risk else Color("77909b")
+	widgets.risk_fleet.modulate=Color.WHITE if risk else Color("77909b")
+	root.move_child(screens.new_game,root.get_child_count()-1);screens.new_game.show()
+
+func update_campaign_preview(data: Dictionary) -> void:
+	if not data.get("run") is Dictionary:
+		widgets.hero_ship.text=ExpeditionText.t("no_run");return
+	var state: Dictionary=data.run
+	var id=str(state.get("ship_id","kestrel"))
+	widgets.hero_ship.text=ExpeditionText.t("current_run")+"\n"+ExpeditionText.t("slot_info") % [Catalog.ship_spec(id).title,int(state.get("galaxy",0))+1,int(state.get("stage",0))+1,int(state.get("credits",0))]
+	if float(state.get("hull",0))<=0:widgets.hero_ship.text+="\n"+Loc.t("GEMİ KAYBEDİLDİ")
+
+func build_saves(s: Vector2) -> void:
+	var overlay=screen("saves",true)
+	var size=Vector2(minf(s.x-24,1050),438 if phone else 730)
+	var p=box(overlay,Rect2((s-size)*.5,size))
+	text(p,ExpeditionText.t("slots"),Rect2(20,12,size.x-155,34),25,MINT,true)
+	button(p,ExpeditionText.t("back"),Rect2(size.x-125,8,105,56),"saves_close")
+	text(p,ExpeditionText.t("save_here"),Rect2(20,66,size.x-40,42),14,MUTED).autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	var scroll=ScrollContainer.new();scroll.position=Vector2(20,112);scroll.size=Vector2(size.x-40,size.y-184);scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;p.add_child(scroll);TextDragScroll.attach(scroll)
+	var body=VBoxContainer.new();body.mouse_filter=Control.MOUSE_FILTER_IGNORE;body.size_flags_horizontal=Control.SIZE_EXPAND_FILL;body.add_theme_constant_override("separation",10);scroll.add_child(body)
+	widgets.save_names=[];widgets.save_info=[];widgets.save_write=[];widgets.save_load=[]
+	for i in SaveSlots.COUNT:
+		var row=Panel.new();row.custom_minimum_size.y=110;row.mouse_filter=Control.MOUSE_FILTER_PASS;body.add_child(row)
+		var edit=TouchNameEdit.new();edit.position=Vector2(8,6);edit.size=Vector2(size.x-350,52);edit.max_length=32;edit.add_theme_font_size_override("font_size",17);row.add_child(edit);widgets.save_names.append(edit)
+		var slot_index=i
+		edit.text_changed.connect(func(value):save_name_drafts[slot_index]=value)
+		widgets.save_info.append(text(row,"",Rect2(8,68,size.x-90,34),13,MUTED))
+		widgets.save_write.append(button(row,ExpeditionText.t("save"),Rect2(size.x-334,6,138,56),"save_named",str(i)))
+		widgets.save_load.append(button(row,ExpeditionText.t("load"),Rect2(size.x-186,6,124,56),"load_named",str(i),true))
+	widgets.legacy_load=button(p,ExpeditionText.t("legacy"),Rect2(20,size.y-64,size.x-40,56),"load_quick")
+
+func show_saves(allowed: bool,legacy: bool) -> void:
+	for row in SaveSlots.rows():
+		var i=int(row.index);var data: Dictionary=row.data
+		widgets.save_names[i].text=save_name_drafts.get(i,row.name)
+		widgets.save_write[i].text=ExpeditionText.t("overwrite") if not data.is_empty() else ExpeditionText.t("save")
+		widgets.save_write[i].disabled=not allowed
+		widgets.save_load[i].disabled=not data.get("run") is Dictionary
+		widgets.save_info[i].text=ExpeditionText.t("empty")
+		if data.get("run") is Dictionary:
+			var state: Dictionary=data.run
+			widgets.save_info[i].text=ExpeditionText.t("slot_info") % [Catalog.ship_spec(str(state.get("ship_id","kestrel"))).title,int(state.get("galaxy",0))+1,int(state.get("stage",0))+1,int(state.get("credits",0))]
+	widgets.legacy_load.disabled=not legacy
+	root.move_child(screens.saves,root.get_child_count()-1);screens.saves.show()
+	root.move_child(screens.notifications,root.get_child_count()-1)
+
+func build_exploration(s: Vector2) -> void:
+	var overlay=screen("exploration",true)
+	var size=Vector2(minf(s.x-24,1120),438 if phone else 740)
+	var p=box(overlay,Rect2((s-size)*.5,size))
+	text(p,ExpeditionText.t("expedition"),Rect2(20,10,size.x-150,36),24,MINT,true)
+	button(p,ExpeditionText.t("back"),Rect2(size.x-125,8,105,56),"exploration_close")
+	widgets.expedition_title=text(p,"",Rect2(20,60,size.x-40,34),22,Color("c5a6ff"),true)
+	widgets.expedition_help=story_text(p,Rect2(20,100,size.x*.53-30,size.y-185),15 if phone else 20)
+	widgets.expedition_launch=button(p,ExpeditionText.t("launch"),Rect2(20,size.y-64,size.x*.53-30,56),"expedition_start","",true)
+	widgets.xenite=text(p,"",Rect2(size.x*.53,70,size.x*.47-20,28),17,Color("c5a6ff"),true)
+	widgets.gear_title=text(p,"",Rect2(size.x*.53,106,size.x*.47-20,28),18,MINT,true)
+	widgets.gear_description=story_text(p,Rect2(size.x*.53,143,size.x*.47-20,94 if phone else 200),14 if phone else 18)
+	widgets.gear_previous=button(p,"←",Rect2(size.x*.53,249 if phone else 410,58,56),"gear_shift","-1")
+	widgets.gear_next=button(p,"→",Rect2(size.x*.53+68,249 if phone else 410,58,56),"gear_shift","1")
+	widgets.gear_equip=button(p,ExpeditionText.t("equip"),Rect2(size.x*.53+136,249 if phone else 410,size.x*.47-156,56),"gear_equip")
+	widgets.gear_upgrade=button(p,"",Rect2(size.x*.53,size.y-126,size.x*.47-20,56),"gear_upgrade")
+	button(p,ExpeditionText.t("off"),Rect2(size.x*.53,size.y-64,size.x*.47-20,56),"gear_off")
+
+func show_exploration(run: RunState,index: int) -> void:
+	var offer=ExpeditionLog.offer(run)
+	widgets.expedition_title.text=ExpeditionText.t("expedition") if offer.is_empty() else str(offer.name)+" / "+ExpeditionText.t(offer.type)
+	widgets.expedition_help.text=ExpeditionText.t("no_signal") if offer.is_empty() else ExpeditionText.t(offer.type+"_help")
+	widgets.expedition_launch.disabled=offer.is_empty()
+	widgets.xenite.text="XENIT %d" % run.exploration.xenite
+	var id=ExpeditionLog.GEARS[index]
+	var tier=ExpeditionLog.gear_tier(run,id)
+	widgets.gear_title.text=ExpeditionText.t(id)+" %d/12" % tier
+	widgets.gear_description.text=ExpeditionText.t(id+"_help")
+	var lock=ExpeditionLog.gear_lock(run,id)
+	widgets.gear_upgrade.text=lock if not lock.is_empty() else ExpeditionText.t("gear_upgrade")+" · XENIT %d\n" % (1+tier)+Catalog.cost_text(ExpeditionLog.gear_cost(run,id))
+	widgets.gear_upgrade.disabled=not lock.is_empty() or run.exploration.xenite<1+tier or not run.affordable(ExpeditionLog.gear_cost(run,id))
+	widgets.gear_equip.disabled=not run.exploration.blueprints.get(id,false)
+	widgets.gear_equip.text=ExpeditionText.t("equipped" if run.exploration.active_gear==id else "equip")
+	root.move_child(screens.exploration,root.get_child_count()-1);screens.exploration.show()
+
+func build_gameover(s: Vector2) -> void:
+	var overlay=screen("gameover_story",true)
+	var image=TextureRect.new();image.texture=Story.IMAGES[0];image.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;image.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED;image.position=Vector2(18,18);image.size=Vector2(s.x*.48,s.y-36);image.mouse_filter=Control.MOUSE_FILTER_IGNORE;overlay.add_child(image)
+	text(overlay,ExpeditionText.t("game_over"),Rect2(s.x*.51,24,s.x*.47,74),25,MINT,true).autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	widgets.gameover_text=story_text(overlay,Rect2(s.x*.51,105,s.x*.47,s.y-195),17 if phone else 24)
+	button(overlay,Loc.t("DEVAM  →"),Rect2(s.x*.51,s.y-70,s.x*.47,56),"gameover_close","",true)
+
+func show_gameover(run: RunState,no_fleet: bool) -> void:
+	widgets.gameover_text.text=ExpeditionText.t("game_over_help")+("\n\n"+ExpeditionText.t("no_fleet") if no_fleet else "")+"\n\n"+Loc.t("PUAN %06d") % Difficulty.score_for(run)
+	root.move_child(screens.gameover_story,root.get_child_count()-1);screens.gameover_story.show()

@@ -1,3 +1,5 @@
+Bu daldaki deneysel kaynak 1.1.0/build15; önce bilgisayarda test edilir. Aşağıda doğrulanmış son telefon paketi 1.0.4 bilgisi vardır. Yeni Android çıktısı ayrı `GalaxyMiner-1.1.0-test.apk` adına alınmalıdır.
+
 # Galaxy Miner — Android denemesi
 
 Güncel paket **1.0.4 / build14**, `com.setamod.galaxyminer`. Dosya: `godot/exports/android/GalaxyMiner-1.0.4-test.apk`. GitHub sürümünün APK eki üzerinden de paylaşılır. Android7.0+ (API24), OpenGL ES3.0 ve ARM64/ARMv7 cihaz gerekir. Boyut152.302.002bayt (yaklaşık152MB).
@@ -22,7 +24,7 @@ Proje kökünden:
 
 ```sh
 godot --headless --editor --path godot --import --quit
-godot --headless --path godot --export-debug Android exports/android/GalaxyMiner-1.0.4-test.apk
+godot --headless --path godot --export-debug Android exports/android/GalaxyMiner-1.1.0-test.apk
 ```
 
 `export_presets.cfg` Android ayarı titreşimi açar ve test/araç/üretilmiş çıktı dizinlerini dışarıda tutar. APK çıktısı Git'e normal kaynak dosyası olarak eklenmez; GitHub Release eki olarak paylaşılır.
