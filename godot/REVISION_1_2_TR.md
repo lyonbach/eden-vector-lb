@@ -1,3 +1,5 @@
+Tarihsel sürüm notu: güncel1.3 dalında eski test başlatıcıları kaldırıldı; yalnız GalaxyMiner-Test.command kullanılır.
+
 # Galaxy Miner 1.2 — Dünyalar ve görevler
 
 Bu dal bilgisayarda oynanabilir 1.2.0/build16 denemesidir. 1.1 kaynakları ayrı dalda ve `artifacts/backups/GalaxyMiner-1.1.0-before-worlds-2026-11-10.zip` arşivinde korunur; 1.0.4 mobil paketleri de korunur. Bu sürüm henüz fiziksel telefona kurulmadı.

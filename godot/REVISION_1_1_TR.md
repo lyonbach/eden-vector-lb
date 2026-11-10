@@ -1,3 +1,5 @@
+Tarihsel sürüm notu: güncel1.3 dalında eski test başlatıcıları kaldırıldı; yalnız GalaxyMiner-Test.command kullanılır.
+
 # Galaxy Miner 1.1 — Keşif / bilgisayar denemesi
 
 Bu sürüm `codex/expedition-1-1` dalındadır. Önceki 1.0.4 kaynakları ve telefon paketleri ayrı tutuldu. Kullanıcının 10 Kasım tercihi doğrultusunda önce bilgisayarda denenir; bu turda iPhone'a yeni sürüm kurulmadı.

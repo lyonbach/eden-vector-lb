@@ -83,15 +83,17 @@ func draw_depth_landmarks(size: Vector2, travel: float, galaxy: int) -> void:
 	var scale_y = size.y
 	var course = current_course()
 	var progress: float = course.progress
-	var world_size = Vector2(scale_y * (0.77+progress*.22), scale_y * (0.513+progress*.146))
-	var at: Vector2 = course.planet * size + depth.offset(1) + Vector2(sin(travel*.004)*12,0)
-	var color = Color.from_hsv(fposmod(galaxy * 0.09 + 0.58,1),0.13,0.82,0.65)
-	draw_texture_rect(ring_world,Rect2(at-world_size*.5,world_size),false,color)
-	var ruin_size = Vector2(scale_y * 1.36,scale_y * 0.907)
-	at = course.ruin * size + depth.offset(2) - Vector2(sin(travel*.009)*30,0)
-	draw_set_transform(at, -0.12 + (galaxy % 4) * 0.08)
-	draw_texture_rect(orbital_ruin,Rect2(-ruin_size*.5,ruin_size),false,Color(0.56,0.65,0.71,0.59))
+	var metric=SceneryCourse.landmark_scale(progress)
+	# Far orbital wreck first; the nearer planet occludes it. Angular size stays small.
+	var ruin_size=Vector2(scale_y*metric.ruin_width,scale_y*metric.ruin_width*.667)
+	var at:Vector2=course.ruin*size+depth.offset(metric.ruin_depth)-Vector2(sin(travel*.004)*10,0)
+	draw_set_transform(at,-.12+(galaxy%4)*.08)
+	draw_texture_rect(orbital_ruin,Rect2(-ruin_size*.5,ruin_size),false,Color(.48,.58,.68,.45))
 	draw_set_transform(Vector2.ZERO)
+	var world_size=Vector2(scale_y*metric.planet_width,scale_y*metric.planet_width*.666)
+	at=course.planet*size+depth.offset(metric.planet_depth)+Vector2(sin(travel*.004)*12,0)
+	var color=Color.from_hsv(fposmod(galaxy*.09+.58,1),.13,.82,.65)
+	draw_texture_rect(ring_world,Rect2(at-world_size*.5,world_size),false,color)
 
 func current_course() -> Dictionary:
 	if world==null or world.run==null or mode=="menu": return SceneryCourse.sample(0,0,0,0)

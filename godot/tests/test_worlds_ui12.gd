@@ -41,7 +41,7 @@ func tests():
    check(main.ui.widgets.route.text.contains(ExpeditionText.t("biome_"+ExpeditionBiomes.for_world(main.world).kind)),"Flight HUD identifies its actual biome")
    check(main.ui.widgets.objective.text.contains("0/5"),"Flight HUD shows the real objective count")
    main.pause_game();main.finish_expedition(false);main.finish_story()
- var bench=load("res://tools/testbench.gd").new();bench.main=main;root.add_child(bench);bench.open_panel();bench.select_tab("worlds")
+ var bench=load("res://tests/fixtures/legacy_testbench.gd").new();bench.main=main;root.add_child(bench);bench.open_panel();bench.select_tab("worlds")
  for b in bench.pages.worlds.find_children("*","Button",true,false):
   check(bench.root.get_global_rect().encloses(b.get_global_rect()),"Atlas action stays in its test safe area")
  bench.close_panel();bench.queue_free();main.queue_free();await process_frame

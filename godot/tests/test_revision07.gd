@@ -123,7 +123,7 @@ func tests() -> void:
 	check(main.phase == "story" and main.story_kind == "ending" and main.story_index == 1, "The active session resumes the exact ending page")
 	main._on_action("story_next", ""); check(main.ui.widgets.story_art.texture == Story.IMAGES[4], "Final story page shows the human colony")
 	main._on_action("story_next", ""); check(main.phase == "victory", "Three illustrated ending pages lead to the campaign summary")
-	var bench = load("res://tools/testbench.gd").new(); bench.main = main; root.add_child(bench)
+	var bench = load("res://tests/fixtures/legacy_testbench.gd").new(); bench.main = main; root.add_child(bench)
 	bench.open_panel(); bench.galaxy.value = 1; bench.execute("belt")
 	check(not bench.god_mode and main.run.in_belt and world.invulnerable <= 2, "Test belt explicitly turns invulnerability off for collision testing")
 	bench.queue_free(); main.queue_free(); await process_frame; Catalog.ship_cache.clear()

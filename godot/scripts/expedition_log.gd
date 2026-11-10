@@ -25,10 +25,14 @@ static func active(state) -> bool:
 static func event_key(state) -> String:
 	return "%d:%d" % [state.galaxy,state.stage]
 
+static func scheduled(galaxy: int,stage: int) -> bool:
+	return stage in [1,4,7] or (galaxy%5==4 and stage in [3,6])
+
 static func offer(state) -> Dictionary:
-	if state.in_belt or active(state) or state.route != 2 or state.stage not in [1,4,7] or state.exploration.completed.has(event_key(state)): return {}
+	if state.in_belt or active(state) or state.route != 2 or not scheduled(state.galaxy,state.stage) or state.exploration.completed.has(event_key(state)): return {}
 	var index = state.stage / 3
 	var type = ["surface","cave","rescue"][(state.galaxy+index)%3]
+	if state.stage in [3,6]:type=["surface","cave"][(state.galaxy/5+[3,6].find(state.stage))%2]
 	var seed = Campaign.encounter_seed(state.galaxy,state.stage,7)
 	return {"key":event_key(state),"type":type,"duration":90.0 if type=="rescue" else 116.0+float(seed%3)*8,"min_duration":68.0 if type=="rescue" else 92.0+float(seed%3)*8,"target":5,"biome":(state.galaxy+index*2)%6,"seed":seed,"name":ExpeditionBiomes.site_name(state.galaxy,state.stage)}
 

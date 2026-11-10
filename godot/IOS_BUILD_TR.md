@@ -2,11 +2,11 @@
 
 ## Sürüm durumu
 
-Bu geliştirme dalı **1.2.0 / build 16** bilgisayar denemesidir. Yeni sürümün iPhone kurulumu ve fiziksel cihaz oynanış testi henüz yapılmadı. Son mobil test sürümü **1.0.4 / build 14** olarak korunur. Bilgisayar denemesinin başarılı olması mobil performansın doğrulandığı anlamına gelmez.
+Bu geliştirme dalı **1.3.0 / build 17** bilgisayar denemesidir. Yeni sürümün iPhone kurulumu ve fiziksel cihaz oynanış testi henüz yapılmadı. Son mobil test sürümü **1.0.4 / build 14** olarak korunur. Bilgisayar denemesinin başarılı olması mobil performansın doğrulandığı anlamına gelmez.
 
 ## Bilgisayarda dene
 
-Proje kökündeki `kesif-deneme.command` dosyası ayrı kayıt kullanan 1.2 denemesini açar. **F2** menüsünden gezegen, mağara, kurtarma ve kaynak gönderme görevleri seçilebilir. Gerçek ekonomiyle başlamak için **Yeni Sefer** kullanılmalıdır.
+Proje kökündeki `GalaxyMiner-Test.command` dosyası ayrı kayıt kullanan 1.3 denemesini açar. **F6** kalan uçuşu ortalama maden/aşınmayla ilerletir; **F2** yardım ve kayıt menüsüdür. Görevler normal kampanya akışında açılır.
 
 `preview-iphone.command` telefon oranında arayüz önizlemesi açar. Gerçek cihazda işletim sisteminin bildirdiği güvenli alan kullanılır. Asıl oyunu `play-godot.command` başlatır.
 
@@ -33,4 +33,4 @@ Ayarlar Godot'un [iOS dışa aktarma rehberine](https://docs.godotengine.org/en/
 - Gezegen, mağara, kurtarma ve kaynak gönderme görevlerinde dokunmatik hissi, ses gecikmesini, titreşimi ve yoğun çatışma performansını değerlendir.
 - Menü/rehber/filo kaydırmasını altı dilde kontrol et; özel silahların gemi değişiminden sonra korunduğunu doğrula.
 
-Masaüstü otomatik kontrollerinin kapsamı ve sınırlamaları `REVISION_1_2_TR.md` ile `BALANCE_1_1_TR.md` dosyalarında açıklanır. Fiziksel iPhone oynanışı ve uzun süreli performans ayrıca doğrulanmalıdır.
+Masaüstü otomatik kontrollerinin kapsamı ve sınırlamaları `REVISION_1_3_TR.md` ile `BALANCE_1_1_TR.md` dosyalarında açıklanır. Fiziksel iPhone oynanışı ve uzun süreli performans ayrıca doğrulanmalıdır.

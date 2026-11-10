@@ -152,7 +152,7 @@ func spawn_asteroid(x: float = -1.0, extra: Dictionary = {}) -> void:
 		notice.emit("ARŞİV İZİ · " + AsteroidCatalog.SPECIAL[special].name)
 	var shape = AsteroidCatalog.outline(rock_type, 20, rng)
 	var y = extra.get("y", rng.randf_range(150 + radius, maxf(150 + radius, bounds().y - 145 - radius)))
-	var health = Difficulty.rules(run.difficulty_id).health * radius * (0.75 + run.route * 0.08) * Campaign.pressure(run.galaxy, run.stage, run.route) * sqrt(Campaign.research_pressure(run.galaxy * 10 + run.stage)) * (2.5 if special >= 0 else 1)
+	var health = EncounterRates.asteroid_health(run,radius) * (2.5 if special >= 0 else 1)
 	if motherlode:
 		health*=4.2;special_delay=24;notice.emit(ExpeditionText.t("motherlode"))
 	entities.append({"id": next_id, "kind": "asteroid", "p": Vector2(x if x >= 0 else bounds().x + 100, y),
@@ -458,9 +458,9 @@ func tick(dt: float) -> void:
 			else: spawn_hazard()
 			hazard_timer = maxf(4.5, 14.0 - run.stage * 0.5 - run.galaxy * 0.1)
 		if spawn_timer <= 0:
-			spawn_asteroid(); spawn_timer = maxf(0.60, 1.25 - run.route * 0.08 - run.stage * 0.022 - minf(0.18, run.galaxy * 0.004))
+			spawn_asteroid(); spawn_timer = EncounterRates.asteroids(run)
 		if drone_timer <= 0:
-			spawn_enemy_wave(); drone_timer = maxf(3.8, 11.0 - run.route * 1.0 - Campaign.threat(run.galaxy, run.stage) * 0.4 - minf(2.0, run.galaxy * 0.04))
+			spawn_enemy_wave(); drone_timer = EncounterRates.drones(run)
 	elif (run.stage >= 4 or run.galaxy > 0) and drone_timer <= 0 and entities.size() < 8:
 		spawn_drone(); drone_timer = 10.0
 	for entity in entities.duplicate():

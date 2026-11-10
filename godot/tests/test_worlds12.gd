@@ -113,7 +113,7 @@ func tests():
  check(main.world.explosions.size()<=14 and main.world.particles.size()<=450,"Explosion stress keeps fixed mobile effect budgets")
  main.world.tick_effects(3)
  check(main.world.explosions.is_empty() and main.world.particles.is_empty(),"All effect variants expire without accumulating")
- var bench=load("res://tools/testbench.gd").new();bench.main=main;root.add_child(bench)
+ var bench=load("res://tests/fixtures/legacy_testbench.gd").new();bench.main=main;root.add_child(bench)
  bench.open_panel();bench.galaxy.value=77;bench.stage.value=6;bench.site_type.select(1);bench.site_biome.select(4);bench.execute("site_launch")
  check(main.phase=="story" and main.run.galaxy==76 and main.run.stage==5 and main.run.exploration.activity.type=="cave" and main.run.exploration.activity.biome==4,"Test atlas launches any chosen galaxy/stage/biome through a real briefing")
  main.finish_story();bench.open_panel()

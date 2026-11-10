@@ -20,7 +20,7 @@ func tests() -> void:
 	var main = load("res://scenes/main.tscn").instantiate(); root.add_child(main)
 	await process_frame
 	main.start_run()
-	var bench = load("res://tools/testbench.gd").new(); bench.main = main; root.add_child(bench)
+	var bench = load("res://tests/fixtures/legacy_testbench.gd").new(); bench.main = main; root.add_child(bench)
 	bench.open_panel()
 	check(paused and bench.opened and bench.overlay.visible, "Opening the console freezes the complete game and shows the panel")
 	bench.galaxy.value = 100; bench.stage.value = 10; bench.leg.select(2); bench.execute("flight")

@@ -49,6 +49,14 @@ static func fire(world, entity: Dictionary) -> void:
 	if system==1 and entity.volley%3==0: beam(world,entity,clampf(world.player.y+sin(entity.age)*75,180,world.bounds().y-160))
 	entity.cooldown=maxf(1.3,2.8-Campaign.threat(state.galaxy,state.stage)*.075-(.2 if enraged else 0))
 	if system==4:entity.cooldown*=1.14
+	if state.stage>=7 and state.galaxy>=2:
+		entity.cooldown*=.88 if phase==2 else .94 if phase==1 else 1.0
+	if state.stage==9 and state.galaxy>=2 and phase==2 and entity.volley%3==0:
+		# A delayed split fan keeps a visible central escape lane.
+		for side in [-1,1]:
+			for gap in [.28,.50]:
+				if world.enemy_shots.size()>=156:break
+				world.enemy_shots.append({"p":entity.p+Vector2(-entity.r,side*22),"v":Vector2.from_angle(aim+side*gap)*245,"r":6.0,"damage":12.0*Campaign.damage_scale(state.galaxy,state.stage),"life":7.0,"dead":false,"age":0.0,"delay":.95,"owner":entity.id,"look":"orb","color":COLORS[primary],"base_speed":245.0})
 	var factor=Campaign.damage_scale(state.galaxy,state.stage)
 	for i in angles.size():
 		if world.enemy_shots.size()>=160: break
@@ -97,3 +105,4 @@ static func phase_tick(world,entity: Dictionary,dt: float) -> void:
 		entity.cooldown=maxf(1.0,entity.cooldown)
 		world.burst(entity.p,Color("e7b1fc"),20,150);world.sound.emit("warning")
 		if int(entity.get("rank",0))>=3:world.notice.emit(ExpeditionText.t("armor"))
+		if world.run.stage==9 and world.run.galaxy>=2:beam(world,entity,world.player.y)

@@ -35,5 +35,5 @@ func capture_all():
  Loc.configure("tr");main.ui.rebuild();main.run=RunState.create();main.world.begin(main.run);main.world.entities.clear();main.set_phase("flight");main.world.set_physics_process(false)
  for i in ExplosionDesign.STYLES.size():main.world.explosion(Vector2(330+(i%3)*470,260+(i/3)*205),65,i>=6,ExplosionDesign.STYLES[i])
  main.world.tick_effects(.18);await capture("explosions")
- var bench=load("res://tools/testbench.gd").new();bench.main=main;root.add_child(bench);bench.open_panel();bench.select_tab("worlds");await capture("test-atlas");bench.close_panel();bench.queue_free()
+ var bench=load("res://tests/fixtures/legacy_testbench.gd").new();bench.main=main;root.add_child(bench);bench.open_panel();bench.select_tab("worlds");await capture("test-atlas");bench.close_panel();bench.queue_free()
  quit()
