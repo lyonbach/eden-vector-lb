@@ -56,7 +56,7 @@ func estimate(w) -> Dictionary:
 	if optional:
 		var spawn_interval=2.7*(duration/44.0 if type=="rescue" else 1.0)
 		rocks=count_events(remaining,w.spawn_timer,spawn_interval) if type in ["rescue","probe"] else 0
-		enemies=count_events(remaining,w.drone_timer,5.5 if type=="probe" else 9.0)
+		enemies=count_events(remaining,w.drone_timer,ExpeditionChallenge.spawn_interval(s))
 		enemies=minf(enemies,maxi(0,6-int(w.mission.get("salvage_kills",0))))
 		result.wear=s.max_hull()*.12*fraction
 		result.success=outcome(s, "excursion")

@@ -73,7 +73,10 @@ func tests() -> void:
 	state = RunState.create(); state.in_belt = true; world.begin(state); quiet(world); world.spawn_belt_wall()
 	var xs = {}; var rs = {}; var speeds = {}
 	for e in world.entities: xs[e.p.x] = true; rs[e.r] = true; speeds[e.v.x] = true
-	check(xs.size() > 3 and rs.size() > 3 and speeds.size() > 3, "Belt obstacles have staggered positions, sizes and velocities")
+	check(xs.size()>3 and rs.size()>3 and speeds.size()==1, "Belt rocks vary in position and size while one wave preserves its safe corridor")
+	var first_speed=world.entities[0].v.x
+	world.entities.clear();world.spawn_belt_wall()
+	check(not is_equal_approx(world.entities[0].v.x,first_speed), "Successive belt waves vary their velocity without internal overtaking")
 	quiet(world); world.spawn_asteroid(world.player.x + 100, {"y": world.player.y, "r": 45}); world.entities[-1].v = Vector2(-1200, 0)
 	world.invulnerable = 0; state.shield = 0; var hull = state.hull; world.tick(0.15)
 	check(state.hull < hull and world.entities.is_empty(), "Swept belt collision damages the hull and destroys the colliding rock")

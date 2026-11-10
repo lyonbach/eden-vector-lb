@@ -17,11 +17,12 @@ static func profile(event: Dictionary, galaxy: int=0) -> Dictionary:
 	var seed = int(event.get("seed",17813))
 	var index = posmod(int(event.get("biome",galaxy)),6)
 	var palette = CAVE_COLORS[index] if cave else COLORS[index]
+	var challenge=clampf(float(event.get("challenge_progress",galaxy*10))/999.0,0,1) if int(event.get("challenge",0))>=1 else -1.0
 	var shift = float(posmod(seed,17)-8)*.002
 	var colors=[]
 	for hex in palette:
 		var color=Color(hex);colors.append(Color.from_hsv(fposmod(color.h+shift,1),color.s,color.v))
-	return {"id":("cave" if cave else "surface")+":"+str(seed),"kind":CAVES[index] if cave else SURFACE[index],"index":index,"seed":seed,"phase":float(posmod(seed,103))*.061,"layout":posmod(seed/17,3),"speed":126.0+posmod(seed,5)*6,"sky":colors[0],"rock":colors[1],"light":colors[2],"accent":colors[3],"cave":cave}
+	return {"id":("cave" if cave else "surface")+":"+str(seed),"kind":CAVES[index] if cave else SURFACE[index],"index":index,"seed":seed,"phase":float(posmod(seed,103))*.061,"layout":posmod(seed/17,3),"speed":(126.0+posmod(seed,5)*6)*(1.10+challenge*.10 if challenge>=0 else 1.0),"challenge":challenge,"sky":colors[0],"rock":colors[1],"light":colors[2],"accent":colors[3],"cave":cave}
 
 static func for_world(world) -> Dictionary:
 	var event:Dictionary=world.run.exploration.activity
@@ -42,6 +43,7 @@ static func floor_at(p: Dictionary, rect: Rect2, distance: float) -> float:
 		3:height+=pow(w,2)*.18
 		4:height+=pow(maxf(0,sin(q*2+p.phase)),4)*.20
 		5:height+=peak*.09+sin(q*11)*.012
+	if p.get("challenge",-1.0)>=0:height=minf(.43,height*(1.15+p.challenge*.35))
 	return rect.end.y-rect.size.y*height
 
 static func gap_at(p: Dictionary, rect: Rect2, distance: float) -> Vector2:
@@ -49,6 +51,7 @@ static func gap_at(p: Dictionary, rect: Rect2, distance: float) -> Vector2:
 	var center=rect.get_center().y+sin(q*2.0+p.phase)*rect.size.y*.11+sin(q*5.2+p.phase*.5)*rect.size.y*.025
 	var chamber=sin(q*1.6+p.phase)*.5+.5
 	var half=rect.size.y*(.295+chamber*(.085 if p.layout==1 else .045 if p.layout==2 else .025))
+	if p.get("challenge",-1.0)>=0:half=maxf(minf(rect.size.y*.34,64),half*(.86-p.challenge*.15))
 	center=clampf(center,rect.position.y+half+rect.size.y*.035,rect.end.y-half-rect.size.y*.035)
 	var tooth=pow(maxf(0,sin(q*(4.5+p.layout)+p.phase)),8)*rect.size.y*.055
 	if p.index==3:center+=sin(q*3.3)*rect.size.y*.035

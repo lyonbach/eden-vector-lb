@@ -21,6 +21,7 @@ static func body(state,event: Dictionary) -> String:
 			goal=ExpeditionText.t("scan_goal")%[target,minimum]
 			method=ExpeditionText.t("scan_method")%limit
 			danger=ExpeditionText.t(event.type+"_danger")
+			if int(event.get("challenge",0))>=1:danger+="\n"+ExpeditionText.t("challenge_help")
 		"rescue":
 			var dest=destination(state)
 			goal=ExpeditionText.t("rescue_goal")%[captain(state),dest/10+1,dest%10+1]

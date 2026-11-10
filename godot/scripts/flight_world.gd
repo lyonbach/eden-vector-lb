@@ -413,6 +413,9 @@ func enemy_attack(entity: Dictionary) -> void:
 		if entity.kind == "sniper" and entity.get("technology","")!="solar": speed = 420.0
 	else:
 		BossArsenal.fire(self,entity);return
+	var challenge_attack=float(entity.get("expedition_attack",1.0))
+	entity.cooldown/=challenge_attack
+	speed*=sqrt(challenge_attack)
 	var factor = Campaign.damage_scale(run.galaxy, run.stage)
 	for angle in angles:
 		if enemy_shots.size() >= 160: break
@@ -453,7 +456,7 @@ func tick(dt: float) -> void:
 	if clearing_field():
 		pass
 	elif run.in_belt:
-		if spawn_timer <= 0: spawn_belt_wall(); spawn_timer = maxf(0.85, 1.4 - run.galaxy * 0.004)
+		if spawn_timer <= 0: spawn_belt_wall(); spawn_timer = BeltCourse.profile(run,ViewportLayout.flight_rect(get_viewport())).interval
 	elif ExpeditionLog.active(run):
 		ExpeditionFlight.spawn(self)
 	elif not boss_spawned:
@@ -641,21 +644,19 @@ func spawn_pulsar_beam(y: float) -> void:
 	notice.emit("IŞINIM DARBESİ · İŞARETLİ ŞERİTTEN ÇIK"); sound.emit("warning")
 
 func spawn_belt_wall() -> void:
-	var rect = ViewportLayout.flight_rect(get_viewport())
-	belt_gap = clampf(belt_gap + rng.randf_range(-0.09, 0.09), 0.20, 0.80)
-	var center = lerpf(rect.position.y, rect.end.y, belt_gap)
-	var gap = maxf(175, 230 - run.galaxy * 0.45)
-	for i in 6:
-		if entities.size() >= 42: break
-		var radius = rng.randf_range(19, 62)
-		var target_y = rng.randf_range(rect.position.y - 25, rect.end.y + 25)
-		if absf(target_y - center) < gap * 0.5 + radius: target_y = center + (1 if target_y >= center else -1) * (gap * 0.5 + radius + rng.randf_range(8, 45))
-		var x = bounds().x + rng.randf_range(70, 310)
-		var vx = -rng.randf_range(285, minf(510, 380 + run.galaxy * 1.5))
-		var vy = rng.randf_range(-18, 18)
-		var travel = (x - 285) / absf(vx)
-		spawn_asteroid(x, {"r": radius, "y": target_y - vy * travel, "vy": vy, "split": true})
-		entities[-1].v.x = vx; entities[-1].spin = rng.randf_range(-1.2, 1.2)
+	var rect=ViewportLayout.flight_rect(get_viewport());var course=BeltCourse.profile(run,rect)
+	var margin=minf(.48,(course.gap*.5+20)/maxf(1,rect.size.y))
+	belt_gap=clampf(belt_gap+rng.randf_range(-course.shift,course.shift)/maxf(1,rect.size.y),margin,1-margin)
+	var center=lerpf(rect.position.y,rect.end.y,belt_gap)
+	# One horizontal velocity per wave preserves the advertised safe corridor.
+	var speed=-rng.randf_range(course.speed_min,course.speed_max)
+	for i in int(course.count):
+		if entities.size()>=42:break
+		var radius=rng.randf_range(19,62)
+		var y=rng.randf_range(rect.position.y-25,rect.end.y+25)
+		if absf(y-center)<course.gap*.5+radius+20:y=center+(1 if y>=center else -1)*(course.gap*.5+radius+20+rng.randf_range(0,30))
+		spawn_asteroid(bounds().x+rng.randf_range(70,190),{"r":radius,"y":y,"vy":0,"split":true})
+		entities[-1].v.x=speed;entities[-1].spin=rng.randf_range(-1.2,1.2)
 
 func move_boss(entity: Dictionary, dt: float) -> void:
 	var area = bounds(); var age: float = entity.age; var type = int(entity.get("archetype", 0))
@@ -802,7 +803,7 @@ func tick_gates(dt: float) -> void:
 # A route deadline closes the incoming wave; surviving threats must leave or be defeated.
 # Friendly shots, loot and rescue/escort actors never block the transition.
 func clearing_field() -> bool:
-	return run != null and (not defeated_boss.is_empty() or (not boss_spawned and run.route_time >= run.route_spec().duration))
+	return run != null and (not defeated_boss.is_empty() or (not boss_spawned and (run.route_time >= run.route_spec().duration or ExpeditionChallenge.complete(self))))
 
 func field_clear() -> bool:
 	return not entities.any(func(e): return not e.dead) and not enemy_shots.any(func(s): return not s.dead and s.life > 0) and not hazards.any(func(h): return h.life > 0)

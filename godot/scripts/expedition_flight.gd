@@ -31,13 +31,11 @@ static func tick(world,dt: float) -> void:
 			world.mission.progress=clampf(world.mission.progress+(dt if world.player.distance_to(world.mission.p)<120 else -dt*.35),0,5)
 		world.mission.done=world.mission.progress>=5 and world.mission.hp>0
 		world.mission.failed=world.mission.hp<=0
-		if world.mission.failed or (world.mission.done and world.run.route_time>=ExpeditionBiomes.minimum_time(event)):world.run.route_time=float(event.duration)
 		return
 	if event.type=="probe":
 		world.mission.p=Vector2(world.player.x+90,world.player.y+sin(world.mission.age)*18)
 		world.mission.done=world.run.route_time>=float(event.duration)-1 and world.mission.hp>0
 		world.mission.failed=world.mission.hp<=0
-		if world.mission.failed:world.run.route_time=float(event.duration)
 		return
 	if world.mission.get("failed",false):return
 	if world.run.route_time>=float(event.duration) and not world.mission.done:
@@ -47,19 +45,18 @@ static func tick(world,dt: float) -> void:
 		var y = world.bounds().y*.5+sin(world.mission.emitted*2.2)*95
 		if event.type=="cave":
 			var gap = corridor(world,x); y=(gap.x+gap.y)*.5
-		world.mission.nodes.append({"p":Vector2(x,y),"dead":false})
+		world.mission.nodes.append({"p":Vector2(x,y),"dead":false,"lane":.5+sin(world.mission.emitted*2.2)*(.34 if int(event.get("challenge",0))>=1 else 0)})
 		world.mission.emitted+=1; world.mission.next_node+=14 if event.has("target") else 9
 	for node in world.mission.nodes:
 		node.p.x-=dt*75
 		if event.type=="cave":
-			var gap=corridor(world,node.p.x);node.p.y=(gap.x+gap.y)*.5
+			var gap=corridor(world,node.p.x);node.p.y=lerpf(gap.x+44,gap.y-44,float(node.get("lane",.5)))
 		else:node.p.y=minf(node.p.y,surface_floor(world,node.p.x)-85)
-		if not node.dead and world.player.distance_to(node.p)<75:
+		if not node.dead and world.player.distance_to(node.p)<ExpeditionChallenge.profile(world.run).scan_radius:
 			node.dead=true; world.mission.taken+=1
 			world.sound.emit("pickup");world.burst(node.p,Color("c5a6ff"),8,80)
 	world.mission.nodes=world.mission.nodes.filter(func(n):return not n.dead and n.p.x>-50)
 	world.mission.done=world.mission.taken>=ExpeditionBiomes.target_count(event)
-	if world.mission.done and world.run.route_time>=ExpeditionBiomes.minimum_time(event):world.run.route_time=float(event.duration)
 
 static func after_move(world) -> void:
 	if not ExpeditionLog.active(world.run): return
@@ -79,13 +76,22 @@ static func spawn(world) -> void:
 		if type in ["rescue","probe"]: world.spawn_asteroid()
 		world.spawn_timer=2.7*(float(world.run.exploration.activity.duration)/44.0 if type=="rescue" else 1.0)
 	if world.drone_timer<=0:
-		world.spawn_drone("leech" if type=="cave" else "manta" if type=="surface" else "interceptor")
-		if type in ["surface","cave"] and not world.entities.is_empty():
-			var e=world.entities[-1];var p=ExpeditionBiomes.for_world(world)
-			e.species=p.index;e.species_color=p.accent;e.species_seed=p.seed
-			e.motion=["glide","dive","swarm","hop","orbit","skitter"][p.index]
-			adjust_enemy(world,e)
-		world.drone_timer=5.5 if type=="probe" else 9.0
+		var challenge=ExpeditionChallenge.profile(world.run)
+		var wave=int(world.mission.get("wave",0));world.mission.wave=wave+1
+		var count=2 if challenge.active and wave%3==2 else 1
+		for i in count:
+			var before=world.entities.size()
+			world.spawn_drone("leech" if type=="cave" else "manta" if type=="surface" else "interceptor")
+			if world.entities.size()<=before:break
+			var e=world.entities[-1]
+			if type in ["surface","cave"]:
+				var p=ExpeditionBiomes.for_world(world)
+				e.species=p.index;e.species_color=p.accent;e.species_seed=p.seed
+				e.motion=["glide","dive","swarm","hop","orbit","skitter"][p.index]
+				adjust_enemy(world,e)
+			e.hp*=challenge.health;e.max_hp=e.hp
+			e.expedition_attack=challenge.attack
+		world.drone_timer=ExpeditionChallenge.spawn_interval(world.run)
 
 static func inside(world,at: Vector2) -> bool:
 	if not ExpeditionLog.active(world.run) or world.run.exploration.activity.type!="cave":return true

@@ -271,10 +271,12 @@ func _on_action(command: String, argument: String) -> void:
 		"ship":
 			if phase!="menu" or not ui.screens.new_game.visible or not profile.ships.has(argument): return
 			selected_ship = argument; painter.selected_ship = argument; ui.select_ship(argument)
-		"start": ui.show_new_game(selected_fleet_risk)
+		"start": ui.show_new_game(selected_fleet_risk,profile.ships,selected_ship)
+		"new_ship_page":
+			if phase=="menu" and ui.screens.new_game.visible:_on_action("ship",ui.new_game_page_ship(argument.to_int()))
 		"new_game_close": ui.screens.new_game.hide();update_continue_label()
 		"fleet_risk":
-			selected_fleet_risk=argument=="on";ui.show_new_game(selected_fleet_risk)
+			selected_fleet_risk=argument=="on";ui.show_new_game(selected_fleet_risk,profile.ships,selected_ship)
 		"start_selected":
 			if SaveStore.read("active").is_empty(): start_run()
 			else:
@@ -325,7 +327,7 @@ func _on_action(command: String, argument: String) -> void:
 			if index>=0 and index<SaveSlots.COUNT and load_game(SaveSlots.key(index)):save_game()
 		"replacement": buy_replacement()
 		"loss_start":
-			if phase in ["defeat","game_over"]:set_phase("menu");ui.show_new_game(selected_fleet_risk)
+			if phase in ["defeat","game_over"]:set_phase("menu");ui.show_new_game(selected_fleet_risk,profile.ships,selected_ship)
 		"pause": pause_game()
 		"resume": resume_game()
 		"menu":
@@ -566,7 +568,7 @@ func begin_expedition(probe: bool) -> bool:
 	if probe:
 		if not ExpeditionLog.reserve_contract(run):return false
 		var key=ExpeditionLog.contract_key(run)
-		proposal={"key":"probe:"+key,"type":"probe","contract":key,"duration":36.0,"seed":Campaign.encounter_seed(run.galaxy,run.stage,8),"name":"ATLAS"}
+		proposal={"challenge":1,"challenge_progress":run.galaxy*10+run.stage,"key":"probe:"+key,"type":"probe","contract":key,"duration":36.0,"seed":Campaign.encounter_seed(run.galaxy,run.stage,8),"name":"ATLAS"}
 	if proposal.is_empty():return false
 	excursion_return=world.snapshot()
 	if not ExpeditionLog.start(run,proposal):excursion_return.clear();return false

@@ -44,7 +44,7 @@ static func regex_escape(value: String) -> String:
 	return result
 
 static func t(source: String) -> String:
-	if locale == "tr" or source.is_empty(): return source
+	if locale == "tr" or source.is_empty() or FleetNames.is_ship_name(source): return source
 	if cache.has(source): return cache[source]
 	var result = render(source,0)
 	if cache.size() > 2048: cache.clear()
@@ -52,6 +52,7 @@ static func t(source: String) -> String:
 	return result
 
 static func render(source: String, depth: int) -> String:
+	if FleetNames.is_ship_name(source):return source
 	if messages.has(source): return str(messages[source])
 	if depth > 10: return source
 	var clean=source.strip_edges()

@@ -2,9 +2,9 @@
 
 ## Sürüm durumu
 
-Bu dal **1.3.0/build17 bilgisayar denemesidir**. Bu turda yeni Android APK hazırlanmadı veya telefona kurulmadı. Son mobil test paketi1.0.4 olarak ayrı korunur. Bilgisayar kontrollerinin geçmesi Android cihaz performansının doğrulandığı anlamına gelmez.
+**1.5.0 / build 21** Android test APK’si oluşturuldu ve imzası doğrulandı. Çıktı yerel olarak `exports/android/GalaxyMiner-1.5.0-test.apk` altındadır; üretilen APK dosyaları kaynak deposuna alınmaz. Bu tur fiziksel Android cihaz testi yapılmadı. Önceki mobil paketler ayrıca korunur.
 
-Bilgisayarda tek test başlatıcısı **GalaxyMiner-Test.command**. F6 kalan uçuşu tahmini ortalama maden/aşınmayla ilerletir; F2 yardım ve kayıt menüsüdür. Normal oyun **play-godot.command** ile açılır. [1.3 sürüm notları](REVISION_1_3_TR.md).
+Bilgisayarda hızlı test **GalaxyMiner-F6-Test.command** (Mac) veya **GalaxyMiner-F6-Test.bat** (Windows) ile açılır. F6 kalan uçuşu tahmini ortalama kaynak/aşınmayla ilerletir; F2 yardım/kayıt menüsüdür. Normal oyun **play-godot.command**. [1.5 değişiklikleri](REVISION_1_5_TR.md), [F6 rehberi](../TEST_MODU_TR.md).
 
 ## Genel dışa aktarma adımları
 
