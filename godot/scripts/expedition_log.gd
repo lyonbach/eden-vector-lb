@@ -1,7 +1,7 @@
 class_name ExpeditionLog
 extends RefCounted
 
-const GEARS = ["wingmate", "lattice", "ion", "broadside"]
+const GEARS = ["wingmate", "lattice", "ion", "broadside", "prism", "repulsor"]
 const CAPTAINS = ["Mira Sol", "Ada Voss", "Enzo Vale", "Nika Orlov", "Lina Reyes", "Orion Reed"]
 
 static func empty() -> Dictionary:
@@ -29,7 +29,8 @@ static func offer(state) -> Dictionary:
 	if state.in_belt or active(state) or state.route != 2 or state.stage not in [1,4,7] or state.exploration.completed.has(event_key(state)): return {}
 	var index = state.stage / 3
 	var type = ["surface","cave","rescue"][(state.galaxy+index)%3]
-	return {"key":event_key(state),"type":type,"duration":44.0 if type=="rescue" else 48.0,"seed":Campaign.encounter_seed(state.galaxy,state.stage,7),"name":["Nera","Vesper","Talos","Aster","Caldera","Eos"][(state.galaxy+index)%6]}
+	var seed = Campaign.encounter_seed(state.galaxy,state.stage,7)
+	return {"key":event_key(state),"type":type,"duration":90.0 if type=="rescue" else 116.0+float(seed%3)*8,"min_duration":68.0 if type=="rescue" else 92.0+float(seed%3)*8,"target":5,"biome":(state.galaxy+index*2)%6,"seed":seed,"name":ExpeditionBiomes.site_name(state.galaxy,state.stage)}
 
 static func start(state, proposal: Dictionary) -> bool:
 	if proposal.is_empty() or active(state) or state.in_belt: return false
@@ -50,7 +51,7 @@ static func finish(state, success: bool) -> Dictionary:
 		finish_contract(state,str(event.contract),success)
 	elif success:
 		state.exploration.xenite += 1
-		var gear = {"surface":"wingmate","cave":"lattice","rescue":"ion"}[event.type]
+		var gear = ExpeditionBiomes.reward(event,state.galaxy)
 		unlock(state,gear)
 		if event.type=="rescue" and state.exploration.passenger.is_empty():
 			state.exploration.passenger={"name":CAPTAINS[state.galaxy%CAPTAINS.size()],"ship":Campaign.reward_id(state.galaxy),"destination":mini(999,state.galaxy*10+state.stage+2),"hp":100.0,"origin":state.galaxy*10+state.stage}

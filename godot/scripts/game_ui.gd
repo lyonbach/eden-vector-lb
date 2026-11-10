@@ -50,6 +50,8 @@ func layout_root() -> void:
 func style(bg: Color, border: Color = Color("94b8c028"), border_width: int = 1) -> StyleBoxFlat:
 	var box = StyleBoxFlat.new(); box.bg_color = bg; box.border_color = border
 	box.set_border_width_all(border_width); box.set_content_margin_all(12)
+	box.set_corner_radius_all(6)
+	if bg.a>.5 and border_width>0:box.shadow_color=Color("01060c66");box.shadow_size=5;box.shadow_offset=Vector2(0,3)
 	return box
 
 func text(parent: Control, value: String, rect: Rect2, size: int = 16, color: Color = TEXT, bold: bool = false) -> Label:
@@ -61,13 +63,14 @@ func text(parent: Control, value: String, rect: Rect2, size: int = 16, color: Co
 	parent.add_child(label); localized_nodes.append(label); return label
 
 func button(parent: Control, value: String, rect: Rect2, command: String, argument: String = "", primary: bool = false) -> Button:
+	var accent:Color={"exploration":Color("b8a2ef"),"operations":Color("edbb78"),"fleet":Color("91c4ed"),"gear_upgrade":Color("b8a2ef"),"gear_equip":Color("b8a2ef"),"expedition_start":Color("baa6f0")}.get(command,MINT)
 	var b = TouchActionButton.new(); b.clip_text = true; b.text = value; b.position = rect.position; b.size = rect.size
 	b.add_theme_font_size_override("font_size", 17 if phone else 14); b.add_theme_font_override("font", bold_font)
 	b.add_theme_color_override("font_color", Color("0a2922") if primary else TEXT)
 	b.add_theme_color_override("font_hover_color", Color("082219") if primary else MINT)
 	b.add_theme_color_override("font_pressed_color", Color("082219") if primary else MINT)
 	b.add_theme_color_override("font_disabled_color", Color("607a85"))
-	b.add_theme_stylebox_override("normal", style(MINT if primary else Color("0d202bdc"), MINT if primary else Color("8db6c039")))
+	b.add_theme_stylebox_override("normal", style(accent if primary else Color("0d202bdc").lerp(Color(accent,.86),.075), accent if primary else Color(accent,.32)))
 	b.add_theme_stylebox_override("hover", style(Color("a3ffdf") if primary else Color("183b42"), MINT))
 	b.add_theme_stylebox_override("pressed", style(Color("5cc9aa") if primary else Color("23504e"), MINT))
 	b.add_theme_stylebox_override("disabled", style(Color("13242b"), Color("738a8e22")))
@@ -81,7 +84,9 @@ func button(parent: Control, value: String, rect: Rect2, command: String, argume
 	parent.add_child(b); b.size=rect.size; localized_nodes.append(b); return b
 
 func box(parent: Control, rect: Rect2, bg: Color = Color("0b1925f5")) -> Panel:
-	var p = Panel.new(); p.position = rect.position; p.size = rect.size; p.add_theme_stylebox_override("panel", style(bg)); parent.add_child(p); return p
+	var p = Panel.new(); p.position = rect.position; p.size = rect.size; p.add_theme_stylebox_override("panel", style(bg)); parent.add_child(p)
+	var trim=PanelTrim.new();trim.accent=Color.from_hsv(fposmod(.45+rect.position.x*.0003,.9),.4,.85);p.add_child(trim);trim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	return p
 
 func screen(key: String, dim: bool = false) -> Control:
 	var control = Control.new(); control.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); control.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -567,6 +572,10 @@ func update_hud(run: RunState, world: FlightWorld) -> void:
 		progress = 1 - boss.hp / boss.max_hp
 	widgets.progress.value = progress * 100
 	widgets.progress_label.text = "%s   %d%%" % ["MUHAFIZ ETKİSİZLEŞTİRİLİYOR" if not boss.is_empty() else "ROTADA İLERLENİYOR", int(progress * 100)]
+	if not run.exploration.passenger.is_empty():widgets.progress_label.text=MissionBriefing.passenger_status(run)
+	if ExpeditionLog.active(run):
+		var e:Dictionary=run.exploration.activity
+		widgets.route.text="G%03d · "%[run.galaxy+1]+(ExpeditionText.t("biome_"+ExpeditionBiomes.for_world(world).kind) if e.type in ["surface","cave"] else ExpeditionText.t(e.type))
 	if world.clearing_field():
 		widgets.objective.text = "SON ASTEROİDLERDEN KAÇIN" if run.in_belt else "YENİ GELİŞ DURDU · EKRANI TEMİZLE"
 		widgets.progress_label.text = "SON DALGA TEMİZLENİYOR"
@@ -686,6 +695,7 @@ func build_story(s: Vector2) -> void:
 	var art = TextureRect.new(); art.position = Vector2(margin, margin); art.size = Vector2(image_width, s.y - margin * 2)
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED; art.clip_contents = true; art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	overlay.add_child(art); widgets.story_art = art
+	widgets.story_map=StoryBiomeArt.new();widgets.story_map.mode="paused";art.add_child(widgets.story_map);widgets.story_map.hide()
 	var left = margin + image_width + 24
 	var available = s.x - left - margin
 	widgets.story_page = text(overlay, "", Rect2(left, margin + 4, available, 24), 12, MINT)
@@ -700,6 +710,7 @@ func build_story(s: Vector2) -> void:
 
 func show_story(page: Dictionary, index: int, count: int) -> void:
 	widgets.story_art.texture = Story.IMAGES[page.image]
+	widgets.story_map.hide()
 	widgets.story_page.text = "GALAXY MINER / GÖREV ARŞİVİ · %d / %d" % [index, count]
 	widgets.story_title.text = page.title; widgets.story_body.text = page.text
 	widgets.story_body.scroll_to_line(0)
@@ -947,7 +958,8 @@ func build_exploration(s: Vector2) -> void:
 	text(p,ExpeditionText.t("expedition"),Rect2(20,10,size.x-150,36),24,MINT,true)
 	button(p,ExpeditionText.t("back"),Rect2(size.x-125,8,105,56),"exploration_close")
 	widgets.expedition_title=text(p,"",Rect2(20,60,size.x-40,34),22,Color("c5a6ff"),true)
-	widgets.expedition_help=story_text(p,Rect2(20,100,size.x*.53-30,size.y-185),15 if phone else 20)
+	widgets.expedition_map=BiomeCard.new();widgets.expedition_map.position=Vector2(20,102);widgets.expedition_map.size=Vector2(size.x*.53-30,74 if phone else 126);p.add_child(widgets.expedition_map)
+	widgets.expedition_help=story_text(p,Rect2(20,184 if phone else 240,size.x*.53-30,size.y-(269 if phone else 325)),15 if phone else 20)
 	widgets.expedition_launch=button(p,ExpeditionText.t("launch"),Rect2(20,size.y-64,size.x*.53-30,56),"expedition_start","",true)
 	widgets.xenite=text(p,"",Rect2(size.x*.53,70,size.x*.47-20,28),17,Color("c5a6ff"),true)
 	widgets.gear_title=text(p,"",Rect2(size.x*.53,106,size.x*.47-20,28),18,MINT,true)
@@ -960,14 +972,15 @@ func build_exploration(s: Vector2) -> void:
 
 func show_exploration(run: RunState,index: int) -> void:
 	var offer=ExpeditionLog.offer(run)
-	widgets.expedition_title.text=ExpeditionText.t("expedition") if offer.is_empty() else str(offer.name)+" / "+ExpeditionText.t(offer.type)
-	widgets.expedition_help.text=ExpeditionText.t("no_signal") if offer.is_empty() else ExpeditionText.t(offer.type+"_help")
+	widgets.expedition_title.text=ExpeditionText.t("expedition") if offer.is_empty() else MissionBriefing.title(offer,run.galaxy)
+	widgets.expedition_help.text=ExpeditionText.t("no_signal") if offer.is_empty() else MissionBriefing.body(run,offer)
 	widgets.expedition_launch.disabled=offer.is_empty()
+	widgets.expedition_map.event=offer;widgets.expedition_map.galaxy=run.galaxy;widgets.expedition_map.queue_redraw()
 	widgets.xenite.text="XENIT %d" % run.exploration.xenite
 	var id=ExpeditionLog.GEARS[index]
 	var tier=ExpeditionLog.gear_tier(run,id)
 	widgets.gear_title.text=ExpeditionText.t(id)+" %d/12" % tier
-	widgets.gear_description.text=ExpeditionText.t(id+"_help")
+	widgets.gear_description.text=ExpeditionText.t(id+"_help")+"\n\n"+ExpeditionText.t("single_gear")
 	var lock=ExpeditionLog.gear_lock(run,id)
 	widgets.gear_upgrade.text=lock if not lock.is_empty() else ExpeditionText.t("gear_upgrade")+" · XENIT %d\n" % (1+tier)+Catalog.cost_text(ExpeditionLog.gear_cost(run,id))
 	widgets.gear_upgrade.disabled=not lock.is_empty() or run.exploration.xenite<1+tier or not run.affordable(ExpeditionLog.gear_cost(run,id))
@@ -985,3 +998,12 @@ func build_gameover(s: Vector2) -> void:
 func show_gameover(run: RunState,no_fleet: bool) -> void:
 	widgets.gameover_text.text=ExpeditionText.t("game_over_help")+("\n\n"+ExpeditionText.t("no_fleet") if no_fleet else "")+"\n\n"+Loc.t("PUAN %06d") % Difficulty.score_for(run)
 	root.move_child(screens.gameover_story,root.get_child_count()-1);screens.gameover_story.show()
+
+func show_site_illustration(world: FlightWorld) -> void:
+	var e:Dictionary=world.run.exploration.activity
+	if e.get("type","") not in ["surface","cave"]:return
+	var art:StoryBiomeArt=widgets.story_map
+	art.world=world
+	var factor=maxf(widgets.story_art.size.x/world.bounds().x,widgets.story_art.size.y/world.bounds().y)
+	art.scale=Vector2.ONE*factor;art.position=(widgets.story_art.size-world.bounds()*factor)*.5
+	art.show();art.queue_redraw()

@@ -24,6 +24,10 @@ var opened: bool = false
 var god_mode: bool = true
 var active_tab: String = "jump"
 var selection: Dictionary = {}
+var site_type: OptionButton
+var site_biome: OptionButton
+var gear_choice: OptionButton
+var gear_level: SpinBox
 
 func _ready() -> void:
 	if SaveStore.directory_override.is_empty():
@@ -69,7 +73,7 @@ func dropdown(parent: Control, title: String, rect: Rect2) -> OptionButton:
 func remember_selection() -> void:
 	if not is_instance_valid(galaxy): return
 	selection = {"galaxy": galaxy.value, "stage": stage.value, "leg": leg.selected, "ship": ships.selected,
-		"weapon": weapons.selected, "power": power.value, "speed": speed.value, "side": side.selected, "missile": missile.value}
+		"weapon": weapons.selected, "power": power.value, "speed": speed.value, "side": side.selected, "missile": missile.value,"site_type":site_type.selected if is_instance_valid(site_type) else 0,"site_biome":site_biome.selected if is_instance_valid(site_biome) else 0,"gear":gear_choice.selected if is_instance_valid(gear_choice) else 0,"gear_level":gear_level.value if is_instance_valid(gear_level) else 1}
 
 func rebuild() -> void:
 	remember_selection()
@@ -86,11 +90,11 @@ func rebuild() -> void:
 	var panel = main.ui.box(overlay, Rect2((s - size) * 0.5, size), Color("0a1927"))
 	label(panel, "GEÇİCİ TEST MODU", Rect2(18, 10, size.x - 36, 30), 24, Color("ffd29a"))
 	label(panel, "Ayrı test kaydı · F2 ile aç/kapat · Bölüm ve geçişleri beklemeden dene", Rect2(18, 42, size.x - 36, 23), 12, Color("a7b9c2"))
-	var names = {"jump": "BÖLÜM / GEÇİŞ", "loadout": "GEMİ / SİLAH", "story": "HİKÂYE / ARAÇLAR", "save": "KAYIT / KREDİ"}
+	var names = {"jump": "BÖLÜM / GEÇİŞ", "loadout": "GEMİ / SİLAH", "story": "HİKÂYE / ARAÇLAR", "save": "KAYIT / KREDİ", "worlds": "DÜNYALAR / GÖREV"}
 	var width = size.x - 36
 	for i in names.size():
 		var id = names.keys()[i]
-		tabs[id] = button(panel, names[id], Rect2(18 + i * (width + 8) / 4, 72, (width - 24) / 4, 56), "tab_" + id)
+		tabs[id] = button(panel, names[id], Rect2(18 + i * (width + 8) / 5, 72, (width - 32) / 5, 56), "tab_" + id)
 		var page = Control.new(); page.position = Vector2(18, 138); page.size = Vector2(width, size.y - 216); panel.add_child(page); pages[id] = page
 	var cell = (width - 20) / 3
 	galaxy = spinner(pages.jump, "GALAKSİ / 1–100", Rect2(0, 0, cell, 78), 100)
@@ -128,6 +132,22 @@ func rebuild() -> void:
 	button(pages.save, "YEDEK GEMİ KREDİSİ +3", Rect2(0, 66, half, 56), "credits")
 	button(pages.save, "GEMİYİ PATLAT / HASAR TESTİ", Rect2(half + 10, 66, half, 56), "destroy_ship")
 	label(pages.save, "Kayıt için önce hangara / bölüm sonuna git. Son krediyle alınan gemi de patlarsa Game Over.\nBu düğmeler yalnızca ayrı test kaydını değiştirir.", Rect2(0, 140, width, 72), 15, Color("9fb3bb")).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	cell=(width-20)/3
+	site_type=dropdown(pages.worlds,"GÖREV / GALAKSİYİ İLK SEKMENDE SEÇ",Rect2(0,0,cell,78))
+	for title in ["Gezegen yüzeyi","Mağara","Kurtarma / refakat","Dünya kargosu"]:site_type.add_item(title)
+	site_biome=dropdown(pages.worlds,"BİYOM / 6 FARKLI AİLE",Rect2(cell+10,0,cell,78))
+	for i in 6:site_biome.add_item(str(i+1)+" / "+ExpeditionText.t("biome_"+ExpeditionBiomes.SURFACE[i]))
+	site_type.item_selected.connect(func(_i):
+		for i in 6:site_biome.set_item_text(i,str(i+1)+" / "+ExpeditionText.t("biome_"+(ExpeditionBiomes.CAVES[i] if site_type.selected==1 else ExpeditionBiomes.SURFACE[i])))
+	)
+	gear_choice=dropdown(pages.worlds,"KALICI DONANIM",Rect2((cell+10)*2,0,cell,78))
+	for id in ExpeditionLog.GEARS:gear_choice.add_item(ExpeditionText.t(id))
+	gear_level=spinner(pages.worlds,"DONANIM KADEMESİ / 1–12",Rect2(0,86,cell,78),12)
+	button(pages.worlds,"GÖREVİ BAŞLAT",Rect2(cell+10,108,cell,56),"site_launch",true)
+	button(pages.worlds,"DONANIMI AÇ / TAK",Rect2((cell+10)*2,108,cell,56),"site_gear")
+	button(pages.worlds,"GÖREVİ BAŞARILI BİTİR",Rect2(0,176,cell,56),"site_complete")
+	button(pages.worlds,"PATLAMA ÇEŞİTLERİ",Rect2(cell+10,176,cell,56),"site_fx")
+	button(pages.worlds,"YENİ SEFER / GERÇEK DENGE",Rect2((cell+10)*2,176,cell,56),"site_new")
 	status = label(panel, "", Rect2(18, size.y - 66, width - 230, 56), 12, Color("ffcf95")); status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	button(panel, "OYUNA DÖN / F2", Rect2(size.x - 230, size.y - 66, 212, 56), "toggle", true)
 	apply_selection(); select_tab(active_tab); overlay.visible = opened; floating.visible = not opened; refresh_status()
@@ -137,6 +157,7 @@ func apply_selection() -> void:
 	ships.select(selection.get("ship", 0)); weapons.select(selection.get("weapon", 0))
 	power.value = selection.get("power", 1); speed.value = selection.get("speed", 1)
 	side.select(selection.get("side", 0)); missile.value = selection.get("missile", 0)
+	site_type.select(selection.get("site_type",0));site_biome.select(selection.get("site_biome",0));gear_choice.select(selection.get("gear",0));gear_level.value=selection.get("gear_level",1)
 	refresh_weapon_access()
 
 func refresh_weapon_access() -> void:
@@ -153,7 +174,7 @@ func sync_selection() -> void:
 	selection = {"galaxy": run.galaxy + 1, "stage": run.stage + 1, "leg": run.route,
 		"ship": maxi(0, ship_ids.find(run.ship_id)), "weapon": maxi(0, Armory.ORDER.find(run.weapon_id)),
 		"power": run.level, "speed": run.speed_level, "side": 0 if run.side_level == 0 else ["pulse", "laser", "plasma"].find(run.side_id) * 3 + run.side_level,
-		"missile": run.missile_level}
+		"missile": run.missile_level,"site_type":site_type.selected,"site_biome":site_biome.selected,"gear":gear_choice.selected,"gear_level":gear_level.value}
 	apply_selection()
 
 func open_panel() -> void:
@@ -182,9 +203,11 @@ func ensure_run() -> void:
 func prepare_at(g: int, s: int, route: int) -> void:
 	if main.run!=null: main.run.practice=true
 	ensure_run()
+	fx_demo=false
 	main.run.galaxy = clampi(g, 0, 99); main.run.stage = clampi(s, 0, 9); main.run.route = clampi(route, 0, 3)
 	main.run.route_time = 0; main.run.stage_resolved = false; main.run.campaign_complete = false
 	main.run.in_belt = false; main.run.belt_completed = false
+	main.run.exploration.activity.clear();main.excursion_return.clear()
 	main.run.cleared_stages = main.run.galaxy * 10 + main.run.stage
 	heal_run(); main.world.begin(main.run)
 	main.ui.clear_comms(); main.set_phase("flight")
@@ -232,6 +255,21 @@ func execute(command: String) -> void:
 	var g = int(galaxy.value) - 1; var s = int(stage.value) - 1; var r = leg.selected
 	if command not in ["god", "minerals", "heal", "unlock"]: close_panel()
 	match command:
+		"site_launch":launch_site(g,s)
+		"site_gear":
+			ensure_run();var id=ExpeditionLog.GEARS[gear_choice.selected]
+			ExpeditionLog.unlock(main.run,id);main.run.exploration.gears[id]=int(gear_level.value);main.run.exploration.active_gear=id
+			main.run.exploration.xenite=999;main.world.support_timer=0
+			main.ui.toast(ExpeditionText.t(id)+" / "+str(int(gear_level.value)))
+		"site_complete":
+			if ExpeditionLog.active(main.run):main.finish_expedition(true)
+		"site_fx":
+			prepare_at(g,s,0);main.world.entities.clear();main.world.spawn_timer=999;main.world.drone_timer=999
+			fx_demo=true;fx_timer=0
+		"site_new":
+			god_mode=false;fx_demo=false;main.world.invulnerable=0
+			SaveStore.write("testbench",{"god_mode":false})
+			main.set_phase("menu");main._on_action("start","")
 		"flight", "hangar", "boss", "kill_boss", "galaxy_end", "belt", "ending":
 			prepare_at(99 if command == "ending" else g, 9 if command in ["galaxy_end", "belt", "ending"] else s, 3 if command in ["boss", "kill_boss", "galaxy_end", "belt", "ending"] else r)
 			if command == "hangar":
@@ -313,7 +351,33 @@ func _input(event: InputEvent) -> void:
 			execute("toggle"); get_viewport().set_input_as_handled()
 
 func _process(_dt: float) -> void:
+	if fx_demo and not opened and main.phase=="flight":
+		fx_timer-=_dt
+		if fx_timer<=0:show_effects();fx_timer=2.5
 	if god_mode and main.run != null and main.phase == "flight": main.world.invulnerable = 1000000
 
 func _exit_tree() -> void:
 	if get_tree() != null: get_tree().paused = false
+
+var fx_demo=false
+var fx_timer=0.0
+func launch_site(g: int,s: int) -> void:
+	fx_demo=false;prepare_at(g,s,2)
+	var kind=["surface","cave","rescue","probe"][site_type.selected]
+	var seed=Campaign.encounter_seed(g,s,7)
+	var event={"key":"test:%d:%d:%s"%[g,s,kind],"type":kind,"duration":90.0 if kind=="rescue" else 48.0 if kind=="probe" else 124.0,"min_duration":68.0 if kind=="rescue" else 100.0,"target":5,"biome":site_biome.selected,"seed":seed,"name":ExpeditionBiomes.site_name(g,s)}
+	if kind=="probe":
+		main.run.exploration.contracts.erase(ExpeditionLog.contract_key(main.run))
+		for key in ExpeditionLog.contract_cost(main.run):main.run.cargo[key]=maxi(main.run.cargo[key],ExpeditionLog.contract_cost(main.run)[key])
+		ExpeditionLog.reserve_contract(main.run);event.contract=ExpeditionLog.contract_key(main.run)
+	main.run.exploration.completed.erase(event.key)
+	main.excursion_return=main.world.snapshot();ExpeditionLog.start(main.run,event);main.world.begin(main.run)
+	main.custom_story("expedition_brief",MissionBriefing.title(event,g),MissionBriefing.body(main.run,event),4 if kind=="surface" else 5 if kind=="cave" else 1,"flight")
+	main.save_game(true)
+
+func show_effects() -> void:
+	var area=ViewportLayout.flight_rect(main.get_viewport())
+	for i in ExplosionDesign.STYLES.size():
+		var at=area.position+Vector2(area.size.x*(.16+(i%3)*.33),area.size.y*(.18+(i/3)*.3))
+		main.world.explosion(at,28 if i<3 else 48 if i<6 else 76,i>=6,ExplosionDesign.STYLES[i])
+		main.world.floaters.append({"p":at+Vector2(-35,45),"text":ExplosionDesign.STYLES[i].to_upper(),"color":Color("d4e8f1"),"life":2.3})

@@ -1,3 +1,5 @@
+**1.2 — Dünyalar / bilgisayar denemesi:** `kesif-deneme.command` → F2. 12 mekân ailesi, 100 galaksiye yayılan uzun görevler, açıklamalı hedefler, yeni kalıcı donanımlar ve farklı patlamalar. [Sürüm ve test rehberi](REVISION_1_2_TR.md). Önceki 1.1 kaynakları ve 1.0.4 telefon paketleri korunur.
+
 **1.1 bilgisayar önizlemesi:** `kesif-deneme.command` / F2. [Keşif sürümü](REVISION_1_1_TR.md), [denge raporu](BALANCE_1_1_TR.md). Önceki 1.0.4 kaynak yedeği ve telefon paketi korunur.
 
 # Galaxy Miner — Godot 1.0 / Son Sefer

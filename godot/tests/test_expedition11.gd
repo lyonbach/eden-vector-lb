@@ -26,7 +26,7 @@ func quiet() -> void:
 
 func complete_excursion() -> void:
 	quiet()
-	for frame in 1100:
+	for frame in 3400:
 		if main.phase!="flight":break
 		if not main.world.mission.get("nodes",[]).is_empty():
 			main.world.player=main.world.mission.nodes[0].p;main.world.velocity=Vector2.ZERO

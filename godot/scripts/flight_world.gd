@@ -200,13 +200,8 @@ func burst(at: Vector2, color: Color, count: int = 18, speed: float = 180.0) -> 
 		var life = fx.randf_range(0.25, 1.0)
 		particles.append({"p": at, "v": Vector2.from_angle(fx.randf() * TAU) * fx.randf_range(20, speed), "life": life, "total": life, "spark": count > 8, "color": color, "size": fx.randf_range(1.5, 4.0)})
 
-func explosion(at: Vector2, radius: float, heavy: bool = false) -> void:
-	if explosions.size() >= 14: explosions.pop_front()
-	explosions.append({"p": at, "r": radius, "age": 0.0, "duration": 1.25 if heavy else 0.8,
-		"rotation": fx.randf() * TAU, "heavy": heavy})
-	burst(at, Color("ffd59c"), 42 if heavy else 20, 320 if heavy else 210)
-	shake = maxf(shake, minf(7.0, radius * 0.045))
-	if heavy or radius >= 78: tactile.emit("blast")
+func explosion(at: Vector2, radius: float, heavy: bool = false, effect: String = "") -> void:
+	ExplosionDesign.create(self,at,radius,heavy,effect if not effect.is_empty() else "capital" if heavy else "fighter")
 
 func loot(at: Vector2, type: String, value: int, scale_yield: bool = true) -> void:
 	if minerals.size() >= 200: return
@@ -229,7 +224,7 @@ func destroy(entity: Dictionary, split: bool = true) -> void:
 			defeated_boss.retreating=true
 			burst(entity.p+Vector2(-65,12),Color("b5d9ec"),22,170);sound.emit("impact");sound.emit("warning")
 		else:
-			explosion(entity.p,190,true);sound.emit("explosion_boss")
+			explosion(entity.p,190,true,"boss");sound.emit("explosion_boss")
 		for shot in enemy_shots:
 			if shot.get("owner",-1)==entity.id and shot.get("delay",0)>0:shot.dead=true
 		for hazard in hazards:
@@ -238,7 +233,7 @@ func destroy(entity: Dictionary, split: bool = true) -> void:
 		finish_transition_if_clear()
 		return
 	sound.emit("explosion_large" if entity.kind == "carrier" else "explosion_medium" if entity.r > 40 else "explosion_small")
-	explosion(entity.p, entity.r * 1.4, entity.kind == "carrier")
+	explosion(entity.p, entity.r * 1.4, entity.kind == "carrier",ExplosionDesign.for_entity(entity))
 	if entity.kind == "asteroid":
 		rock_debris(entity.p,entity.r,entity.get("rock_type","carbon"))
 		if run.in_belt: return
@@ -259,6 +254,7 @@ func destroy(entity: Dictionary, split: bool = true) -> void:
 	else:
 		for key in entity.get("stolen", {}): loot(entity.p, key, entity.stolen[key], false)
 		run.score += 350 if entity.kind == "carrier" else 200
+		if not ExpeditionFlight.salvage_allowed(self):return
 		loot(entity.p, "iridium", 2 if entity.kind == "carrier" else 1)
 		loot(entity.p, "ferrite", 2)
 
@@ -491,13 +487,13 @@ func tick(dt: float) -> void:
 			if entity.cooldown <= 0 and entity.p.x > player.x + 75 and entity.p.x < area.x:
 				enemy_attack(entity)
 		if entity.kind=="asteroid" and ExpeditionFlight.friendly_hit(self,previous_entity,entity.p,22,float(entity.r)):
-			entity.dead=true;explosion(entity.p,entity.r*.7)
+			entity.dead=true;explosion(entity.p,entity.r*.7,false,ExplosionDesign.for_entity(entity))
 		if Geometry2D.get_closest_point_to_segment(Vector2.ZERO, previous_entity - previous_player, entity.p - player).length() < entity.r * 0.84 + 17:
 			hurt((38 + entity.r * 0.15 if run.in_belt else 28 if entity.kind == "boss" else 23 if entity.r > 45 else 17) * Campaign.damage_scale(run.galaxy, run.stage))
 			if entity.kind != "boss":
 				entity.dead = true
 				if entity.kind=="asteroid":rock_debris(entity.p,entity.r,entity.get("rock_type","carbon"))
-				explosion(entity.p, entity.r * 0.7); sound.emit("explosion_small")
+				explosion(entity.p, entity.r * 0.7,false,ExplosionDesign.for_entity(entity)); sound.emit("explosion_small")
 		if not active:
 			return
 	for shot in shots.duplicate():
@@ -719,8 +715,7 @@ func complete_mission() -> void:
 
 func mission_label() -> String:
 	if ExpeditionLog.active(run):
-		if run.exploration.activity.type=="rescue":return ExpeditionText.t("evacuation") % float(mission.get("progress",0))
-		return ExpeditionText.t("probe_hp") % maxi(0,int(mission.get("hp",0))) if run.exploration.activity.type=="probe" else ExpeditionText.t("scans") % int(mission.get("taken",0))
+		return MissionBriefing.status(self)
 	if mission.is_empty(): return ""
 	var suffix = " / TAMAMLANDI" if mission.done else " / KAYBEDİLDİ" if mission.failed else ""
 	if mission.type == "rescue": suffix += " · KAPSÜLE YAKLAŞ / +1 KREDİ"

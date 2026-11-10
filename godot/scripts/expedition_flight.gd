@@ -5,17 +5,11 @@ static func setup(world) -> void:
 	world.mission={"type":"expedition","nodes":[],"taken":0,"emitted":0,"next_node":3.0,"progress":0.0,"hp":100.0,"done":false,"failed":false,"age":0.0,"p":Vector2(world.bounds().x*.62,world.bounds().y*.5)}
 
 static func corridor(world,x: float) -> Vector2:
-	var rect = ViewportLayout.flight_rect(world.get_viewport())
-	var distance = x+world.run.route_time*150
-	var seed = float(world.run.exploration.activity.get("seed",17813)%97)
-	var center = rect.get_center().y+sin(distance*.0025+seed)*rect.size.y*.13+sin(distance*.006)*12
-	var half = maxf(90,rect.size.y*(.30+sin(distance*.0013+seed)*.035))
-	var ledge = pow(maxf(0,sin(distance*.009+seed)),10)*34
-	return Vector2(center-half+ledge,center+half-ledge*.7)
+	return ExpeditionBiomes.gap_at(ExpeditionBiomes.for_world(world),ViewportLayout.flight_rect(world.get_viewport()),x+world.run.route_time*ExpeditionBiomes.for_world(world).speed)
 
 static func surface_floor(world,x: float) -> float:
-	var rect = ViewportLayout.flight_rect(world.get_viewport())
-	return rect.end.y-12-sin((x+world.run.route_time*150)*.003)*22
+	var p=ExpeditionBiomes.for_world(world)
+	return ExpeditionBiomes.floor_at(p,ViewportLayout.flight_rect(world.get_viewport()),x+world.run.route_time*p.speed)
 
 static func tick(world,dt: float) -> void:
 	var event: Dictionary = world.run.exploration.activity
@@ -26,7 +20,7 @@ static func tick(world,dt: float) -> void:
 			world.mission.progress=clampf(world.mission.progress+(dt if world.player.distance_to(world.mission.p)<120 else -dt*.35),0,5)
 		world.mission.done=world.mission.progress>=5 and world.mission.hp>0
 		world.mission.failed=world.mission.hp<=0
-		if world.mission.failed or (world.mission.done and world.run.route_time>=28):world.run.route_time=float(event.duration)
+		if world.mission.failed or (world.mission.done and world.run.route_time>=ExpeditionBiomes.minimum_time(event)):world.run.route_time=float(event.duration)
 		return
 	if event.type=="probe":
 		world.mission.p=Vector2(world.player.x+90,world.player.y+sin(world.mission.age)*18)
@@ -34,23 +28,27 @@ static func tick(world,dt: float) -> void:
 		world.mission.failed=world.mission.hp<=0
 		if world.mission.failed:world.run.route_time=float(event.duration)
 		return
-	if world.run.route_time>=world.mission.next_node and int(world.mission.emitted)<4:
-		var x = world.bounds().x*.72
+	if world.mission.get("failed",false):return
+	if world.run.route_time>=float(event.duration) and not world.mission.done:
+		world.mission.failed=true;return
+	if world.run.route_time>=world.mission.next_node and int(world.mission.emitted)<(7 if event.has("target") else 4):
+		var x = world.bounds().x*.85
 		var y = world.bounds().y*.5+sin(world.mission.emitted*2.2)*95
 		if event.type=="cave":
 			var gap = corridor(world,x); y=(gap.x+gap.y)*.5
 		world.mission.nodes.append({"p":Vector2(x,y),"dead":false})
-		world.mission.emitted+=1; world.mission.next_node+=9
+		world.mission.emitted+=1; world.mission.next_node+=14 if event.has("target") else 9
 	for node in world.mission.nodes:
 		node.p.x-=dt*75
 		if event.type=="cave":
 			var gap=corridor(world,node.p.x);node.p.y=(gap.x+gap.y)*.5
+		else:node.p.y=minf(node.p.y,surface_floor(world,node.p.x)-85)
 		if not node.dead and world.player.distance_to(node.p)<75:
 			node.dead=true; world.mission.taken+=1
 			world.sound.emit("pickup");world.burst(node.p,Color("c5a6ff"),8,80)
 	world.mission.nodes=world.mission.nodes.filter(func(n):return not n.dead and n.p.x>-50)
-	world.mission.done=world.mission.taken>=3
-	if world.mission.done and world.run.route_time>=28:world.run.route_time=float(event.duration)
+	world.mission.done=world.mission.taken>=ExpeditionBiomes.target_count(event)
+	if world.mission.done and world.run.route_time>=ExpeditionBiomes.minimum_time(event):world.run.route_time=float(event.duration)
 
 static func after_move(world) -> void:
 	if not ExpeditionLog.active(world.run): return
@@ -68,10 +66,15 @@ static func spawn(world) -> void:
 	var type = str(world.run.exploration.activity.type)
 	if world.spawn_timer<=0:
 		if type in ["rescue","probe"]: world.spawn_asteroid()
-		world.spawn_timer=2.7
+		world.spawn_timer=2.7*(float(world.run.exploration.activity.duration)/44.0 if type=="rescue" else 1.0)
 	if world.drone_timer<=0:
 		world.spawn_drone("leech" if type=="cave" else "manta" if type=="surface" else "interceptor")
-		world.drone_timer=5.5 if type=="probe" else 7.5
+		if type in ["surface","cave"] and not world.entities.is_empty():
+			var e=world.entities[-1];var p=ExpeditionBiomes.for_world(world)
+			e.species=p.index;e.species_color=p.accent;e.species_seed=p.seed
+			e.motion=["glide","dive","swarm","hop","orbit","skitter"][p.index]
+			adjust_enemy(world,e)
+		world.drone_timer=5.5 if type=="probe" else 9.0
 
 static func inside(world,at: Vector2) -> bool:
 	if not ExpeditionLog.active(world.run) or world.run.exploration.activity.type!="cave":return true
@@ -81,6 +84,14 @@ static func inside(world,at: Vector2) -> bool:
 static func adjust_enemy(world,entity: Dictionary) -> void:
 	if not ExpeditionLog.active(world.run):return
 	var type=str(world.run.exploration.activity.type)
+	if entity.has("motion"):
+		var age=float(entity.age);var h=ViewportLayout.flight_rect(world.get_viewport()).size.y
+		match str(entity.motion):
+			"dive":entity.p.y=entity.base_y+sin(age*2+entity.phase)*h*.18
+			"swarm":entity.p.y=entity.base_y+sin(age*3.4+entity.phase)*h*.08
+			"hop":entity.p.y=entity.base_y-absf(sin(age*1.8))*h*.16
+			"orbit":entity.p.y=entity.base_y+sin(age*2.6)*h*.13
+			"skitter":entity.p.y=entity.base_y+sin(age*4)*h*.055
 	if type=="cave":
 		var gap=corridor(world,entity.p.x)
 		entity.p.y=clampf(entity.p.y,gap.x+25,gap.y-25)
@@ -101,6 +112,15 @@ static func gear_tick(world,dt: float) -> void:
 	if id=="wingmate" and tier>0:
 		shot(world,world.player+Vector2(-35,-50),0,dps*(.12+tier*.006)*.9)
 		world.support_timer=.9
+	elif id=="prism" and tier>0:
+		for side in [-1,1]:shot(world,world.player+Vector2(14,side*9),side*.18,dps*(.065+tier*.0035))
+		world.support_timer=1.1
+	elif id=="repulsor" and tier>0:
+		for projectile in world.enemy_shots:
+			if not projectile.dead and projectile.get("delay",0)<=0 and world.player.distance_to(projectile.p)<140:
+				projectile.dead=true;world.burst(projectile.p,Color("8ecaff"),5,80)
+				world.support_timer=maxf(3.2,6.4-tier*.2);break
+		if world.support_timer<=0:world.support_timer=.12
 	elif id=="broadside" and tier>0:
 		for side in [-1,1]: shot(world,world.player+Vector2(0,side*24),side*PI*.45,dps*(.06+tier*.004)*.8)
 		world.support_timer=1.6
@@ -120,3 +140,10 @@ static func friendly_hit(world,previous: Vector2,at: Vector2,damage: float,radiu
 			world.explosion(companion(world),38);passenger.clear();world.notice.emit(ExpeditionText.t("failure"))
 		return true
 	return false
+
+static func salvage_allowed(world) -> bool:
+	if not ExpeditionLog.active(world.run):return true
+	var taken=int(world.mission.get("salvage_kills",0))
+	if taken>=6:return false
+	world.mission.salvage_kills=taken+1
+	return true

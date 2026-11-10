@@ -1,3 +1,5 @@
+1.2 Dünyalar dalı bilgisayar testidir; yeni telefon paketi yayımlanmadı. Geçici F2 atlasının kullanımı `godot/REVISION_1_2_TR.md` içindedir.
+
 1.1 Keşif dalı şu an bilgisayar denemesidir. Aşağıdaki telefon paylaşım dosyaları son doğrulanmış 1.0.4 sürümüdür; 1.1 için yeni APK bu turda yayımlanmadı.
 
 # Galaxy Miner — Arkadaşlarla deneme

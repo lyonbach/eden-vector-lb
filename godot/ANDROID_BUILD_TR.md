@@ -1,4 +1,4 @@
-Bu daldaki deneysel kaynak 1.1.0/build15; önce bilgisayarda test edilir. Aşağıda doğrulanmış son telefon paketi 1.0.4 bilgisi vardır. Yeni Android çıktısı ayrı `GalaxyMiner-1.1.0-test.apk` adına alınmalıdır.
+Bu daldaki deneysel kaynak 1.2.0/build16; önce bilgisayarda test edilir. Aşağıda doğrulanmış son telefon paketi 1.0.4 bilgisi vardır. Yeni Android çıktısı ayrı `GalaxyMiner-1.2.0-test.apk` adına alınmalıdır.
 
 # Galaxy Miner — Android denemesi
 
@@ -24,7 +24,7 @@ Proje kökünden:
 
 ```sh
 godot --headless --editor --path godot --import --quit
-godot --headless --path godot --export-debug Android exports/android/GalaxyMiner-1.1.0-test.apk
+godot --headless --path godot --export-debug Android exports/android/GalaxyMiner-1.2.0-test.apk
 ```
 
 `export_presets.cfg` Android ayarı titreşimi açar ve test/araç/üretilmiş çıktı dizinlerini dışarıda tutar. APK çıktısı Git'e normal kaynak dosyası olarak eklenmez; GitHub Release eki olarak paylaşılır.

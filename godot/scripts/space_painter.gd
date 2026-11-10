@@ -129,52 +129,13 @@ func _draw() -> void:
 		return
 	var size = get_viewport_rect().size
 	draw_rect(Rect2(Vector2.ZERO, size), Color("060d16"))
-	var route = world.run.route if world != null and world.run != null and mode != "menu" else 0
-	var galaxy = world.run.galaxy if world != null and world.run != null and mode != "menu" else 0
-	var stage = world.run.stage if world != null and world.run != null and mode != "menu" else 0
-	var travel = world.run.time if world != null and world.run != null and mode != "menu" else clock * 0.1
-	var hue = fposmod(0.48 + galaxy * 0.139 + stage * 0.006 + route * 0.004, 1.0)
-	var tint = Color.from_hsv(hue, 0.65, 0.65)
-	var region = galaxy % 6
-	var course = current_course()
-	var background: Texture2D = backgrounds[course.image]
-	var art_scale = maxf(size.x / background.get_width(), size.y / background.get_height()) * course.zoom
-	var art_size = background.get_size() * art_scale
-	var overscan = (art_size-size)*.5
-	var drift = Vector2(course.pan.x/.11*overscan.x*.75,course.pan.y/.025*overscan.y*.35) + Vector2(sin(travel * 0.012) * 12, sin(travel * 0.007) * 6) + depth.offset(0)
-	drift = drift.clamp(-overscan+Vector2.ONE,overscan-Vector2.ONE)
-	var art_tint = Color("9abfe0") if region == 4 else Color("635c91") if region == 5 else Color.WHITE
-	draw_texture_rect(background, Rect2((size - art_size) * 0.5 + drift, art_size), false, art_tint * course.tint)
-	draw_rect(Rect2(Vector2.ZERO, size), Color(0.015, 0.025, 0.055, 0.43 if mode == "flight" else 0.60))
-	var second: Texture2D = backgrounds[course.second]
-	draw_texture_rect(second,Rect2((size-art_size)*.5-drift*.4,art_size),false,Color(course.tint,course.progress*.18))
-	if parallax_enabled: draw_depth_landmarks(size,travel,galaxy)
-	draw_arena(size,course)
-	var speed = 0.0008 if mode == "menu" else 0.040 if world != null and world.run != null and world.run.in_belt else 0.016
-	# Far image, middle gas filaments, and near stardust react at separate depths.
-	if parallax_enabled: draw_depth_clouds(size, travel, tint, galaxy, speed)
-	for i in stars.size():
-		var star: Vector4 = stars[i]
-		var layer = i % 3 if parallax_enabled else 1
-		var at = depth.position_at(Vector2(star.x, star.y), layer, size, travel, speed)
-		var length = star.z * ([1.2, 2.6, 5.0][layer] if mode == "flight" else 1.0)
-		draw_rect(Rect2(at, Vector2(length, maxf(0.7, star.z))), Color(0.65, 0.83, 0.87, star.w * [0.45, 0.72, 1.0][layer]))
-	if region == 1:
-		var center = Vector2(size.x * 0.79, size.y * 0.33) + depth.offset(1)
-		glow(center, size.y * 0.18, Color("aad9ff"), 0.30 + sin(clock * 2.6) * 0.10)
-	elif region == 2:
-		for i in 3:
-			var wave = fposmod(clock * 0.025 + i * 0.33, 1)
-			draw_arc(Vector2(size.x * 0.79, size.y * 0.43) + depth.offset(1), size.y * (0.12 + wave * 0.65), 0, TAU, 90, Color(1, 0.57, 0.3, (1 - wave) * 0.08), 2, true)
-	if mode == "menu":
-		draw_texture_rect(shade, Rect2(Vector2.ZERO, Vector2(size.x * 0.72, size.y)), false)
-		var phone = ViewportLayout.phone_mode()
-		ship(selected_ship, Vector2(size.x * (0.84 if phone else 0.755), size.y * (0.37 if phone else 0.455) + sin(clock * 0.6) * 6), 1.6 if phone else 2.4, -0.12)
-		return
+	var local_scene=world!=null and world.run!=null and mode!="menu" and mode!="story" and ExpeditionLog.active(world.run) and world.run.exploration.activity.type in ["surface","cave"]
+	if local_scene:ExpeditionArt.background(self)
+	else:draw_space(size)
+	if mode=="menu":return
 	if world == null or world.run == null:
 		return
 	if mode == "story": return
-	ExpeditionArt.background(self)
 	var displacement = Vector2(sin(clock * 155), cos(clock * 173) * 0.6) * world.shake
 	draw_set_transform(displacement)
 	for entity in world.entities:
@@ -300,6 +261,10 @@ func _draw() -> void:
 			var p:Vector2=particle.p;var axis=Vector2.from_angle(particle.angle)*particle.size
 			poly([p+axis,p-axis*.7+axis.orthogonal()*.6,p-axis*.7-axis.orthogonal()*.5],Color(particle.color,opacity))
 		elif particle.get("rock_dust",false):draw_circle(particle.p,particle.size*(1.1-opacity*.3),Color(particle.color,opacity*.12))
+		elif particle.get("mote",false):draw_circle(particle.p,particle.size*(.6+opacity),Color(particle.color,opacity*.6))
+		elif particle.get("shard_fx",false):
+			var axis:Vector2=particle.v.normalized()*particle.size*3
+			draw_line(particle.p-axis,particle.p+axis,Color(particle.color,opacity),1.2,true)
 		elif particle.get("spark", false):
 			var tail: Vector2 = particle.p - particle.v.normalized() * particle.size * (2.0 + opacity * 4.0)
 			draw_line(tail, particle.p, Color(particle.color, opacity), maxf(1, particle.size * 0.5), true)
@@ -330,32 +295,54 @@ func ship(id: String, at: Vector2, scale_factor: float, rotation: float, alpha: 
 	draw_texture_rect(spec.art, Rect2(-160, -100, 330, 200), false, Color(1, 1, 1, alpha))
 	draw_set_transform(Vector2.ZERO)
 
+func draw_space(size: Vector2) -> void:
+	var route = world.run.route if world != null and world.run != null and mode != "menu" else 0
+	var galaxy = world.run.galaxy if world != null and world.run != null and mode != "menu" else 0
+	var stage = world.run.stage if world != null and world.run != null and mode != "menu" else 0
+	var travel = world.run.time if world != null and world.run != null and mode != "menu" else clock * 0.1
+	var hue = fposmod(0.48 + galaxy * 0.139 + stage * 0.006 + route * 0.004, 1.0)
+	var tint = Color.from_hsv(hue, 0.65, 0.65)
+	var region = galaxy % 6
+	var course = current_course()
+	var background: Texture2D = backgrounds[course.image]
+	var art_scale = maxf(size.x / background.get_width(), size.y / background.get_height()) * course.zoom
+	var art_size = background.get_size() * art_scale
+	var overscan = (art_size-size)*.5
+	var drift = Vector2(course.pan.x/.11*overscan.x*.75,course.pan.y/.025*overscan.y*.35) + Vector2(sin(travel * 0.012) * 12, sin(travel * 0.007) * 6) + depth.offset(0)
+	drift = drift.clamp(-overscan+Vector2.ONE,overscan-Vector2.ONE)
+	var art_tint = Color("9abfe0") if region == 4 else Color("635c91") if region == 5 else Color.WHITE
+	draw_texture_rect(background, Rect2((size - art_size) * 0.5 + drift, art_size), false, art_tint * course.tint)
+	draw_rect(Rect2(Vector2.ZERO, size), Color(0.015, 0.025, 0.055, 0.43 if mode == "flight" else 0.60))
+	var second: Texture2D = backgrounds[course.second]
+	draw_texture_rect(second,Rect2((size-art_size)*.5-drift*.4,art_size),false,Color(course.tint,course.progress*.18))
+	if parallax_enabled: draw_depth_landmarks(size,travel,galaxy)
+	SectorArt.draw(self,size,galaxy,course.progress,travel)
+	draw_arena(size,course)
+	var speed = 0.0008 if mode == "menu" else 0.040 if world != null and world.run != null and world.run.in_belt else 0.016
+	# Far image, middle gas filaments, and near stardust react at separate depths.
+	if parallax_enabled: draw_depth_clouds(size, travel, tint, galaxy, speed)
+	for i in stars.size():
+		var star: Vector4 = stars[i]
+		var layer = i % 3 if parallax_enabled else 1
+		var at = depth.position_at(Vector2(star.x, star.y), layer, size, travel, speed)
+		var length = star.z * ([1.2, 2.6, 5.0][layer] if mode == "flight" else 1.0)
+		draw_rect(Rect2(at, Vector2(length, maxf(0.7, star.z))), Color(0.65, 0.83, 0.87, star.w * [0.45, 0.72, 1.0][layer]))
+	if region == 1:
+		var center = Vector2(size.x * 0.79, size.y * 0.33) + depth.offset(1)
+		glow(center, size.y * 0.18, Color("aad9ff"), 0.30 + sin(clock * 2.6) * 0.10)
+	elif region == 2:
+		for i in 3:
+			var wave = fposmod(clock * 0.025 + i * 0.33, 1)
+			draw_arc(Vector2(size.x * 0.79, size.y * 0.43) + depth.offset(1), size.y * (0.12 + wave * 0.65), 0, TAU, 90, Color(1, 0.57, 0.3, (1 - wave) * 0.08), 2, true)
+	if mode == "menu":
+		draw_texture_rect(shade, Rect2(Vector2.ZERO, Vector2(size.x * 0.72, size.y)), false)
+		var phone = ViewportLayout.phone_mode()
+		ship(selected_ship, Vector2(size.x * (0.84 if phone else 0.755), size.y * (0.37 if phone else 0.455) + sin(clock * 0.6) * 6), 1.6 if phone else 2.4, -0.12)
+		return
+
+
 func draw_explosion(blast: Dictionary) -> void:
-	var age: float = blast.age
-	var progress = age / blast.duration
-	var radius: float = blast.r
-	var at: Vector2 = blast.p
-	var spread = 0.20 + (1 - exp(-age * 13)) * 0.85
-	# Smoke is behind fire and bullets; it never covers incoming projectiles.
-	if age > 0.06:
-		for i in 5:
-			var direction = Vector2.from_angle(blast.rotation + i * TAU / 5)
-			var center = at + direction * radius * progress * 0.65 + Vector2(0, -age * 18)
-			glow(center, radius * (0.30 + progress * 0.42), Color("1b2430"), minf(0.75, age * 8) * (1 - progress))
-	var fire_alpha = exp(-age * (5 if blast.heavy else 8))
-	glow(at, radius * spread * 1.8, Color("ff7c35"), fire_alpha * 0.7)
-	var sprite_radius = radius * (0.35 + spread * 1.05)
-	var sprite_alpha = clampf(1 - age / (0.9 if blast.heavy else 0.65), 0, 1)
-	draw_set_transform(at, blast.rotation + age * 0.08)
-	draw_texture_rect(fireball, Rect2(-Vector2.ONE * sprite_radius, Vector2.ONE * sprite_radius * 2), false, Color(1, 1, 1, sprite_alpha))
-	draw_set_transform(Vector2.ZERO)
-	for i in 7:
-		var direction = Vector2.from_angle(blast.rotation + i * TAU / 7)
-		var center = at + direction * radius * spread * 0.42
-		glow(center, radius * (0.30 + sin(i * 3.1) * 0.07) * spread, Color("ffac52"), fire_alpha)
-	glow(at, radius * 0.45 * spread, Color("fff1c0"), exp(-age * 20))
-	if age < 0.45:
-		draw_arc(at, radius * (0.25 + age * 3.4), 0, TAU, 48, Color(1, 0.76, 0.42, maxf(0, 0.5 - age * 1.2)), 2.0, true)
+	ExplosionDesign.draw(self,blast)
 
 func asteroid(entity: Dictionary) -> void:
 	draw_set_transform(entity.p, entity.angle)
@@ -488,6 +475,8 @@ func draw_mission() -> void:
 	draw_set_transform(Vector2.ZERO)
 
 func creature(entity: Dictionary) -> void:
+	if entity.has("species"):
+		ExpeditionCreatures.draw(self,entity);return
 	if entity.get("formation",-1) == 0 and not entity.get("flock_broken",false):
 		draw_arc(entity.p,47,0,TAU,32,Color("dcb1ff77"),1.5,true); draw_string(font,entity.p+Vector2(-20,-51),"ÖNCÜ",HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("dfbeff"))
 	var manta = entity.kind == "manta"

@@ -225,7 +225,7 @@ func _on_defeat() -> void:
 	if run.fleet_risk and not run.lost_ships.has(run.ship_id):run.lost_ships.append(run.ship_id)
 	run.exploration.passenger.clear()
 	run.deaths += 1
-	world.explosion(world.player, 100, true)
+	world.explosion(world.player, 100, true,"player")
 	set_phase("game_over" if run.credits == 0 or ExpeditionLog.no_fleet(run,profile.ships) else "defeat"); save_game(); audio.effect("explosion_large")
 
 func _on_notice(message: String) -> void:
@@ -478,6 +478,7 @@ func story_page_count() -> int:
 func show_story_page() -> void:
 	var page = Story.intro_page(story_index) if story_kind == "intro" else Story.ending_page(story_index, run) if story_kind == "ending" else story_payload.pages[story_index] if story_kind == "chapter" else story_payload if story_kind in ["event", "belt_warning","expedition_brief","expedition_result","arrival"] else Story.transmission(run.galaxy, run)
 	ui.show_story(page, story_index + 1, story_page_count())
+	if story_kind=="expedition_brief" and ExpeditionLog.active(run):ui.show_site_illustration(world)
 
 func snapshot_data() -> Dictionary:
 	return {"phase": "flight" if phase == "paused" else phase, "run": run.serialize(), "world": world.snapshot(), "story_index": story_index, "story_kind": story_kind, "story_target": story_target, "story_payload": story_payload.duplicate(),"excursion_return":excursion_return.duplicate(true)}
@@ -561,7 +562,7 @@ func begin_expedition(probe: bool) -> bool:
 	excursion_return=world.snapshot()
 	if not ExpeditionLog.start(run,proposal):excursion_return.clear();return false
 	world.begin(run)
-	custom_story("expedition_brief",str(proposal.name)+" / "+ExpeditionText.t(proposal.type),ExpeditionText.t(proposal.type+"_help"),4 if proposal.type=="surface" else 5 if proposal.type=="cave" else 1,"flight")
+	custom_story("expedition_brief",MissionBriefing.title(proposal,run.galaxy),MissionBriefing.body(run,proposal),4 if proposal.type=="surface" else 5 if proposal.type=="cave" else 1,"flight")
 	return true
 
 func finish_expedition(success: bool) -> void:
@@ -573,7 +574,7 @@ func finish_expedition(success: bool) -> void:
 	var body=ExpeditionText.t("success_help" if success else "failure_help")
 	if event.type=="probe":body=ExpeditionText.t("probe_result_ok" if success else "probe_result_fail")
 	if success:
-		var gear={"surface":"wingmate","cave":"lattice","rescue":"ion","probe":"broadside"}[event.type]
+		var gear=ExpeditionBiomes.reward(event,run.galaxy)
 		gear_index=ExpeditionLog.GEARS.find(gear)
 		body+="\n\n"+ExpeditionText.t(gear)+"\n"+ExpeditionText.t(gear+"_help")
 	custom_story("expedition_result",ExpeditionText.t("success" if success else "failure"),body,4 if success else 1,"hangar")
