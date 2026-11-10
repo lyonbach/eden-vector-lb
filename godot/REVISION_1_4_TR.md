@@ -22,15 +22,19 @@ Saydam arena çokgenleri, geometrik sektör kaplamaları ve kafes efektleri kald
 
 Dyson görseli yerleşik imagegen aracıyla üretildi: `assets/backgrounds/parallax/dyson-sphere-v1.png`. Üretim istemi `assets/backgrounds/parallax/dyson-sphere-v1.prompt.txt` dosyasındadır. Tek dokuyla uzak paralaks katmanında çizilir.
 
-Üç yeni parçanın WAV asılları değiştirilmedi:
+**1.4.2 müzik düzeltmesi:** Önceki kesme, ses normalleştirme, döngü birleştirme ve Vorbis kopyaları kaldırıldı. Oyunda doğrudan 13 orijinal WAV çalar. İçe aktarma sırasında da sıkıştırma, mono dönüşümü, örnekleme değişimi ve normalleştirme kapalıdır. Dosya SHA-256 ve Godot'un yüklediği PCM örneklerinin SHA-256 değerleri orijinallerle karşılaştırılır.
 
-| Parça | Kullanım | Oyun kopyası |
+Eski menü teması geri geldi. Mevcut hangar, boss ve sektör müzikleri korunur; üç yeni kayıt yalnızca çeşitlilik ekler:
+
+| Parça | Kullanım | Orijinal süre |
 |---|---|---|
-| Digital Dojo | Menü ve yüzey araştırması | yaklaşık 174 sn |
-| Sector 7 Glitch | Dyson uzayı/bossu, bu bölgelerde mağaralar | yaklaşık 187 sn |
-| Hyperspace | Galaksiler arası ateşsiz kuşak | yaklaşık 70 sn |
+| Digital Dojo | Yüzey araştırması | 174,88 sn |
+| Sector 7 Glitch | Dyson uzayı/bossu ve bu bölgelerde mağaralar | 188,32 sn |
+| Hyperspace | Kuşaklarda eski Belt ile dönüşümlü | 71 sn |
 
-Eski müzikler de aynı ses düzeyi hedefiyle Vorbis biçimine hazırlandı. Tam düzenlemeler korunur; dijital sessizlik kısaltılır, döngü birleşimi yumuşatılır. 13 parça yaklaşık 26,2 MB; hedef −17 LUFS, kodlama sonrası gerçek tepe −1,3 dBTP altında. 1.4.1 düzeltmesinde eski parça 0,12 saniyede susar; ardından yeni parça 0,24 saniyede açılır. Parçalar aynı anda çalmaz. Kısa hangar ziyaretinden dönünce parça sürekli başa sarmaz. Ses sistemi tek müzik oynatıcısı tutar. Başlangıçtaki gemi seçimi de ekranın ortasında en çok 1.040 × 444 arayüz birimlik kompakt bir pencere kullanır.
+Tek müzik oynatıcısı vardır. Yeni parça yüklenmeden önce eskisi durur. Parçanın içeriğine fade, ek katman veya efekt uygulanmaz; tam kayıt bitince kendi başından yeniden çalar. Müzik çalma hızı 1,0'dır. Genel oyun ses seviyesi önceki sürümdeki sabit −8 dB ayarına döndü; bu dosya normalleştirmesi değildir. Patlamaların sınırlayıcısı artık yalnız SFX kanalındadır, müziği işlemez. Orijinalleri korumak için paket boyutu artar.
+
+Başlangıçtaki gemi seçimi ekranın ortasında en çok 1.040 × 444 arayüz birimlik kompakt pencereyi korur.
 
 ## Testlerin anlamı
 

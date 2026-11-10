@@ -9,15 +9,10 @@ var enabled:bool=true:
 var music: AudioStreamPlayer
 var music_slots:Array[AudioStreamPlayer]=[]
 var slot_names:Array[String]=[""]
-var positions:Dictionary={}
 var playing_track=""
-var fade_elapsed=0.0
-var fade_state="idle"
-var fade_start=0.0
-const FADE_OUT=.12
-const FADE_IN=.24
 var paused=false
-const MUSIC_DB=-6.0
+const MUSIC_DB=-8.0
+var sfx_bus_name=""
 var voices: Array[AudioStreamPlayer] = []
 var sounds: Dictionary = {}
 var track: String = ""
@@ -25,7 +20,7 @@ var voice_index: int = 0
 var variants: Dictionary = {}
 var counters: Dictionary = {}
 var last_blast: int = -1000
-var master_limiter: AudioEffectHardLimiter
+var sfx_limiter: AudioEffectHardLimiter
 
 func _ready() -> void:
 	if DisplayServer.get_name() == "headless":
@@ -33,13 +28,19 @@ func _ready() -> void:
 		return
 	AudioServer.set_bus_mute(0,not enabled)
 	for i in 1:
-		var player=AudioStreamPlayer.new();player.volume_db=-80;add_child(player);music_slots.append(player)
+		var player=AudioStreamPlayer.new();player.volume_db=MUSIC_DB;player.max_polyphony=1;add_child(player);music_slots.append(player)
 	music=music_slots[0]
-	master_limiter = AudioEffectHardLimiter.new(); master_limiter.ceiling_db = -1.0; master_limiter.release = 0.12
-	AudioServer.add_bus_effect(0, master_limiter)
+	music.finished.connect(repeat_music)
+	# Limit explosion/SFX peaks without processing the music signal.
+	sfx_bus_name="Galaxy Miner SFX %d"%get_instance_id()
+	AudioServer.add_bus();var bus=AudioServer.bus_count-1
+	AudioServer.set_bus_name(bus,sfx_bus_name);AudioServer.set_bus_send(bus,"Master")
+	sfx_limiter=AudioEffectHardLimiter.new();sfx_limiter.ceiling_db=-6.0;sfx_limiter.release=.12
+	AudioServer.add_bus_effect(bus,sfx_limiter)
 	for i in 18:
 		var voice = AudioStreamPlayer.new()
 		voice.volume_db = -12.0
+		voice.bus=sfx_bus_name
 		add_child(voice)
 		voices.append(voice)
 		voice.set_meta("group", "blast" if i < 6 else "weapon" if i < 12 else "ui")
@@ -50,47 +51,24 @@ func _ready() -> void:
 		for index in (2 if key in ["explosion_large", "explosion_boss"] else 3):
 			files.append(load("res://assets/audio/%s_%d.wav" % [key, index + 1]))
 		variants[key] = files
-	set_track("digital_dojo")
+	set_track("menu")
 
-# One music voice: finish fading out before replacing its stream. Fast requests
-# update the destination without extending the fade or layering another song.
+# Play the unmodified WAV from beginning to end, with a single music voice.
+# Switching scenes stops the previous song before loading the next one.
 func set_track(name:String) -> void:
 	if name==track:return
 	track=name
 	if music==null:return
-	if playing_track==name and music.playing:
-		fade_state="in";fade_elapsed=0;fade_start=db_to_linear(music.volume_db)
-	elif not music.playing or paused or not enabled:
-		switch_track()
-	elif fade_state!="out":
-		fade_state="out";fade_elapsed=0;fade_start=db_to_linear(music.volume_db)
-
-func switch_track() -> void:
-	if music.playing and not playing_track.is_empty():positions[playing_track]=music.get_playback_position()
 	music.stop();music.stream=null;playing_track=""
-	var stream=load(MusicCatalog.path(track))
-	if stream==null:fade_state="idle";return
-	stream=stream.duplicate()
-	if stream is AudioStreamOggVorbis:stream.loop=true
-	music.stream=stream;playing_track=track;slot_names[0]=track
-	music.volume_db=-80
-	music.play(fposmod(float(positions.get(track,0)),maxf(.1,stream.get_length())))
-	music.stream_paused=paused or not enabled
-	fade_state="in";fade_elapsed=0;fade_start=0
+	var stream=load(MusicCatalog.path(name))
+	if stream==null:return
+	music.stream=stream;playing_track=name;slot_names[0]=name
+	music.pitch_scale=1.0;music.volume_db=MUSIC_DB
+	music.play();music.stream_paused=paused or not enabled
 
-func _process(dt:float) -> void:
-	if music==null or paused or not enabled:return
-	var remaining=maxf(0,dt)
-	while remaining>0 and fade_state!="idle":
-		var duration=FADE_OUT if fade_state=="out" else FADE_IN
-		var step=minf(remaining,maxf(0,duration-fade_elapsed))
-		fade_elapsed=minf(duration,fade_elapsed+step);remaining-=step
-		var fraction=smoothstep(0,1,fade_elapsed/duration)
-		var level=lerpf(fade_start,0 if fade_state=="out" else db_to_linear(MUSIC_DB),fraction)
-		music.volume_db=linear_to_db(maxf(.0001,level))
-		if fade_elapsed>=duration:
-			if fade_state=="out":switch_track()
-			else:fade_state="idle"
+func repeat_music() -> void:
+	if music==null or music.stream==null or playing_track.is_empty():return
+	music.play();music.stream_paused=paused or not enabled
 
 func effect(name: String) -> void:
 	if not enabled or (not sounds.has(name) and not variants.has(name)) or voices.is_empty():
@@ -126,7 +104,7 @@ func suspend(value:bool) -> void:
 
 func stop_all() -> void:
 	enabled = false
-	track="";playing_track="";fade_state="idle"
+	track="";playing_track=""
 	for player in music_slots:
 		player.stream_paused=false;player.stop();player.stream=null
 	for voice in voices:
@@ -136,7 +114,7 @@ func stop_all() -> void:
 
 func _exit_tree() -> void:
 	stop_all()
-	if master_limiter != null:
-		for index in range(AudioServer.get_bus_effect_count(0) - 1, -1, -1):
-			if AudioServer.get_bus_effect(0, index) == master_limiter: AudioServer.remove_bus_effect(0, index)
-		master_limiter = null
+	if not sfx_bus_name.is_empty():
+		var bus=AudioServer.get_bus_index(sfx_bus_name)
+		if bus>0:AudioServer.remove_bus(bus)
+	sfx_limiter=null

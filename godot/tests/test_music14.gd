@@ -6,42 +6,41 @@ func check(value:bool,label:String):
  else:failed+=1;push_error("FAIL "+label)
 func _initialize():call_deferred("tests")
 func tests():
- for id in MusicCatalog.IDS:
-  var stream=load(MusicCatalog.path(id))
-  check(stream is AudioStreamOggVorbis and stream.get_length()>30,"Compressed track decodes with a full arrangement: "+id)
+ var manifest=JSON.parse_string(FileAccess.get_file_as_string("res://assets/audio/original_music.json"))
+ for row in manifest.tracks:
+  var stream=load(MusicCatalog.path(row.id))
+  check(stream is AudioStreamWAV and stream.format==AudioStreamWAV.FORMAT_16_BITS,"Original WAV imports as uncompressed PCM: "+row.id)
+  check(is_equal_approx(stream.get_length(),float(row.frames)/row.sample_rate) and stream.mix_rate==row.sample_rate and stream.stereo,"Original duration and stereo sample rate are preserved: "+row.id)
+  var hash=HashingContext.new();hash.start(HashingContext.HASH_SHA256);hash.update(stream.data)
+  check(hash.finish().hex_encode()==row.pcm_sha256,"Godot playback samples exactly match the original WAV: "+row.id)
+  check(stream.loop_mode==AudioStreamWAV.LOOP_DISABLED,"No edited or overlapping loop region: "+row.id)
  if DisplayServer.get_name()=="headless":
-  print("MUSIC 14 RESOURCE TESTS: %d passed, %d failed"%[passed,failed]);quit(1 if failed else 0);return
+  print("ORIGINAL MUSIC RESOURCE TESTS: %d passed, %d failed"%[passed,failed]);quit(1 if failed else 0);return
  AudioServer.set_bus_volume_db(0,-80)
+ var master_effects=AudioServer.get_bus_effect_count(0);var bus_count=AudioServer.bus_count
  var sound=SoundSystem.new();root.add_child(sound);await process_frame
- sound.set_process(false)
- check(sound.music_slots.size()==1 and sound.voices.size()==18,"Exactly one music voice is allocated independently of SFX")
- sound._process(.7);check(sound.music.playing and sound.music.stream.loop,"Menu music plays and loops")
- await create_timer(.3).timeout
- var old=sound.music.stream
- sound.set_track("hyperspace");sound._process(.06)
- check(sound.music.stream==old and sound.playing_track=="digital_dojo" and sound.track=="hyperspace","Outgoing song fades alone before the destination starts")
- sound._process(.07)
- check(sound.playing_track=="hyperspace" and sound.music.stream!=old and sound.music_slots.filter(func(p):return p.playing).size()==1,"The stream is replaced only after the outgoing song is silent")
- sound._process(.4);await process_frame
- check(sound.fade_state=="idle" and sound.positions.get("digital_dojo",0)>0,"Sequential fade completes and retains the outgoing position")
- var resume_at=float(sound.positions.digital_dojo)
- sound.set_track("digital_dojo");sound._process(.7);await create_timer(.15).timeout
- check(sound.music.get_playback_position()>=resume_at-.02,"Returning to the menu resumes its arrangement")
- sound.set_track("hyperspace");sound._process(.04);old=sound.music.stream
- sound.set_track("digital_dojo");sound._process(.7)
- check(sound.music.stream==old and sound.playing_track=="digital_dojo","Returning to the current song during fade-out cancels the replacement without restarting")
- sound.suspend(true);sound.set_track("sector_7_glitch");sound._process(.3)
- check(sound.music.stream_paused and sound.fade_elapsed==0,"A paused transition cannot play either song audibly")
- sound.suspend(false);sound._process(.7)
- check(not sound.music.stream_paused and sound.music.playing,"Music resumes after unpausing")
- sound.toggle();check(not sound.enabled and sound.music.stream_paused and AudioServer.is_bus_mute(0),"Mute suspends music and mutes SFX together")
- sound.toggle();check(sound.enabled and not sound.music.stream_paused and not AudioServer.is_bus_mute(0),"Unmute restores the current track")
- for repeat in 3:
+ check(sound.music_slots.size()==1 and sound.voices.size()==18 and sound.music.max_polyphony==1,"One music voice cannot layer songs during scene changes")
+ check(sound.track=="menu" and sound.music.playing and sound.music.pitch_scale==1,"The original menu theme plays at its original speed")
+ check(sound.music.bus=="Master" and AudioServer.get_bus_effect_count(0)==master_effects,"Music bypasses all SFX limiters and effects")
+ check(sound.voices.all(func(v):return v.bus==sound.sfx_bus_name) and AudioServer.get_bus_effect_count(AudioServer.get_bus_index(sound.sfx_bus_name))==1,"Only SFX are routed through the limiter")
+ var menu_stream=sound.music.stream;sound.set_track("menu")
+ check(sound.music.stream==menu_stream,"Repeated current-track requests do not restart or duplicate playback")
+ sound.set_track("digital_dojo")
+ check(sound.playing_track=="digital_dojo" and sound.music.stream!=menu_stream and sound.music.playing,"New original song replaces the old stream immediately")
+ for repeat in 2:
   for id in MusicCatalog.IDS:
-   sound.set_track(id);sound._process(.03)
-   check(sound.music_slots.filter(func(p):return p.playing).size()<=1,"Rapid scene changes never play two songs at once")
- sound._process(.7)
- check(sound.playing_track==MusicCatalog.IDS[-1] and sound.fade_state=="idle" and sound.get_child_count()==19,"Only the last requested song remains, without extra players")
- sound.stop_all();check(not sound.music.playing and sound.music.stream==null,"Shutdown releases the music stream")
- sound.queue_free();old=null;await process_frame;await create_timer(.2).timeout;AudioServer.set_bus_volume_db(0,0);AudioServer.set_bus_mute(0,false)
- print("MUSIC 14 NATIVE TESTS: %d passed, %d failed"%[passed,failed]);quit(1 if failed else 0)
+   sound.set_track(id)
+   check(sound.playing_track==id and sound.music_slots.filter(func(p):return p.playing).size()==1 and sound.music.pitch_scale==1,"Every rapid scene change has exactly one unmodified music voice")
+ sound.suspend(true);sound.set_track("sector_7_glitch")
+ check(sound.music.stream_paused,"Changing songs while paused remains silent")
+ sound.suspend(false);check(not sound.music.stream_paused and sound.music.playing,"The original song resumes on unpause")
+ sound.toggle();check(not sound.enabled and sound.music.stream_paused and AudioServer.is_bus_mute(0),"Mute pauses music and SFX")
+ sound.toggle();check(sound.enabled and not sound.music.stream_paused and not AudioServer.is_bus_mute(0),"Unmute keeps one music stream")
+ sound.music.stop();sound.repeat_music()
+ check(sound.music.playing and sound.playing_track=="sector_7_glitch","Whole-track repetition restarts the same original without a loop edit")
+ sound.stop_all();sound.repeat_music()
+ check(not sound.music.playing and sound.music.stream==null,"Shutdown cannot restart a finished music track")
+ sound.queue_free();menu_stream=null;await process_frame;await create_timer(.2).timeout
+ check(AudioServer.bus_count==bus_count and AudioServer.get_bus_effect_count(0)==master_effects,"Shutdown removes only the owned SFX bus")
+ AudioServer.set_bus_volume_db(0,0);AudioServer.set_bus_mute(0,false)
+ print("ORIGINAL MUSIC NATIVE TESTS: %d passed, %d failed"%[passed,failed]);quit(1 if failed else 0)

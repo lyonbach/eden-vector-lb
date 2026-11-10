@@ -1,0 +1,161 @@
+{
+  "method": "Original WAV bytes; no trimming, normalization, resampling, mixing or arrangement changes.",
+  "tracks": [
+    {
+      "id": "menu",
+      "file": "menu.wav",
+      "source_file": "menu.wav",
+      "sha256": "3ae5e28814afb3ac32825c9fc53d9d05c64e3209138e3c9b19a5e738c8d944f5",
+      "frames": 2634240,
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_width": 2,
+      "bytes": 10550800,
+      "pcm_sha256": "7c6eef12759d7e9d09f2a8b87639f6ce2492322e0931bb28b1c06ebff6e6a19e"
+    },
+    {
+      "id": "hangar",
+      "file": "hangar.wav",
+      "source_file": "hangar.wav",
+      "sha256": "6128cb88bc3999de35ceadc6d1c44907acfbfb07dbe8d520b2686e67cc52e2ee",
+      "frames": 5149440,
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_width": 2,
+      "bytes": 20611600,
+      "pcm_sha256": "df51ba469ab4f1afaba4f5841c7b88ba1e59cb97b921ae76453f61d1a53e783a"
+    },
+    {
+      "id": "boss",
+      "file": "boss.wav",
+      "source_file": "boss.wav",
+      "sha256": "1b6b16d2994384c2296e530f95c685a172a5e5384d1fef2e0a5000a6caa62f5b",
+      "frames": 8563200,
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_width": 2,
+      "bytes": 34266640,
+      "pcm_sha256": "b4224072dd6eaa397757ec8385da1124fc8b94b8f310b79f9b6482969e9adc64"
+    },
+    {
+      "id": "belt",
+      "file": "belt.wav",
+      "source_file": "belt.wav",
+      "sha256": "ed6a9a3fa4f67849684c54bb01883f4f1a66e2dd1ddbeeaf18f5767f6c51f06a",
+      "frames": 3240960,
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_width": 2,
+      "bytes": 12977680,
+      "pcm_sha256": "2de6d1ca8022b625c780df19ae04211cac7a343c49561e7eeb178b164bbefb75"
+    },
+    {
+      "id": "sector_0",
+      "file": "sector_0.wav",
+      "source_file": "sector_0.wav",
+      "sha256": "4e54cd372b6425ae0027e3cc77ad70aa870a678b02adc144fd238ba4c3a29883",
+      "frames": 7276800,
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_width": 2,
+      "bytes": 29121040,
+      "pcm_sha256": "2fbb76b2361af72ac2a4033f5b083b1e08c6fbd951971f225c9357f5ec419fb2"
+    },
+    {
+      "id": "sector_1",
+      "file": "sector_1.wav",
+      "source_file": "sector_1.wav",
+      "sha256": "c63e51b300ef4d28a1af2c946c40657448ef395736f2e78d203f7d3d03c27f57",
+      "frames": 4012800,
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_width": 2,
+      "bytes": 16065040,
+      "pcm_sha256": "1ee789c267d6b9ed053be90676e6848c7e3b6318b047925b449571c91783cf6d"
+    },
+    {
+      "id": "sector_2",
+      "file": "sector_2.wav",
+      "source_file": "sector_2.wav",
+      "sha256": "cc8b767fff29aba36b6cac5aee96e088a1529a5c1ddcc330ae4ba99aebafb0a3",
+      "frames": 3225600,
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_width": 2,
+      "bytes": 12916240,
+      "pcm_sha256": "a1bf95159ccfad749b3401cf12cb921227fa922c3dc9026110f71fe66b2b4813"
+    },
+    {
+      "id": "sector_3",
+      "file": "sector_3.wav",
+      "source_file": "sector_3.wav",
+      "sha256": "32a5364c97e59f58f0efeee86c5a64f266c4bc7083713bae77e67b976c3289f4",
+      "frames": 8158080,
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_width": 2,
+      "bytes": 32646160,
+      "pcm_sha256": "30198f01bba440a57124583ed23fbb53c0ebb48a2f4bfd67ec8eaf01f6e31bbc"
+    },
+    {
+      "id": "sector_4",
+      "file": "sector_4.wav",
+      "source_file": "sector_4.wav",
+      "sha256": "10a6c774656a3c3b1102561e5966651ac0d60dc76d4674f4cabfd8d8ad10cc3e",
+      "frames": 9753600,
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_width": 2,
+      "bytes": 39028240,
+      "pcm_sha256": "bd1461e7202ad3380c6772396be5b12b1f019fb293a2dc3ba00c7ce28a1844fe"
+    },
+    {
+      "id": "sector_5",
+      "file": "sector_5.wav",
+      "source_file": "sector_5.wav",
+      "sha256": "4e90e3fcad882bd27fbbf2452c88a769b896491a23c14f4177227154865e446d",
+      "frames": 9004800,
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_width": 2,
+      "bytes": 36033040,
+      "pcm_sha256": "080f4d54ae3539d8002c1ba03f02df1b3ffa1d898659aa486cd47e4a13574e4e"
+    },
+    {
+      "id": "digital_dojo",
+      "file": "digital_dojo.wav",
+      "source_file": "Digital Dojo.wav",
+      "sha256": "b5f195b79f6cde81a097ed5ae5d6d5e5288729a89831f7e36bf5ffdab97052fd",
+      "frames": 8394240,
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_width": 2,
+      "bytes": 33590778,
+      "pcm_sha256": "ffc0878be76dc0f0d2f67e61dad9568fdb2b28e36dfd757d8cfe1057400754ad"
+    },
+    {
+      "id": "sector_7_glitch",
+      "file": "sector_7_glitch.wav",
+      "source_file": "Sector 7 Glitch.wav",
+      "sha256": "7228208050c67714ba469e5f6644d8d6198ce58a426eee2773ca73684ad96831",
+      "frames": 9039360,
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_width": 2,
+      "bytes": 36171258,
+      "pcm_sha256": "024b14d5ec602279ab39d49e1f853c00d46d6f7d56e9cc6d02030491f7c9c854"
+    },
+    {
+      "id": "hyperspace",
+      "file": "hyperspace.wav",
+      "source_file": "Hyperspace.wav",
+      "sha256": "7c013bbe94135e23cf5e5b6de60de04b12eb42844932052eb9a0d5b1fb70b218",
+      "frames": 3408000,
+      "sample_rate": 48000,
+      "channels": 2,
+      "sample_width": 2,
+      "bytes": 13645818,
+      "pcm_sha256": "ab2221a4be7603e94ebfc0a4b53564fd14402406c75c78f3ba0d886fbfac38a4"
+    }
+  ]
+}

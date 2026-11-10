@@ -72,7 +72,7 @@ func set_phase(next: String) -> void:
 	haptics.suspend(next in ["paused", "menu", "story", "hangar"] or not window_focused)
 	if next == "menu":
 		painter.selected_ship = selected_ship
-		audio.set_track("digital_dojo")
+		audio.set_track("menu")
 		update_continue_label()
 		ui.update_settings(selected_difficulty)
 		ui.select_ship(selected_ship)
@@ -81,13 +81,13 @@ func set_phase(next: String) -> void:
 	elif next == "flight":
 		audio.set_track(MusicCatalog.flight(run,world.boss_spawned))
 	elif next == "story":
-		audio.set_track("digital_dojo" if story_kind == "intro" else "hangar")
+		audio.set_track("menu" if story_kind == "intro" else "hangar")
 		show_story_page()
 	elif next in ["defeat", "game_over"]:
-		audio.set_track("digital_dojo"); ui.show_loss(run, ExpeditionLog.fleet(run,profile.ships), has_manual_save())
+		audio.set_track("menu"); ui.show_loss(run, ExpeditionLog.fleet(run,profile.ships), has_manual_save())
 		if next=="game_over" and not run.story_state.get("gameover_seen",false):ui.show_gameover(run,ExpeditionLog.no_fleet(run,profile.ships))
 	elif next == "victory":
-		audio.set_track("digital_dojo"); ui.show_result(next == "victory", run)
+		audio.set_track("menu"); ui.show_result(next == "victory", run)
 	elif next in ["stage_clear", "galaxy_clear"]:
 		audio.set_track("hangar"); ui.show_clear(run)
 	if run != null: ui.update_hud(run, world)

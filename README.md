@@ -2,7 +2,7 @@
 
 Godot 4.7.2 / GDScript. Mobil yatay arcade uzay keşfi:100 galaksi ×10 stage, madencilik, gemiye özel silahlar, ücretli geliştirme/tamir, bosslar ve isteğe bağlı yüzey/mağara/kurtarma görevleri.
 
-**1.4 bilgisayar denemesi:** kökte **GalaxyMiner-Test.command**. **F6** kalan uçuşu tahmini ortalama maden ve aşınmayla tamamlar; gerçek hangarda geliştirmeleri kendin yaparsın. F6'ya basmadan normal oynayabilirsin. **F2** kısa test yardımı/kayıt menüsüdür. Eski test başlatıcıları kaldırıldı. Keşif sinyalleri artık ayrılırken seçim sunar; ekonomi ve müzik yenilendi. [1.4 sürüm ve model sınırları](godot/REVISION_1_4_TR.md).
+**1.4.2 bilgisayar denemesi:** kökte **GalaxyMiner-Test.command**. **F6** kalan uçuşu tahmini ortalama maden ve aşınmayla tamamlar; gerçek hangarda geliştirmeleri kendin yaparsın. F6'ya basmadan normal oynayabilirsin. **F2** kısa test yardımı/kayıt menüsüdür. Eski test başlatıcıları kaldırıldı. Keşif sinyalleri artık ayrılırken seçim sunar; ekonomi yenilendi. Eski müzikler ve eklenen üç parça orijinal WAV kayıtlarıyla çalar. [1.4 sürüm ve model sınırları](godot/REVISION_1_4_TR.md).
 
 **Normal oyun:** `play-godot.command`; veya Godot'ta `godot/project.godot` dosyasını içe aktar. Test ayrı kayıt kullanır. Son fiziksel mobil test paketleri1.0.4 olarak korunur; bu dalın1.4 sürümü henüz telefona kurulmadı.
 
