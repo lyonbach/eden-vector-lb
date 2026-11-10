@@ -14,7 +14,7 @@ Ana uzay fonları da galaksiye özgü düzenlerde çift yıldız, şok halkası,
 
 ## Daha uzun, daha anlaşılır görevler
 
-Yeni yüzey/mağara görevlerinde hedef beş numunedir; yedi işaret çıkabilir. En erken çıkış haritaya göre 92–108 saniye, numune toplama son sınırı 116–132 saniyedir. Son tehditler bitmeden dönüş yapılmaz. Süre dolunca son dalga temizlenirken yeni numune alınamaz. Eksik hedef ödül vermez. Eski kayıt içindeki 48 saniyelik görev kendi eski koşullarıyla tamamlanabilir.
+Yeni yüzey/mağara görevlerinde hedef beş numunedir; yedi işaret çıkabilir. En erken çıkış haritaya göre 92–108 saniye, numune toplama son sınırı 116–132 saniyedir. Son tehditler bitmeden dönüş yapılmaz. Süre dolunca son dalga temizlenirken yeni numune alınamaz. Eksik hedef ödül vermez. Eski kayıt içindeki 48 saniyelik görev kendi eski koşulları ve aynı çarpışma geometrisiyle tamamlanabilir; yükleme geminin üzerine yeni bir duvar getirmez.
 
 Kurtarma rotası 90 saniyelik pencere kullanır; tahliye tamamlandıktan sonra en erken 68. saniyede dönülür. Kaptanın adı, enkaz halkasında beş saniye durma hedefi ve ana seferdeki kesin varış galaksisi/stage'i başlangıçta yazılır. Kaptan ana rotada yanında uçar; hedefe sağ ulaşınca teslim ödülü bir defa verilir. Sonraki seferlerde gövdesi ve varışı kaydedilir.
 

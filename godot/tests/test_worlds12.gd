@@ -70,6 +70,13 @@ func tests():
    check(main.phase=="hangar" and main.run.galaxy==g and main.run.route==2,"Survey returns to the exact main route")
    main.run=RunState.restore(main.run.serialize())
    check(main.run.exploration.blueprints.get(gear,false),"New permanent gear survives save migration")
+ # Loading a real 1.1 in-flight activity cannot move a wall into the player.
+ main.run=RunState.create();main.run.exploration.activity={"type":"cave","key":"legacy","name":"Vesper","duration":48.0,"seed":17813};main.run.route_time=12;main.world.begin(main.run)
+ var rect=ViewportLayout.flight_rect(main.world.get_viewport());var distance=500+12*150;var seed=float(17813%97)
+ var center=rect.get_center().y+sin(distance*.0025+seed)*rect.size.y*.13+sin(distance*.006)*12
+ var half=maxf(90,rect.size.y*(.30+sin(distance*.0013+seed)*.035));var ledge=pow(maxf(0,sin(distance*.009+seed)),10)*34
+ check(ExpeditionFlight.corridor(main.world,500).is_equal_approx(Vector2(center-half+ledge,center+half-ledge*.7)),"An active 1.1 cave save keeps its exact original collision geometry")
+ check(is_equal_approx(ExpeditionFlight.surface_floor(main.world,500),rect.end.y-12-sin(distance*.003)*22),"An active 1.1 surface save keeps its exact original collision geometry")
  # A missed survey returns without hidden rewards.
  main.run=RunState.create();main.run.route=2;main.run.stage=4;main.world.begin(main.run);main.set_phase("hangar");main.begin_expedition(false);main.finish_story()
  main.world.entities.clear();main.world.enemy_shots.clear();main.world.spawn_timer=999;main.world.drone_timer=999

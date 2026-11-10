@@ -5,9 +5,20 @@ static func setup(world) -> void:
 	world.mission={"type":"expedition","nodes":[],"taken":0,"emitted":0,"next_node":3.0,"progress":0.0,"hp":100.0,"done":false,"failed":false,"age":0.0,"p":Vector2(world.bounds().x*.62,world.bounds().y*.5)}
 
 static func corridor(world,x: float) -> Vector2:
+	# An in-flight 1.1 save keeps its old terrain until that sortie ends.
+	if not world.run.exploration.activity.has("min_duration"):
+		var rect=ViewportLayout.flight_rect(world.get_viewport())
+		var distance=x+world.run.route_time*150
+		var seed=float(world.run.exploration.activity.get("seed",17813)%97)
+		var center=rect.get_center().y+sin(distance*.0025+seed)*rect.size.y*.13+sin(distance*.006)*12
+		var half=maxf(90,rect.size.y*(.30+sin(distance*.0013+seed)*.035))
+		var ledge=pow(maxf(0,sin(distance*.009+seed)),10)*34
+		return Vector2(center-half+ledge,center+half-ledge*.7)
 	return ExpeditionBiomes.gap_at(ExpeditionBiomes.for_world(world),ViewportLayout.flight_rect(world.get_viewport()),x+world.run.route_time*ExpeditionBiomes.for_world(world).speed)
 
 static func surface_floor(world,x: float) -> float:
+	if not world.run.exploration.activity.has("min_duration"):
+		return ViewportLayout.flight_rect(world.get_viewport()).end.y-12-sin((x+world.run.route_time*150)*.003)*22
 	var p=ExpeditionBiomes.for_world(world)
 	return ExpeditionBiomes.floor_at(p,ViewportLayout.flight_rect(world.get_viewport()),x+world.run.route_time*p.speed)
 
