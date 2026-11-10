@@ -141,8 +141,7 @@ func spawn_asteroid(x: float = -1.0, extra: Dictionary = {}) -> void:
 	if entities.size() >= 42: return
 	var motherlode = not run.in_belt and not ExpeditionLog.active(run) and not extra.has("r") and (run.galaxy>0 or run.stage>=2) and special_delay<0 and rng.randf()<.045
 	var radius = float(extra.get("r", rng.randf_range(98,126) if motherlode else rng.randf_range(25,65)))
-	var roll = rng.randf()
-	var ore = extra.get("ore", "ferrite" if roll < 0.50 else "crystal" if roll < 0.83 else "iridium" if roll < 0.97 else "cobalt")
+	var ore = extra.get("ore", Economy.ore_type(run,rng))
 	var special = int(extra.get("special", -1))
 	if special < 0 and not run.in_belt and not motherlode and not extra.get("split", false) and special_delay <= 0 and rng.randf() < 0.035: special = AsteroidCatalog.pick(rng,run.discoveries)
 	var rock_type = ["carbon", "metal", "ice", "shard"][rng.randi_range(0, 3)]
@@ -174,6 +173,8 @@ func spawn_drone(forced: String = "") -> void:
 	entities.append({"id": next_id, "kind": kind, "p": Vector2(bounds().x + 90, y), "base_y": y,
 		"r": 39.0 if kind == "carrier" else 28.0, "hp": health, "max_hp": health, "age": 0.0, "phase": rng.randf() * TAU,
 		"cooldown": 3.0 if kind == "sniper" else 2.4, "hit": 0.0, "dead": false, "stolen": {}})
+	if CosmicRegions.dyson(run.galaxy) and not ExpeditionLog.active(run):
+		entities[-1].technology="solar";entities[-1].hp*=1.12;entities[-1].max_hp=entities[-1].hp
 	next_id += 1
 
 func spawn_boss() -> void:
@@ -255,8 +256,7 @@ func destroy(entity: Dictionary, split: bool = true) -> void:
 		for key in entity.get("stolen", {}): loot(entity.p, key, entity.stolen[key], false)
 		run.score += 350 if entity.kind == "carrier" else 200
 		if not ExpeditionFlight.salvage_allowed(self):return
-		loot(entity.p, "iridium", 2 if entity.kind == "carrier" else 1)
-		loot(entity.p, "ferrite", 2)
+		Economy.enemy_loot(self,entity)
 
 func hit(entity: Dictionary, amount: float, source: String = "") -> void:
 	if entity.dead:
@@ -406,14 +406,18 @@ func enemy_attack(entity: Dictionary) -> void:
 		var count = 3 if entity.kind in ["carrier", "manta"] else 1
 		for i in count: angles.append(aim + (i - (count - 1) * 0.5) * 0.13)
 		entity.cooldown = 3.0 if entity.kind == "sniper" else 2.5
-		if entity.kind == "sniper": speed = 420.0
+		if entity.get("technology","")=="solar":
+			angles.clear()
+			for side in [-1,1]:angles.append(aim+side*.14)
+			entity.cooldown=3.3;speed=300 if entity.kind=="sniper" else 250
+		if entity.kind == "sniper" and entity.get("technology","")!="solar": speed = 420.0
 	else:
 		BossArsenal.fire(self,entity);return
 	var factor = Campaign.damage_scale(run.galaxy, run.stage)
 	for angle in angles:
 		if enemy_shots.size() >= 160: break
 		enemy_shots.append({"p": entity.p + Vector2(-entity.r, 0), "v": Vector2.from_angle(angle) * speed,
-			"r": 7.0 if entity.kind == "boss" else 6.0, "damage": 14.0 * factor, "life": 9.0, "dead": false})
+			"r": 7.0 if entity.kind == "boss" else 6.0, "damage": 14.0 * factor, "life": 9.0, "dead": false,"look":"orb" if entity.get("technology","")=="solar" else "bolt","color":Color("f3cb79") if entity.get("technology","")=="solar" else Color("fa7a85")})
 
 func tick(dt: float) -> void:
 	var area = bounds()
@@ -758,6 +762,9 @@ func tick_status(dt: float) -> void:
 	status_effects = status_effects.filter(func(e): return e.time > 0)
 
 func spawn_enemy_wave() -> void:
+	if CosmicRegions.dyson(run.galaxy):
+		for kind in CosmicRegions.wave(run):spawn_drone(kind)
+		return
 	var region = Scenario.region(run.galaxy)
 	if region == "swarm" and entities.size() < 25:
 		var flock = next_id

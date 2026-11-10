@@ -6,7 +6,7 @@ const MAX_SPEED = 100
 const ORDER = ["pulse", "laser", "plasma", "magma", "microwave", "hybrid"]
 const COLORS = {"pulse": Color("79edcb"), "laser": Color("7bd7ff"), "plasma": Color("bb87ff"), "magma": Color("ff9864"), "microwave": Color("f5d36c"), "hybrid": Color("ff8edc")}
 const RECIPES = {
-	"pulse": {"ferrite": 10, "crystal": 4}, "laser": {"crystal": 10, "iridium": 2},
+	"pulse": {"ferrite": 10, "crystal": 5}, "laser": {"crystal": 10, "iridium": 2},
 	"plasma": {"crystal": 7, "iridium": 3}, "magma": {"ferrite": 14, "iridium": 2},
 	"microwave": {"crystal": 9, "cobalt": 1}, "hybrid": {"crystal": 12, "iridium": 4, "cobalt": 2}
 }
@@ -41,7 +41,9 @@ static func cost(state, speed: bool = false) -> Dictionary:
 	var research_cost = 1 + maxi(0, tier - (24 if speed else 30)) * .016
 	for key in recipe: result[key] = ceili(recipe[key] * (1 + tier * 0.22) * (0.8 if speed else 1.0) * research_cost * Economy.research_price(tier))
 	if tier >= 10: result.cobalt = result.get("cobalt", 0) + ceili((1 + tier / 8) * research_cost)
-	return result
+	if not result.has("ferrite"):result.ferrite=ceili(8*(1+tier*.22)*research_cost*Economy.research_price(tier))
+	if not result.has("crystal"):result.crystal=ceili(5*(1+tier*.22)*research_cost*Economy.research_price(tier))
+	return Economy.fabrication(result,state)
 
 static func angles(state) -> Array[float]:
 	var result: Array[float] = []
@@ -53,9 +55,13 @@ static func angles(state) -> Array[float]:
 static func required_progress(tier: int, speed: bool = false) -> int:
 	if speed:
 		if tier<10: return ceili((tier-1)*1.5)
-		return 14+(tier-10)*6 if tier<24 else 98+ceili((tier-23)*901.0/76)
+		if tier<24:return 14+(tier-10)*6
+		var original=98+ceili((tier-23)*901.0/76)
+		return 999 if original>=999 else (original/10)*10+5
 	if tier<12: return tier-1
-	return 10+(tier-11)*5 if tier<30 else 100+ceili((tier-29)*898.0/90)
+	if tier<30:return 10+(tier-11)*5
+	var original=100+ceili((tier-29)*898.0/90)
+	return 998 if original>=998 else (original/10)*10+(2 if tier%2==0 else 7)
 
 static func unlocked_tier(progress: int, speed: bool = false) -> int:
 	var tier = 1

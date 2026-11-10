@@ -80,6 +80,7 @@ func draw_depth_clouds(size: Vector2, travel: float, tint: Color, galaxy: int, r
 		if i % 8 == 0: glow(at, 28, gas, 0.10)
 
 func draw_depth_landmarks(size: Vector2, travel: float, galaxy: int) -> void:
+	if CosmicRegions.dyson(galaxy):return
 	var scale_y = size.y
 	var course = current_course()
 	var progress: float = course.progress
@@ -103,22 +104,9 @@ func current_course() -> Dictionary:
 	return result
 
 func draw_arena(size: Vector2, course: Dictionary) -> void:
-	var strength: float = course.arena
-	if strength <= 0: return
-	var at = size * Vector2(.85,.52) + depth.offset(0)
-	var tint: Color = course.tint.lerp(Color("ffac7a"),.45)
-	var radius = size.y*(.36+strength*.10)
-	var sides = 6+int(course.kind)*2
-	glow(at,radius*1.6,tint,strength*.08)
-	for ring in 3:
-		var points=PackedVector2Array()
-		for i in sides+1: points.append(at+Vector2.from_angle(float(i)*TAU/sides-PI/2)*radius*(1+ring*.10))
-		draw_polyline(points,Color(tint,strength*(.20 if ring==0 else .08)),5 if ring==0 else 2,true)
-	for i in sides:
-		var angle=float(i)*TAU/sides-PI/2
-		var point=at+Vector2.from_angle(angle)*radius
-		draw_line(point,point+Vector2.from_angle(angle)*size.y*.24,Color(tint,strength*.14),8,true)
-		glow(point,14,tint,strength*.4)
+	var strength:float=course.arena
+	if strength<=0:return
+	glow(size*Vector2(.90,.45),size.y*.55,course.tint,strength*.035)
 
 func poly(points: Array, color: Color, outline: Color = Color.TRANSPARENT, width: float = 1.0) -> void:
 	var p = PackedVector2Array(points)
@@ -402,6 +390,7 @@ func mineral(ore: Dictionary) -> void:
 	draw_set_transform(Vector2.ZERO)
 
 func drone(entity: Dictionary) -> void:
+	if entity.get("technology","")=="solar":DysonArt.enemy(self,entity);return
 	var heavy = entity.kind in ["carrier", "bulwark"]
 	var scale_factor = 0.28 if heavy else 0.23
 	draw_set_transform(entity.p, sin(entity.age * 0.7) * 0.04, Vector2.ONE * scale_factor)
@@ -426,6 +415,7 @@ func boss(entity: Dictionary) -> void:
 		glow(Vector2(145, side * 65), 65, accent, 0.45)
 		poly([Vector2(143, side * 65 - 8), Vector2(209 + sin(clock * 22) * 10, side * 65), Vector2(143, side * 65 + 8)], Color(accent, 0.6))
 	draw_texture_rect(BossRoster.ship_art(identity), Rect2(-180, -130, 360, 260), false, Color.WHITE.lerp(Color("ffe6bb"), entity.hit * 3))
+	if CosmicRegions.dyson(identity):DysonArt.boss(self,entity)
 	if int(entity.get("rank",0))>=3 and not entity.get("retreating",false):
 		var armored=BossArsenal.armor(entity)<1
 		for i in 3:

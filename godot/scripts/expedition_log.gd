@@ -5,12 +5,12 @@ const GEARS = ["wingmate", "lattice", "ion", "broadside", "prism", "repulsor"]
 const CAPTAINS = ["Mira Sol", "Ada Voss", "Enzo Vale", "Nika Orlov", "Lina Reyes", "Orion Reed"]
 
 static func empty() -> Dictionary:
-	return {"activity":{}, "completed":{}, "blueprints":{}, "gears":{}, "active_gear":"", "xenite":0, "passenger":{}, "contracts":{}}
+	return {"activity":{}, "completed":{}, "blueprints":{}, "gears":{}, "active_gear":"", "xenite":0, "passenger":{}, "contracts":{}, "decisions":{}}
 
 static func restore(data) -> Dictionary:
 	var result = empty()
 	if not data is Dictionary: return result
-	for key in ["activity","completed","blueprints","gears","passenger","contracts"]:
+	for key in ["activity","completed","blueprints","gears","passenger","contracts","decisions"]:
 		if data.get(key) is Dictionary: result[key] = data[key].duplicate(true)
 	result.xenite = clampi(int(data.get("xenite",0)),0,9999)
 	for id in result.gears.keys():
@@ -36,9 +36,18 @@ static func offer(state) -> Dictionary:
 	var seed = Campaign.encounter_seed(state.galaxy,state.stage,7)
 	return {"key":event_key(state),"type":type,"duration":90.0 if type=="rescue" else 116.0+float(seed%3)*8,"min_duration":68.0 if type=="rescue" else 92.0+float(seed%3)*8,"target":5,"biome":(state.galaxy+index*2)%6,"seed":seed,"name":ExpeditionBiomes.site_name(state.galaxy,state.stage)}
 
+static func needs_choice(state) -> bool:
+	var proposal=offer(state)
+	return not proposal.is_empty() and not state.exploration.decisions.has(proposal.key)
+
+static func decide(state,choice: String) -> void:
+	var proposal=offer(state)
+	if not proposal.is_empty():state.exploration.decisions[proposal.key]=choice
+
 static func start(state, proposal: Dictionary) -> bool:
 	if proposal.is_empty() or active(state) or state.in_belt: return false
 	if state.exploration.completed.has(proposal.key): return false
+	state.exploration.decisions[proposal.key]="accepted"
 	state.exploration.activity = proposal.duplicate(true)
 	state.exploration.activity.return_time = state.route_time
 	state.route_time = 0

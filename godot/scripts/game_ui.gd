@@ -117,7 +117,7 @@ func build() -> void:
 	var s = area()
 	build_new_game(s)
 	build_menu(s); build_hud(s); build_hangar(s); build_pause(s); build_result(s); build_help(s); build_galaxy_clear(s); build_fleet(s); build_new_confirmation(s); build_story(s); build_loss(s); build_operations(s); build_settings(s); build_records(s)
-	build_exploration(s); build_saves(s); build_gameover(s)
+	build_exploration(s); build_discovery(s); build_saves(s); build_gameover(s)
 	for label in screens.hud.find_children("*","Label",true,false):
 		label.add_theme_color_override("font_outline_color",Color("030912")); label.add_theme_constant_override("outline_size",2)
 		label.add_theme_color_override("font_shadow_color",Color("030912")); label.add_theme_constant_override("shadow_offset_y",1)
@@ -591,6 +591,7 @@ func purchase_button(key: String, label: String, cost: Dictionary, allowed: bool
 
 func update_hangar(run: RunState) -> void:
 	widgets.station_title.text = Campaign.route(run.galaxy, run.stage, maxi(0, run.route - 1)).station
+	widgets.explore_button.text=ExpeditionText.t("signal_found") if not ExpeditionLog.offer(run).is_empty() else ExpeditionText.t("expedition")
 	widgets.station_description.text = Campaign.position_text(run.galaxy, run.stage) + " · BAKIM %d/3 · SEFER KAYDI MANUEL" % run.route
 	if run.route == 0:
 		widgets.station_title.text = "SEFER HANGARI"
@@ -652,8 +653,8 @@ func update_hangar(run: RunState) -> void:
 	if run.reactor_level >= run.reactor_limit(): widgets.upgrade_reactor.text = "GALAKSİ KADEMESİ TAMAM"
 	widgets.card_title_7.text = "REFİT %d / +%d GÖVDE" % [run.hull_refit, run.hull_refit * run.doctrine().refit]
 	widgets.card_detail_7.text = "Her refit +%.1f gövde. %s uzmanlığı, eski geminle ilerlerken de korunur." % [run.doctrine().refit,run.doctrine().title]
-	purchase_button("upgrade_refit", "GÖVDEYİ GÜÇLENDİR", run.refit_cost(), run.hull_refit < 3 + run.galaxy and run.affordable(run.refit_cost()))
-	if run.hull_refit >= 3 + run.galaxy: widgets.upgrade_refit.text = "GALAKSİ KADEMESİ TAMAM"
+	purchase_button("upgrade_refit", "GÖVDEYİ GÜÇLENDİR", run.refit_cost(), run.hull_refit < run.refit_limit() and run.affordable(run.refit_cost()))
+	if run.hull_refit >= run.refit_limit(): widgets.upgrade_refit.text = "GALAKSİ KADEMESİ TAMAM"
 	widgets.next_route.text = "STAGE %02d · %s" % [run.stage + 1, run.route_spec().title]
 	hangar_tabs.maintenance.text = "BAKIM · !" if run.hull < run.max_hull() else "BAKIM"
 
@@ -1007,3 +1008,22 @@ func show_site_illustration(world: FlightWorld) -> void:
 	var factor=maxf(widgets.story_art.size.x/world.bounds().x,widgets.story_art.size.y/world.bounds().y)
 	art.scale=Vector2.ONE*factor;art.position=(widgets.story_art.size-world.bounds()*factor)*.5
 	art.show();art.queue_redraw()
+
+func build_discovery(s:Vector2) -> void:
+	var overlay=screen("discovery",true)
+	var size=Vector2(minf(840,s.x-24),minf(430,s.y-20))
+	var p=box(overlay,Rect2((s-size)*.5,size),Color("121c30"))
+	text(p,ExpeditionText.t("signal_found"),Rect2(22,14,size.x-44,34),24,Color("c7afff"),true)
+	widgets.discovery_title=text(p,"",Rect2(22,54,size.x-44,54),20,TEXT,true);widgets.discovery_title.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	widgets.discovery_map=BiomeCard.new();widgets.discovery_map.position=Vector2(22,118);widgets.discovery_map.size=Vector2(size.x*.33,110);p.add_child(widgets.discovery_map)
+	var body=story_text(p,Rect2(size.x*.38,118,size.x*.62-22,size.y-196),16)
+	body.text=ExpeditionText.t("signal_choice")
+	button(p,ExpeditionText.t("explore_now"),Rect2(22,size.y-68,(size.x-54)*.5,56),"discovery_accept","",true)
+	button(p,ExpeditionText.t("stay_route"),Rect2(32+(size.x-54)*.5,size.y-68,(size.x-54)*.5,56),"discovery_decline")
+
+func show_discovery(state:RunState) -> void:
+	var offer=ExpeditionLog.offer(state)
+	if offer.is_empty():return
+	widgets.discovery_title.text=MissionBriefing.title(offer,state.galaxy)
+	widgets.discovery_map.event=offer;widgets.discovery_map.galaxy=state.galaxy;widgets.discovery_map.queue_redraw()
+	root.move_child(screens.discovery,root.get_child_count()-1);screens.discovery.show()

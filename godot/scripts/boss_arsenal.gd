@@ -46,6 +46,7 @@ static func fire(world, entity: Dictionary) -> void:
 		9:
 			for i in 7: angles.append(aim+[-.16,0,.16][i%3])
 			speed=375;look="needle"
+	if CosmicRegions.dyson(state.galaxy) and entity.volley%3==1:beam(world,entity,world.player.y)
 	if system==1 and entity.volley%3==0: beam(world,entity,clampf(world.player.y+sin(entity.age)*75,180,world.bounds().y-160))
 	entity.cooldown=maxf(1.3,2.8-Campaign.threat(state.galaxy,state.stage)*.075-(.2 if enraged else 0))
 	if system==4:entity.cooldown*=1.14

@@ -3,7 +3,9 @@ extends RefCounted
 # Real piloting, dodge success, rare discoveries and reflexes are not simulated.
 const PICKUP=.60
 const DESTROY=.55
+var pickup_fraction=PICKUP
 var mean_drop:Dictionary={}
+var base_weights={"ferrite":.5,"crystal":.33,"iridium":.14,"cobalt":.03}
 var samples=0
 
 func calibrate(tree: SceneTree) -> void:
@@ -70,20 +72,24 @@ func estimate(w) -> Dictionary:
 		if w.boss_spawned:rocks=0;enemies=0
 		if s.galaxy>0 or s.stage>=4:enemies+=minf(9,eta/10.0)
 	for ore_type in ore:
-		ore[ore_type]+=mean_drop.get(ore_type,0.0)*rocks*destruction*PICKUP*multiplier
+		ore[ore_type]+=mean_drop.get(ore_type,0.0)*Economy.ore_weights(s)[ore_type]/base_weights[ore_type]*rocks*destruction*pickup_fraction*multiplier
 	for entity in w.entities:
 		if entity.dead or entity.kind=="boss":continue
 		if entity.kind=="asteroid":
 			var grade=int(entity.get("vein",1))
 			var amount:float=10 if entity.get("motherlode",false) else 6 if grade==3 else 2 if grade>0 else 0
 			if entity.get("split",false):amount*=.18
-			ore[entity.ore]+=amount*destruction*PICKUP*multiplier
-		else:enemies+=1
+			ore[entity.ore]+=amount*destruction*pickup_fraction*multiplier
+		else:
+			var actual=Economy.mean_enemy(s,entity.kind)
+			ore.ferrite+=actual.ferrite*destruction*pickup_fraction*multiplier
+			ore.iridium+=actual.iridium_chance*destruction*pickup_fraction*multiplier
 	if optional:enemies=minf(enemies,maxi(0,6-int(w.mission.get("salvage_kills",0))))
-	ore.ferrite+=enemies*2*destruction*PICKUP*multiplier
-	ore.iridium+=enemies*destruction*PICKUP*multiplier
+	var recipe=Economy.mean_enemy(s,"manta" if optional else "")
+	ore.ferrite+=enemies*recipe.ferrite*destruction*pickup_fraction*multiplier
+	ore.iridium+=enemies*recipe.iridium_chance*destruction*pickup_fraction*multiplier
 	for mineral in w.minerals:
-		if not mineral.dead:ore[mineral.type]+=float(mineral.value)*PICKUP
+		if not mineral.dead:ore[mineral.type]+=float(mineral.value)*pickup_fraction
 	return result
 
 static func outcome(state,label: String) -> bool:

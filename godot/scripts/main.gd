@@ -72,22 +72,22 @@ func set_phase(next: String) -> void:
 	haptics.suspend(next in ["paused", "menu", "story", "hangar"] or not window_focused)
 	if next == "menu":
 		painter.selected_ship = selected_ship
-		audio.set_track("menu")
+		audio.set_track("digital_dojo")
 		update_continue_label()
 		ui.update_settings(selected_difficulty)
 		ui.select_ship(selected_ship)
 	elif next == "hangar":
 		audio.set_track("hangar"); ui.update_hangar(run)
 	elif next == "flight":
-		audio.set_track("belt" if run.in_belt else "boss" if world.boss_spawned else "sector_%d" % ((run.galaxy * 2 + run.stage / 3 + run.route) % 6))
+		audio.set_track(MusicCatalog.flight(run,world.boss_spawned))
 	elif next == "story":
-		audio.set_track("menu" if story_kind == "intro" else "hangar")
+		audio.set_track("digital_dojo" if story_kind == "intro" else "hangar")
 		show_story_page()
 	elif next in ["defeat", "game_over"]:
-		audio.set_track("menu"); ui.show_loss(run, ExpeditionLog.fleet(run,profile.ships), has_manual_save())
+		audio.set_track("digital_dojo"); ui.show_loss(run, ExpeditionLog.fleet(run,profile.ships), has_manual_save())
 		if next=="game_over" and not run.story_state.get("gameover_seen",false):ui.show_gameover(run,ExpeditionLog.no_fleet(run,profile.ships))
 	elif next == "victory":
-		audio.set_track("menu"); ui.show_result(next == "victory", run)
+		audio.set_track("digital_dojo"); ui.show_result(next == "victory", run)
 	elif next in ["stage_clear", "galaxy_clear"]:
 		audio.set_track("hangar"); ui.show_clear(run)
 	if run != null: ui.update_hud(run, world)
@@ -107,7 +107,7 @@ func show_route_banner() -> void:
 	ui.clear_comms()
 	if ExpeditionLog.active(run):
 		ui.banner(str(run.exploration.activity.name),ExpeditionText.t(run.exploration.activity.type),"");return
-	ui.banner(Campaign.position_text(run.galaxy, run.stage), Campaign.stage_name(run.stage), run.route_spec().subtitle)
+	ui.banner(Campaign.position_text(run.galaxy, run.stage), ExpeditionText.t("dyson_region") if CosmicRegions.dyson(run.galaxy) else Campaign.stage_name(run.stage), ExpeditionText.t("dyson_warning") if CosmicRegions.dyson(run.galaxy) else run.route_spec().subtitle)
 
 func save_game(_checkpoint: bool = false) -> void:
 	if run == null or phase == "menu": return
@@ -259,7 +259,7 @@ func purchase(command: String) -> void:
 			run.switch_weapon(); success = true; message = "%s TAKILDI · KAYITLI GELİŞTİRMELER KORUNUYOR" % run.weapon().title
 	if not success:
 		var lock = run.engine_lock() if command == "upgrade_engine" else run.shield_lock() if command == "upgrade_shield" else run.speed_lock() if command == "upgrade_speed" else run.upgrade_lock() if command == "upgrade_weapon" else run.side_lock() if command == "upgrade_side" else run.magnet_lock() if command == "upgrade_magnet" else run.missile_lock() if command == "upgrade_missile" else ""
-		if (command == "upgrade_reactor" and run.reactor_level >= run.reactor_limit()) or (command == "upgrade_refit" and run.hull_refit >= 3 + run.galaxy): lock = "BU GALAKSİ İÇİN SINIRA ULAŞILDI"
+		if (command == "upgrade_reactor" and run.reactor_level >= run.reactor_limit()) or (command == "upgrade_refit" and run.hull_refit >= run.refit_limit()): lock = "BU GALAKSİ İÇİN SINIRA ULAŞILDI"
 		ui.toast(lock if not lock.is_empty() else "YETERLİ MADEN YOK")
 		return
 	audio.effect("upgrade"); ui.toast(message)
@@ -332,6 +332,7 @@ func _on_action(command: String, argument: String) -> void:
 			save_game(); set_phase("menu")
 		"depart":
 			if phase != "hangar": return
+			if ExpeditionLog.needs_choice(run):ui.show_discovery(run);return
 			set_phase("flight"); save_game(); show_route_banner()
 		"repair_kit": world.repair_kit(); save_game()
 		"nova": world.nova(); save_game()
@@ -347,6 +348,12 @@ func _on_action(command: String, argument: String) -> void:
 		"exploration":
 			if phase=="hangar":ui.show_exploration(run,gear_index)
 		"exploration_close":ui.screens.exploration.hide()
+		"discovery_accept":
+			if phase!="hangar":return
+			ui.screens.discovery.hide();begin_expedition(false)
+		"discovery_decline":
+			if phase!="hangar":return
+			ExpeditionLog.decide(run,"declined");ui.screens.discovery.hide();save_game()
 		"expedition_start":begin_expedition(false)
 		"expedition_abort":
 			if phase=="paused" and ExpeditionLog.active(run):finish_expedition(false)
@@ -409,14 +416,16 @@ func _process(dt: float) -> void:
 		autosave += dt
 		if autosave > 8.0:
 			autosave = 0; save_game()
-		if world.boss_spawned and not run.in_belt and audio.track != "boss": audio.set_track("boss")
+		var wanted_music=MusicCatalog.flight(run,world.boss_spawned)
+		if audio.track!=wanted_music:audio.set_track(wanted_music)
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo: return
 	var key = event.physical_keycode if event.physical_keycode != 0 else event.keycode
 	match key:
 		KEY_ESCAPE, KEY_P:
-			if ui.screens.saves.visible:ui.screens.saves.hide()
+			if ui.screens.discovery.visible:_on_action("discovery_decline","")
+			elif ui.screens.saves.visible:ui.screens.saves.hide()
 			elif ui.screens.exploration.visible:ui.screens.exploration.hide()
 			elif ui.screens.fleet.visible:close_fleet()
 			elif ui.screens.confirm_new.visible:ui.screens.confirm_new.hide()

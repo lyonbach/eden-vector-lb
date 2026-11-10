@@ -97,7 +97,7 @@ func maneuver_acceleration(braking: bool = false) -> float:
 
 func engine_cost() -> Dictionary:
 	if engine_level >= doctrine().engine: return {}
-	return {"ferrite":20+engine_level*8, "crystal":8+engine_level*4, "iridium":engine_level/8}
+	return Economy.fabrication({"ferrite":20+engine_level*8, "crystal":8+engine_level*4, "iridium":engine_level/8},self)
 
 func engine_lock() -> String:
 	if engine_level >= doctrine().engine: return "BU GÖVDE İÇİN MAKSİMUM"
@@ -198,7 +198,7 @@ func shield_cost() -> Dictionary:
 	var cost = {"ferrite":8+6*shield_level,"crystal":9+5*shield_level}
 	if shield_level >= 8: cost.iridium = shield_level / 4
 	if shield_level >= 20: cost.cobalt = shield_level / 12
-	return cost
+	return Economy.fabrication(cost,self)
 
 func shield_lock() -> String:
 	if shield_level >= doctrine().shield: return "BU GÖVDE İÇİN MAKSİMUM"
@@ -304,10 +304,10 @@ func upgrade_magnet() -> bool:
 	return true
 
 func reactor_limit() -> int:
-	return mini(doctrine().reactor, 2 + galaxy * 2 + stage / 5 + int((doctrine().reactor - 201) * galaxy / 99.0))
+	return mini(doctrine().reactor,2+floori(clampf(total_progress()/999.0,0,1)*(doctrine().reactor-2)))
 
 func reactor_cost() -> Dictionary:
-	return {"ferrite": 26 + reactor_level * 5, "crystal": 12 + reactor_level * 3, "iridium": 2 + reactor_level / 4}
+	return Economy.fabrication({"ferrite":26+ceili(reactor_level*4.5),"crystal":12+reactor_level*3,"iridium":2+ceili(reactor_level*1.6)},self)
 
 func upgrade_reactor() -> bool:
 	if reactor_level >= reactor_limit() or not pay(reactor_cost()): return false
@@ -315,10 +315,14 @@ func upgrade_reactor() -> bool:
 	return true
 
 func refit_cost() -> Dictionary:
-	return {"ferrite": 24 + hull_refit * 7, "crystal": 8 + hull_refit * 3}
+	return Economy.fabrication({"ferrite":24+hull_refit*7,"crystal":8+ceili(hull_refit*3.5)},self)
+
+func refit_limit() -> int:
+	var progress=total_progress()
+	return 1+int(progress>=4) if progress<8 else mini(102,3+(progress-8)/10)
 
 func upgrade_refit() -> bool:
-	if hull_refit >= 3 + galaxy or not pay(refit_cost()): return false
+	if hull_refit >= refit_limit() or not pay(refit_cost()): return false
 	var capacity = max_hull()
 	hull_refit += 1; hull = minf(max_hull(), hull + max_hull() - capacity)
 	return true
