@@ -8,12 +8,14 @@ var enabled:bool=true:
 		for player in music_slots:player.stream_paused=paused or not value
 var music: AudioStreamPlayer
 var music_slots:Array[AudioStreamPlayer]=[]
-var slot_names:Array[String]=["",""]
+var slot_names:Array[String]=[""]
 var positions:Dictionary={}
-var active_slot=0
-var fade_elapsed=1.0
-var fade_duration=.65
-var start_levels:Vector2=Vector2.ZERO
+var playing_track=""
+var fade_elapsed=0.0
+var fade_state="idle"
+var fade_start=0.0
+const FADE_OUT=.12
+const FADE_IN=.24
 var paused=false
 const MUSIC_DB=-6.0
 var voices: Array[AudioStreamPlayer] = []
@@ -30,7 +32,7 @@ func _ready() -> void:
 		enabled = false
 		return
 	AudioServer.set_bus_mute(0,not enabled)
-	for i in 2:
+	for i in 1:
 		var player=AudioStreamPlayer.new();player.volume_db=-80;add_child(player);music_slots.append(player)
 	music=music_slots[0]
 	master_limiter = AudioEffectHardLimiter.new(); master_limiter.ceiling_db = -1.0; master_limiter.release = 0.12
@@ -50,41 +52,45 @@ func _ready() -> void:
 		variants[key] = files
 	set_track("digital_dojo")
 
+# One music voice: finish fading out before replacing its stream. Fast requests
+# update the destination without extending the fade or layering another song.
 func set_track(name:String) -> void:
 	if name==track:return
 	track=name
-	if music_slots.is_empty():return
-	var incoming=-1
-	for i in 2:
-		if slot_names[i]==name and music_slots[i].playing:incoming=i
-	if incoming<0:
-		incoming=0 if not music_slots[0].playing or music_slots[0].volume_db<=music_slots[1].volume_db else 1
-		remember(incoming);music_slots[incoming].stop()
-		var stream=load(MusicCatalog.path(name))
-		if stream==null:return
-		stream=stream.duplicate()
-		if stream is AudioStreamOggVorbis:stream.loop=true
-		music_slots[incoming].stream=stream;slot_names[incoming]=name
-		music_slots[incoming].volume_db=-80
-		music_slots[incoming].play(fposmod(float(positions.get(name,0)),maxf(.1,stream.get_length())))
-	active_slot=incoming;music=music_slots[active_slot]
-	start_levels=Vector2(db_to_linear(music_slots[0].volume_db),db_to_linear(music_slots[1].volume_db))
-	fade_elapsed=0
-	for player in music_slots:player.stream_paused=paused or not enabled
+	if music==null:return
+	if playing_track==name and music.playing:
+		fade_state="in";fade_elapsed=0;fade_start=db_to_linear(music.volume_db)
+	elif not music.playing or paused or not enabled:
+		switch_track()
+	elif fade_state!="out":
+		fade_state="out";fade_elapsed=0;fade_start=db_to_linear(music.volume_db)
 
-func remember(slot:int) -> void:
-	if music_slots[slot].playing and not slot_names[slot].is_empty():positions[slot_names[slot]]=music_slots[slot].get_playback_position()
+func switch_track() -> void:
+	if music.playing and not playing_track.is_empty():positions[playing_track]=music.get_playback_position()
+	music.stop();music.stream=null;playing_track=""
+	var stream=load(MusicCatalog.path(track))
+	if stream==null:fade_state="idle";return
+	stream=stream.duplicate()
+	if stream is AudioStreamOggVorbis:stream.loop=true
+	music.stream=stream;playing_track=track;slot_names[0]=track
+	music.volume_db=-80
+	music.play(fposmod(float(positions.get(track,0)),maxf(.1,stream.get_length())))
+	music.stream_paused=paused or not enabled
+	fade_state="in";fade_elapsed=0;fade_start=0
 
 func _process(dt:float) -> void:
-	if music_slots.is_empty() or paused or not enabled or fade_elapsed>=fade_duration:return
-	fade_elapsed=minf(fade_duration,fade_elapsed+dt)
-	var angle=fade_elapsed/fade_duration*PI*.5
-	for i in 2:
-		var level=start_levels[i]*cos(angle)
-		if i==active_slot:level=sqrt(level*level+pow(db_to_linear(MUSIC_DB)*sin(angle),2))
-		music_slots[i].volume_db=linear_to_db(maxf(.0001,level))
-	if fade_elapsed>=fade_duration:
-		var outgoing=1-active_slot;remember(outgoing);music_slots[outgoing].stop();music_slots[outgoing].stream=null
+	if music==null or paused or not enabled:return
+	var remaining=maxf(0,dt)
+	while remaining>0 and fade_state!="idle":
+		var duration=FADE_OUT if fade_state=="out" else FADE_IN
+		var step=minf(remaining,maxf(0,duration-fade_elapsed))
+		fade_elapsed=minf(duration,fade_elapsed+step);remaining-=step
+		var fraction=smoothstep(0,1,fade_elapsed/duration)
+		var level=lerpf(fade_start,0 if fade_state=="out" else db_to_linear(MUSIC_DB),fraction)
+		music.volume_db=linear_to_db(maxf(.0001,level))
+		if fade_elapsed>=duration:
+			if fade_state=="out":switch_track()
+			else:fade_state="idle"
 
 func effect(name: String) -> void:
 	if not enabled or (not sounds.has(name) and not variants.has(name)) or voices.is_empty():
@@ -120,6 +126,7 @@ func suspend(value:bool) -> void:
 
 func stop_all() -> void:
 	enabled = false
+	track="";playing_track="";fade_state="idle"
 	for player in music_slots:
 		player.stream_paused=false;player.stop();player.stream=null
 	for voice in voices:

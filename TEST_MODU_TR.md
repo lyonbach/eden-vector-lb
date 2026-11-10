@@ -1,6 +1,6 @@
 # Galaxy Miner — tek geçici test modu
 
-**GalaxyMiner-Test.command** dosyasına çift tıkla. Pencere başlığı **Galaxy Miner 1.4 — Akış Testi / F6** olur.
+**GalaxyMiner-Test.command** dosyasına çift tıkla. Pencere başlığı **Galaxy Miner 1.4.1 — Akış Testi / F6** olur.
 
 - **F6 / GEÇ:** kalan uçuşu tahmini ortalama maden ve gerçek ücretli tamir gerektiren aşınmayla tamamlar. Hangarda geliştirmeleri kendin satın alırsın. F6 kullanmadan normal oynayabilirsin.
 - **F2:** yardım, yeni test seferi ve kayıt seçeneklerini açar. Mac işlev tuşu parlaklık değiştiriyorsa Fn+F6 kullan veya GEÇ düğmesine bas.

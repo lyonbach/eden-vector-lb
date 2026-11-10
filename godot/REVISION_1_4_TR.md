@@ -30,7 +30,7 @@ Dyson görseli yerleşik imagegen aracıyla üretildi: `assets/backgrounds/paral
 | Sector 7 Glitch | Dyson uzayı/bossu, bu bölgelerde mağaralar | yaklaşık 187 sn |
 | Hyperspace | Galaksiler arası ateşsiz kuşak | yaklaşık 70 sn |
 
-Eski müzikler de aynı ses düzeyi hedefiyle Vorbis biçimine hazırlandı. Tam düzenlemeler korunur; dijital sessizlik kısaltılır, döngü birleşimi yumuşatılır. 13 parça yaklaşık 26,2 MB; hedef −17 LUFS, kodlama sonrası gerçek tepe −1,3 dBTP altında. Geçişler 0,65 saniyelik çapraz geçiş kullanır. Kısa hangar ziyaretinden dönünce parça sürekli başa sarmaz. Ses sistemi en çok iki müzik oynatıcısı tutar.
+Eski müzikler de aynı ses düzeyi hedefiyle Vorbis biçimine hazırlandı. Tam düzenlemeler korunur; dijital sessizlik kısaltılır, döngü birleşimi yumuşatılır. 13 parça yaklaşık 26,2 MB; hedef −17 LUFS, kodlama sonrası gerçek tepe −1,3 dBTP altında. 1.4.1 düzeltmesinde eski parça 0,12 saniyede susar; ardından yeni parça 0,24 saniyede açılır. Parçalar aynı anda çalmaz. Kısa hangar ziyaretinden dönünce parça sürekli başa sarmaz. Ses sistemi tek müzik oynatıcısı tutar. Başlangıçtaki gemi seçimi de ekranın ortasında en çok 1.040 × 444 arayüz birimlik kompakt bir pencere kullanır.
 
 ## Testlerin anlamı
 

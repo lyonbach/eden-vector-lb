@@ -174,11 +174,11 @@ func build_menu(s: Vector2) -> void:
 	widgets.hero_ship=text(menu,"",Rect2(100,s.y-198,s.x-200,104),21,MINT)
 	widgets.hero_ship.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	text(menu, ExpeditionText.t("current_run"), Rect2(100, s.y - 242, 500, 28), 12, MINT)
-	var card_width = (s.x - 236) / 3.0
+	var selection = widgets.new_game_cards.size
 	var i = 0
 	for id in Catalog.SHIPS:
 		var ship: ShipSpec = Catalog.SHIPS[id]
-		var card = button(widgets.new_game_cards, "", Rect2(22+i*(s.x-44)/3,115,(s.x-64)/3,105), "ship", id)
+		var card = button(widgets.new_game_cards, "", Rect2(22+i*(selection.x-44)/3,105,(selection.x-64)/3,100), "ship", id)
 		card.clip_contents = true
 		var art = TextureRect.new(); art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; art.texture = ship.art; art.position = Vector2(12, 16); art.size = Vector2(115, 90); art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED; art.mouse_filter = Control.MOUSE_FILTER_IGNORE; card.add_child(art)
 		text(card, "GM–0%d  /  %s" % [i + 1, ship.role], Rect2(130,8,card.size.x-140,24), 12, MUTED)
@@ -207,11 +207,11 @@ func build_phone_menu(s: Vector2) -> void:
 	button(menu, "FİLO", Rect2(52 + menu_width * 3, 232, menu_width, 56), "fleet")
 	widgets.hero_ship = text(menu,"",Rect2(22,295,s.x-44,90),17,MINT)
 	widgets.hero_ship.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	var width = (s.x - 64) / 3.0
+	var width = (widgets.new_game_cards.size.x - 64) / 3.0
 	var index = 0
 	for id in Catalog.SHIPS:
 		var spec: ShipSpec = Catalog.SHIPS[id]
-		var card = button(widgets.new_game_cards, "", Rect2(22+index*(width+10),115,width,100), "ship", id)
+		var card = button(widgets.new_game_cards, "", Rect2(22+index*(width+10),105,width,100), "ship", id)
 		var art = TextureRect.new(); art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; art.texture = spec.art
 		art.position = Vector2(8, 15); art.size = Vector2(90, 55); art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED; art.mouse_filter = Control.MOUSE_FILTER_IGNORE; card.add_child(art)
 		text(card, spec.role, Rect2(100, 12, width - 108, 24), 11, spec.accent)
@@ -892,16 +892,18 @@ func localize_visible() -> void:
 
 func build_new_game(s: Vector2) -> void:
 	var overlay=screen("new_game",true)
-	var p=box(overlay,Rect2(Vector2.ZERO,s))
+	var size=Vector2(minf(1040,s.x-24),minf(444,s.y-16))
+	var p=box(overlay,Rect2((s-size)*.5,size))
+	s=size
 	text(p,ExpeditionText.t("new_run"),Rect2(22,12,s.x-160,36),27,MINT,true)
 	button(p,ExpeditionText.t("back"),Rect2(s.x-130,10,108,56),"new_game_close")
-	text(p,ExpeditionText.t("new_help"),Rect2(22,60,s.x-44,44),16,MUTED).autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	text(p,ExpeditionText.t("new_help"),Rect2(22,56,s.x-44,44),16,MUTED).autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	var cards=Control.new();cards.mouse_filter=Control.MOUSE_FILTER_IGNORE;cards.size=s;p.add_child(cards);widgets.new_game_cards=cards
-	widgets.new_ship_detail=text(p,"",Rect2(22,224,s.x-44,28),14,MINT)
-	button(p,ExpeditionText.t("choose"),Rect2(22,260,170,56),"fleet")
-	widgets.risk_classic=button(p,ExpeditionText.t("classic"),Rect2(202,260,(s.x-234)*.5,56),"fleet_risk","off")
-	widgets.risk_fleet=button(p,ExpeditionText.t("fleet_risk"),Rect2(212+(s.x-234)*.5,260,(s.x-234)*.5,56),"fleet_risk","on")
-	text(p,ExpeditionText.t("risk_help"),Rect2(22,322,s.x-44,58),14,MUTED).autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	widgets.new_ship_detail=text(p,"",Rect2(22,211,s.x-44,28),14,MINT)
+	button(p,ExpeditionText.t("choose"),Rect2(22,244,170,56),"fleet")
+	widgets.risk_classic=button(p,ExpeditionText.t("classic"),Rect2(202,244,(s.x-234)*.5,56),"fleet_risk","off")
+	widgets.risk_fleet=button(p,ExpeditionText.t("fleet_risk"),Rect2(212+(s.x-234)*.5,244,(s.x-234)*.5,56),"fleet_risk","on")
+	text(p,ExpeditionText.t("risk_help"),Rect2(22,309,s.x-44,48),14,MUTED).autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	button(p,ExpeditionText.t("start"),Rect2(22,s.y-64,s.x-44,56),"start_selected","",true)
 
 func show_new_game(risk: bool) -> void:
