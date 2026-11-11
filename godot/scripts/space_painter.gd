@@ -13,10 +13,11 @@ var shade: GradientTexture2D
 var fireball = preload("res://assets/fx/fireball-v1.png")
 var player_thrust := 0.34
 const ROCK_ATLAS = preload("res://assets/asteroids/rock-atlas-v2.png")
+# Frame each complete silhouette, including the two that cross the atlas grid.
 const ROCK_REGIONS = [
 	Rect2(20, 29, 365, 370), Rect2(445, 44, 361, 342), Rect2(852, 61, 388, 308),
-	Rect2(22, 447, 369, 343), Rect2(444, 445, 363, 391), Rect2(849, 437, 389, 399),
-	Rect2(3, 894, 415, 291), Rect2(464, 836, 371, 406), Rect2(836, 836, 406, 399),
+	Rect2(22, 447, 369, 343), Rect2(444, 445, 363, 356), Rect2(849, 437, 389, 360),
+	Rect2(3, 894, 415, 291), Rect2(464, 814, 281, 428), Rect2(784, 824, 460, 413),
 ]
 const ROCK_CELLS = {"carbon": [0,1,2], "metal": [3,4,5], "ice": [6,7], "shard": [7,6],
 	"top": [0], "diamond": [4], "peanut": [2], "bilobe": [2], "cratered": [1], "ridge": [5]}
@@ -287,13 +288,14 @@ func ship(id: String, at: Vector2, scale_factor: float, rotation: float, alpha: 
 	draw_set_transform(at, rotation, Vector2.ONE * scale_factor)
 	for side in [-1, 1]:
 		var y = side * 27.0
-		var length = 18 + 63 * thrust + sin(clock * 42 + side) * (1.5 + thrust * 3)
-		var width = 4 + 4 * thrust
-		var accent = Color("8bd6ff").lerp(spec.accent, .40)
+		var length = 35 + 103 * thrust + sin(clock * 42 + side) * (2.5 + thrust * 4)
+		var width = 6 + 6 * thrust
+		var accent = Color("9ceaff").lerp(spec.accent, .30)
+		glow(Vector2(-126 - length * .18, y), 20 + thrust * 13, accent, .54 * alpha)
 		draw_polygon(PackedVector2Array([Vector2(-106, y - width), Vector2(-106 - length * .48, y - width * .53),
 			Vector2(-106 - length, y), Vector2(-106 - length * .46, y + width * .6), Vector2(-106, y + width)]),
-			PackedColorArray([Color(accent, .72 * alpha), Color(accent, .31 * alpha), Color(accent, 0), Color(accent, .24 * alpha), Color(accent, .72 * alpha)]))
-		poly([Vector2(-107, y - 2.5), Vector2(-109 - length * .42, y), Vector2(-107, y + 2.5)], Color("e6faff", .86 * alpha))
+			PackedColorArray([Color(accent, .90 * alpha), Color(accent, .49 * alpha), Color(accent, 0), Color(accent, .42 * alpha), Color(accent, .90 * alpha)]))
+		poly([Vector2(-107, y - 3.5), Vector2(-112 - length * .56, y), Vector2(-107, y + 3.5)], Color("e6faff", .94 * alpha))
 	draw_texture_rect(spec.art, Rect2(-160, -100, 330, 200), false, Color(1, 1, 1, alpha))
 	draw_set_transform(Vector2.ZERO)
 
