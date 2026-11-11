@@ -51,7 +51,7 @@ func tests():
 	check(healths[0]<healths[1] and healths[1]<healths[2] and healths[2]/healths[1]<=1.15+0.001,"Difficulty health remains modest and monotonic")
 	for g in 100:
 		var a=SceneryCourse.sample(g,0,0,0);var b=SceneryCourse.sample(g,4,0,0);var c=SceneryCourse.sample(g,9,3,1)
-		check(a.progress<b.progress and b.progress<c.progress and a.arena==0 and c.arena==1,"Galaxy%d scenery progresses to its final arena"%g)
+		check(a.progress<b.progress and b.progress<c.progress and a.zoom<b.zoom and b.zoom<c.zoom and a.image==c.image,"Galaxy%d camera approaches the boss area without stacking another backdrop"%g)
 		if g<99:check(a.tint!=SceneryCourse.sample(g+1,0,0,0).tint,"Adjacent galaxies have distinct palettes")
 		var left=SceneryCourse.sample(g,2,0,1);var right=SceneryCourse.sample(g,2,1,0)
 		check(is_equal_approx(left.progress,right.progress),"Maintenance-stop scenery progress is continuous")

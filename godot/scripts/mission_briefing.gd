@@ -32,7 +32,10 @@ static func body(state,event: Dictionary) -> String:
 			method=ExpeditionText.t("probe_help")
 			danger=ExpeditionText.t("friendly_danger")
 	var reward=ExpeditionBiomes.reward(event,state.galaxy)
-	return ExpeditionText.t("objective_title")+"\n"+goal+"\n\n"+ExpeditionText.t("method_title")+"\n"+method+"\n\n"+ExpeditionText.t("danger_title")+"\n"+danger+"\n\n"+ExpeditionText.t("reward_title")+" · +1 XENIT\n"+ExpeditionText.t(reward)+"\n"+ExpeditionText.t(reward+"_help")+"\n"+ExpeditionText.t("single_gear")+"\n\n"+ExpeditionText.t("salvage_help")
+	var reward_detail = ExpeditionText.t("gear_unknown_reward")
+	if reward in ExpeditionLog.available_gears(state):
+		reward_detail = ExpeditionText.t(reward) + "\n" + ExpeditionText.t(reward + "_help")
+	return ExpeditionText.t("objective_title")+"\n"+goal+"\n\n"+ExpeditionText.t("method_title")+"\n"+method+"\n\n"+ExpeditionText.t("danger_title")+"\n"+danger+"\n\n"+ExpeditionText.t("reward_title")+" · +1 XENIT\n"+reward_detail+"\n\n"+ExpeditionText.t("salvage_help")
 
 static func status(world) -> String:
 	var e:Dictionary=world.run.exploration.activity

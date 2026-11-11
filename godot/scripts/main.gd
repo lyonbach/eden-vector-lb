@@ -26,6 +26,9 @@ var story_index: int = 0
 var story_target: String = "flight"
 var story_kind: String = "intro"
 var story_payload: Dictionary = {}
+var transition_busy := false
+var animate_transitions := DisplayServer.get_name() != "headless"
+var fast_forwarding := false
 
 func _ready() -> void:
 	if OS.get_cmdline_user_args().has("--test-session"):
@@ -81,7 +84,7 @@ func set_phase(next: String) -> void:
 	elif next == "flight":
 		audio.set_track(MusicCatalog.flight(run,world.boss_spawned))
 	elif next == "story":
-		audio.set_track("menu" if story_kind == "intro" else "hangar")
+		audio.set_track("hangar")
 		show_story_page()
 	elif next in ["defeat", "game_over"]:
 		audio.set_track("menu"); ui.show_loss(run, ExpeditionLog.fleet(run,profile.ships), has_manual_save())
@@ -97,7 +100,7 @@ func start_run() -> void:
 	var seed_profile=PilotLog.seed_profile(profile,selected_difficulty)
 	seed_profile.bank=Catalog.inventory();seed_profile.stages=0;seed_profile.routes=0
 	run = RunState.create(selected_ship,seed_profile,selected_difficulty)
-	run.fleet_risk=selected_fleet_risk;excursion_return.clear()
+	run.fleet_risk=selected_fleet_risk;excursion_return.clear();gear_index=0
 	world.begin(run)
 	autosave = 0
 	story_index = 0; story_kind = "intro"; story_target = "flight"; set_phase("story")
@@ -122,7 +125,7 @@ func load_game(slot: String = "active") -> bool:
 	if data.is_empty() or not data.get("run") is Dictionary or not data.get("world") is Dictionary: return false
 	var loaded = RunState.restore(data.run)
 	if loaded == null: return false
-	run = loaded; selected_ship = run.ship_id
+	run = loaded; selected_ship = run.ship_id; gear_index = 0
 	excursion_return=data.get("excursion_return",{}).duplicate(true) if data.get("excursion_return") is Dictionary else {}
 	var saved_phase = str(data.get("phase", "flight"))
 	var legacy = int(data.run.get("schema", 1)) < 2
@@ -146,7 +149,34 @@ func resume_game() -> void:
 	if phase != "paused": return
 	set_phase("flight")
 
+func transition_to(change: Callable) -> void:
+	if transition_busy or quitting: return
+	if not animate_transitions or fast_forwarding:
+		change.call()
+		return
+	transition_busy = true
+	world.active = false
+	world.cancel_drag()
+	var cover = ui.transition_cover
+	cover.show()
+	var tween = create_tween()
+	tween.tween_property(cover, "color:a", 1.0, .16).set_trans(Tween.TRANS_SINE)
+	tween.tween_callback(func():
+		if quitting: return
+		change.call()
+		world.active = false)
+	tween.tween_property(cover, "color:a", 0.0, .22).set_trans(Tween.TRANS_SINE)
+	tween.tween_callback(func():
+		cover.hide()
+		transition_busy = false
+		if phase == "flight":
+			if window_focused: world.active = true
+			else: pause_game())
+
 func _on_route_finished() -> void:
+	if phase == "flight": transition_to(complete_route)
+
+func complete_route() -> void:
 	if phase=="flight" and ExpeditionLog.active(run):
 		finish_expedition(bool(world.mission.get("done",false)) and not bool(world.mission.get("failed",false)));return
 	if phase == "flight" and run.in_belt:
@@ -184,6 +214,9 @@ func _on_victory() -> void:
 
 func finish_boss_exit() -> void:
 	if phase != "boss_exit" or not run.stage_resolved: return
+	transition_to(complete_boss_exit)
+
+func complete_boss_exit() -> void:
 	if run.campaign_complete:
 		CampaignStory.resolution(run)
 		story_kind = "ending"; story_index = 0; story_target = "victory"; set_phase("story")
@@ -207,7 +240,7 @@ func next_stage() -> void:
 func next_galaxy(choice: String) -> void:
 	if phase != "galaxy_clear" or not run.stage_resolved: return
 	var reward = Campaign.reward_id(run.galaxy)
-	if choice == "reward" and profile.ships.has(reward):
+	if choice == "reward" and ExpeditionLog.fleet(run, profile.ships).has(reward):
 		run.equip_ship(reward); selected_ship = reward
 	run.in_belt = true; run.route_time = 0
 	world.reset_field(); story_kind = "belt_warning"; story_index = 0; story_payload = Story.belt_warning(run); story_target = "flight"; set_phase("story"); save_game(true)
@@ -266,7 +299,7 @@ func purchase(command: String) -> void:
 	ui.update_hangar(run); ui.update_hud(run, world);ui.localize_visible(); save_game(true)
 
 func _on_action(command: String, argument: String) -> void:
-	if quitting: return
+	if quitting or (transition_busy and command != "refresh"): return
 	match command:
 		"ship":
 			if phase!="menu" or not ui.screens.new_game.visible or not profile.ships.has(argument): return
@@ -360,10 +393,16 @@ func _on_action(command: String, argument: String) -> void:
 		"expedition_abort":
 			if phase=="paused" and ExpeditionLog.active(run):finish_expedition(false)
 		"gear_shift":
-			gear_index=posmod(gear_index+int(argument),ExpeditionLog.GEARS.size());ui.show_exploration(run,gear_index)
+			if phase != "hangar" or not ui.screens.exploration.visible: return
+			var ids = ExpeditionLog.available_gears(run)
+			if ids.is_empty(): return
+			gear_index = posmod(gear_index + int(argument), ids.size())
+			ui.show_exploration(run, gear_index)
 		"gear_equip", "gear_upgrade", "gear_off":
-			if phase!="hangar":return
-			var id=ExpeditionLog.GEARS[gear_index]
+			if phase != "hangar" or not ui.screens.exploration.visible: return
+			var ids = ExpeditionLog.available_gears(run)
+			if ids.is_empty(): return
+			var id: String = ids[posmod(gear_index, ids.size())]
 			if command=="gear_upgrade":ExpeditionLog.upgrade_gear(run,id)
 			else:ExpeditionLog.equip_gear(run,"" if command=="gear_off" else id)
 			save_game();ui.update_hangar(run);ui.show_exploration(run,gear_index)
@@ -422,7 +461,7 @@ func _process(dt: float) -> void:
 		if audio.track!=wanted_music:audio.set_track(wanted_music)
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if not event is InputEventKey or not event.pressed or event.echo: return
+	if transition_busy or not event is InputEventKey or not event.pressed or event.echo: return
 	var key = event.physical_keycode if event.physical_keycode != 0 else event.keycode
 	match key:
 		KEY_ESCAPE, KEY_P:
@@ -456,7 +495,9 @@ func capture() -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_instance_valid(world):
-		window_focused = false; pause_game(); audio.suspend(true)
+		window_focused = false
+		if not transition_busy: pause_game()
+		audio.suspend(true)
 		if is_instance_valid(haptics): haptics.suspend(true)
 	elif what == NOTIFICATION_APPLICATION_FOCUS_IN and is_instance_valid(audio):
 		window_focused = true; audio.suspend(phase == "paused")
@@ -478,6 +519,9 @@ func _exit_tree() -> void:
 	Catalog.ship_cache.clear();BossRoster.clear_cache()
 
 func finish_story() -> void:
+	transition_to(complete_story)
+
+func complete_story() -> void:
 	set_phase(story_target)
 	if run != null and story_target != "menu":
 		save_game(true)
@@ -586,6 +630,6 @@ func finish_expedition(success: bool) -> void:
 	if event.type=="probe":body=ExpeditionText.t("probe_result_ok" if success else "probe_result_fail")
 	if success:
 		var gear=ExpeditionBiomes.reward(event,run.galaxy)
-		gear_index=ExpeditionLog.GEARS.find(gear)
+		gear_index=maxi(0, ExpeditionLog.available_gears(run).find(gear))
 		body+="\n\n"+ExpeditionText.t(gear)+"\n"+ExpeditionText.t(gear+"_help")
 	custom_story("expedition_result",ExpeditionText.t("success" if success else "failure"),body,4 if success else 1,"hangar")

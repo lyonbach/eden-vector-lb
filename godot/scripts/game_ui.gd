@@ -29,6 +29,7 @@ var save_name_drafts: Dictionary = {}
 var new_game_ids:Array=[]
 var new_game_page=0
 var new_game_risk=false
+var transition_cover: ColorRect
 
 func _ready() -> void:
 	normal_font = SystemFont.new(); normal_font.font_names = PackedStringArray(["Helvetica Neue", "Arial"])
@@ -37,6 +38,12 @@ func _ready() -> void:
 	var theme = Theme.new(); theme.default_font = normal_font; theme.default_font_size = 16; root.theme = theme
 	layout_root()
 	build()
+	transition_cover = ColorRect.new()
+	transition_cover.color = Color("050c15", 0.0)
+	transition_cover.mouse_filter = Control.MOUSE_FILTER_STOP
+	transition_cover.hide()
+	add_child(transition_cover)
+	transition_cover.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	get_viewport().size_changed.connect(rebuild)
 
 func area() -> Vector2:
@@ -395,7 +402,7 @@ func build_help(s: Vector2) -> void:
 	var entries=[
 		["GÖREVİN","Dünya'yı geride bırakan keşif filosuna yol aç. Asteroidlerden mineral topla, gemini geliştir ve 100 galaksinin sonunda insanlık için yeni bir yurda ulaş."],
 		["UÇUŞ VE ÇATIŞMA",ExpeditionText.t("touch_help") if phone else "Ekranın sol veya sağ boş alanında sürükle; bırakınca gemi yavaşlayarak durur. Bilgisayarda WASD veya oklar. Takılı silahlar otomatik ateş eder. Küçük kırmızı atışlardan kaçın; halkalı minerallere yaklaşarak topla."],
-		["NOVA VE BAKIM","Nova acil durum silahıdır; sayısı sınırlıdır. Saha tamiri bir kit ve mineral tüketir. Bilgisayarda N / boşluk Nova, R tamir, Esc duraklatma. Hangarda kalkan dolumu ve onarım da mineral ister."],
+		["NOVA VE BAKIM",ExpeditionText.t("touch_maintenance") if phone else "Nova acil durum silahıdır; sayısı sınırlıdır. Saha tamiri bir kit ve mineral tüketir. Bilgisayarda N / boşluk Nova, R tamir, Esc duraklatma. Hangarda kalkan dolumu ve onarım da mineral ister."],
 		["İLERLEME","Her galakside 10 stage, her stage'de üç bakım durağı var. Son düşmanlar ve asteroidler temizlenince devam edilir. Boss ilk dokuz yenilgide kaçar; onuncu stage'de tamamen yok olur ve yeni gemi açılır."],
 		["GEMİNİ GELİŞTİR","Atış sekmesi silahın ateş temposunu, Manevra sekmesi geminin hızını artırır. İzci motor, Muhafız kalkan, Taarruz ateş gücünde üstündür. Araştırmalar gemi değişiminde korunur; her gövde kendi sınırına kadar kullanır. Füzeler Destek sekmesindedir."],
 		["KAYIT VE YEDEK GEMİ","Bölüm geçişlerinde SEFERİ KAYDET'e bas. Oturum kaydı kaldığın ekranı korur; ölümden önceki güvenli noktaya otomatik dönüş değildir. Kaybolan geminin yerine 1 krediyle yedek alırsın. Kredi biterse son sefer kaydını yükle veya yeniden başla."],
@@ -403,10 +410,11 @@ func build_help(s: Vector2) -> void:
 		["ZORLUK VE BAŞARIMLAR","Ayarlar'dan yeni seferin zorluğunu ve dilini seç. Kaptan Sicili toplam puanını, zorluk rekorlarını ve açılan başarımları gösterir. Kayıttaki sefer kendi zorluğunu korur."]]
 	entries.append([ExpeditionText.t("expedition"),ExpeditionText.t("no_signal")])
 	entries.append([ExpeditionText.t("slots"),ExpeditionText.t("save_here")])
-	entries.append([ExpeditionText.t("fleet_risk"),ExpeditionText.t("risk_help")])
+	entries.append([ExpeditionText.t("ship_recovery"), ExpeditionText.t("ship_recovery_help")])
+	entries.append([ExpeditionText.t("ship_loss"), ExpeditionText.t("ship_loss_help")])
 	for entry in entries:
-		var title=Label.new();title.mouse_filter=Control.MOUSE_FILTER_IGNORE;title.text=entry[0];title.add_theme_font_size_override("font_size",16 if phone else 19);title.add_theme_color_override("font_color",MINT);body.add_child(title);localized_nodes.append(title)
-		var paragraph=Label.new();paragraph.mouse_filter=Control.MOUSE_FILTER_IGNORE;paragraph.text=entry[1];paragraph.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;paragraph.size_flags_horizontal=Control.SIZE_EXPAND_FILL;paragraph.add_theme_font_size_override("font_size",15 if phone else 17);body.add_child(paragraph);localized_nodes.append(paragraph)
+		var title=Label.new();title.mouse_filter=Control.MOUSE_FILTER_IGNORE;title.text=entry[0];title.add_theme_font_size_override("font_size",18 if phone else 20);title.add_theme_color_override("font_color",MINT);body.add_child(title);localized_nodes.append(title)
+		var paragraph=Label.new();paragraph.mouse_filter=Control.MOUSE_FILTER_IGNORE;paragraph.text=entry[1];paragraph.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;paragraph.size_flags_horizontal=Control.SIZE_EXPAND_FILL;paragraph.add_theme_font_size_override("font_size",17 if phone else 18);body.add_child(paragraph);localized_nodes.append(paragraph)
 
 func ship_image(parent: Control, rect: Rect2) -> TextureRect:
 	var image = TextureRect.new(); image.position = rect.position; image.size = rect.size
@@ -795,6 +803,8 @@ func build_loss(s: Vector2) -> void:
 func show_loss(run: RunState, owned: Array, manual_available: bool) -> void:
 	widgets.loss_title.text = "GAME OVER" if run.credits == 0 or owned.is_empty() else "GEMİ KAYBEDİLDİ"
 	widgets.loss_detail.text = "Yedek gemi kredisi: %d\n%s" % [run.credits, "Kredi tükendi. Son sefer kaydını yükle veya yeni sefere başla." if run.credits == 0 else "1 krediyle yedek gemi alıp bu uçuşu yeniden dene. Donanım korunur; taşınan madenlerin %25’i kaybolur."]
+	if run.fleet_risk and run.credits > 0 and not owned.is_empty():
+		widgets.loss_detail.text = ExpeditionText.t("ship_loss_help") + " · %d" % run.credits
 	if owned.is_empty():widgets.loss_detail.text=ExpeditionText.t("no_fleet")
 	if loss_source_ship != run.ship_id or not owned.has(loss_selected_ship):
 		loss_source_ship = run.ship_id
@@ -847,7 +857,7 @@ func build_records(s: Vector2) -> void:
 	var body=VBoxContainer.new();body.mouse_filter=Control.MOUSE_FILTER_IGNORE;body.size_flags_horizontal=Control.SIZE_EXPAND_FILL;body.add_theme_constant_override("separation",12);scroll.add_child(body)
 	widgets.badges={}
 	for badge in PilotLog.BADGES:
-		var row=Label.new();row.mouse_filter=Control.MOUSE_FILTER_IGNORE;row.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;row.size_flags_horizontal=Control.SIZE_EXPAND_FILL;row.add_theme_font_size_override("font_size",15 if phone else 17);body.add_child(row);localized_nodes.append(row);widgets.badges[badge[0]]=row
+		var row=Label.new();row.mouse_filter=Control.MOUSE_FILTER_IGNORE;row.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;row.size_flags_horizontal=Control.SIZE_EXPAND_FILL;row.add_theme_font_size_override("font_size",17 if phone else 18);body.add_child(row);localized_nodes.append(row);widgets.badges[badge[0]]=row
 
 func show_records(profile: Dictionary) -> void:
 	var replays: PackedStringArray=[]
@@ -865,7 +875,7 @@ func localize_visible() -> void:
 		var source: String=node.text
 		var result=Loc.t(source)
 		node.text=result;node.set_meta("localized_last",result)
-		if node is Label and node.autowrap_mode!=TextServer.AUTOWRAP_OFF:
+		if node is Label and node.has_meta("layout_size") and node.autowrap_mode!=TextServer.AUTOWRAP_OFF:
 			var target:Vector2=node.get_meta("layout_size",node.size)
 			var font=node.get_theme_font("font");var original=int(node.get_meta("original_font_size",node.get_theme_font_size("font_size")))
 			node.set_meta("original_font_size",original)
@@ -873,7 +883,7 @@ func localize_visible() -> void:
 			while fit>(11 if phone else 10) and font.get_multiline_string_size(result,HORIZONTAL_ALIGNMENT_LEFT,target.x,fit).y>target.y:
 				fit-=1
 			node.add_theme_font_size_override("font_size",fit);node.size=target
-		if node is Button or (node is Label and node.autowrap_mode==TextServer.AUTOWRAP_OFF):
+		if node is Button or (node is Label and node.has_meta("layout_size") and node.autowrap_mode==TextServer.AUTOWRAP_OFF):
 			var f=node.get_theme_font("font")
 			var original=int(node.get_meta("original_font_size",node.get_theme_font_size("font_size")))
 			node.set_meta("original_font_size",original)
@@ -888,15 +898,16 @@ func build_new_game(s: Vector2) -> void:
 	var p=box(overlay,Rect2((s-size)*.5,size));s=size
 	text(p,ExpeditionText.t("new_run"),Rect2(22,12,s.x-160,36),27,MINT,true)
 	button(p,ExpeditionText.t("back"),Rect2(s.x-130,10,108,56),"new_game_close")
-	widgets.new_hangar_help=text(p,"",Rect2(22,56,s.x-44,36),15,MUTED);widgets.new_hangar_help.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	widgets.new_hangar_help=text(p,"",Rect2(22,55,s.x-44,40),17,TEXT);widgets.new_hangar_help.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	var cards=Control.new();cards.mouse_filter=Control.MOUSE_FILTER_IGNORE;cards.position=Vector2(74,98);cards.size=Vector2(s.x-148,108);p.add_child(cards);widgets.new_game_cards=cards
 	widgets.new_ship_prev=button(p,"‹",Rect2(10,122,56,56),"new_ship_page","-1")
 	widgets.new_ship_next=button(p,"›",Rect2(s.x-66,122,56,56),"new_ship_page","1")
-	widgets.new_ship_detail=text(p,"",Rect2(22,214,s.x-44,36),14,MINT);widgets.new_ship_detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	widgets.new_ship_detail=text(p,"",Rect2(22,212,s.x-44,39),16,MINT);widgets.new_ship_detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	button(p,ExpeditionText.t("choose"),Rect2(22,254,170,56),"fleet")
-	widgets.risk_classic=button(p,ExpeditionText.t("classic"),Rect2(202,254,(s.x-234)*.5,56),"fleet_risk","off")
-	widgets.risk_fleet=button(p,ExpeditionText.t("fleet_risk"),Rect2(212+(s.x-234)*.5,254,(s.x-234)*.5,56),"fleet_risk","on")
-	text(p,ExpeditionText.t("risk_help"),Rect2(22,316,s.x-44,42),14,MUTED).autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	widgets.risk_classic=button(p,ExpeditionText.t("ship_recovery"),Rect2(202,254,(s.x-234)*.5,56),"fleet_risk","off")
+	widgets.risk_fleet=button(p,ExpeditionText.t("ship_loss"),Rect2(212+(s.x-234)*.5,254,(s.x-234)*.5,56),"fleet_risk","on")
+	widgets.risk_detail=text(p,"",Rect2(22,316,s.x-44,57),17,TEXT)
+	widgets.risk_detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	button(p,ExpeditionText.t("start"),Rect2(22,s.y-64,s.x-44,56),"start_selected","",true)
 	if new_game_ids.is_empty():new_game_ids=Catalog.SHIPS.keys()
 	rebuild_new_game_cards()
@@ -914,9 +925,9 @@ func rebuild_new_game_cards() -> void:
 		var card=button(holder,"",Rect2(index*(width+8),0,width,108),"ship",id);card.clip_contents=true
 		var art=TextureRect.new();art.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;art.texture=spec.art;art.position=Vector2(8,5);art.size=Vector2(80 if phone else 100,62);art.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;art.mouse_filter=Control.MOUSE_FILTER_IGNORE;card.add_child(art)
 		var left=94 if phone else 112
-		text(card,ShipDoctrine.profile(spec).title,Rect2(left,5,width-left-8,20),10,spec.accent)
+		text(card,ShipDoctrine.profile(spec).title,Rect2(left,5,width-left-8,20),13,spec.accent)
 		text(card,spec.title,Rect2(left,26,width-left-8,36),19,TEXT,true)
-		text(card,"HIZ %d · KALKAN %d\nATEŞ ×%.2f"%[spec.speed,ceili(ShipDoctrine.shield_capacity(spec,0)),spec.weapon_power],Rect2(10,69,width-20,35),11,MUTED)
+		text(card,ExpeditionText.t("ship_card_stats") %[spec.speed,ceili(ShipDoctrine.shield_capacity(spec,0)),spec.weapon_power],Rect2(10,67,width-20,39),14,TEXT)
 		ship_cards[id]=card
 	widgets.new_ship_prev.disabled=new_game_page==0;widgets.new_ship_next.disabled=new_game_page==pages-1
 	widgets.new_hangar_help.text=ExpeditionText.t("new_hangar_help")%[new_game_ids.size(),new_game_page+1,pages]
@@ -936,8 +947,9 @@ func show_new_game(risk: bool,ids:Array=[],preferred:String="") -> void:
 	if not preferred.is_empty() and preferred in new_game_ids:selected=preferred
 	if selected in new_game_ids:new_game_page=new_game_ids.find(selected)/3
 	rebuild_new_game_cards();select_ship(selected)
-	widgets.risk_classic.modulate=Color.WHITE if not risk else Color("77909b")
-	widgets.risk_fleet.modulate=Color.WHITE if risk else Color("77909b")
+	for option in [widgets.risk_classic, widgets.risk_fleet]:
+		option.add_theme_color_override("font_color", MINT if (option == widgets.risk_fleet) == risk else TEXT)
+	widgets.risk_detail.text = ExpeditionText.t("ship_loss_help" if risk else "ship_recovery_help")
 	root.move_child(screens.new_game,root.get_child_count()-1);screens.new_game.show();localize_visible()
 
 func update_campaign_preview(data: Dictionary) -> void:
@@ -991,16 +1003,16 @@ func build_exploration(s: Vector2) -> void:
 	button(p,ExpeditionText.t("back"),Rect2(size.x-125,8,105,56),"exploration_close")
 	widgets.expedition_title=text(p,"",Rect2(20,60,size.x-40,34),22,Color("c5a6ff"),true)
 	widgets.expedition_map=BiomeCard.new();widgets.expedition_map.position=Vector2(20,102);widgets.expedition_map.size=Vector2(size.x*.53-30,74 if phone else 126);p.add_child(widgets.expedition_map)
-	widgets.expedition_help=story_text(p,Rect2(20,184 if phone else 240,size.x*.53-30,size.y-(269 if phone else 325)),15 if phone else 20)
+	widgets.expedition_help=story_text(p,Rect2(20,184 if phone else 240,size.x*.53-30,size.y-(269 if phone else 325)),17 if phone else 20)
 	widgets.expedition_launch=button(p,ExpeditionText.t("launch"),Rect2(20,size.y-64,size.x*.53-30,56),"expedition_start","",true)
 	widgets.xenite=text(p,"",Rect2(size.x*.53,70,size.x*.47-20,28),17,Color("c5a6ff"),true)
 	widgets.gear_title=text(p,"",Rect2(size.x*.53,106,size.x*.47-20,28),18,MINT,true)
-	widgets.gear_description=story_text(p,Rect2(size.x*.53,143,size.x*.47-20,94 if phone else 200),14 if phone else 18)
+	widgets.gear_description=story_text(p,Rect2(size.x*.53,143,size.x*.47-20,102 if phone else 200),17 if phone else 18)
 	widgets.gear_previous=button(p,"←",Rect2(size.x*.53,249 if phone else 410,58,56),"gear_shift","-1")
 	widgets.gear_next=button(p,"→",Rect2(size.x*.53+68,249 if phone else 410,58,56),"gear_shift","1")
 	widgets.gear_equip=button(p,ExpeditionText.t("equip"),Rect2(size.x*.53+136,249 if phone else 410,size.x*.47-156,56),"gear_equip")
 	widgets.gear_upgrade=button(p,"",Rect2(size.x*.53,size.y-126,size.x*.47-20,56),"gear_upgrade")
-	button(p,ExpeditionText.t("off"),Rect2(size.x*.53,size.y-64,size.x*.47-20,56),"gear_off")
+	widgets.gear_off=button(p,ExpeditionText.t("off"),Rect2(size.x*.53,size.y-64,size.x*.47-20,56),"gear_off")
 
 func show_exploration(run: RunState,index: int) -> void:
 	var offer=ExpeditionLog.offer(run)
@@ -1009,16 +1021,32 @@ func show_exploration(run: RunState,index: int) -> void:
 	widgets.expedition_launch.disabled=offer.is_empty()
 	widgets.expedition_map.event=offer;widgets.expedition_map.galaxy=run.galaxy;widgets.expedition_map.queue_redraw()
 	widgets.xenite.text="XENIT %d" % run.exploration.xenite
-	var id=ExpeditionLog.GEARS[index]
-	var tier=ExpeditionLog.gear_tier(run,id)
-	widgets.gear_title.text=ExpeditionText.t(id)+" %d/12" % tier
-	widgets.gear_description.text=ExpeditionText.t(id+"_help")+"\n\n"+ExpeditionText.t("single_gear")
-	var lock=ExpeditionLog.gear_lock(run,id)
-	widgets.gear_upgrade.text=lock if not lock.is_empty() else ExpeditionText.t("gear_upgrade")+" · XENIT %d\n" % (1+tier)+Catalog.cost_text(ExpeditionLog.gear_cost(run,id))
-	widgets.gear_upgrade.disabled=not lock.is_empty() or run.exploration.xenite<1+tier or not run.affordable(ExpeditionLog.gear_cost(run,id))
-	widgets.gear_equip.disabled=not run.exploration.blueprints.get(id,false)
-	widgets.gear_equip.text=ExpeditionText.t("equipped" if run.exploration.active_gear==id else "equip")
-	root.move_child(screens.exploration,root.get_child_count()-1);screens.exploration.show()
+	var ids = ExpeditionLog.available_gears(run)
+	var has_gear = not ids.is_empty()
+	widgets.gear_previous.visible = ids.size() > 1
+	widgets.gear_next.visible = ids.size() > 1
+	for key in ["gear_equip", "gear_upgrade", "gear_off"]:
+		widgets[key].visible = has_gear
+	if has_gear:
+		var id: String = ids[posmod(index, ids.size())]
+		var tier = ExpeditionLog.gear_tier(run, id)
+		widgets.gear_title.text = ExpeditionText.t(id) + " %d/12" % tier
+		widgets.gear_description.text = ExpeditionText.t(id + "_help") + "\n\n" + ExpeditionText.t("single_gear")
+		var lock = ExpeditionLog.gear_lock(run, id)
+		var cost = ExpeditionLog.gear_cost(run, id)
+		widgets.gear_upgrade.text = lock if not lock.is_empty() else ExpeditionText.t("gear_upgrade") + " · XENIT %d\n" % (1 + tier) + Catalog.cost_text(cost)
+		widgets.gear_upgrade.disabled = not lock.is_empty() or run.exploration.xenite < 1 + tier or not run.affordable(cost)
+		var equipped = run.exploration.active_gear == id
+		widgets.gear_equip.disabled = equipped
+		widgets.gear_equip.text = ExpeditionText.t("equipped" if equipped else "equip")
+		widgets.gear_off.disabled = run.exploration.active_gear.is_empty()
+	else:
+		widgets.gear_title.text = ExpeditionText.t("gear_empty_title")
+		widgets.gear_description.text = ExpeditionText.t("gear_empty_help")
+		widgets.gear_upgrade.text = ""
+	root.move_child(screens.exploration, root.get_child_count() - 1)
+	screens.exploration.show()
+	localize_visible()
 
 func build_gameover(s: Vector2) -> void:
 	var overlay=screen("gameover_story",true)

@@ -80,6 +80,9 @@ static func unlock(state, id: String) -> void:
 static func gear_tier(state, id: String = "") -> int:
 	return int(state.exploration.gears.get(id if not id.is_empty() else state.exploration.active_gear,0))
 
+static func available_gears(state) -> Array:
+	return GEARS.filter(func(id): return state.exploration.blueprints.get(id, false) and gear_tier(state, id) > 0)
+
 static func gear_cost(state, id: String) -> Dictionary:
 	var tier = gear_tier(state,id)
 	return {"ferrite":(40+tier*24)*state.mineral_yield(),"crystal":(18+tier*14)*state.mineral_yield(),"iridium":(2+tier)*state.mineral_yield()}

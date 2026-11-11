@@ -42,6 +42,7 @@ func rebuild():
 	panel.visible=opened
 
 func toggle():
+	if main.transition_busy:return
 	opened=not opened;panel.visible=opened
 	if opened:
 		resume_after_panel=main.phase=="flight"
@@ -51,9 +52,11 @@ func toggle():
 	elif resume_after_panel and main.phase=="paused":main.resume_game()
 
 func new_campaign():
+	if main.transition_busy:return
 	opened=false;resume_after_panel=false;panel.hide();main.set_phase("menu");main._on_action("start","")
 
 func saves():
+	if main.transition_busy:return
 	opened=false;resume_after_panel=false;panel.hide()
 	if main.phase=="flight":main.pause_game()
 	main.show_saves()
@@ -64,10 +67,10 @@ func modal_open() -> bool:
 	return false
 
 func step():
-	if busy or opened or main.quitting or modal_open():return
-	busy=true
+	if busy or opened or main.quitting or main.transition_busy or modal_open():return
+	busy=true;main.fast_forwarding=true
 	advance_once()
-	busy=false
+	main.fast_forwarding=false;busy=false
 
 func advance_once():
 	if main.phase=="story":main._on_action("story_next","");return
