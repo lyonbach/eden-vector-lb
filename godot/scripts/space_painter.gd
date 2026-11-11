@@ -12,18 +12,16 @@ var light: GradientTexture2D
 var shade: GradientTexture2D
 var fireball = preload("res://assets/fx/fireball-v1.png")
 var player_thrust := 0.34
-const ROCK_ART = {
-	"carbon": [preload("res://assets/asteroids/carbon.svg"), preload("res://assets/asteroids/carbon-2.svg"), preload("res://assets/asteroids/carbon-3.svg")],
-	"metal": [preload("res://assets/asteroids/metal.svg"), preload("res://assets/asteroids/metal-2.svg"), preload("res://assets/asteroids/metal-3.svg")],
-	"ice": [preload("res://assets/asteroids/ice.svg"), preload("res://assets/asteroids/ice-2.svg"), preload("res://assets/asteroids/ice-3.svg")],
-	"shard": [preload("res://assets/asteroids/shard.svg"), preload("res://assets/asteroids/shard-2.svg"), preload("res://assets/asteroids/shard-3.svg")],
-	"top": [preload("res://assets/asteroids/top.svg")],
-	"diamond": [preload("res://assets/asteroids/diamond.svg")],
-	"peanut": [preload("res://assets/asteroids/peanut.svg")],
-	"bilobe": [preload("res://assets/asteroids/bilobe.svg")],
-	"cratered": [preload("res://assets/asteroids/cratered.svg")],
-	"ridge": [preload("res://assets/asteroids/ridge.svg")],
-}
+const ROCK_ATLAS = preload("res://assets/asteroids/rock-atlas-v2.png")
+const ROCK_REGIONS = [
+	Rect2(20, 29, 365, 370), Rect2(445, 44, 361, 342), Rect2(852, 61, 388, 308),
+	Rect2(22, 447, 369, 343), Rect2(444, 445, 363, 391), Rect2(849, 437, 389, 399),
+	Rect2(3, 894, 415, 291), Rect2(464, 836, 371, 406), Rect2(836, 836, 406, 399),
+]
+const ROCK_CELLS = {"carbon": [0,1,2], "metal": [3,4,5], "ice": [6,7], "shard": [7,6],
+	"top": [0], "diamond": [4], "peanut": [2], "bilobe": [2], "cratered": [1], "ridge": [5]}
+const DISTANT_PLANET = preload("res://assets/backgrounds/parallax/ring-world-v1.png")
+const ORBITAL_STATION = preload("res://assets/backgrounds/parallax/orbital-ruin-v1.png")
 var backgrounds = [preload("res://assets/backgrounds/wreck-v1.png"), preload("res://assets/backgrounds/pulsar-v1.png"), preload("res://assets/backgrounds/supernova-v1.png"), preload("res://assets/backgrounds/nebula-v1.png")]
 var enemy_art = {
 	"drone": preload("res://assets/enemies/drone.svg"), "interceptor": preload("res://assets/enemies/interceptor.svg"),
@@ -80,10 +78,39 @@ func draw_depth_clouds(size: Vector2, travel: float, tint: Color, galaxy: int, r
 		var at = depth.position_at(Vector2(dust.x, dust.y), 2, size, travel, rate * 1.15)
 		draw_line(at, at + Vector2(7 * dust.z, 0), Color("9cc7d2", dust.w), dust.z, true)
 
+func draw_orbital_layers(size: Vector2, course: Dictionary, elapsed: float) -> void:
+	# The planet is distant and large. The small station is closer and moves faster.
+	var planet_width = size.y * (.72 + course.progress * .13)
+	var station_width = planet_width * .40
+	var planet_size = Vector2(planet_width, planet_width * .667)
+	var station_size = Vector2(station_width, station_width * .667)
+	var planet_at = size * Vector2(.75 - course.progress * .16, .34) + depth.offset(0)
+	var station_at = depth.object_position(Vector2(.91, .64), 1, size, elapsed, .0017, station_width * .6)
+	draw_texture_rect(DISTANT_PLANET, Rect2(planet_at - planet_size * .5, planet_size), false, Color(.60, .70, .79, .93))
+	draw_texture_rect(ORBITAL_STATION, Rect2(station_at - station_size * .5, station_size), false, Color(.75, .78, .82, .85))
+
+func draw_edge_debris(size: Vector2, elapsed: float, galaxy: int) -> void:
+	for i in 6:
+		var radius = size.y * (.017 + .006 * (i % 3))
+		var at = depth.object_position(Vector2(fposmod(.23 + .27 * i + galaxy * .097, 1.0), .11 if i % 2 == 0 else .91),
+			2, size, elapsed, .0038, radius * 1.8)
+		draw_set_transform(at, sin(elapsed * .07 + i * 1.6) * .32)
+		draw_texture_rect_region(ROCK_ATLAS, Rect2(-Vector2.ONE * radius, Vector2.ONE * radius * 2), ROCK_REGIONS[i], Color(.28, .37, .46, .39))
+	draw_set_transform(Vector2.ZERO)
+
 func current_course() -> Dictionary:
 	if world == null or world.run == null or mode == "menu": return SceneryCourse.sample(0, 0, 0, 0)
 	var state = world.run
-	return SceneryCourse.sample(state.galaxy, state.stage, state.route, state.route_time / maxf(1, state.route_spec().duration))
+	var course = SceneryCourse.sample(state.galaxy, state.stage, state.route, state.route_time / maxf(1, state.route_spec().duration))
+	if ExpeditionLog.active(state):
+		var type: String = state.exploration.activity.type
+		if type == "rescue":
+			course.image = 0
+			course.landmark = "wreck"
+		elif type == "probe":
+			course.image = 3
+			course.landmark = "baked"
+	return course
 
 func poly(points: Array, color: Color, outline: Color = Color.TRANSPARENT, width: float = 1.0) -> void:
 	var p = PackedVector2Array(points)
@@ -279,10 +306,11 @@ func draw_space(size: Vector2) -> void:
 	var tint = Color.from_hsv(hue, 0.65, 0.65)
 	var region = galaxy % 6
 	var course = current_course()
-	var background: Texture2D = backgrounds[course.image]
-	# Dyson stations use the empty star field on the left of the nebula image.
+	var orbital = parallax_enabled and course.landmark == "wreck" and mode in ["flight", "boss_exit", "paused"]
+	var background: Texture2D = backgrounds[3 if orbital else course.image]
+	# Composed orbital scenes and Dyson scenes start from an empty star field.
 	var source = Rect2(Vector2.ZERO, background.get_size())
-	if course.landmark == "dyson": source.size.x *= .43
+	if orbital or course.landmark == "dyson": source.size.x *= .43
 	var art_scale = maxf(size.x / source.size.x, size.y / source.size.y) * course.zoom
 	var art_size = source.size * art_scale
 	var overscan = (art_size-size)*.5
@@ -293,6 +321,9 @@ func draw_space(size: Vector2) -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.015, 0.025, 0.055, 0.43 if mode == "flight" else 0.60))
 	# Each baked backdrop has its own scale. Never stack an unrelated wreck behind a planet.
 	if course.landmark == "dyson": DysonArt.background(self, size, galaxy, course.progress)
+	var elapsed = world.run.route_time if world != null and world.run != null else 0.0
+	if orbital: draw_orbital_layers(size, course, elapsed)
+	if parallax_enabled and mode in ["flight", "boss_exit", "paused"]: draw_edge_debris(size, elapsed, galaxy)
 	var speed = 0.0008 if mode == "menu" else 0.040 if world != null and world.run != null and world.run.in_belt else 0.016
 	# Far image, middle gas filaments, and near stardust react at separate depths.
 	if parallax_enabled: draw_depth_clouds(size, travel, tint, galaxy, speed)
@@ -316,10 +347,15 @@ func asteroid(entity: Dictionary) -> void:
 	draw_set_transform(entity.p, entity.angle)
 	var type = str(entity.get("rock_type", "carbon"))
 	var r: float = entity.r
-	var variants: Array = ROCK_ART.get(type, ROCK_ART.carbon)
+	var variants: Array = ROCK_CELLS.get(type, ROCK_CELLS.carbon)
 	var seed = int(entity.get("detail_seed", entity.get("id", 0)))
-	var art: Texture2D = variants[posmod(seed, variants.size())]
-	draw_texture_rect(art, Rect2(-Vector2.ONE * r * 1.28, Vector2.ONE * r * 2.56), false, Color.WHITE.lerp(Color("fff2ce"), clampf(entity.hit * 2.6, 0, .40)))
+	var cell: int = 8 if entity.get("motherlode", false) else variants[posmod(seed, variants.size())]
+	var source: Rect2 = ROCK_REGIONS[cell]
+	var ratio = source.size / maxf(source.size.x, source.size.y)
+	var extent = Vector2.ONE.lerp(ratio, .70) * r * 2.12
+	var tint = Color(.77, .91, 1.04) if type == "shard" and cell != 8 else Color.WHITE
+	tint = tint.lerp(Color("fff2ce"), clampf(entity.hit * 2.6, 0, .40))
+	draw_texture_rect_region(ROCK_ATLAS, Rect2(-extent * .5, extent), source, tint)
 	var color: Color = Catalog.MINERALS[entity.ore].color
 	if entity.get("vein", 1) >= 2:
 		for i in 3:
