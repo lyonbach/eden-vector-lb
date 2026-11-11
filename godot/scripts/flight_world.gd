@@ -233,10 +233,8 @@ func destroy(entity: Dictionary, split: bool = true) -> void:
 		announce_cleanup()
 		finish_transition_if_clear()
 		return
-	sound.emit("explosion_large" if entity.kind == "carrier" else "explosion_medium" if entity.r > 40 else "explosion_small")
-	explosion(entity.p, entity.r * 1.4, entity.kind == "carrier",ExplosionDesign.for_entity(entity))
 	if entity.kind == "asteroid":
-		rock_debris(entity.p,entity.r,entity.get("rock_type","carbon"))
+		rock_blast(entity, 1.4)
 		if run.in_belt: return
 		run.score += int(entity.r * 3)
 		var special = int(entity.get("special", -1))
@@ -253,6 +251,8 @@ func destroy(entity: Dictionary, split: bool = true) -> void:
 			run.novas += 1
 			notice.emit("NADİR NOVA ÇEKİRDEĞİ · +1 NOVA")
 	else:
+		sound.emit("explosion_large" if entity.kind == "carrier" else "explosion_medium" if entity.r > 40 else "explosion_small")
+		explosion(entity.p, entity.r * 1.4, entity.kind == "carrier", ExplosionDesign.for_entity(entity))
 		for key in entity.get("stolen", {}): loot(entity.p, key, entity.stolen[key], false)
 		run.score += 350 if entity.kind == "carrier" else 200
 		if not ExpeditionFlight.salvage_allowed(self):return
@@ -267,6 +267,8 @@ func hit(entity: Dictionary, amount: float, source: String = "") -> void:
 	entity.hp -= amount; entity.hit = 0.16
 	if entity.hp <= 0:
 		destroy(entity)
+	elif not source.is_empty() and Rect2(Vector2.ZERO, bounds()).grow(entity.r).has_point(entity.p):
+		sound.emit("hit_rock" if entity.kind == "asteroid" else "hit_hull")
 
 func hurt(amount: float) -> void:
 	if invulnerable > 0 or not active:
@@ -494,13 +496,16 @@ func tick(dt: float) -> void:
 			if entity.cooldown <= 0 and entity.p.x > player.x + 75 and entity.p.x < area.x:
 				enemy_attack(entity)
 		if entity.kind=="asteroid" and ExpeditionFlight.friendly_hit(self,previous_entity,entity.p,22,float(entity.r)):
-			entity.dead=true;explosion(entity.p,entity.r*.7,false,ExplosionDesign.for_entity(entity))
+			entity.dead=true;rock_blast(entity, .7)
 		if Geometry2D.get_closest_point_to_segment(Vector2.ZERO, previous_entity - previous_player, entity.p - player).length() < entity.r * 0.84 + 17:
 			hurt((38 + entity.r * 0.15 if run.in_belt else 28 if entity.kind == "boss" else 23 if entity.r > 45 else 17) * Campaign.damage_scale(run.galaxy, run.stage))
-			if entity.kind != "boss":
+			if entity.kind != "boss" and not entity.dead:
 				entity.dead = true
-				if entity.kind=="asteroid":rock_debris(entity.p,entity.r,entity.get("rock_type","carbon"))
-				explosion(entity.p, entity.r * 0.7,false,ExplosionDesign.for_entity(entity)); sound.emit("explosion_small")
+				if entity.kind == "asteroid":
+					rock_blast(entity, .7)
+				else:
+					explosion(entity.p, entity.r * .7, false, ExplosionDesign.for_entity(entity))
+					sound.emit("explosion_small")
 		if not active:
 			return
 	for shot in shots.duplicate():
@@ -549,9 +554,9 @@ func tick(dt: float) -> void:
 		missile.p += Vector2.from_angle(missile.angle) * (570 + run.missile_level * 35) * dt
 		if not target.is_empty() and Geometry2D.get_closest_point_to_segment(target.p, previous, missile.p).distance_to(target.p) < target.r + 8:
 			var ion = run.exploration.active_gear=="ion" and ExpeditionLog.gear_tier(run)>0
-			hit(target, run.missile_stats().damage * run.damage_power() * (.80+ExpeditionLog.gear_tier(run)*.005 if ion else 1)); missile.dead = true
+			hit(target, run.missile_stats().damage * run.damage_power() * (.80+ExpeditionLog.gear_tier(run)*.005 if ion else 1), "missile"); missile.dead = true
 			if ion:target.slow=.6+ExpeditionLog.gear_tier(run)*.05
-			if not target.dead: explosion(missile.p, 24); sound.emit("impact")
+			if not target.dead: explosion(missile.p, 24)
 		if not active:
 			return
 	for ore in minerals:
@@ -828,8 +833,15 @@ func finish_transition_if_clear() -> void:
 	else:
 		active = false; cancel_drag(); route_finished.emit()
 
+func rock_blast(entity: Dictionary, scale_factor: float) -> void:
+	var material = ExplosionDesign.for_entity(entity)
+	var radius: float = entity.r
+	sound.emit("rock_large" if radius >= 68 else "rock_medium" if radius >= 42 else "rock_small")
+	explosion(entity.p, radius * scale_factor, false, material)
+	rock_debris(entity.p, radius, material)
+
 func rock_debris(at: Vector2, radius: float, material: String) -> void:
-	var tint=Color("aeb9c2") if material=="ice" else Color("8d8780") if material=="metal" else Color("68696a")
+	var tint=Color("83c9e8") if material=="ice" else Color("b89871") if material=="metal" else Color("ad93c7") if material=="crystal" else Color("8f8274")
 	for i in clampi(int(radius/4),8,18):
 		if particles.size()>=450:break
 		var life=fx.randf_range(.22,.65)
