@@ -41,7 +41,7 @@ func test() -> void:
 	for key in SoundSystem.ROCK_CUES:
 		for i in range(1, 4):
 			var cue = load("res://assets/audio/rock_sfx/%s_%d.wav" % [key, i])
-			check(cue is AudioStreamWAV and cue.get_length() > .07 and cue.get_length() < .6, "Imported short cue: %s %d" % [key, i])
+			check(cue is AudioStreamWAV and cue.get_length() > .07 and cue.get_length() < 1.2, "Imported short cue: %s %d" % [key, i])
 	world.queue_free()
 	await process_frame
 	print("COMBAT POLISH TESTS: %d passed, %d failed" % [passed, failed])

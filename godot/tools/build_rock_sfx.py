@@ -1,4 +1,4 @@
-"""Synthesize original rock blasts and quiet impact cues; no music input."""
+"""Synthesize the quiet impact cues; recorded blasts use mix_rock_blasts.py."""
 from pathlib import Path
 import wave
 
@@ -16,9 +16,6 @@ def band(x, low, high):
 def cue(kind, variant):
     rng = np.random.default_rng(17813 + variant * 23)
     duration, frequency, decay, peak = {
-        "rock_small": (.245, 285, 21, .59),
-        "rock_medium": (.39, 194, 14, .69),
-        "rock_large": (.57, 126, 9.3, .80),
         "hit_rock": (.083, 418, 60, .47),
         "hit_hull": (.101, 671, 47, .48),
     }[kind]
@@ -27,13 +24,7 @@ def cue(kind, variant):
     frequency *= 1 + (variant - 2) * .037
     phase = 2 * np.pi * frequency * (t + .025 * (1 - np.exp(-t * 31)) / 31)
     env = np.exp(-t * decay)
-    if kind.startswith("rock"):
-        body = (.65 * np.sin(phase) + .18 * np.sin(phase * 1.38) + .10 * np.sin(phase * .82)) * env
-        rumble = band(white, 95, 365) * .76 * env
-        crack = band(white, 590, 2900) * .28 * np.exp(-t * 115)
-        debris = band(white, 380, 1400) * .13 * np.exp(-t * decay * 1.7) * (1 - np.exp(-t * 60))
-        signal = body + rumble + crack + debris
-    elif kind == "hit_rock":
+    if kind == "hit_rock":
         signal = (.38*np.sin(phase)+.93*band(white, 330, 2450))*env
     else:
         signal = (.52*np.sin(phase)+.26*np.sin(phase*1.83)+.12*np.sin(phase*2.67))*env
@@ -44,7 +35,7 @@ def cue(kind, variant):
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for kind in ("rock_small", "rock_medium", "rock_large", "hit_rock", "hit_hull"):
+    for kind in ("hit_rock", "hit_hull"):
         for variant in (1, 2, 3):
             with wave.open(str(OUT / f"{kind}_{variant}.wav"), "wb") as wav:
                 wav.setparams((1, 2, RATE, 0, "NONE", "not compressed"))

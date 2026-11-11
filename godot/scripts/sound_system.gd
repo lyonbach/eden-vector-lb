@@ -105,9 +105,9 @@ func effect(name: String) -> void:
 	voice.pitch_scale = SHOT_PITCH[index % SHOT_PITCH.size()] if weapon else 1.0
 	var db = -5.0 if name == "explosion_boss" else -7.0 if name == "nova" else -8.0 if name == "explosion_large" else -11.0 if blast else -20.0 if name in ["pickup", "side_pulse", "side_laser", "radio"] else -15.0
 	if impact: db = -24.0
-	elif name == "rock_small": db = -17.0
-	elif name == "rock_medium": db = -14.0
-	elif name == "rock_large": db = -11.0
+	elif name == "rock_small": db = -15.0
+	elif name == "rock_medium": db = -11.5
+	elif name == "rock_large": db = -8.0
 	voice.volume_db = db + (SHOT_GAIN[index % SHOT_GAIN.size()] if weapon else 0.0)
 	voice.play()
 
