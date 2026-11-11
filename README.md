@@ -2,9 +2,9 @@
 
 Godot 4.7.2 / GDScript. Mobil yatay arcade uzay keşfi:100 galaksi ×10 stage, madencilik, gemiye özel silahlar, ücretli geliştirme/tamir, bosslar ve isteğe bağlı yüzey/mağara/kurtarma görevleri.
 
-**1.5 bilgisayar denemesi:** kökte **GalaxyMiner-F6-Test.command**. **F6** kalan uçuşu tahmini ortalama maden ve aşınmayla tamamlar; gerçek hangarda geliştirmeleri kendin yaparsın. F6'ya basmadan normal oynayabilirsin. **F2** kısa test yardımı/kayıt menüsüdür. Eski test başlatıcıları kaldırıldı. Keşif sinyalleri artık ayrılırken seçim sunar; ekonomi yenilendi. Eski müzikler ve eklenen üç parça orijinal WAV kayıtlarıyla çalar. [1.5 değişiklik notları](godot/REVISION_1_5_TR.md).
+**1.6 bilgisayar denemesi:** kökte **GalaxyMiner-F6-Test.command**. **F6** kalan uçuşu tahmini ortalama maden ve aşınmayla tamamlar; gerçek hangarda geliştirmeleri kendin yaparsın. F6'ya basmadan normal oynayabilirsin. **F2** kısa test yardımı/kayıt menüsüdür. Eski test başlatıcıları kaldırıldı. Keşif sinyalleri artık ayrılırken seçim sunar; ekonomi yenilendi. Müzikler özgün WAV kaynaklarından OGG olarak paketlenir. [1.6 değişiklik notları](godot/REVISION_1_6_TR.md).
 
-**Normal oyun:** `play-godot.command`; veya Godot'ta `godot/project.godot` dosyasını içe aktar. Test ayrı kayıt kullanır. 1.5.0/build21 iPhone’a güncellendi ve başlatıldı. Android test APK’si hazır; fiziksel Android testi yapılmadı. Önceki 1.0.4 mobil paketleri yedek olarak korunur.
+**Normal oyun:** `play-godot.command`; veya Godot'ta `godot/project.godot` dosyasını içe aktar. Test ayrı kayıt kullanır. 1.6.0/build22 Android test paketi ve iOS kaynak paketi doğrulandı. Fiziksel telefonda en son denenmiş sürüm 1.5.0/build21’dir.
 
 - [Godot proje rehberi](godot/README_TR.md)
 - [Kampanya/hikâye](godot/CAMPAIGN_TR.md)

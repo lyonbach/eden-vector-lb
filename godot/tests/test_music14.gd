@@ -9,13 +9,11 @@ func tests():
  var manifest=JSON.parse_string(FileAccess.get_file_as_string("res://assets/audio/original_music.json"))
  for row in manifest.tracks:
   var stream=load(MusicCatalog.path(row.id))
-  check(stream is AudioStreamWAV and stream.format==AudioStreamWAV.FORMAT_16_BITS,"Original WAV imports as uncompressed PCM: "+row.id)
-  check(is_equal_approx(stream.get_length(),float(row.frames)/row.sample_rate) and stream.mix_rate==row.sample_rate and stream.stereo,"Original duration and stereo sample rate are preserved: "+row.id)
-  var hash=HashingContext.new();hash.start(HashingContext.HASH_SHA256);hash.update(stream.data)
-  check(hash.finish().hex_encode()==row.pcm_sha256,"Godot playback samples exactly match the original WAV: "+row.id)
-  check(stream.loop_mode==AudioStreamWAV.LOOP_DISABLED,"No edited or overlapping loop region: "+row.id)
+  check(stream is AudioStreamOggVorbis,"Music imports as OGG Vorbis: "+row.id)
+  check(absf(stream.get_length()-float(row.frames)/row.sample_rate)<.003 and stream.packet_sequence.sampling_rate==row.sample_rate,"Full original song duration and sample rate: "+row.id)
+  check(not stream.loop and is_zero_approx(stream.loop_offset),"No edited or overlapping loop region: "+row.id)
  if DisplayServer.get_name()=="headless":
-  print("ORIGINAL MUSIC RESOURCE TESTS: %d passed, %d failed"%[passed,failed]);quit(1 if failed else 0);return
+  print("OGG MUSIC RESOURCE TESTS: %d passed, %d failed"%[passed,failed]);quit(1 if failed else 0);return
  AudioServer.set_bus_volume_db(0,-80)
  var master_effects=AudioServer.get_bus_effect_count(0);var bus_count=AudioServer.bus_count
  var sound=SoundSystem.new();root.add_child(sound);await process_frame
@@ -38,9 +36,24 @@ func tests():
  sound.toggle();check(sound.enabled and not sound.music.stream_paused and not AudioServer.is_bus_mute(0),"Unmute keeps one music stream")
  sound.music.stop();sound.repeat_music()
  check(sound.music.playing and sound.playing_track=="sector_7_glitch","Whole-track repetition restarts the same original without a loop edit")
+ sound.effect("hit_rock");sound.effect("hit_hull")
+ check(sound.counters.get("hit_rock",0)==1 and sound.counters.get("hit_hull",0)==0,"Dense hits are throttled without masking firing")
+ sound.last_hit -= 100
+ sound.effect("hit_hull")
+ check(sound.counters.get("hit_hull",0)==1,"The distinct hull cue can play after the impact cooldown")
+ for i in 3:sound.effect("laser")
+ var shot_pitches=sound.pools.weapon.filter(func(v):return v.playing).map(func(v):return v.pitch_scale)
+ check(shot_pitches.size()==3 and shot_pitches.min()<1.0 and shot_pitches.max()>1.0,"Firing varies subtly while maintaining distinct weapon identity")
  sound.stop_all();sound.repeat_music()
  check(not sound.music.playing and sound.music.stream==null,"Shutdown cannot restart a finished music track")
  sound.queue_free();menu_stream=null;await process_frame;await create_timer(.2).timeout
  check(AudioServer.bus_count==bus_count and AudioServer.get_bus_effect_count(0)==master_effects,"Shutdown removes only the owned SFX bus")
+ SaveStore.directory_override="res://tests/.tmp/music-polish"
+ var game=load("res://scenes/main.tscn").instantiate()
+ root.add_child(game);await process_frame
+ var home=game.audio.music.stream
+ game._on_action("story_replay","")
+ check(game.audio.track=="hangar" and game.audio.music.stream!=home and game.audio.music_slots.filter(func(p):return p.playing).size()==1,"Menu to story uses a different song and one voice")
+ game.queue_free();home=null;await process_frame
  AudioServer.set_bus_volume_db(0,0);AudioServer.set_bus_mute(0,false)
- print("ORIGINAL MUSIC NATIVE TESTS: %d passed, %d failed"%[passed,failed]);quit(1 if failed else 0)
+ print("OGG MUSIC NATIVE TESTS: %d passed, %d failed"%[passed,failed]);quit(1 if failed else 0)

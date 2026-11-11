@@ -63,7 +63,7 @@ func _ready() -> void:
 			variants[key].append(load("res://assets/audio/rock_sfx/%s_%d.wav" % [key, index]))
 	set_track("menu")
 
-# Play the unmodified WAV from beginning to end, with a single music voice.
+# Play the complete encoded song from beginning to end, with a single music voice.
 # Switching scenes stops the previous song before loading the next one.
 func set_track(name:String) -> void:
 	if name==track:return
