@@ -10,7 +10,6 @@ var depth = ParallaxField.new()
 var stars: Array = []
 var light: GradientTexture2D
 var shade: GradientTexture2D
-var ring_world = preload("res://assets/backgrounds/parallax/ring-world-v1.png")
 var fireball = preload("res://assets/fx/fireball-v1.png")
 var player_thrust := 0.34
 const ROCK_ART = {
@@ -66,11 +65,6 @@ func glow(at: Vector2, radius: float, color: Color, opacity: float = 1.0) -> voi
 
 func draw_depth_clouds(size: Vector2, travel: float, tint: Color, galaxy: int, rate: float) -> void:
 	var gas = tint.lerp(Color("8d94cf"), 0.48)
-	for i in 4:
-		var point = Vector2(fposmod(0.18 + i * 0.31 + galaxy * 0.17, 1), 0.18 + (i % 3) * 0.28)
-		var center = depth.position_at(point, 1, size, travel, rate * 0.09)
-		var cloud_size = Vector2(size.y * 0.82, size.y * 0.29)
-		draw_texture_rect(light, Rect2(center - cloud_size * 0.5, cloud_size), false, Color(gas, 0.20))
 	draw_set_transform(depth.offset(1))
 	for band in 3:
 		var points = PackedVector2Array()
@@ -85,13 +79,6 @@ func draw_depth_clouds(size: Vector2, travel: float, tint: Color, galaxy: int, r
 		var dust: Vector4 = depth.dust[i]
 		var at = depth.position_at(Vector2(dust.x, dust.y), 2, size, travel, rate * 1.15)
 		draw_line(at, at + Vector2(7 * dust.z, 0), Color("9cc7d2", dust.w), dust.z, true)
-
-func draw_depth_planet(size: Vector2, travel: float, galaxy: int, course: Dictionary) -> void:
-	var width = size.y * (0.59 + course.progress * 0.19)
-	var world_size = Vector2(width, width * 0.666)
-	var at: Vector2 = course.planet * size + depth.offset(1) + Vector2(sin(travel * .004) * 12, 0)
-	var color = Color.from_hsv(fposmod(galaxy * .09 + .58, 1), .13, .82, .65)
-	draw_texture_rect(ring_world, Rect2(at - world_size * .5, world_size), false, color)
 
 func current_course() -> Dictionary:
 	if world == null or world.run == null or mode == "menu": return SceneryCourse.sample(0, 0, 0, 0)
@@ -293,18 +280,19 @@ func draw_space(size: Vector2) -> void:
 	var region = galaxy % 6
 	var course = current_course()
 	var background: Texture2D = backgrounds[course.image]
-	var art_scale = maxf(size.x / background.get_width(), size.y / background.get_height()) * course.zoom
-	var art_size = background.get_size() * art_scale
+	# Dyson stations use the empty star field on the left of the nebula image.
+	var source = Rect2(Vector2.ZERO, background.get_size())
+	if course.landmark == "dyson": source.size.x *= .43
+	var art_scale = maxf(size.x / source.size.x, size.y / source.size.y) * course.zoom
+	var art_size = source.size * art_scale
 	var overscan = (art_size-size)*.5
 	var drift = Vector2(course.pan.x/.11*overscan.x*.75,course.pan.y/.025*overscan.y*.35) + Vector2(sin(travel * 0.012) * 12, sin(travel * 0.007) * 6) + depth.offset(0)
 	drift = drift.clamp(-overscan+Vector2.ONE,overscan-Vector2.ONE)
 	var art_tint = Color("9abfe0") if region == 4 else Color("635c91") if region == 5 else Color.WHITE
-	draw_texture_rect(background, Rect2((size - art_size) * 0.5 + drift, art_size), false, art_tint * course.tint)
+	draw_texture_rect_region(background, Rect2((size - art_size) * 0.5 + drift, art_size), source, art_tint * course.tint)
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.015, 0.025, 0.055, 0.43 if mode == "flight" else 0.60))
 	# Each baked backdrop has its own scale. Never stack an unrelated wreck behind a planet.
-	if parallax_enabled and course.landmark == "planet": draw_depth_planet(size, travel, galaxy, course)
 	if course.landmark == "dyson": DysonArt.background(self, size, galaxy, course.progress)
-	elif course.landmark != "wreck": SectorArt.draw(self, size, galaxy, course.progress, travel)
 	var speed = 0.0008 if mode == "menu" else 0.040 if world != null and world.run != null and world.run.in_belt else 0.016
 	# Far image, middle gas filaments, and near stardust react at separate depths.
 	if parallax_enabled: draw_depth_clouds(size, travel, tint, galaxy, speed)
