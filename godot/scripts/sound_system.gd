@@ -12,6 +12,7 @@ var slot_names:Array[String]=[""]
 var playing_track=""
 var paused=false
 const MUSIC_DB=-8.0
+const BLAST_GAIN_DB := 1.5
 var sfx_bus_name=""
 var voices: Array[AudioStreamPlayer] = []
 var sounds: Dictionary = {}
@@ -118,6 +119,7 @@ func effect(name: String) -> void:
 	elif name == "rock_small": db = -12.5
 	elif name == "rock_medium": db = -9.0
 	elif name == "rock_large": db = -6.5
+	if blast: db += BLAST_GAIN_DB
 	voice.volume_db = db + (SHOT_GAIN[index % SHOT_GAIN.size()] if weapon else 0.0)
 	voice.play()
 
