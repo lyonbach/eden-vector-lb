@@ -1025,17 +1025,20 @@ func show_exploration(run: RunState,index: int) -> void:
 	var has_gear = not ids.is_empty()
 	widgets.gear_previous.visible = ids.size() > 1
 	widgets.gear_next.visible = ids.size() > 1
-	for key in ["gear_equip", "gear_upgrade", "gear_off"]:
+	for key in ["gear_equip", "gear_off"]:
 		widgets[key].visible = has_gear
+	widgets.gear_upgrade.hide()
+	widgets.gear_upgrade.text = ""
 	if has_gear:
 		var id: String = ids[posmod(index, ids.size())]
 		var tier = ExpeditionLog.gear_tier(run, id)
-		widgets.gear_title.text = ExpeditionText.t(id) + " %d/12" % tier
+		widgets.gear_title.text = ExpeditionText.t(id) + " · " + ExpeditionText.t("gear_current_tier") % tier
 		widgets.gear_description.text = ExpeditionText.t(id + "_help") + "\n\n" + ExpeditionText.t("single_gear")
-		var lock = ExpeditionLog.gear_lock(run, id)
-		var cost = ExpeditionLog.gear_cost(run, id)
-		widgets.gear_upgrade.text = lock if not lock.is_empty() else ExpeditionText.t("gear_upgrade") + " · XENIT %d\n" % (1 + tier) + Catalog.cost_text(cost)
-		widgets.gear_upgrade.disabled = not lock.is_empty() or run.exploration.xenite < 1 + tier or not run.affordable(cost)
+		if ExpeditionLog.gear_lock(run, id).is_empty():
+			var cost = ExpeditionLog.gear_cost(run, id)
+			widgets.gear_upgrade.text = ExpeditionText.t("gear_upgrade") + " · XENIT %d\n" % (1 + tier) + Catalog.cost_text(cost)
+			widgets.gear_upgrade.disabled = run.exploration.xenite < 1 + tier or not run.affordable(cost)
+			widgets.gear_upgrade.show()
 		var equipped = run.exploration.active_gear == id
 		widgets.gear_equip.disabled = equipped
 		widgets.gear_equip.text = ExpeditionText.t("equipped" if equipped else "equip")
@@ -1043,7 +1046,6 @@ func show_exploration(run: RunState,index: int) -> void:
 	else:
 		widgets.gear_title.text = ExpeditionText.t("gear_empty_title")
 		widgets.gear_description.text = ExpeditionText.t("gear_empty_help")
-		widgets.gear_upgrade.text = ""
 	root.move_child(screens.exploration, root.get_child_count() - 1)
 	screens.exploration.show()
 	localize_visible()

@@ -59,7 +59,17 @@ func test() -> void:
 			check(main.run.exploration.xenite == 0 and ExpeditionLog.available_gears(main.run).is_empty(), "Hidden gear actions cannot mutate the voyage")
 			ExpeditionLog.unlock(main.run, prize)
 			main.ui.show_exploration(main.run, 0)
-			check(w.gear_title.text.begins_with(ExpeditionText.t(prize)) and w.gear_upgrade.visible and not w.gear_next.visible, "One discovered gear appears with its own upgrade")
+			check(w.gear_title.text.begins_with(ExpeditionText.t(prize)) and not w.gear_title.text.contains("/12") and not w.gear_next.visible, "Only the acquired gear and current tier appear")
+			check(not w.gear_upgrade.visible and w.gear_upgrade.text.is_empty(), "Unresearched upgrade leaves no preview or disabled row")
+			main.run.cleared_stages = 5
+			main.ui.show_exploration(main.run, 0)
+			check(w.gear_upgrade.visible and w.gear_upgrade.disabled, "Unlocked upgrade appears; affordability still applies")
+			main.run.exploration.xenite = 2
+			for mineral in main.run.cargo: main.run.cargo[mineral] = 1000
+			main.ui.show_exploration(main.run, 0)
+			check(w.gear_upgrade.visible and not w.gear_upgrade.disabled, "Available research becomes purchasable once funded")
+			main._on_action("gear_upgrade", "")
+			check(ExpeditionLog.gear_tier(main.run, prize) == 2 and not w.gear_upgrade.visible and w.gear_upgrade.text.is_empty(), "Buying an upgrade hides the next unavailable tier again")
 			var second = "prism" if prize != "prism" else "ion"
 			ExpeditionLog.unlock(main.run, second)
 			main._on_action("gear_shift", "1")
