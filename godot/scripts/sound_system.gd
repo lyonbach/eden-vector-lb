@@ -20,8 +20,11 @@ var voice_index: int = 0
 var variants: Dictionary = {}
 var counters: Dictionary = {}
 var last_blast: int = -1000
+var last_blast_priority := 0
 var last_hit: int = -1000
 var pools := {"blast": [], "weapon": [], "hit": [], "ui": []}
+const BLAST_PRIORITY = {"rock_medium": 2, "explosion_medium": 2, "rock_large": 3, "explosion_large": 3,
+	"explosion_boss": 4, "nova": 4}
 const ROCK_CUES = ["rock_small", "rock_medium", "rock_large", "hit_rock", "hit_hull"]
 const WEAPONS = ["pulse", "laser", "plasma", "magma", "microwave", "side_pulse", "side_laser", "side_plasma", "hybrid", "missile"]
 const SHOT_PITCH = [1.0, .973, 1.026, .988, 1.014]
@@ -89,15 +92,22 @@ func effect(name: String) -> void:
 	if impact:
 		if now - last_hit < 72 or now - last_blast < 38: return
 		last_hit = now
-	if blast:
-		if name not in ["explosion_boss", "nova", "rock_large"] and now - last_blast < 45: return
-		if name == "rock_large" and now - last_blast < 23: return
-		last_blast = now
+	var priority = int(BLAST_PRIORITY.get(name, 1)) if blast else 0
+	if blast and now - last_blast < 65 and priority <= last_blast_priority: return
 	var weapon = name in WEAPONS
 	var pool: Array = pools["blast" if blast else "hit" if impact else "weapon" if weapon else "ui"]
 	var voice: AudioStreamPlayer = pool[voice_index % pool.size()]
 	for candidate in pool:
-		if not candidate.playing: voice = candidate; break
+		if not candidate.playing:
+			voice = candidate
+			break
+		if blast and int(candidate.get_meta("blast_priority", 0)) < int(voice.get_meta("blast_priority", 0)):
+			voice = candidate
+	if blast:
+		if voice.playing and int(voice.get_meta("blast_priority", 0)) > priority: return
+		voice.set_meta("blast_priority", priority)
+		last_blast = now
+		last_blast_priority = priority
 	voice_index += 1
 	var index = int(counters.get(name, 0))
 	counters[name] = index + 1
@@ -105,9 +115,9 @@ func effect(name: String) -> void:
 	voice.pitch_scale = SHOT_PITCH[index % SHOT_PITCH.size()] if weapon else 1.0
 	var db = -5.0 if name == "explosion_boss" else -7.0 if name == "nova" else -8.0 if name == "explosion_large" else -11.0 if blast else -20.0 if name in ["pickup", "side_pulse", "side_laser", "radio"] else -15.0
 	if impact: db = -24.0
-	elif name == "rock_small": db = -15.0
-	elif name == "rock_medium": db = -11.5
-	elif name == "rock_large": db = -8.0
+	elif name == "rock_small": db = -12.5
+	elif name == "rock_medium": db = -9.0
+	elif name == "rock_large": db = -6.5
 	voice.volume_db = db + (SHOT_GAIN[index % SHOT_GAIN.size()] if weapon else 0.0)
 	voice.play()
 

@@ -45,6 +45,15 @@ func tests():
  for i in 3:sound.effect("laser")
  var shot_pitches=sound.pools.weapon.filter(func(v):return v.playing).map(func(v):return v.pitch_scale)
  check(shot_pitches.size()==3 and shot_pitches.min()<1.0 and shot_pitches.max()>1.0,"Firing varies subtly while maintaining distinct weapon identity")
+ sound.last_blast -= 100
+ sound.effect("rock_small");sound.effect("rock_large");sound.effect("rock_small")
+ check(sound.counters.get("rock_small",0)==1 and sound.counters.get("rock_large",0)==1,"A large blast is not suppressed by a small blast in the same frame")
+ for i in 6:
+  sound.last_blast -= 100
+  sound.effect("explosion_boss")
+ sound.last_blast -= 100
+ sound.effect("rock_small")
+ check(sound.counters.get("rock_small",0)==1 and sound.pools.blast.all(func(v):return v.get_meta("blast_priority",0)==4),"Small blasts cannot steal a busy boss-blast voice")
  sound.stop_all();sound.repeat_music()
  check(not sound.music.playing and sound.music.stream==null,"Shutdown cannot restart a finished music track")
  sound.queue_free();menu_stream=null;await process_frame;await create_timer(.2).timeout
