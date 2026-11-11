@@ -70,8 +70,8 @@ func tests():
     state.route=r;main.world.begin(state);var estimate=panel.model.estimate(main.world)
     check(estimate.ore.values().all(func(n):return n>=0 and is_finite(n)) and is_finite(estimate.wear),"All 4,000 flight estimates are finite and nonnegative")
   for i in 21:
-   var p=SceneryCourse.landmark_scale(i/20.0)
-   check(p.ruin_width/p.planet_width<=.3 and p.ruin_depth<p.planet_depth,"Orbital wreck remains smaller and behind the planet across the route")
+   var course=SceneryCourse.sample(g,int(i/2.2),i%4,.5)
+   check((course.image==0)==(course.landmark=="wreck") and (course.landmark=="dyson")==CosmicRegions.dyson(g),"Baked wreck and Dyson compositions never receive an unrelated planet")
  check(counts=={"surface":120,"cave":120,"rescue":100} and sites.size()==340,"Whole campaign contains 240 survey and 100 rescue opportunities, including 40 extra sites")
  setup();var sample={"key":"fraction1","ore":{"ferrite":.6,"crystal":.6,"iridium":.6,"cobalt":.6}}
  before=main.run.cargo.duplicate();Model.award(main.run,sample);main.run=RunState.restore(main.run.serialize());sample.key="fraction2";Model.award(main.run,sample)

@@ -10,15 +10,20 @@ var depth = ParallaxField.new()
 var stars: Array = []
 var light: GradientTexture2D
 var shade: GradientTexture2D
-var planet = preload("res://assets/planet.svg")
 var ring_world = preload("res://assets/backgrounds/parallax/ring-world-v1.png")
-var orbital_ruin = preload("res://assets/backgrounds/parallax/orbital-ruin-v1.png")
 var fireball = preload("res://assets/fx/fireball-v1.png")
-var rock_art = {
-	"carbon": preload("res://assets/asteroids/carbon.svg"), "metal": preload("res://assets/asteroids/metal.svg"),
-	"ice": preload("res://assets/asteroids/ice.svg"), "shard": preload("res://assets/asteroids/shard.svg"),
-	"top": preload("res://assets/asteroids/top.svg"), "diamond": preload("res://assets/asteroids/diamond.svg"),
-	"peanut": preload("res://assets/asteroids/peanut.svg"), "bilobe": preload("res://assets/asteroids/bilobe.svg")
+var player_thrust := 0.34
+const ROCK_ART = {
+	"carbon": [preload("res://assets/asteroids/carbon.svg"), preload("res://assets/asteroids/carbon-2.svg"), preload("res://assets/asteroids/carbon-3.svg")],
+	"metal": [preload("res://assets/asteroids/metal.svg"), preload("res://assets/asteroids/metal-2.svg"), preload("res://assets/asteroids/metal-3.svg")],
+	"ice": [preload("res://assets/asteroids/ice.svg"), preload("res://assets/asteroids/ice-2.svg"), preload("res://assets/asteroids/ice-3.svg")],
+	"shard": [preload("res://assets/asteroids/shard.svg"), preload("res://assets/asteroids/shard-2.svg"), preload("res://assets/asteroids/shard-3.svg")],
+	"top": [preload("res://assets/asteroids/top.svg")],
+	"diamond": [preload("res://assets/asteroids/diamond.svg")],
+	"peanut": [preload("res://assets/asteroids/peanut.svg")],
+	"bilobe": [preload("res://assets/asteroids/bilobe.svg")],
+	"cratered": [preload("res://assets/asteroids/cratered.svg")],
+	"ridge": [preload("res://assets/asteroids/ridge.svg")],
 }
 var backgrounds = [preload("res://assets/backgrounds/wreck-v1.png"), preload("res://assets/backgrounds/pulsar-v1.png"), preload("res://assets/backgrounds/supernova-v1.png"), preload("res://assets/backgrounds/nebula-v1.png")]
 var enemy_art = {
@@ -50,6 +55,9 @@ func _process(dt: float) -> void:
 	depth.enabled = parallax_enabled
 	if mode != "paused":
 		var size = get_viewport_rect().size
+		var moving = world != null and world.run != null and mode == "flight"
+		var target = exhaust_strength(world.velocity.x / maxf(1, world.run.maneuver_speed())) if moving else 0.34
+		player_thrust = lerpf(player_thrust, target, 1.0 - exp(-dt * 9.0))
 		depth.follow(world.player if world != null and world.run != null and mode in ["flight", "boss_exit"] else size * 0.5, size, dt)
 	queue_redraw()
 
@@ -77,36 +85,18 @@ func draw_depth_clouds(size: Vector2, travel: float, tint: Color, galaxy: int, r
 		var dust: Vector4 = depth.dust[i]
 		var at = depth.position_at(Vector2(dust.x, dust.y), 2, size, travel, rate * 1.15)
 		draw_line(at, at + Vector2(7 * dust.z, 0), Color("9cc7d2", dust.w), dust.z, true)
-		if i % 8 == 0: glow(at, 28, gas, 0.10)
 
-func draw_depth_landmarks(size: Vector2, travel: float, galaxy: int) -> void:
-	if CosmicRegions.dyson(galaxy):return
-	var scale_y = size.y
-	var course = current_course()
-	var progress: float = course.progress
-	var metric=SceneryCourse.landmark_scale(progress)
-	# Far orbital wreck first; the nearer planet occludes it. Angular size stays small.
-	var ruin_size=Vector2(scale_y*metric.ruin_width,scale_y*metric.ruin_width*.667)
-	var at:Vector2=course.ruin*size+depth.offset(metric.ruin_depth)-Vector2(sin(travel*.004)*10,0)
-	draw_set_transform(at,-.12+(galaxy%4)*.08)
-	draw_texture_rect(orbital_ruin,Rect2(-ruin_size*.5,ruin_size),false,Color(.48,.58,.68,.45))
-	draw_set_transform(Vector2.ZERO)
-	var world_size=Vector2(scale_y*metric.planet_width,scale_y*metric.planet_width*.666)
-	at=course.planet*size+depth.offset(metric.planet_depth)+Vector2(sin(travel*.004)*12,0)
-	var color=Color.from_hsv(fposmod(galaxy*.09+.58,1),.13,.82,.65)
-	draw_texture_rect(ring_world,Rect2(at-world_size*.5,world_size),false,color)
+func draw_depth_planet(size: Vector2, travel: float, galaxy: int, course: Dictionary) -> void:
+	var width = size.y * (0.59 + course.progress * 0.19)
+	var world_size = Vector2(width, width * 0.666)
+	var at: Vector2 = course.planet * size + depth.offset(1) + Vector2(sin(travel * .004) * 12, 0)
+	var color = Color.from_hsv(fposmod(galaxy * .09 + .58, 1), .13, .82, .65)
+	draw_texture_rect(ring_world, Rect2(at - world_size * .5, world_size), false, color)
 
 func current_course() -> Dictionary:
-	if world==null or world.run==null or mode=="menu": return SceneryCourse.sample(0,0,0,0)
-	var state=world.run
-	var result = SceneryCourse.sample(state.galaxy,state.stage,state.route,state.route_time/maxf(1,state.route_spec().duration))
-	if state.in_belt: result.arena=0.0
-	return result
-
-func draw_arena(size: Vector2, course: Dictionary) -> void:
-	var strength:float=course.arena
-	if strength<=0:return
-	glow(size*Vector2(.90,.45),size.y*.55,course.tint,strength*.035)
+	if world == null or world.run == null or mode == "menu": return SceneryCourse.sample(0, 0, 0, 0)
+	var state = world.run
+	return SceneryCourse.sample(state.galaxy, state.stage, state.route, state.route_time / maxf(1, state.route_spec().duration))
 
 func poly(points: Array, color: Color, outline: Color = Color.TRANSPARENT, width: float = 1.0) -> void:
 	var p = PackedVector2Array(points)
@@ -229,7 +219,7 @@ func _draw() -> void:
 		if shot.get("pulse",false):draw_arc(Vector2.ZERO,16+sin(clock*8)*2,0,TAU,18,Color(c,.4),1,true)
 		draw_set_transform(displacement)
 	if mode not in ["defeat", "game_over"]:
-		ship(world.run.ship_id, world.player + displacement, 0.43, world.bank, 0.5 if world.invulnerable > 0 and sin(clock * 32) > 0 else 1.0)
+		ship(world.run.ship_id, world.player + displacement, 0.43, world.bank, 0.5 if world.invulnerable > 0 and sin(clock * 32) > 0 else 1.0, player_thrust)
 		draw_set_transform(displacement)
 		for ore in world.minerals.slice(0, 24):
 			var distance = world.player.distance_to(ore.p)
@@ -274,14 +264,22 @@ func _draw() -> void:
 	if world.flash > 0:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(world.flash_color, world.flash))
 
-func ship(id: String, at: Vector2, scale_factor: float, rotation: float, alpha: float = 1.0) -> void:
+static func exhaust_strength(horizontal_speed: float) -> float:
+	var speed = clampf(horizontal_speed, -1, 1)
+	return lerpf(.34, .82 if speed >= 0 else .12, absf(speed))
+
+func ship(id: String, at: Vector2, scale_factor: float, rotation: float, alpha: float = 1.0, thrust: float = .34) -> void:
 	var spec: ShipSpec = Catalog.ship_spec(id)
 	draw_set_transform(at, rotation, Vector2.ONE * scale_factor)
 	for side in [-1, 1]:
 		var y = side * 27.0
-		glow(Vector2(-107, y), 40, spec.accent, 0.45 * alpha)
-		poly([Vector2(-103, y - 5), Vector2(-151 - sin(clock * 34) * 9, y), Vector2(-103, y + 5)], Color(spec.accent, 0.5 * alpha))
-		poly([Vector2(-104, y - 2.5), Vector2(-128, y), Vector2(-104, y + 2.5)], Color("e9fff1"))
+		var length = 18 + 63 * thrust + sin(clock * 42 + side) * (1.5 + thrust * 3)
+		var width = 4 + 4 * thrust
+		var accent = Color("8bd6ff").lerp(spec.accent, .40)
+		draw_polygon(PackedVector2Array([Vector2(-106, y - width), Vector2(-106 - length * .48, y - width * .53),
+			Vector2(-106 - length, y), Vector2(-106 - length * .46, y + width * .6), Vector2(-106, y + width)]),
+			PackedColorArray([Color(accent, .72 * alpha), Color(accent, .31 * alpha), Color(accent, 0), Color(accent, .24 * alpha), Color(accent, .72 * alpha)]))
+		poly([Vector2(-107, y - 2.5), Vector2(-109 - length * .42, y), Vector2(-107, y + 2.5)], Color("e6faff", .86 * alpha))
 	draw_texture_rect(spec.art, Rect2(-160, -100, 330, 200), false, Color(1, 1, 1, alpha))
 	draw_set_transform(Vector2.ZERO)
 
@@ -303,11 +301,10 @@ func draw_space(size: Vector2) -> void:
 	var art_tint = Color("9abfe0") if region == 4 else Color("635c91") if region == 5 else Color.WHITE
 	draw_texture_rect(background, Rect2((size - art_size) * 0.5 + drift, art_size), false, art_tint * course.tint)
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.015, 0.025, 0.055, 0.43 if mode == "flight" else 0.60))
-	var second: Texture2D = backgrounds[course.second]
-	draw_texture_rect(second,Rect2((size-art_size)*.5-drift*.4,art_size),false,Color(course.tint,course.progress*.18))
-	if parallax_enabled: draw_depth_landmarks(size,travel,galaxy)
-	SectorArt.draw(self,size,galaxy,course.progress,travel)
-	draw_arena(size,course)
+	# Each baked backdrop has its own scale. Never stack an unrelated wreck behind a planet.
+	if parallax_enabled and course.landmark == "planet": draw_depth_planet(size, travel, galaxy, course)
+	if course.landmark == "dyson": DysonArt.background(self, size, galaxy, course.progress)
+	elif course.landmark != "wreck": SectorArt.draw(self, size, galaxy, course.progress, travel)
 	var speed = 0.0008 if mode == "menu" else 0.040 if world != null and world.run != null and world.run.in_belt else 0.016
 	# Far image, middle gas filaments, and near stardust react at separate depths.
 	if parallax_enabled: draw_depth_clouds(size, travel, tint, galaxy, speed)
@@ -317,13 +314,6 @@ func draw_space(size: Vector2) -> void:
 		var at = depth.position_at(Vector2(star.x, star.y), layer, size, travel, speed)
 		var length = star.z * ([1.2, 2.6, 5.0][layer] if mode == "flight" else 1.0)
 		draw_rect(Rect2(at, Vector2(length, maxf(0.7, star.z))), Color(0.65, 0.83, 0.87, star.w * [0.45, 0.72, 1.0][layer]))
-	if region == 1:
-		var center = Vector2(size.x * 0.79, size.y * 0.33) + depth.offset(1)
-		glow(center, size.y * 0.18, Color("aad9ff"), 0.30 + sin(clock * 2.6) * 0.10)
-	elif region == 2:
-		for i in 3:
-			var wave = fposmod(clock * 0.025 + i * 0.33, 1)
-			draw_arc(Vector2(size.x * 0.79, size.y * 0.43) + depth.offset(1), size.y * (0.12 + wave * 0.65), 0, TAU, 90, Color(1, 0.57, 0.3, (1 - wave) * 0.08), 2, true)
 	if mode == "menu":
 		draw_texture_rect(shade, Rect2(Vector2.ZERO, Vector2(size.x * 0.72, size.y)), false)
 		var phone = ViewportLayout.phone_mode()
@@ -338,19 +328,15 @@ func asteroid(entity: Dictionary) -> void:
 	draw_set_transform(entity.p, entity.angle)
 	var type = str(entity.get("rock_type", "carbon"))
 	var r: float = entity.r
-	var outline=PackedVector2Array()
-	for i in entity.shape.size():
-		var at=Vector2.from_angle(float(i)*TAU/entity.shape.size())*entity.r*entity.shape[i]
-		if type in ["peanut","bilobe","shard"]:at*=Vector2(1.18,.73)
-		outline.append(at)
-	draw_colored_polygon(outline,Color("29313b"))
-	draw_polyline(outline,Color("647481"),2,true)
-	var art = rock_art.get(type, rock_art.carbon)
-	var stretch = Vector2(1.0, 1.0)
-	if type in ["peanut", "bilobe", "shard"]: stretch = Vector2(1.12, 0.85)
-	draw_texture_rect(art, Rect2(-Vector2.ONE * r * 1.28 * stretch, Vector2.ONE * r * 2.56 * stretch), false, Color.WHITE.lerp(Color("fff7ce"), entity.hit * 3))
+	var variants: Array = ROCK_ART.get(type, ROCK_ART.carbon)
+	var seed = int(entity.get("detail_seed", entity.get("id", 0)))
+	var art: Texture2D = variants[posmod(seed, variants.size())]
+	draw_texture_rect(art, Rect2(-Vector2.ONE * r * 1.28, Vector2.ONE * r * 2.56), false, Color.WHITE.lerp(Color("fff2ce"), clampf(entity.hit * 2.6, 0, .40)))
 	var color: Color = Catalog.MINERALS[entity.ore].color
-	draw_polyline(PackedVector2Array([Vector2(-0.45, -0.4) * r, Vector2(-0.1, -0.12) * r, Vector2(0.18, -0.3) * r, Vector2(0.4, 0.2) * r]), Color(color,.75 if entity.get("vein",1)>=3 else .38 if entity.get("vein",1)>0 else .08), maxf(1, r / 30), true)
+	if entity.get("vein", 1) >= 2:
+		for i in 3:
+			var p = Vector2.from_angle(seed % 19 * .33 + i * 1.7) * r * (.18 + .11 * i)
+			draw_line(p, p + Vector2(.075, -.04) * r, Color(color, .35), maxf(1, r * .026), true)
 	draw_set_transform(Vector2.ZERO)
 	var special = int(entity.get("special", -1))
 	if special >= 0:
