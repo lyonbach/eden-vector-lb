@@ -64,12 +64,16 @@ static func pressure(galaxy: int, stage: int, leg: int) -> float:
 static func damage_scale(galaxy: int, stage: int) -> float:
 	return 1.0 + galaxy * 0.035 + stage * 0.025
 
+static func boss_challenge(galaxy: int, stage: int) -> float:
+	return smoothstep(19.0, 100.0, galaxy * STAGES + stage)
+
 static func boss_health(galaxy: int, stage: int) -> float:
 	# Do not drop back to a tutorial-sized boss at the next galaxy boundary.
 	var progress = galaxy * STAGES + stage
 	var finale=1.0+clampf((progress-20.0)/979.0,0,1)*.06
 	if galaxy==99 and stage==9:finale*=1.10
-	return 1400.0 * (1.0 + progress * 0.045) * research_pressure(progress) * finale
+	var pressure = 1.0 + boss_challenge(galaxy, stage) * .10
+	return 1400.0 * (1.0 + progress * 0.045) * research_pressure(progress) * finale * pressure
 
 static func threat(galaxy: int, stage: int) -> int:
 	return mini(9, stage + galaxy / 3)

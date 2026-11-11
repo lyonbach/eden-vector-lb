@@ -38,7 +38,7 @@ func tests():
   var rect=ViewportLayout.flight_rect(root);var p=BeltCourse.profile(s,rect)
   for wave in 12:
    w.entities.clear();w.spawn_belt_wall();var center=lerpf(rect.position.y,rect.end.y,w.belt_gap)
-   check(w.entities.size()>=6 and w.entities.size()<=8,"Belt wave respects mobile entity budgets")
+   check(w.entities.size()>=7 and w.entities.size()<=9,"Belt wave respects mobile entity budgets")
    for rock in w.entities:check(absf(rock.p.y-center)-rock.r*.84-17>=p.gap*.5 and rock.v.y==0,"Generated rocks never seal the advertised corridor")
  s=RunState.create();s.in_belt=true;s.shield=0;s.hull=1;w.begin(s);w.entities.clear();w.spawn_belt_wall();w.entities[0].p=w.player;w.entities[0].v=Vector2.ZERO;w.invulnerable=0;w.tick(.001)
  check(s.hull==0 and not w.active,"Belt collisions can genuinely destroy the ship")

@@ -58,6 +58,8 @@ static func fire(world, entity: Dictionary) -> void:
 			for gap in [.28,.50]:
 				if world.enemy_shots.size()>=156:break
 				world.enemy_shots.append({"p":entity.p+Vector2(-entity.r,side*22),"v":Vector2.from_angle(aim+side*gap)*245,"r":6.0,"damage":12.0*Campaign.damage_scale(state.galaxy,state.stage),"life":7.0,"dead":false,"age":0.0,"delay":.95,"owner":entity.id,"look":"orb","color":COLORS[primary],"base_speed":245.0})
+	var challenge = Campaign.boss_challenge(state.galaxy, state.stage)
+	entity.cooldown *= 1.0 - challenge * (.055 + .035 * float(phase) / 2.0)
 	var factor=Campaign.damage_scale(state.galaxy,state.stage)
 	for i in angles.size():
 		if world.enemy_shots.size()>=160: break

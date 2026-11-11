@@ -669,19 +669,29 @@ func spawn_pulsar_beam(y: float) -> void:
 	notice.emit("IŞINIM DARBESİ · İŞARETLİ ŞERİTTEN ÇIK"); sound.emit("warning")
 
 func spawn_belt_wall() -> void:
-	var rect=ViewportLayout.flight_rect(get_viewport());var course=BeltCourse.profile(run,rect)
-	var margin=minf(.48,(course.gap*.5+20)/maxf(1,rect.size.y))
-	belt_gap=clampf(belt_gap+rng.randf_range(-course.shift,course.shift)/maxf(1,rect.size.y),margin,1-margin)
-	var center=lerpf(rect.position.y,rect.end.y,belt_gap)
-	# One horizontal velocity per wave preserves the advertised safe corridor.
-	var speed=-rng.randf_range(course.speed_min,course.speed_max)
-	for i in int(course.count):
-		if entities.size()>=42:break
-		var radius=rng.randf_range(19,62)
-		var y=rng.randf_range(rect.position.y-25,rect.end.y+25)
-		if absf(y-center)<course.gap*.5+radius+20:y=center+(1 if y>=center else -1)*(course.gap*.5+radius+20+rng.randf_range(0,30))
-		spawn_asteroid(bounds().x+rng.randf_range(70,190),{"r":radius,"y":y,"vy":0,"split":true})
-		entities[-1].v.x=speed;entities[-1].spin=rng.randf_range(-1.2,1.2)
+	var rect = ViewportLayout.flight_rect(get_viewport())
+	var course = BeltCourse.profile(run, rect)
+	var height = maxf(1, rect.size.y)
+	var margin = minf(.48, (course.gap * .5 + 19) / height)
+	var direction = 1 if rng.randf() >= .5 else -1
+	var change = direction * rng.randf_range(.35, 1.0) * course.shift / height
+	if belt_gap + change < margin or belt_gap + change > 1 - margin: change = -change
+	belt_gap = clampf(belt_gap + change, margin, 1 - margin)
+	var center = lerpf(rect.position.y, rect.end.y, belt_gap)
+	# Stagger the boulders across several approach distances, with a narrow
+	# speed range so one wave cannot unexpectedly overtake the previous one.
+	var speed = -rng.randf_range(course.speed_min, course.speed_max)
+	var count: int = course.count
+	var first_side = 1 if rng.randf() >= .5 else -1
+	for i in count:
+		if entities.size() >= 42: break
+		var radius = rng.randf_range(20, 63)
+		var side = first_side if i % 2 == 0 else -first_side
+		var y = BeltCourse.safe_y(rect, center, course.gap, radius, side, rng)
+		var lead = 68 + course.scatter * (i + rng.randf()) / count
+		spawn_asteroid(bounds().x + lead, {"r":radius, "y":y, "vy":0, "split":true})
+		entities[-1].v.x = speed
+		entities[-1].spin = rng.randf_range(-1.2, 1.2)
 
 func move_boss(entity: Dictionary, dt: float) -> void:
 	var area = bounds(); var age: float = entity.age; var type = int(entity.get("archetype", 0))

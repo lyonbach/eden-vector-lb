@@ -64,7 +64,8 @@ func tests():
    state.stage=stage
    var hp=Campaign.boss_health(g,stage)
    var old=1400.0*(1+(g*10+stage)*.045)*Campaign.research_pressure(g*10+stage)
-   check(hp>=old and hp<=old*1.167,"Boss health stays within the measured modest increase")
+   var previous_hp=old*(1.0+clampf((g*10+stage-20.0)/979.0,0,1)*.06)*(1.10 if g==99 and stage==9 else 1.0)
+   check(hp>=previous_hp and hp<=previous_hp*1.101,"Boss resilience is raised by at most ten percent over 1.7")
    if g*10+stage<20:check(is_equal_approx(hp,old),"Early learning fights retain their health")
    for r in 4:
     state.route=r;main.world.begin(state);var estimate=panel.model.estimate(main.world)
