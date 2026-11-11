@@ -16,6 +16,7 @@ var velocity: Vector2 = Vector2.ZERO
 var hazards: Array = []
 var hazard_timer: float = 12.0
 var special_delay: float = 35.0
+var motherlode_spawned := false
 var repair_cooldown: float = 0.0
 var belt_gap: float = 0.5
 var bank: float = 0.0
@@ -79,6 +80,7 @@ func begin(state: RunState) -> void:
 
 func reset_field() -> void:
 	entities.clear(); shots.clear(); enemy_shots.clear(); minerals.clear(); missiles.clear()
+	motherlode_spawned = false
 	hazards.clear(); player_mines.clear(); mission.clear(); status_effects.clear(); signature_hits = 0; gate_timer = 13.0; velocity = Vector2.ZERO; hazard_timer = 12.0; repair_cooldown = 0.0
 	particles.clear(); floaters.clear(); explosions.clear(); escape_actor.clear()
 	support_timer=0; lattice_cooldown=0
@@ -139,7 +141,8 @@ func start_drag(index: int, at: Vector2) -> void:
 
 func spawn_asteroid(x: float = -1.0, extra: Dictionary = {}) -> void:
 	if entities.size() >= 42: return
-	var motherlode = not run.in_belt and not ExpeditionLog.active(run) and not extra.has("r") and (run.galaxy>0 or run.stage>=2) and special_delay<0 and rng.randf()<.045
+	var scheduled = EncounterRates.motherlode_time(run) if not motherlode_spawned and not extra.has("r") else -1.0
+	var motherlode = scheduled >= 0 and run.route_time >= scheduled
 	var radius = float(extra.get("r", rng.randf_range(98,126) if motherlode else rng.randf_range(25,65)))
 	var ore = extra.get("ore", Economy.ore_type(run,rng))
 	var special = int(extra.get("special", -1))
@@ -153,7 +156,10 @@ func spawn_asteroid(x: float = -1.0, extra: Dictionary = {}) -> void:
 	var y = extra.get("y", rng.randf_range(150 + radius, maxf(150 + radius, bounds().y - 145 - radius)))
 	var health = EncounterRates.asteroid_health(run,radius) * (2.5 if special >= 0 else 1)
 	if motherlode:
-		health*=4.2;special_delay=24;notice.emit(ExpeditionText.t("motherlode"))
+		health *= 3.4
+		motherlode_spawned = true
+		special_delay = maxf(special_delay, 24.0)
+		notice.emit(ExpeditionText.t("motherlode"))
 	entities.append({"id": next_id, "kind": "asteroid", "p": Vector2(x if x >= 0 else bounds().x + 100, y),
 		"v": Vector2(-rng.randf_range(55,75) if motherlode else -rng.randf_range(115, 205) * (1.0 + minf(0.35, run.stage * 0.018 + run.galaxy * 0.004)), extra.get("vy", rng.randf_range(-12, 12))),
 		"r": radius, "hp": health, "max_hp": health, "angle": rng.randf() * TAU,
@@ -169,7 +175,7 @@ func spawn_drone(forced: String = "") -> void:
 	if forced.is_empty() and run.route == 1:
 		var focus = {"scavengers": "scavenger", "snipers": "sniper", "shield": "bulwark", "swarm": "manta", "siege": "carrier"}.get(Scenario.mission(run.galaxy, run.stage), "")
 		if not focus.is_empty() and rng.randf() < 0.65: kind = focus
-	var health = Difficulty.rules(run.difficulty_id).health * {"carrier": 100.0, "bulwark": 80.0, "sniper": 40.0, "scavenger": 45.0, "interceptor": 35.0}.get(kind, 45.0) * Campaign.pressure(run.galaxy, run.stage, run.route)
+	var health = Difficulty.rules(run.difficulty_id).health * {"carrier": 100.0, "bulwark": 80.0, "sniper": 40.0, "scavenger": 45.0, "interceptor": 35.0}.get(kind, 45.0) * Campaign.pressure(run.galaxy, run.stage, run.route) * EncounterRates.resilience(run)
 	entities.append({"id": next_id, "kind": kind, "p": Vector2(bounds().x + 90, y), "base_y": y,
 		"r": 39.0 if kind == "carrier" else 28.0, "hp": health, "max_hp": health, "age": 0.0, "phase": rng.randf() * TAU,
 		"cooldown": 3.0 if kind == "sniper" else 2.4, "hit": 0.0, "dead": false, "stolen": {}})
@@ -258,8 +264,17 @@ func destroy(entity: Dictionary, split: bool = true) -> void:
 		if not ExpeditionFlight.salvage_allowed(self):return
 		Economy.enemy_loot(self,entity)
 
+func can_target(entity: Dictionary, area: Vector2) -> bool:
+	if entity.dead: return false
+	var r: float = entity.r
+	var inset = minf(96.0, area.x * .08)
+	if run.galaxy == 0 and run.stage < 2: inset = minf(inset, 24.0)
+	if entity.kind == "boss": inset = minf(inset, 44.0)
+	var p: Vector2 = entity.p
+	return p.x >= -r * .25 and p.x <= area.x - inset and p.y >= -r * .25 and p.y <= area.y + r * .25
+
 func hit(entity: Dictionary, amount: float, source: String = "") -> void:
-	if entity.dead:
+	if entity.dead or (not source.is_empty() and not can_target(entity, bounds())):
 		return
 	if Scenario.region(run.galaxy) == "swarm" and entity.kind in ["manta", "leech"] and not entity.get("flock_broken",false) and entities.any(func(e): return not e.dead and e.id != entity.id and e.get("flock", -1) == entity.get("flock", -2) and e.p.distance_to(entity.p) < 120): amount *= .75
 	if entity.kind == "bulwark" and sin(entity.get("age", 0.0) * 1.4) > 0 and source not in ["laser", "microwave"]: amount *= 0.4
@@ -295,8 +310,9 @@ func nova() -> void:
 	flash_color = Color("79edcb")
 	enemy_shots.clear()
 	for entity in entities.duplicate():
+		if not can_target(entity, bounds()): continue
 		if entity.kind == "boss":
-			hit(entity, entity.max_hp * 0.12)
+			hit(entity, entity.max_hp * 0.12, "nova")
 		else:
 			destroy(entity, false)
 	sound.emit("nova"); notice.emit("NOVA ATEŞLENDİ · KORİDOR TEMİZ")
@@ -353,8 +369,9 @@ func fire_side_weapons() -> void:
 func nearest_target(at: Vector2) -> Dictionary:
 	var closest: Dictionary = {}
 	var distance = INF
+	var area = bounds()
 	for entity in entities:
-		if entity.dead or entity.p.x > bounds().x + 20:
+		if not can_target(entity, area):
 			continue
 		var candidate = at.distance_squared_to(entity.p)
 		if candidate < distance:
@@ -508,6 +525,7 @@ func tick(dt: float) -> void:
 					sound.emit("explosion_small")
 		if not active:
 			return
+	var targets = entities.filter(func(e): return can_target(e, area)) if not shots.is_empty() else []
 	for shot in shots.duplicate():
 		if shot.get("delay",0) > 0: shot.delay -= dt; continue
 		shot.previous = shot.p; shot.previous_travel = shot.travel
@@ -519,7 +537,7 @@ func tick(dt: float) -> void:
 		if shot.kind == "laser":
 			tail -= shot.v.normalized() * minf(shot.length, shot.previous_travel)
 		var candidates: Array = []
-		for entity in entities:
+		for entity in targets:
 			if entity.dead or shot.hits.has(entity.id):
 				continue
 			if Geometry2D.get_closest_point_to_segment(entity.p, tail, shot.p).distance_to(entity.p) < entity.r + shot.width:
@@ -532,7 +550,7 @@ func tick(dt: float) -> void:
 			if shot.get("source") == "signature": SignatureArsenal.impact(self, shot, entity)
 			if shot.kind == "magma":
 				for neighbor in entities.duplicate():
-					if not neighbor.dead and neighbor.id != entity.id and neighbor.p.distance_to(entity.p) < (95 if run.level >= 50 else 70): hit(neighbor, shot.damage * (.25 if run.level >= 110 else .2))
+					if not neighbor.dead and neighbor.id != entity.id and neighbor.p.distance_to(entity.p) < (95 if run.level >= 50 else 70): hit(neighbor, shot.damage * (.25 if run.level >= 110 else .2), "magma")
 			if not active:
 				return
 			if shot.remaining <= 0:
@@ -541,7 +559,7 @@ func tick(dt: float) -> void:
 		missile.life -= dt
 		var target: Dictionary = {}
 		for entity in entities:
-			if entity.id == missile.target and not entity.dead:
+			if entity.id == missile.target and can_target(entity, area):
 				target = entity; break
 		if target.is_empty():
 			target = nearest_target(missile.p)
@@ -594,7 +612,7 @@ func tick(dt: float) -> void:
 	finish_transition_if_clear()
 
 func snapshot() -> Dictionary:
-	return {"support_timer":support_timer,"lattice_cooldown":lattice_cooldown,"player": player, "velocity": velocity, "hazards": hazards.duplicate(true), "hazard_timer": hazard_timer, "special_delay": special_delay, "repair_cooldown": repair_cooldown, "belt_gap": belt_gap, "bank": bank, "invulnerable": invulnerable, "shield_delay": shield_delay,
+	return {"motherlode_spawned":motherlode_spawned,"support_timer":support_timer,"lattice_cooldown":lattice_cooldown,"player": player, "velocity": velocity, "hazards": hazards.duplicate(true), "hazard_timer": hazard_timer, "special_delay": special_delay, "repair_cooldown": repair_cooldown, "belt_gap": belt_gap, "bank": bank, "invulnerable": invulnerable, "shield_delay": shield_delay,
 		"entities": entities.duplicate(true), "shots": shots.duplicate(true), "enemy_shots": enemy_shots.duplicate(true),
 		"minerals": minerals.duplicate(true), "missiles": missiles.duplicate(true), "next_id": next_id,
 		"fire_timer": fire_timer, "missile_timer": missile_timer, "side_timer": side_timer, "spawn_timer": spawn_timer, "drone_timer": drone_timer,
@@ -610,7 +628,9 @@ func restore(state: RunState, data: Dictionary) -> void:
 	hazard_timer = float(data.get("hazard_timer", 12)); special_delay = float(data.get("special_delay", 35)); repair_cooldown = float(data.get("repair_cooldown", 0)); belt_gap = float(data.get("belt_gap", 0.5))
 	player = data.get("player", Vector2(285, bounds().y * 0.5))
 	bank = data.get("bank", 0.0); invulnerable = data.get("invulnerable", 1.0); shield_delay = data.get("shield_delay", 0.0)
-	entities = valid_list(data.get("entities", [])); shots = valid_list(data.get("shots", []))
+	entities = valid_list(data.get("entities", []))
+	motherlode_spawned = bool(data.get("motherlode_spawned", entities.any(func(e): return e.get("motherlode",false))))
+	shots = valid_list(data.get("shots", []))
 	enemy_shots = valid_list(data.get("enemy_shots", [])); minerals = valid_list(data.get("minerals", [])); missiles = valid_list(data.get("missiles", []))
 	next_id = data.get("next_id", 1); fire_timer = data.get("fire_timer", 0.0); missile_timer = data.get("missile_timer", 1.0)
 	side_timer = data.get("side_timer", 0.5)
@@ -755,7 +775,7 @@ func tick_player_mines(dt: float) -> void:
 		mine.life -= dt; mine.arm -= dt
 		if mine.arm > 0: continue
 		for e in entities.duplicate():
-			if not e.dead and e.p.distance_to(mine.p) < 64:
+			if can_target(e, bounds()) and e.p.distance_to(mine.p) < 64:
 				hit(e, mine.damage, "magma"); mine.life = 0; explosion(mine.p, 40); break
 	player_mines = player_mines.filter(func(m): return m.life > 0)
 

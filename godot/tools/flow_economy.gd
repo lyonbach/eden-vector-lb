@@ -73,6 +73,13 @@ func estimate(w) -> Dictionary:
 		if s.galaxy>0 or s.stage>=4:enemies+=minf(9,eta/10.0)
 	for ore_type in ore:
 		ore[ore_type]+=mean_drop.get(ore_type,0.0)*Economy.ore_weights(s)[ore_type]/base_weights[ore_type]*rocks*destruction*pickup_fraction*multiplier
+	# The planned giant replaces one ordinary spawn; skipping does not grant its
+	# full reward as if the player had spent time mining it.
+	var giant_at = EncounterRates.motherlode_time(s)
+	if rocks > 0 and giant_at >= 0 and not w.motherlode_spawned and remaining > maxf(0, giant_at - s.route_time) + 2:
+		var giant_effort = minf(destruction, potential(s) / maxf(1, EncounterRates.asteroid_health(s, 112) * 3.4))
+		for ore_type in ore:
+			ore[ore_type] += Economy.ore_weights(s)[ore_type] * 6 * giant_effort * pickup_fraction * multiplier
 	for entity in w.entities:
 		if entity.dead or entity.kind=="boss":continue
 		if entity.kind=="asteroid":

@@ -11,5 +11,21 @@ static func wave_size(state) -> int:
 	if CosmicRegions.dyson(state.galaxy):return 2
 	return 4 if Scenario.region(state.galaxy)=="swarm" else 2 if Scenario.region(state.galaxy)=="cartel" else 1
 
+# Fixed campaign curve: new equipment stays useful, and weak builds are not
+# punished by enemies secretly matching the player's level.
+static func resilience(state) -> float:
+	var progress = state.galaxy * Campaign.STAGES + state.stage
+	var gain = .92 * smoothstep(15.0, 100.0, progress) + .83 * smoothstep(110.0, 610.0, progress)
+	return 1.0 + gain * (.45 if ExpeditionLog.active(state) else 1.0)
+
+static func motherlode_time(state) -> float:
+	if state.in_belt or ExpeditionLog.active(state) or state.route != 1:
+		return -1.0
+	if state.galaxy == 0 and state.stage < 2:
+		return -1.0
+	if posmod(state.galaxy * 2 + state.stage, 3) != 1:
+		return -1.0
+	return minf(39.0, float(state.route_spec().duration) * .52)
+
 static func asteroid_health(state,radius: float) -> float:
-	return Difficulty.rules(state.difficulty_id).health*radius*(.75+state.route*.08)*Campaign.pressure(state.galaxy,state.stage,state.route)*sqrt(Campaign.research_pressure(state.galaxy*10+state.stage))
+	return Difficulty.rules(state.difficulty_id).health*radius*(.75+state.route*.08)*Campaign.pressure(state.galaxy,state.stage,state.route)*sqrt(Campaign.research_pressure(state.galaxy*10+state.stage))*resilience(state)
