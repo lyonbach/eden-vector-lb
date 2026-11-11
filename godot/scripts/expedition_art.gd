@@ -6,6 +6,12 @@ const ATLASES = [
 	"res://assets/backgrounds/expeditions/cave-a-v1.jpg", "res://assets/backgrounds/expeditions/cave-b-v1.jpg",
 ]
 const CAVE_STRIP = [0, 1, 3, 4, 2, 5]
+const SECTION_LENGTH := 1540.0
+const SEAM_HALF_WIDTH := 106.0
+const COLUMN_SPACING := 20.0
+const CAVE_IMAGE_ROWS := [0.0, .32, .69, 1.0]
+const CAVE_LIGHT := [.61, .80, .82, .59]
+const SURFACE_LIGHT := [.78, .78, .80, .66, .62]
 static var last_atlas := -1
 static var texture: Texture2D
 
@@ -14,49 +20,100 @@ static func art_slot(cave: bool, index: int) -> Vector2i:
 	return Vector2i((2 if cave else 0) + strip / 3, strip % 3)
 
 static func background(painter) -> void:
-	var w = painter.world
-	if not ExpeditionLog.active(w.run) or w.run.exploration.activity.type not in ["surface", "cave"]: return
-	var p = ExpeditionBiomes.for_world(w)
-	var size: Vector2 = w.bounds()
-	var slot = art_slot(p.cave, p.index)
+	var world = painter.world
+	if not ExpeditionLog.active(world.run) or world.run.exploration.activity.type not in ["surface", "cave"]:
+		return
+	var profile = ExpeditionBiomes.for_world(world)
+	var size: Vector2 = world.bounds()
+	var slot = art_slot(profile.cave, profile.index)
 	if last_atlas != slot.x or texture == null:
 		texture = load(ATLASES[slot.x])
 		last_atlas = slot.x
-	var height = texture.get_height() / 3.0
-	var source = Rect2(0, slot.y * height + 2, texture.get_width(), height - 4)
-	var extent = source.size * maxf(size.x / source.size.x, size.y / source.size.y) * 1.18
-	var margin = (extent - size) * .5
-	var progress = clampf(w.run.route_time / float(w.run.exploration.activity.duration), 0, 1)
-	var pan = Vector2(lerpf(margin.x*.64, -margin.x*.64, progress), 0) + painter.depth.offset(0)
-	pan = pan.clamp(-margin, margin)
-	painter.draw_texture_rect_region(texture, Rect2(-margin + pan, extent), source, Color(.73,.77,.82) if p.cave else Color(.66,.72,.79))
-	terrain(painter, p, size, source, progress)
 
-static func terrain(a, p: Dictionary, size: Vector2, source: Rect2, progress: float) -> void:
-	var top = PackedVector2Array([Vector2(-32, 0)])
-	var bottom = PackedVector2Array([Vector2(-32, size.y)])
-	var roof = PackedVector2Array()
-	var floor = PackedVector2Array()
-	for x in range(-32, int(size.x) + 65, 16):
-		var gap = ExpeditionFlight.corridor(a.world, x) if p.cave else Vector2(-40, ExpeditionFlight.surface_floor(a.world, x))
-		top.append(Vector2(x, gap.x)); bottom.append(Vector2(x, gap.y))
-		roof.append(Vector2(x, gap.x)); floor.append(Vector2(x, gap.y))
-	top.append(Vector2(size.x + 64, 0)); bottom.append(Vector2(size.x + 64, size.y))
-	if p.cave: textured_wall(a, top, roof, p, size, source, progress, true)
-	textured_wall(a, bottom, floor, p, size, source, progress, false)
+	# The photograph and the collision surface advance by the same world distance.
+	var travel = ExpeditionFlight.terrain_travel(world, profile)
+	var origin = travel + float(posmod(profile.seed, 420)) + 260.0
+	var strip_height = texture.get_height() / 3.0
+	var region = Rect2(0, slot.y * strip_height + 2, texture.get_width(), strip_height - 4)
+	var first = floori(origin / SECTION_LENGTH)
+	var last = floori((origin + size.x + SEAM_HALF_WIDTH) / SECTION_LENGTH)
+	for section in range(first, last + 1):
+		var seam = section * SECTION_LENGTH - origin
+		var overlap = Vector2(maxf(0, seam - SEAM_HALF_WIDTH), minf(size.x, seam + SEAM_HALF_WIDTH))
+		if overlap.y > overlap.x:
+			draw_strip(painter, profile, region, size, origin, section - 1, overlap)
+			draw_strip(painter, profile, region, size, origin, section, overlap, true)
+		var body = Vector2(maxf(0, seam + SEAM_HALF_WIDTH), minf(size.x, seam + SECTION_LENGTH - SEAM_HALF_WIDTH))
+		if body.y > body.x:
+			draw_strip(painter, profile, region, size, origin, section, body)
 
-static func textured_wall(a, vertices: PackedVector2Array, edge: PackedVector2Array, p: Dictionary,
-		size: Vector2, source: Rect2, progress: float, ceiling: bool) -> void:
-	var uv = PackedVector2Array()
+static func section_anchor(seed: int, section: int) -> float:
+	# Adjacent sections meet on the same part of the image. Seeded framing
+	# varies the landmarks that pass through the scene without changing gameplay.
+	var inset = lerpf(.10, .27, float(posmod(hash(Vector2i(posmod(seed, 1000003), section)), 257)) / 256.0)
+	return inset if posmod(section, 2) == 0 else 1.0 - inset
+
+static func draw_strip(painter, profile: Dictionary, region: Rect2, size: Vector2,
+		origin: float, section: int, span: Vector2, blend_in: bool = false) -> void:
+	var world = painter.world
+	var light_levels = CAVE_LIGHT if profile.cave else SURFACE_LIGHT
+	var row_count: int = light_levels.size()
+	var left_u = section_anchor(profile.seed, section)
+	var right_u = section_anchor(profile.seed, section + 1)
 	var atlas_size = texture.get_size()
-	var x_shift = lerpf(.11, -.11, progress)
-	for at in vertices:
-		var x = clampf(at.x / size.x * .74 + .13 + x_shift, 0, 1)
-		var y = clampf(at.y / size.y, 0, 1) * .62 + (.015 if ceiling else .365)
-		uv.append((source.position + Vector2(x, y) * source.size) / atlas_size)
-	a.draw_polygon(vertices, PackedColorArray([Color(.57,.60,.63) if ceiling else Color(.65,.67,.71)]), uv, texture)
-	a.draw_polyline(edge, p.sky.darkened(.3), 5, true)
-	a.draw_polyline(edge, Color(p.light, .72), 1.5, true)
+	var segment_start = section * SECTION_LENGTH
+	var rect = ViewportLayout.flight_rect(world.get_viewport())
+	var travel = ExpeditionFlight.terrain_travel(world, profile)
+	var legacy = not world.run.exploration.activity.has("min_duration")
+	var columns = maxi(1, ceili((span.y - span.x) / COLUMN_SPACING))
+	var points = PackedVector2Array()
+	var indices = PackedInt32Array()
+	var uvs = PackedVector2Array()
+	var colors = PackedColorArray()
+	var vertex_count = (columns + 1) * row_count
+	points.resize(vertex_count)
+	uvs.resize(vertex_count)
+	colors.resize(vertex_count)
+	indices.resize(columns * (row_count - 1) * 6)
+
+	for column in range(columns + 1):
+		var x = lerpf(span.x, span.y, float(column) / columns)
+		var local_x = x + origin - segment_start
+		var u = lerpf(left_u, right_u, local_x / SECTION_LENGTH)
+		var opacity = smoothstep(-SEAM_HALF_WIDTH, SEAM_HALF_WIDTH, local_x) if blend_in else 1.0
+		var rows = [0.0]
+		if profile.cave:
+			var gap = ExpeditionFlight.corridor(world, x) if legacy else ExpeditionBiomes.gap_at(profile, rect, travel + x)
+			rows.append(clampf(gap.x, 0, size.y))
+			rows.append(clampf(gap.y, 0, size.y))
+		else:
+			var floor_y = ExpeditionFlight.surface_floor(world, x) if legacy else ExpeditionBiomes.floor_at(profile, rect, travel + x)
+			floor_y = clampf(floor_y, 0, size.y)
+			rows.append(maxf(0, floor_y - 8.0))
+			rows.append(floor_y)
+			rows.append(minf(floor_y + 26.0, size.y))
+		rows.append(size.y)
+		for row in row_count:
+			var index = column * row_count + row
+			points[index] = Vector2(x, rows[row])
+			# The surface panorama keeps its original vertical perspective.
+			# Only the shading follows the near-ground collision surface.
+			var v = CAVE_IMAGE_ROWS[row] if profile.cave else float(rows[row]) / size.y
+			uvs[index] = (region.position + Vector2(u, v) * region.size) / atlas_size
+			var light: float = light_levels[row]
+			colors[index] = Color(light, light, light, opacity)
+			if column < columns and row < row_count - 1:
+				var next_column = index + row_count
+				var triangle = (column * (row_count - 1) + row) * 6
+				indices[triangle] = index
+				indices[triangle + 1] = next_column
+				indices[triangle + 2] = index + 1
+				indices[triangle + 3] = next_column
+				indices[triangle + 4] = next_column + 1
+				indices[triangle + 5] = index + 1
+
+	RenderingServer.canvas_item_add_triangle_array(painter.get_canvas_item(), indices, points, colors, uvs,
+		PackedInt32Array(), PackedFloat32Array(), texture.get_rid())
 
 static func objectives(a) -> void:
 	var w=a.world
