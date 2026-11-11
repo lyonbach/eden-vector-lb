@@ -1,0 +1,86 @@
+extends SceneTree
+
+var passed := 0
+var failed := 0
+
+func _initialize() -> void:
+	call_deferred("test")
+
+func check(ok: bool, label: String) -> void:
+	if ok: passed += 1
+	else: failed += 1; push_error("FAIL " + label)
+
+func test() -> void:
+	var s = RunState.create()
+	var w = FlightWorld.new()
+	root.add_child(w)
+	w.set_process(false)
+	w.set_physics_process(false)
+	var last := 1.0
+	var giant_count := 0
+	for g in 100:
+		s.galaxy = g
+		var heard := {}
+		var boss_heard := {}
+		for stage in 10:
+			s.stage = stage
+			s.route = 0
+			var multiplier = EncounterRates.resilience(s)
+			check(multiplier >= last and multiplier <= 2.75, "Enemy endurance progresses within fixed bounds")
+			last = multiplier
+			if stage < 9: heard[MusicCatalog.flight(s)] = true
+			boss_heard[MusicCatalog.flight(s, true)] = true
+			if stage == 9: check(MusicCatalog.flight(s, true) == "boss_battle_mode", "Final galaxy duel has the new battle track")
+			s.route = 1
+			if EncounterRates.motherlode_time(s) >= 0: giant_count += 1
+		check(heard.size() == MusicCatalog.FLIGHT_PLAYLIST.size(), "Every ordinary score is heard once across each galaxy's first nine stages")
+		check(boss_heard.size() > 1, "Boss music has variety")
+	check(giant_count >= 300 and giant_count <= 340, "Large rock events are present but sparse across the campaign")
+	s.galaxy = 1; s.in_belt = true
+	check(MusicCatalog.flight(s) == "escape" and EncounterRates.motherlode_time(s) < 0, "Escape is in the early belt rotation; no resource giant there")
+	s.in_belt = false
+	var seen := {}
+	for cave in [false, true]:
+		for i in 6:
+			var slot = ExpeditionArt.art_slot(cave, i)
+			seen[slot] = true
+			var texture = load(ExpeditionArt.ATLASES[slot.x])
+			check(texture is Texture2D and texture.get_height() % 3 == 0, "Biome points to a complete panoramic strip")
+	check(seen.size() == 12, "All twelve exploration biomes use a unique scene")
+	var depth = ParallaxField.new()
+	depth.focus = Vector2(.4, .2)
+	check(depth.offset(0).length() < depth.offset(1).length() and depth.offset(1).length() < depth.offset(2).length(), "Planet, station and debris move in physical depth order")
+
+	s.galaxy = 9; s.stage = 1; s.route = 1; s.route_time = 0
+	w.begin(s); w.entities.clear()
+	var spawn_time = EncounterRates.motherlode_time(s)
+	check(spawn_time > 15.0, "The tenth galaxy includes a mid-route giant")
+	s.route_time = spawn_time
+	w.spawn_asteroid()
+	var giant: Dictionary = w.entities.back()
+	check(giant.motherlode and giant.r >= 98 and giant.hp > EncounterRates.asteroid_health(s, giant.r) * 3, "A scheduled resource giant is distinctly large and robust")
+	var old_snapshot = w.snapshot()
+	w.restore(s, old_snapshot)
+	w.spawn_asteroid()
+	check(w.entities.filter(func(e): return e.get("motherlode", false)).size() == 1, "Saving and resuming does not respawn the giant")
+	w.destroy(w.entities[0], false)
+	check(w.minerals.size() == 5, "Mining the giant awards a dedicated five-piece payout")
+
+	w.entities.clear(); w.minerals.clear()
+	w.spawn_drone("drone")
+	var target: Dictionary = w.entities.back()
+	target.p = Vector2(w.bounds().x + 10, w.bounds().y * .5)
+	var hp: float = target.hp
+	for source in ["laser","microwave","magma","plasma","missile"]:
+		w.hit(target, hp*4, source)
+	check(target.hp == hp and w.nearest_target(w.player).is_empty(), "Long range and homing shots cannot kill an unentered target")
+	w.active = true; s.novas = 1
+	w.nova()
+	check(not target.dead, "Nova only clears targets in the fight")
+	target.p.x = w.bounds().x * .73
+	w.hit(target, hp * 4, "laser")
+	check(target.dead, "The same shot kills the target once in play")
+	w.queue_free()
+	await process_frame
+	print("FLIGHT POLISH 17 TESTS: %d passed, %d failed" % [passed, failed])
+	quit(1 if failed else 0)

@@ -71,7 +71,7 @@ func tests():
    check(main.world.hazards.any(func(h):return h.get("kind","")=="pulsar" and h.warning>0),"Dyson boss telegraphs a collector beam before it damages the player")
  s.galaxy=0;s.in_belt=true;check(MusicCatalog.flight(s)=="hyperspace","Hyperspace accompanies the galaxy crossing")
  s.in_belt=false;s.exploration.activity={"type":"surface"};check(MusicCatalog.flight(s)=="digital_dojo","Digital Dojo accompanies surface exploration")
- s.exploration.activity.clear();s.galaxy=30;check(MusicCatalog.flight(s)=="sector_7_glitch" and MusicCatalog.flight(s,true)=="sector_7_glitch","Sector 7 Glitch belongs to the advanced Dyson encounters")
+ s.exploration.activity.clear();s.galaxy=30;s.stage=0;check(MusicCatalog.flight(s)=="sector_7_glitch" and MusicCatalog.flight(s,true)=="sector_7_glitch","Sector 7 Glitch belongs to the advanced Dyson encounters")
  for id in MusicCatalog.IDS:check(ResourceLoader.exists(MusicCatalog.path(id)),"Prepared music is importable: "+id)
  for locale in ["tr","en","it","de","es","ru"]:
   Loc.configure(locale);main.ui.rebuild();main.run=RunState.create();main.run.stage=4;main.run.route=2;main.set_phase("hangar");main.ui.show_discovery(main.run)

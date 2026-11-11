@@ -7,7 +7,8 @@ func check(value:bool,label:String):
 func _initialize():call_deferred("tests")
 func tests():
  var manifest=JSON.parse_string(FileAccess.get_file_as_string("res://assets/audio/original_music.json"))
- for row in manifest.tracks:
+ var extras=JSON.parse_string(FileAccess.get_file_as_string("res://assets/audio/music_additions.json"))
+ for row in manifest.tracks+extras.tracks:
   var stream=load(MusicCatalog.path(row.id))
   check(stream is AudioStreamOggVorbis,"Music imports as OGG Vorbis: "+row.id)
   check(absf(stream.get_length()-float(row.frames)/row.sample_rate)<.003 and stream.packet_sequence.sampling_rate==row.sample_rate,"Full original song duration and sample rate: "+row.id)

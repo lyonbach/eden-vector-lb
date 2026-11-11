@@ -1,0 +1,24 @@
+{
+  "tracks": [
+    {
+      "id": "boss_battle_mode",
+      "source_file": "Boss Battle Mode.wav",
+      "frames": 6395520,
+      "sample_rate": 48000,
+      "channels": 2,
+      "wav_sha256": "3334ebd02dfeb39203f7a2e6a327c04c7e3d3faf77164ada7f3c13075c5039ef",
+      "pcm_sha256": "9393d46d5cce9e6ef937a0a6817c1f8ff78104b03e6f0df8e11f64289f713884",
+      "ogg_sha256": "ead9adc80fa62dab75ab814a0fff16a70bd576b53a36b437547bb27093dfed92"
+    },
+    {
+      "id": "escape",
+      "source_file": "Escape.wav",
+      "frames": 7664640,
+      "sample_rate": 48000,
+      "channels": 2,
+      "wav_sha256": "f1fe722bb15e032f5be34309b68ffe7218d288b9a4082c4b8a2b95a50bc61b78",
+      "pcm_sha256": "f9ab2d470c7afd8dbfee2c5ab9ebda91612a3399612d36576ebf2d65f56b74a8",
+      "ogg_sha256": "3ae1f986c5851340599e3c6946cc9daffc65caff10942d6db76c97194acaf234"
+    }
+  ]
+}
