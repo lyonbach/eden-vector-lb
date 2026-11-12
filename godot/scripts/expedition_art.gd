@@ -46,6 +46,7 @@ static func background(painter) -> void:
 		var body = Vector2(maxf(0, seam + SEAM_HALF_WIDTH), minf(size.x, seam + SECTION_LENGTH - SEAM_HALF_WIDTH))
 		if body.y > body.x:
 			draw_strip(painter, profile, region, size, origin, section, body)
+	draw_terrain_edges(painter, profile, size.x, travel)
 
 static func section_anchor(seed: int, section: int) -> float:
 	# Adjacent sections meet on the same part of the image. Seeded framing
@@ -83,11 +84,11 @@ static func draw_strip(painter, profile: Dictionary, region: Rect2, size: Vector
 		var opacity = smoothstep(-SEAM_HALF_WIDTH, SEAM_HALF_WIDTH, local_x) if blend_in else 1.0
 		var rows = [0.0]
 		if profile.cave:
-			var gap = ExpeditionFlight.corridor(world, x) if legacy else ExpeditionBiomes.gap_at(profile, rect, travel + x)
+			var gap = ExpeditionFlight.corridor_at(profile, rect, travel + x, legacy)
 			rows.append(clampf(gap.x, 0, size.y))
 			rows.append(clampf(gap.y, 0, size.y))
 		else:
-			var floor_y = ExpeditionFlight.surface_floor(world, x) if legacy else ExpeditionBiomes.floor_at(profile, rect, travel + x)
+			var floor_y = ExpeditionFlight.floor_at(profile, rect, travel + x, legacy)
 			floor_y = clampf(floor_y, 0, size.y)
 			rows.append(maxf(0, floor_y - 8.0))
 			rows.append(floor_y)
@@ -114,6 +115,47 @@ static func draw_strip(painter, profile: Dictionary, region: Rect2, size: Vector
 
 	RenderingServer.canvas_item_add_triangle_array(painter.get_canvas_item(), indices, points, colors, uvs,
 		PackedInt32Array(), PackedFloat32Array(), texture.get_rid())
+
+static func draw_terrain_edges(painter, profile: Dictionary, width: float, travel: float) -> void:
+	var world = painter.world
+	var rect = ViewportLayout.flight_rect(world.get_viewport())
+	var legacy = not world.run.exploration.activity.has("min_duration")
+	var columns = maxi(1, ceili(width / 12.0))
+	var floor_edge = PackedVector2Array()
+	var ceiling_edge = PackedVector2Array()
+	for i in range(columns + 1):
+		var x = width * i / columns
+		if profile.cave:
+			var gap = ExpeditionFlight.corridor_at(profile, rect, travel + x, legacy)
+			ceiling_edge.append(Vector2(x, gap.x))
+			floor_edge.append(Vector2(x, gap.y))
+		else:
+			floor_edge.append(Vector2(x, ExpeditionFlight.floor_at(profile, rect, travel + x, legacy)))
+	var light_color: Color = profile.light.lerp(profile.accent, .24)
+	var rock_shadow: Color = profile.sky.darkened(.50)
+	if profile.cave:
+		draw_rock_lip(painter, ceiling_edge, -20.0, light_color, rock_shadow)
+	draw_rock_lip(painter, floor_edge, 23.0, light_color, rock_shadow)
+
+static func draw_rock_lip(painter, edge: PackedVector2Array, depth: float, light_color: Color, rock_shadow: Color) -> void:
+	# Shade only the rock side. Draw this after the atlas seams have blended.
+	var points = PackedVector2Array()
+	var colors = PackedColorArray()
+	var indices = PackedInt32Array()
+	var inner_color = Color(rock_shadow, .54)
+	var outer_color = Color(rock_shadow, 0.0)
+	for i in edge.size():
+		points.append(edge[i])
+		points.append(edge[i] + Vector2(0, depth))
+		colors.append(inner_color)
+		colors.append(outer_color)
+		if i > 0:
+			var a = (i - 1) * 2
+			indices.append_array([a, a + 2, a + 1, a + 2, a + 3, a + 1])
+	RenderingServer.canvas_item_add_triangle_array(painter.get_canvas_item(), indices, points, colors,
+		PackedVector2Array(), PackedInt32Array(), PackedFloat32Array())
+	painter.draw_polyline(edge, Color(rock_shadow, .86), 5.0, true)
+	painter.draw_polyline(edge, Color(light_color, .72), 2.0, true)
 
 static func objectives(a) -> void:
 	var w=a.world

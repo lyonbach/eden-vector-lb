@@ -9,23 +9,29 @@ static func terrain_travel(world, profile: Dictionary) -> float:
 	return world.run.route_time * speed
 
 static func corridor(world,x: float) -> Vector2:
+	var profile = ExpeditionBiomes.for_world(world)
+	var rect = ViewportLayout.flight_rect(world.get_viewport())
+	return corridor_at(profile, rect, x + terrain_travel(world, profile), not world.run.exploration.activity.has("min_duration"))
+
+static func corridor_at(profile: Dictionary, rect: Rect2, distance: float, legacy: bool) -> Vector2:
 	# An in-flight 1.1 save keeps its old terrain until that sortie ends.
-	if not world.run.exploration.activity.has("min_duration"):
-		var rect=ViewportLayout.flight_rect(world.get_viewport())
-		var distance=x+world.run.route_time*150
-		var seed=float(world.run.exploration.activity.get("seed",17813)%97)
+	if legacy:
+		var seed = float(int(profile.seed) % 97)
 		var center=rect.get_center().y+sin(distance*.0025+seed)*rect.size.y*.13+sin(distance*.006)*12
 		var half=maxf(90,rect.size.y*(.30+sin(distance*.0013+seed)*.035))
 		var ledge=pow(maxf(0,sin(distance*.009+seed)),10)*34
 		return Vector2(center-half+ledge,center+half-ledge*.7)
-	var profile = ExpeditionBiomes.for_world(world)
-	return ExpeditionBiomes.gap_at(profile, ViewportLayout.flight_rect(world.get_viewport()), x + terrain_travel(world, profile))
+	return ExpeditionBiomes.gap_at(profile, rect, distance)
 
 static func surface_floor(world,x: float) -> float:
-	if not world.run.exploration.activity.has("min_duration"):
-		return ViewportLayout.flight_rect(world.get_viewport()).end.y-12-sin((x+world.run.route_time*150)*.003)*22
-	var p=ExpeditionBiomes.for_world(world)
-	return ExpeditionBiomes.floor_at(p, ViewportLayout.flight_rect(world.get_viewport()), x + terrain_travel(world, p))
+	var profile = ExpeditionBiomes.for_world(world)
+	var rect = ViewportLayout.flight_rect(world.get_viewport())
+	return floor_at(profile, rect, x + terrain_travel(world, profile), not world.run.exploration.activity.has("min_duration"))
+
+static func floor_at(profile: Dictionary, rect: Rect2, distance: float, legacy: bool) -> float:
+	if legacy:
+		return rect.end.y - 12.0 - sin(distance * .003) * 22.0
+	return ExpeditionBiomes.floor_at(profile, rect, distance)
 
 static func tick(world,dt: float) -> void:
 	var event: Dictionary = world.run.exploration.activity
