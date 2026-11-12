@@ -279,6 +279,9 @@ func _draw() -> void:
 	if world.shock >= 0:
 		draw_arc(world.shock_origin, maxf(1, world.shock * 1450), 0, TAU, 180, Color(0.6, 1, 0.84, maxf(0, 1 - world.shock / 1.4)), 4, true)
 	draw_set_transform(Vector2.ZERO)
+	for entity in world.entities:
+		if not entity.dead and entity.hit > 0 and entity.has("impact_normal"):
+			draw_target_impact(entity)
 	if mode == "flight" and world.dragging:
 		var knob = world.drag_start + (world.drag_current - world.drag_start).limit_length(55)
 		draw_arc(world.drag_start, 65, 0, TAU, 48, Color("79edcb33"), 2, true)
@@ -299,6 +302,20 @@ func draw_damage_edges(size: Vector2) -> void:
 		var length = size.x if side % 2 == 0 else size.y
 		draw_texture_rect(damage_gradient, Rect2(0, 0, length, thickness), false, tint)
 	draw_set_transform(Vector2.ZERO)
+
+func draw_target_impact(entity: Dictionary) -> void:
+	var remaining = clampf(entity.hit / FlightWorld.TARGET_HIT_DURATION, 0.0, 1.0)
+	var fade = remaining * remaining
+	var radius = clampf(entity.r * .45, 12.0, 25.0)
+	var normal: Vector2 = entity.impact_normal
+	var contact: Vector2 = entity.p + normal * entity.r * .79
+	var color = Color("ffd6a3") if entity.kind == "asteroid" else Color("cbe9ff")
+	glow(contact, radius, color, fade * .72)
+	draw_circle(contact, 3.6 * remaining, Color(color.lightened(.45), fade), true, -1, true)
+	for i in [-1, 0, 1]:
+		var direction = normal.rotated(i * .58)
+		var spark = contact + direction * (3.0 + (1.0 - remaining) * 13.0)
+		draw_line(spark, spark + direction * radius * (.48 if i == 0 else .30), Color(color, fade * .90), 2.8, true)
 
 static func exhaust_strength(horizontal_speed: float) -> float:
 	var speed = clampf(horizontal_speed, -1, 1)

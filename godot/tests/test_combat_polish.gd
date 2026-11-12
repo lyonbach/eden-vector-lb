@@ -35,8 +35,14 @@ func test() -> void:
 	world.spawn_drone("drone")
 	var fighter: Dictionary = world.entities.back()
 	fighter.p = Vector2(690, 320)
-	world.hit(fighter, 1.0, "laser")
+	world.hit(fighter, 1.0, "laser", fighter.p + Vector2.UP * 50)
 	check(cues == ["hit_hull"], "Hull impact differs from asteroid impact")
+	check(fighter.hit == FlightWorld.TARGET_HIT_DURATION and fighter.impact_normal == Vector2.UP, "Nonlethal flash is anchored on the struck side of the hull")
+	world.hit(fighter, 1.0, "laser", fighter.p + Vector2.LEFT * 50)
+	check(fighter.impact_normal == Vector2.UP, "Rapid follow-up hits do not stack or reset the same flash")
+	fighter.hit = 0.0
+	world.hit(fighter, fighter.hp + 1.0, "laser")
+	check(fighter.dead and fighter.hit == 0.0, "A fatal hit uses the existing explosion instead of a second effect")
 	check(SpacePainter.exhaust_strength(-5) < SpacePainter.exhaust_strength(0) and SpacePainter.exhaust_strength(0) < SpacePainter.exhaust_strength(5), "Exhaust length responds in the correct direction")
 	for key in SoundSystem.ROCK_CUES:
 		for i in range(1, 4):
