@@ -53,8 +53,16 @@ func tests():
    check(main.ui.widgets.save_names[0].text=='draft '+locale,'A resize preserves an unfinished save name: '+locale)
    main._on_action('load_named','3')
    check(main.phase=='paused' and SaveStore.read('active').run.run_id==main.run.run_id,'Loading a named slot also updates Continue: '+locale)
-   main.run.credits=0;main.run.hull=0;main.set_phase('game_over')
+   main.run.credits=0;main.run.shield=0;main.run.hull=1;main.set_phase('flight');main.world.invulnerable=0
+   main.world.hurt(100)
+   check(main.phase=='game_over' and main.ui.screens.gameover_story.visible,'Losing the ship with no credits triggers the ending: '+locale)
    layout(main.ui,'gameover_story',str(size)+'/'+locale+'/ending')
+   check(main.ui.widgets.gameover_reason.text==ExpeditionText.t('ending_no_credits') and main.audio.track.is_empty(),'The credits ending gives the correct reason without menu music: '+locale)
+   tap(main.ui.widgets.gameover_load)
+   check(main.ui.screens.saves.visible,'The ending can open saved campaigns directly: '+locale)
+   main.ui.screens.saves.hide()
+   main.ui.rebuild()
+   check(main.ui.screens.gameover_story.visible,'Resizing preserves the ending: '+locale)
    main._on_action('gameover_close','')
    check(not main.ui.screens.gameover_story.visible and main.ui.screens.loss.visible,'End scene returns to reachable load/new-game actions: '+locale)
  main.queue_free();await process_frame

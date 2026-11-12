@@ -93,6 +93,11 @@ func button(parent: Control, value: String, rect: Rect2, command: String, argume
 	b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	parent.add_child(b); b.size=rect.size; localized_nodes.append(b); return b
 
+func close_button(parent: Control, command: String) -> Button:
+	var close = button(parent, "×", Rect2(parent.size.x - 76, 8, 56, 56), command)
+	close.add_theme_font_size_override("font_size", 23)
+	return close
+
 func box(parent: Control, rect: Rect2, bg: Color = Color("0b1925f5")) -> Panel:
 	var p = Panel.new(); p.position = rect.position; p.size = rect.size;p.clip_contents=true; p.add_theme_stylebox_override("panel", style(bg)); parent.add_child(p)
 	var trim=PanelTrim.new();trim.accent=Color.from_hsv(fposmod(.45+rect.position.x*.0003,.9),.4,.85);p.add_child(trim);trim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -154,14 +159,18 @@ func notification_text(parent: Control, value: String, rect: Rect2, size: int, c
 
 func rebuild() -> void:
 	var keep_new_game=screens.has("new_game") and screens.new_game.visible
+	var keep_settings = screens.settings.visible
+	var keep_ending = screens.gameover_story.visible
 	if screens.has("saves") and screens.saves.visible and widgets.has("save_names"):
 		for i in widgets.save_names.size():save_name_drafts[i]=widgets.save_names[i].text
 	layout_root()
 	for child in root.get_children():
 		root.remove_child(child); child.queue_free()
 	localized_nodes.clear(); save_buttons.clear(); screens.clear(); widgets.clear(); ship_cards.clear(); hangar_pages.clear(); hangar_tabs.clear(); build(); select_ship(selected)
+	if keep_ending: screens.gameover_story.show()
 	action.emit("refresh", "")
 	if keep_new_game:show_new_game(new_game_risk,[],selected)
+	if keep_settings: show_settings()
 
 func build_menu(s: Vector2) -> void:
 	if phone:
@@ -174,7 +183,7 @@ func build_menu(s: Vector2) -> void:
 	button(menu, "AYARLAR", Rect2(s.x - 635, 30, 110, 44), "settings")
 	button(menu, "HİKÂYE", Rect2(s.x - 510, 30, 110, 44), "story_replay")
 	button(menu, "UÇUŞ REHBERİ  ↗", Rect2(s.x - 385, 30, 190, 44), "help")
-	widgets.sound = button(menu, "SES AÇIK", Rect2(s.x - 175, 30, 100, 44), "sound")
+	button(menu, "KAPTAN SİCİLİ", Rect2(s.x - 175, 30, 152, 44), "records")
 	text(menu, "────   İNSANLIĞIN SON KEŞİF GÖREVİ", Rect2(100, 145, 700, 30), 13, MINT)
 	title_logo(menu, Rect2(90, 178, 590, 300))
 	text(menu, "Dünya geride kaldı. Umut, henüz keşfedilmedi.\nGemini seç. Kaynakları topla. Yeni bir yol aç.", Rect2(100, 492, 710, 60), 18, MUTED)
@@ -193,10 +202,10 @@ func build_phone_menu(s: Vector2) -> void:
 	var menu = screen("menu")
 	logo(menu, Vector2(17, 12), 42)
 	text(menu, "GALAXY MINER", Rect2(70, 16, 230, 32), 20, TEXT, true)
-	button(menu, "AYARLAR", Rect2(s.x - 455, 10, 105, 56), "settings")
-	button(menu, "HİKÂYE", Rect2(s.x - 340, 10, 105, 56), "story_replay")
-	button(menu, "REHBER", Rect2(s.x - 225, 10, 100, 56), "help")
-	widgets.sound = button(menu, "SES AÇIK", Rect2(s.x - 115, 10, 95, 56), "sound")
+	button(menu, "AYARLAR", Rect2(s.x - 498, 10, 128, 56), "settings")
+	button(menu, "HİKÂYE", Rect2(s.x - 360, 10, 94, 56), "story_replay")
+	button(menu, "REHBER", Rect2(s.x - 256, 10, 94, 56), "help")
+	button(menu, "KAPTAN SİCİLİ", Rect2(s.x - 152, 10, 132, 56), "records")
 	title_logo(menu, Rect2(18, 77, 286, 142))
 	text(menu, "İNSANLIĞIN SON KEŞİF GÖREVİ / 17.813", Rect2(325, 81, s.x - 345, 24), 11, MINT)
 	text(menu, "KARANLIĞIN ÖTESİNDE\nBİR GELECEK.", Rect2(325, 111, minf(540, s.x - 345), 70), 27, TEXT, true)
@@ -352,8 +361,7 @@ func build_pause(s: Vector2) -> void:
 		text(p, "UÇUŞ DURAKLATILDI.", Rect2(26, 67, 568, 60), 35, TEXT, true)
 		widgets.pause_hint=text(p, "İki taraftan sürükleyebilirsin.\nDiğer parmağınla Nova ve tamir kullan.", Rect2(26, 133, 568, 48), 17, MUTED)
 		widgets.abort_expedition=button(p,ExpeditionText.t("abort"),Rect2(26,133,568,56),"expedition_abort");widgets.abort_expedition.hide()
-		widgets.haptics = button(p, "", Rect2(26, 191, 278, 56), "haptics")
-		widgets.parallax = button(p, "", Rect2(316, 191, 278, 56), "parallax")
+		widgets.pause_settings = button(p, "AYARLAR", Rect2(26, 191, 568, 56), "settings")
 		button(p, "UÇUŞA DÖN  →", Rect2(26, 259, 568, 64), "resume", "", true)
 		button(p,ExpeditionText.t("slots"),Rect2(26,344,278,56),"load_manual")
 		button(p,"OTURUMU KORU / MENÜ",Rect2(316,344,278,56),"menu")
@@ -363,8 +371,7 @@ func build_pause(s: Vector2) -> void:
 	text(p, "UÇUŞ\nDURAKLATILDI.", Rect2(38, 78, 570, 120), 46, TEXT, true)
 	widgets.pause_hint=text(p,"Gemin ve kaynakların güvende.\nHazır olduğunda yoluna devam et.",Rect2(42,204,570,48),18,MUTED)
 	widgets.abort_expedition=button(p,ExpeditionText.t("abort"),Rect2(42,196,566,56),"expedition_abort");widgets.abort_expedition.hide()
-	widgets.haptics = button(p, "", Rect2(42, 260, 276, 48), "haptics")
-	widgets.parallax = button(p, "", Rect2(332, 260, 276, 48), "parallax")
+	widgets.pause_settings = button(p, "AYARLAR", Rect2(42, 260, 566, 48), "settings")
 	button(p, "UÇUŞA DÖN     →", Rect2(42, 325, 566, 58), "resume", "", true)
 	button(p,ExpeditionText.t("slots"),Rect2(42,399,276,48),"load_manual")
 	button(p,"OTURUMU KORU / MENÜ",Rect2(332,399,276,48),"menu")
@@ -396,7 +403,7 @@ func build_help(s: Vector2) -> void:
 	var size=Vector2(minf(s.x-24,900),438 if phone else minf(s.y-24,720))
 	var panel=box(overlay,Rect2((s-size)*.5,size))
 	text(panel,"UÇUŞ REHBERİ",Rect2(22,12,size.x-110,28),20,MINT,true)
-	button(panel,"×",Rect2(size.x-78,8,56,56),"close_help")
+	close_button(panel, "close_help")
 	var scroll=ScrollContainer.new();scroll.position=Vector2(22,70);scroll.size=size-Vector2(44,84);scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;panel.add_child(scroll);TextDragScroll.attach(scroll)
 	var body=VBoxContainer.new();body.mouse_filter=Control.MOUSE_FILTER_IGNORE;body.size_flags_horizontal=Control.SIZE_EXPAND_FILL;body.add_theme_constant_override("separation",14);scroll.add_child(body)
 	var entries=[
@@ -667,7 +674,8 @@ func banner(kicker: String, title: String, subtitle: String) -> void:
 	widgets.banner_kicker.text = kicker; widgets.banner_title.text = title; widgets.banner_subtitle.text = subtitle
 	banner_left = 2.5; widgets.banner.show()
 
-func update_preferences(haptics: bool, parallax: bool) -> void:
+func update_preferences(sound: bool, haptics: bool, parallax: bool) -> void:
+	widgets.sound.text = "SES AÇIK" if sound else "SES KAPALI"
 	widgets.haptics.text = "TİTREŞİM: " + ("AÇIK" if haptics else "KAPALI")
 	widgets.parallax.text = "DERİNLİK: " + ("AÇIK" if parallax else "KAPALI")
 
@@ -824,21 +832,39 @@ func starter_readout(spec: ShipSpec) -> String:
 	return "HIZ %d · KALKAN %d · ATEŞ ×%.2f" % [spec.speed,ceili(ShipDoctrine.shield_capacity(spec,0)),spec.weapon_power]
 
 func build_settings(s: Vector2) -> void:
-	var overlay=screen("settings",true)
-	var size=Vector2(minf(s.x-24,920),438 if phone else 510)
-	var p=box(overlay,Rect2((s-size)*.5,size))
-	text(p,"DİL / LANGUAGE",Rect2(20,12,size.x-110,26),18,MINT,true)
-	button(p,"×",Rect2(size.x-76,6,56,56),"settings_close")
-	var i=0;var width=(size.x-70)/4
+	var overlay = screen("settings", true)
+	var size = Vector2(minf(s.x - 24, 900), 434)
+	var p = box(overlay, Rect2((s - size) * .5, size))
+	text(p, "AYARLAR", Rect2(22, 15, size.x - 114, 42), 29, TEXT, true)
+	widgets.settings_close = close_button(p, "settings_close")
+	var left_width = (size.x - 64) * .60
+	var right_x = left_width + 42
+	var right_width = size.x - right_x - 22
+	text(p, "DİL / LANGUAGE", Rect2(22, 76, left_width, 22), 14, MINT, true)
+	text(p, ExpeditionText.t("settings_feedback"), Rect2(right_x, 76, right_width, 22), 14, MINT, true)
+	var i = 0
+	var language_width = (left_width - 8) * .5
 	for code in Loc.LANGUAGES:
-		var b=button(p,Loc.LANGUAGES[code],Rect2(20+(i%4)*(width+10),52+(i/4)*64,width,56),"language",code)
-		b.set_meta("language_code",code);widgets["language_"+code]=b;i+=1
-	text(p,"YENİ SEFER ZORLUĞU",Rect2(20,184,size.x-40,24),14,MINT,true)
+		var rect = Rect2(22 + (i % 2) * (language_width + 8), 102 + (i / 2) * 60, language_width, 56)
+		widgets["language_" + code] = button(p, Loc.LANGUAGES[code], rect, "language", code)
+		i += 1
+	var row = 0
+	for key in ["sound", "haptics", "parallax"]:
+		widgets[key] = button(p, "", Rect2(right_x, 102 + row * 60, right_width, 56), key)
+		row += 1
+	text(p, "YENİ SEFER ZORLUĞU", Rect2(22, 292, size.x - 44, 24), 14, MINT, true)
+	var difficulty_width = (size.x - 64) / 3
 	for n in Difficulty.ORDER.size():
-		var id=Difficulty.ORDER[n]
-		widgets["difficulty_"+id]=button(p,Difficulty.rules(id).title,Rect2(20+n*(size.x-30)/3,213,(size.x-60)/3,56),"difficulty",id)
-	widgets.difficulty_info=text(p,"",Rect2(20,278,size.x-40,57),14,MUTED);widgets.difficulty_info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	button(p,"KAPTAN SİCİLİ / BAŞARIMLAR",Rect2(20,size.y-76,size.x-40,56),"records","",true)
+		var id = Difficulty.ORDER[n]
+		widgets["difficulty_" + id] = button(p, Difficulty.rules(id).title,
+			Rect2(22 + n * (difficulty_width + 10), 320, difficulty_width, 56), "difficulty", id)
+	widgets.difficulty_info = text(p, "", Rect2(22, 384, size.x - 44, 42), 14, MUTED)
+	widgets.difficulty_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+
+func show_settings() -> void:
+	root.move_child(screens.settings, root.get_child_count() - 1)
+	screens.settings.show()
+	localize_visible()
 
 func update_settings(mode: String) -> void:
 	for code in Loc.LANGUAGES: widgets["language_"+code].disabled=code==Loc.locale
@@ -851,9 +877,9 @@ func build_records(s: Vector2) -> void:
 	var size=Vector2(minf(s.x-24,1000),438 if phone else minf(s.y-24,760))
 	var p=box(overlay,Rect2((s-size)*.5,size))
 	text(p,"KAPTAN SİCİLİ",Rect2(20,12,size.x-110,28),21,MINT,true)
-	button(p,"×",Rect2(size.x-76,6,56,56),"records_close")
-	widgets.records_summary=text(p,"",Rect2(20,51,size.x-40,61),14,TEXT);widgets.records_summary.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	var scroll=ScrollContainer.new();scroll.position=Vector2(20,118);scroll.size=Vector2(size.x-40,size.y-132);scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;p.add_child(scroll);TextDragScroll.attach(scroll)
+	close_button(p, "records_close")
+	widgets.records_summary=text(p,"",Rect2(20,72,size.x-40,61),14,TEXT);widgets.records_summary.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	var scroll=ScrollContainer.new();scroll.position=Vector2(20,140);scroll.size=Vector2(size.x-40,size.y-154);scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;p.add_child(scroll);TextDragScroll.attach(scroll)
 	var body=VBoxContainer.new();body.mouse_filter=Control.MOUSE_FILTER_IGNORE;body.size_flags_horizontal=Control.SIZE_EXPAND_FILL;body.add_theme_constant_override("separation",12);scroll.add_child(body)
 	widgets.badges={}
 	for badge in PilotLog.BADGES:
@@ -1051,15 +1077,64 @@ func show_exploration(run: RunState,index: int) -> void:
 	localize_visible()
 
 func build_gameover(s: Vector2) -> void:
-	var overlay=screen("gameover_story",true)
-	var image=TextureRect.new();image.texture=Story.IMAGES[0];image.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;image.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED;image.position=Vector2(18,18);image.size=Vector2(s.x*.48,s.y-36);image.mouse_filter=Control.MOUSE_FILTER_IGNORE;overlay.add_child(image)
-	text(overlay,ExpeditionText.t("game_over"),Rect2(s.x*.51,24,s.x*.47,74),25,MINT,true).autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	widgets.gameover_text=story_text(overlay,Rect2(s.x*.51,105,s.x*.47,s.y-195),17 if phone else 24)
-	button(overlay,Loc.t("DEVAM  →"),Rect2(s.x*.51,s.y-70,s.x*.47,56),"gameover_close","",true)
+	var overlay = screen("gameover_story")
+	var night = Color("090b12")
+	var viewport_size = get_viewport().get_visible_rect().size / root.scale
+	var safe_inset = root.position / root.scale
+	var backdrop = ColorRect.new()
+	backdrop.color = night
+	backdrop.position = -safe_inset
+	backdrop.size = viewport_size
+	overlay.add_child(backdrop)
+	var image = TextureRect.new()
+	image.texture = Story.IMAGES[5]
+	image.flip_h = true
+	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	image.position = -safe_inset
+	image.size = Vector2(s.x * .66 + safe_inset.x, viewport_size.y)
+	image.self_modulate = Color(.78, .75, .78)
+	image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	overlay.add_child(image)
+	var gradient = Gradient.new()
+	gradient.colors = PackedColorArray([Color(night, 0), night])
+	var texture = GradientTexture2D.new()
+	texture.gradient = gradient
+	var shade = TextureRect.new()
+	shade.texture = texture
+	shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	shade.position = Vector2(s.x * .29, -safe_inset.y)
+	shade.size = Vector2(s.x * .37 + 1.0, viewport_size.y)
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	overlay.add_child(shade)
 
-func show_gameover(run: RunState,no_fleet: bool) -> void:
-	widgets.gameover_text.text=ExpeditionText.t("game_over_help")+("\n\n"+ExpeditionText.t("no_fleet") if no_fleet else "")+"\n\n"+Loc.t("PUAN %06d") % Difficulty.score_for(run)
-	root.move_child(screens.gameover_story,root.get_child_count()-1);screens.gameover_story.show()
+	var left = s.x * .49
+	var width = s.x - left - 22
+	var top = maxf(10.0, (s.y - 422.0) * .48)
+	var warning = Color("f39b89")
+	text(overlay, ExpeditionText.t("ending_channel"), Rect2(left, top, width, 25), 13, warning, true)
+	var title = text(overlay, ExpeditionText.t("game_over"), Rect2(left, top + 30, width, 76), 38 if phone else 55, TEXT, true)
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	widgets.gameover_reason = text(overlay, "", Rect2(left, top + 108, width, 31), 15, warning, true)
+	widgets.gameover_text = story_text(overlay, Rect2(left, top + 146, width, 105), 18 if phone else 23)
+	widgets.gameover_score = text(overlay, "", Rect2(left, top + 260, width, 27), 16, MUTED, true)
+	var half = (width - 10) * .5
+	widgets.gameover_load = button(overlay, "KAYDI YÜKLE", Rect2(left, top + 296, half, 56), "load_manual", "", true)
+	button(overlay, "YENİ SEFER", Rect2(left + half + 10, top + 296, half, 56), "loss_start")
+	button(overlay, "ANA MENÜ", Rect2(left, top + 362, width, 56), "menu")
+
+func show_gameover(run: RunState, manual_available: bool, animate: bool = false) -> void:
+	widgets.gameover_reason.text = ExpeditionText.t("ending_no_credits" if run.credits <= 0 else "no_fleet")
+	widgets.gameover_text.text = ExpeditionText.t("game_over_help")
+	widgets.gameover_score.text = "PUAN %06d" % Difficulty.score_for(run)
+	widgets.gameover_load.disabled = not manual_available
+	var overlay: Control = screens.gameover_story
+	root.move_child(overlay, root.get_child_count() - 1)
+	overlay.show()
+	if animate:
+		overlay.modulate.a = 0.0
+		overlay.create_tween().tween_property(overlay, "modulate:a", 1.0, .72).set_trans(Tween.TRANS_SINE)
+	localize_visible()
 
 func show_site_illustration(world: FlightWorld) -> void:
 	var e:Dictionary=world.run.exploration.activity

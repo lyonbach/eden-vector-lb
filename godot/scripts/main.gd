@@ -5,7 +5,7 @@ var painter: SpacePainter
 var ui: GameUI
 var audio: SoundSystem
 var haptics: HapticFeedback
-var preferences: Dictionary = {"haptics": true, "parallax": true}
+var preferences: Dictionary = {"sound": true, "haptics": true, "parallax": true}
 var selected_difficulty: String = "standard"
 var run: RunState
 var phase: String = "menu"
@@ -38,7 +38,7 @@ func _ready() -> void:
 	get_tree().auto_accept_quit = false
 	profile = CampaignProfile.normalize(SaveStore.read("profile"))
 	var saved_preferences = SaveStore.read("preferences")
-	for key in ["haptics","parallax"]: preferences[key] = bool(saved_preferences.get(key, true))
+	for key in ["sound", "haptics", "parallax"]: preferences[key] = bool(saved_preferences.get(key, true))
 	Loc.configure(str(saved_preferences.get("language","tr")))
 	selected_difficulty = Difficulty.valid(str(saved_preferences.get("difficulty","standard")))
 	preferences.language = Loc.locale; preferences.difficulty = selected_difficulty
@@ -46,7 +46,7 @@ func _ready() -> void:
 	painter = SpacePainter.new(); painter.world = world; add_child(painter)
 	painter.parallax_enabled = preferences.parallax
 	haptics = HapticFeedback.new(); haptics.enabled = preferences.haptics; add_child(haptics)
-	audio = SoundSystem.new(); add_child(audio)
+	audio = SoundSystem.new(); audio.enabled = preferences.sound; add_child(audio)
 	ui = GameUI.new(); add_child(ui)
 	ui.action.connect(_on_action)
 	world.route_finished.connect(_on_route_finished)
@@ -56,11 +56,12 @@ func _ready() -> void:
 	world.notice.connect(_on_notice)
 	world.comms.connect(_on_comms)
 	world.tactile.connect(haptics.request)
-	ui.update_preferences(preferences.haptics, preferences.parallax)
+	ui.update_preferences(audio.enabled, preferences.haptics, preferences.parallax)
 	ui.select_ship(selected_ship)
 	set_phase("menu")
 
 func set_phase(next: String) -> void:
+	var entering_ending = phase == "flight" and next == "game_over"
 	replacement_fleet = false
 	phase = next
 	world.active = next == "flight"
@@ -87,8 +88,12 @@ func set_phase(next: String) -> void:
 		audio.set_track("hangar")
 		show_story_page()
 	elif next in ["defeat", "game_over"]:
-		audio.set_track("menu"); ui.show_loss(run, ExpeditionLog.fleet(run,profile.ships), has_manual_save())
-		if next=="game_over" and not run.story_state.get("gameover_seen",false):ui.show_gameover(run,ExpeditionLog.no_fleet(run,profile.ships))
+		audio.set_track("" if next == "game_over" else "menu")
+		var can_load = has_manual_save()
+		ui.show_loss(run, ExpeditionLog.fleet(run, profile.ships), can_load)
+		if next == "game_over":
+			ui.show_gameover(run, can_load, entering_ending and animate_transitions)
+			if entering_ending: audio.effect("radio")
 	elif next == "victory":
 		audio.set_track("menu"); ui.show_result(next == "victory", run)
 	elif next in ["stage_clear", "galaxy_clear"]:
@@ -379,7 +384,7 @@ func _on_action(command: String, argument: String) -> void:
 			elif phase == "defeat":
 				buy_replacement()
 		"gameover_close":
-			run.story_state.gameover_seen=true;ui.screens.gameover_story.hide();save_game()
+			ui.screens.gameover_story.hide()
 		"exploration":
 			if phase=="hangar":ui.show_exploration(run,gear_index)
 		"exploration_close":ui.screens.exploration.hide()
@@ -411,30 +416,35 @@ func _on_action(command: String, argument: String) -> void:
 		"send_aid":
 			begin_expedition(true)
 		"settings":
-			ui.update_settings(selected_difficulty);ui.screens.settings.show();ui.localize_visible()
+			if phase not in ["menu", "paused"]: return
+			ui.update_settings(selected_difficulty)
+			ui.show_settings()
 		"settings_close": ui.screens.settings.hide()
 		"language":
-			if phase != "menu" or not Loc.LANGUAGES.has(argument): return
+			if phase not in ["menu", "paused"] or not Loc.LANGUAGES.has(argument): return
 			Loc.configure(argument);preferences.language=argument;SaveStore.write("preferences",preferences)
-			ui.rebuild();ui.update_settings(selected_difficulty);ui.screens.settings.show();ui.localize_visible()
+			ui.rebuild()
+			if not ui.screens.settings.visible: ui.show_settings()
 		"difficulty":
-			if phase != "menu": return
+			if phase not in ["menu", "paused"]: return
 			selected_difficulty=Difficulty.valid(argument);preferences.difficulty=selected_difficulty;SaveStore.write("preferences",preferences);ui.update_settings(selected_difficulty);ui.localize_visible()
 		"records": ui.show_records(profile)
 		"records_close": ui.screens.records.hide()
 		"help": ui.screens.help.show();ui.localize_visible()
 		"close_help": ui.screens.help.hide()
-		"sound": ui.widgets.sound.text = "SES AÇIK" if audio.toggle() else "SES KAPALI"
-		"haptics", "parallax":
+		"sound", "haptics", "parallax":
 			preferences[command] = not preferences[command]
-			haptics.enabled = preferences.haptics; painter.parallax_enabled = preferences.parallax
+			match command:
+				"sound": audio.enabled = preferences.sound
+				"haptics": haptics.enabled = preferences.haptics
+				"parallax": painter.parallax_enabled = preferences.parallax
 			SaveStore.write("preferences", preferences)
-			ui.update_preferences(preferences.haptics, preferences.parallax)
+			ui.update_preferences(audio.enabled, preferences.haptics, preferences.parallax)
+			ui.localize_visible()
 		"refresh":
 			update_continue_label()
 			ui.update_settings(selected_difficulty)
-			ui.widgets.sound.text = "SES AÇIK" if audio.enabled else "SES KAPALI"
-			ui.update_preferences(preferences.haptics, preferences.parallax)
+			ui.update_preferences(audio.enabled, preferences.haptics, preferences.parallax)
 			if run != null:
 				ui.update_hud(run, world)
 				if phase == "hangar": ui.update_hangar(run)
@@ -442,7 +452,9 @@ func _on_action(command: String, argument: String) -> void:
 				if phase in ["stage_clear", "galaxy_clear"]: ui.show_clear(run)
 			if phase == "story": show_story_page()
 			if phase in ["defeat", "game_over"]: ui.show_loss(run, ExpeditionLog.fleet(run,profile.ships), has_manual_save())
+			if phase == "game_over" and ui.screens.gameover_story.visible: ui.show_gameover(run, has_manual_save())
 			ui.update_save_state(can_manual_save(), has_manual_save())
+			ui.localize_visible()
 
 func _process(dt: float) -> void:
 	if quitting: return
@@ -472,6 +484,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			elif ui.screens.confirm_new.visible:ui.screens.confirm_new.hide()
 			elif ui.screens.new_game.visible:ui.screens.new_game.hide();update_continue_label()
 			elif ui.screens.gameover_story.visible:_on_action("gameover_close","")
+			elif ui.screens.settings.visible:ui.screens.settings.hide()
+			elif ui.screens.records.visible:ui.screens.records.hide()
 			elif ui.screens.help.visible:ui.screens.help.hide()
 			elif ui.screens.operations.visible:ui.screens.operations.hide()
 			elif phase=="flight":pause_game()

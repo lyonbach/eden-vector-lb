@@ -74,6 +74,8 @@ func set_track(name:String) -> void:
 	track=name
 	if music==null:return
 	music.stop();music.stream=null;playing_track=""
+	slot_names[0] = ""
+	if name.is_empty(): return
 	var stream=load(MusicCatalog.path(name))
 	if stream==null:return
 	music.stream=stream;playing_track=name;slot_names[0]=name
