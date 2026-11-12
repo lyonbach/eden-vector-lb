@@ -10,6 +10,7 @@ var depth = ParallaxField.new()
 var stars: Array = []
 var light: GradientTexture2D
 var shade: GradientTexture2D
+var damage_gradient: GradientTexture2D
 var fireball = preload("res://assets/fx/fireball-v1.png")
 var player_thrust := 0.34
 const ROCK_ATLAS = preload("res://assets/asteroids/rock-atlas-v2.png")
@@ -47,6 +48,13 @@ func _ready() -> void:
 	dark.colors = PackedColorArray([Color("060d16"), Color(0.02, 0.04, 0.07, 0)])
 	shade = GradientTexture2D.new(); shade.gradient = dark
 	shade.width = 128; shade.height = 8
+	var edge = Gradient.new()
+	edge.offsets = PackedFloat32Array([0.0, 0.25, 0.60, 1.0])
+	edge.colors = PackedColorArray([Color.WHITE, Color(1, 1, 1, 0.58), Color(1, 1, 1, 0.18), Color(1, 1, 1, 0)])
+	damage_gradient = GradientTexture2D.new()
+	damage_gradient.gradient = edge
+	damage_gradient.width = 4; damage_gradient.height = 64
+	damage_gradient.fill_from = Vector2.ZERO; damage_gradient.fill_to = Vector2.DOWN
 
 func _process(dt: float) -> void:
 	if mode != "paused": clock += dt
@@ -278,6 +286,19 @@ func _draw() -> void:
 		draw_arc(knob, 17, 0, TAU, 32, Color("b8ffdd66"), 1, true)
 	if world.flash > 0:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(world.flash_color, world.flash))
+	if world.damage_pulse > 0 and mode in ["flight", "defeat", "game_over"]:
+		draw_damage_edges(size)
+
+func draw_damage_edges(size: Vector2) -> void:
+	var fade = smoothstep(0.0, FlightWorld.DAMAGE_PULSE_DURATION, world.damage_pulse)
+	var tint = Color("ff493b", fade * .78) if world.damage_to_hull else Color("54dcff", fade * .68)
+	var thickness = minf(size.x, size.y) * .105
+	var corners = [Vector2.ZERO, Vector2(size.x, 0), size, Vector2(0, size.y)]
+	for side in 4:
+		draw_set_transform(corners[side], side * PI * .5)
+		var length = size.x if side % 2 == 0 else size.y
+		draw_texture_rect(damage_gradient, Rect2(0, 0, length, thickness), false, tint)
+	draw_set_transform(Vector2.ZERO)
 
 static func exhaust_strength(horizontal_speed: float) -> float:
 	var speed = clampf(horizontal_speed, -1, 1)

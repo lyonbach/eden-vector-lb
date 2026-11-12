@@ -9,6 +9,8 @@ signal sound(name: String)
 signal comms(speaker: String, line: String)
 signal tactile(kind: String)
 
+const DAMAGE_PULSE_DURATION := 0.36
+
 var run: RunState
 var active: bool = false
 var player: Vector2 = Vector2(285, 450)
@@ -42,6 +44,8 @@ var shock_origin: Vector2
 var shake: float = 0.0
 var flash: float = 0.0
 var flash_color: Color = Color("79edcb")
+var damage_pulse: float = 0.0
+var damage_to_hull := false
 var next_id: int = 1
 var fire_timer: float = 0.0
 var missile_timer: float = 1.0
@@ -96,6 +100,7 @@ func reset_field() -> void:
 	shield_delay = 0.0
 	boss_spawned = false; defeated_boss.clear(); cleanup_announced = false
 	shock = -1.0; flash = 0.0; shake = 0.0
+	damage_pulse = 0.0
 	setup_mission()
 
 func cancel_drag() -> void:
@@ -286,16 +291,18 @@ func hit(entity: Dictionary, amount: float, source: String = "") -> void:
 		sound.emit("hit_rock" if entity.kind == "asteroid" else "hit_hull")
 
 func hurt(amount: float) -> void:
-	if invulnerable > 0 or not active:
+	if amount <= 0 or invulnerable > 0 or not active:
 		return
 	if run.exploration.active_gear=="lattice" and ExpeditionLog.gear_tier(run)>0 and lattice_cooldown<=0:
 		amount*=1-(.30+ExpeditionLog.gear_tier(run)*.012);lattice_cooldown=28
 		sound.emit("repair")
-	invulnerable = 0.85; shield_delay = 8.0; shake = 8.0; flash = 0.13
-	flash_color = Color("ff7966")
-	sound.emit("impact"); burst(player, Color("79edcb") if run.shield > 0 else Color("ff9479"), 12)
+	invulnerable = 0.85; shield_delay = 8.0
 	var previous_fault = run.weapon_fault
+	var previous_hull = run.hull
 	var destroyed = run.take_damage(amount)
+	damage_to_hull = run.hull < previous_hull
+	damage_pulse = DAMAGE_PULSE_DURATION
+	sound.emit("impact"); burst(player, Color("ff9479") if damage_to_hull else Color("79edcb"), 12)
 	tactile.emit("damage")
 	if run.weapon_fault > previous_fault: notice.emit("SİLAH ARIZASI %d/3 · HANGARDA BAKIM YAP" % run.weapon_fault)
 	if destroyed:
@@ -414,6 +421,7 @@ func tick_effects(dt: float) -> void:
 	if shock >= 0: shock += dt
 	if shock > 1.4: shock = -1.0
 	shake = maxf(0.0, shake - 25 * dt); flash = maxf(0.0, flash - dt)
+	damage_pulse = maxf(0.0, damage_pulse - dt)
 
 func enemy_attack(entity: Dictionary) -> void:
 	var aim = (player - entity.p).angle()
@@ -638,6 +646,7 @@ func restore(state: RunState, data: Dictionary) -> void:
 	rng.state = data.get("rng_state", 17813)
 	escape_actor = data.get("escape_actor", {}).duplicate(true)
 	particles.clear(); floaters.clear(); explosions.clear(); cancel_drag(); active = false; shock = -1; flash = 0; shake = 0
+	damage_pulse = 0.0
 
 func valid_list(value) -> Array:
 	if not value is Array:
