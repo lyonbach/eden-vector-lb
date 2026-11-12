@@ -8,10 +8,16 @@ const ATLASES = [
 const CAVE_STRIP = [0, 1, 3, 4, 2, 5]
 const SECTION_LENGTH := 1540.0
 const SEAM_HALF_WIDTH := 106.0
-const COLUMN_SPACING := 20.0
-const CAVE_IMAGE_ROWS := [0.0, .32, .69, 1.0]
-const CAVE_LIGHT := [.61, .80, .82, .59]
-const SURFACE_LIGHT := [.78, .78, .80, .66, .62]
+const TERRAIN_SPACING := 12.0
+const TERRAIN_REPEAT := 920.0
+const TERRAIN_BLEND := 90.0
+# UV windows stay inside the solid rock, ice, sand or roots of each panorama.
+const SURFACE_MATERIALS := [
+	Rect2(.08, .66, .84, .33), Rect2(.48, .67, .50, .32), Rect2(.55, .71, .43, .28),
+	Rect2(.25, .70, .72, .29), Rect2(.50, .70, .48, .29), Rect2(.43, .73, .55, .26),
+]
+const CAVE_FLOOR_MATERIAL := Rect2(.04, .68, .92, .31)
+const CAVE_CEILING_MATERIAL := Rect2(.04, .01, .92, .29)
 static var last_atlas := -1
 static var texture: Texture2D
 
@@ -21,7 +27,7 @@ static func art_slot(cave: bool, index: int) -> Vector2i:
 
 static func background(painter) -> void:
 	var world = painter.world
-	if not ExpeditionLog.active(world.run) or world.run.exploration.activity.type not in ["surface", "cave"]:
+	if world.run.exploration.activity.get("type") not in ["surface", "cave"]:
 		return
 	var profile = ExpeditionBiomes.for_world(world)
 	var size: Vector2 = world.bounds()
@@ -30,132 +36,145 @@ static func background(painter) -> void:
 		texture = load(ATLASES[slot.x])
 		last_atlas = slot.x
 
-	# The photograph and the collision surface advance by the same world distance.
 	var travel = ExpeditionFlight.terrain_travel(world, profile)
-	var origin = travel + float(posmod(profile.seed, 420)) + 260.0
-	var strip_height = texture.get_height() / 3.0
-	var region = Rect2(0, slot.y * strip_height + 2, texture.get_width(), strip_height - 4)
-	var first = floori(origin / SECTION_LENGTH)
-	var last = floori((origin + size.x + SEAM_HALF_WIDTH) / SECTION_LENGTH)
+	var inset = 2.0 / texture.get_height()
+	var atlas_region = Rect2(0, slot.y / 3.0 + inset, 1.0, 1.0 / 3.0 - inset * 2.0)
+	draw_panorama(painter, size, atlas_region, profile, travel)
+	draw_terrain(painter, size, atlas_region, profile, travel)
+
+static func texture_region(atlas_region: Rect2, window: Rect2) -> Rect2:
+	return Rect2(atlas_region.position + window.position * atlas_region.size, window.size * atlas_region.size)
+
+static func draw_panorama(painter, size: Vector2, region: Rect2, profile: Dictionary, travel: float) -> void:
+	var scroll_rate = .46 if profile.cave else .40
+	var backdrop_travel = travel * scroll_rate if painter.parallax_enabled else travel
+	var origin = backdrop_travel + float(posmod(profile.seed, 420)) + 260.0
+	for strip in scroll_strips(size.x, origin, SECTION_LENGTH, SEAM_HALF_WIDTH):
+		draw_panorama_strip(painter, size.y, region, profile, strip)
+
+static func scroll_strips(width: float, origin: float, length: float, blend: float) -> Array[Dictionary]:
+	var strips: Array[Dictionary] = []
+	var first = floori((origin - blend) / length)
+	var last = floori((origin + width + blend) / length)
 	for section in range(first, last + 1):
-		var seam = section * SECTION_LENGTH - origin
-		var overlap = Vector2(maxf(0, seam - SEAM_HALF_WIDTH), minf(size.x, seam + SEAM_HALF_WIDTH))
+		var seam = section * length - origin
+		var overlap = Vector2(maxf(0, seam - blend), minf(width, seam + blend))
 		if overlap.y > overlap.x:
-			draw_strip(painter, profile, region, size, origin, section - 1, overlap)
-			draw_strip(painter, profile, region, size, origin, section, overlap, true)
-		var body = Vector2(maxf(0, seam + SEAM_HALF_WIDTH), minf(size.x, seam + SECTION_LENGTH - SEAM_HALF_WIDTH))
+			strips.append({"section":section - 1, "start":seam - length, "span":overlap, "blend":0.0})
+			strips.append({"section":section, "start":seam, "span":overlap, "blend":blend})
+		var body = Vector2(maxf(0, seam + blend), minf(width, seam + length - blend))
 		if body.y > body.x:
-			draw_strip(painter, profile, region, size, origin, section, body)
-	draw_terrain_edges(painter, profile, size.x, travel)
+			strips.append({"section":section, "start":seam, "span":body, "blend":0.0})
+	return strips
 
 static func section_anchor(seed: int, section: int) -> float:
-	# Adjacent sections meet on the same part of the image. Seeded framing
-	# varies the landmarks that pass through the scene without changing gameplay.
 	var inset = lerpf(.10, .27, float(posmod(hash(Vector2i(posmod(seed, 1000003), section)), 257)) / 256.0)
 	return inset if posmod(section, 2) == 0 else 1.0 - inset
 
-static func draw_strip(painter, profile: Dictionary, region: Rect2, size: Vector2,
-		origin: float, section: int, span: Vector2, blend_in: bool = false) -> void:
-	var world = painter.world
-	var light_levels = CAVE_LIGHT if profile.cave else SURFACE_LIGHT
-	var row_count: int = light_levels.size()
-	var left_u = section_anchor(profile.seed, section)
-	var right_u = section_anchor(profile.seed, section + 1)
-	var atlas_size = texture.get_size()
-	var segment_start = section * SECTION_LENGTH
-	var rect = ViewportLayout.flight_rect(world.get_viewport())
-	var travel = ExpeditionFlight.terrain_travel(world, profile)
-	var legacy = not world.run.exploration.activity.has("min_duration")
-	var columns = maxi(1, ceili((span.y - span.x) / COLUMN_SPACING))
+static func draw_panorama_strip(painter, height: float, region: Rect2, profile: Dictionary, strip: Dictionary) -> void:
+	var left_u = section_anchor(profile.seed, strip.section)
+	var right_u = section_anchor(profile.seed, strip.section + 1)
+	var columns = 8 if strip.blend > 0 else 1
+	var positions = [0.0, .23, .77, 1.0] if profile.cave else [0.0, 1.0]
+	var image_rows = [0.0, .08, .92, 1.0] if profile.cave else positions
+	var light = .59 if profile.cave else .76
 	var points = PackedVector2Array()
-	var indices = PackedInt32Array()
 	var uvs = PackedVector2Array()
 	var colors = PackedColorArray()
-	var vertex_count = (columns + 1) * row_count
-	points.resize(vertex_count)
-	uvs.resize(vertex_count)
-	colors.resize(vertex_count)
-	indices.resize(columns * (row_count - 1) * 6)
-
-	for column in range(columns + 1):
-		var x = lerpf(span.x, span.y, float(column) / columns)
-		var local_x = x + origin - segment_start
+	for i in range(columns + 1):
+		var x = lerpf(strip.span.x, strip.span.y, float(i) / columns)
+		var local_x = x - float(strip.start)
 		var u = lerpf(left_u, right_u, local_x / SECTION_LENGTH)
-		var opacity = smoothstep(-SEAM_HALF_WIDTH, SEAM_HALF_WIDTH, local_x) if blend_in else 1.0
-		var rows = [0.0]
-		if profile.cave:
-			var gap = ExpeditionFlight.corridor_at(profile, rect, travel + x, legacy)
-			rows.append(clampf(gap.x, 0, size.y))
-			rows.append(clampf(gap.y, 0, size.y))
-		else:
-			var floor_y = ExpeditionFlight.floor_at(profile, rect, travel + x, legacy)
-			floor_y = clampf(floor_y, 0, size.y)
-			rows.append(maxf(0, floor_y - 8.0))
-			rows.append(floor_y)
-			rows.append(minf(floor_y + 26.0, size.y))
-		rows.append(size.y)
-		for row in row_count:
-			var index = column * row_count + row
-			points[index] = Vector2(x, rows[row])
-			# The surface panorama keeps its original vertical perspective.
-			# Only the shading follows the near-ground collision surface.
-			var v = CAVE_IMAGE_ROWS[row] if profile.cave else float(rows[row]) / size.y
-			uvs[index] = (region.position + Vector2(u, v) * region.size) / atlas_size
-			var light: float = light_levels[row]
-			colors[index] = Color(light, light, light, opacity)
-			if column < columns and row < row_count - 1:
-				var next_column = index + row_count
-				var triangle = (column * (row_count - 1) + row) * 6
-				indices[triangle] = index
-				indices[triangle + 1] = next_column
-				indices[triangle + 2] = index + 1
-				indices[triangle + 3] = next_column
-				indices[triangle + 4] = next_column + 1
-				indices[triangle + 5] = index + 1
+		var alpha = smoothstep(-strip.blend, strip.blend, local_x) if strip.blend > 0 else 1.0
+		for row in positions.size():
+			points.append(Vector2(x, height * positions[row]))
+			uvs.append(region.position + Vector2(u, image_rows[row]) * region.size)
+			colors.append(Color(light, light, light, alpha))
+	draw_textured_strip(painter, points, uvs, colors, positions.size())
 
-	RenderingServer.canvas_item_add_triangle_array(painter.get_canvas_item(), indices, points, colors, uvs,
-		PackedInt32Array(), PackedFloat32Array(), texture.get_rid())
-
-static func draw_terrain_edges(painter, profile: Dictionary, width: float, travel: float) -> void:
+static func draw_terrain(painter, size: Vector2, atlas_region: Rect2, profile: Dictionary, travel: float) -> void:
 	var world = painter.world
 	var rect = ViewportLayout.flight_rect(world.get_viewport())
 	var legacy = not world.run.exploration.activity.has("min_duration")
-	var columns = maxi(1, ceili(width / 12.0))
+	var columns = maxi(1, ceili(size.x / TERRAIN_SPACING))
 	var floor_edge = PackedVector2Array()
 	var ceiling_edge = PackedVector2Array()
 	for i in range(columns + 1):
-		var x = width * i / columns
+		var x = size.x * i / columns
 		if profile.cave:
 			var gap = ExpeditionFlight.corridor_at(profile, rect, travel + x, legacy)
 			ceiling_edge.append(Vector2(x, gap.x))
 			floor_edge.append(Vector2(x, gap.y))
 		else:
 			floor_edge.append(Vector2(x, ExpeditionFlight.floor_at(profile, rect, travel + x, legacy)))
-	var light_color: Color = profile.light.lerp(profile.accent, .24)
-	var rock_shadow: Color = profile.sky.darkened(.50)
-	if profile.cave:
-		draw_rock_lip(painter, ceiling_edge, -20.0, light_color, rock_shadow)
-	draw_rock_lip(painter, floor_edge, 23.0, light_color, rock_shadow)
 
-static func draw_rock_lip(painter, edge: PackedVector2Array, depth: float, light_color: Color, rock_shadow: Color) -> void:
-	# Shade only the rock side. Draw this after the atlas seams have blended.
+	var phase = travel + float(posmod(profile.seed, 907))
+	var mid = rect.get_center().y
+	if profile.cave:
+		var ceiling_material = texture_region(atlas_region, CAVE_CEILING_MATERIAL)
+		draw_terrain_face(painter, ceiling_edge, ceiling_material, -2.0, mid, phase + 443.0)
+	var floor_material = texture_region(atlas_region, CAVE_FLOOR_MATERIAL if profile.cave else SURFACE_MATERIALS[profile.index])
+	var floor_anchor = mid if profile.cave else rect.position.y + rect.size.y * .51
+	draw_terrain_face(painter, floor_edge, floor_material, size.y + 2.0, floor_anchor, phase)
+
+static func draw_terrain_face(painter, edge: PackedVector2Array, material: Rect2,
+		outer_y: float, inner_y: float, travel: float) -> void:
+	for strip in scroll_strips(edge[-1].x, travel, TERRAIN_REPEAT, TERRAIN_BLEND):
+		draw_terrain_strip(painter, edge, material, outer_y, inner_y, strip)
+
+static func draw_terrain_strip(painter, edge: PackedVector2Array, material: Rect2,
+		outer_y: float, inner_y: float, strip: Dictionary) -> void:
+	var into_rock = signf(outer_y - inner_y)
 	var points = PackedVector2Array()
+	var uvs = PackedVector2Array()
 	var colors = PackedColorArray()
+	# Both sides of a crossfade use the same sampled silhouette. The UVs
+	# stay planar so peaks do not stretch or drag the rock texture vertically.
+	var step = edge[1].x
+	var v_min = minf(inner_y, outer_y)
+	var v_max = maxf(inner_y, outer_y)
+	var first = floori(strip.span.x / step)
+	var last = ceili(strip.span.y / step)
+	for i in range(first, last + 1):
+		var x = clampf(i * step, strip.span.x, strip.span.y)
+		var segment = clampi(floori(x / step), 0, edge.size() - 2)
+		var a = edge[segment]
+		var b = edge[segment + 1]
+		var y = lerpf(a.y, b.y, (x - a.x) / (b.x - a.x))
+		var slope = (b.y - a.y) / (b.x - a.x)
+		var light = clampf(.96 + into_rock * slope * .12, .78, 1.0)
+		var bevel = minf(24.0, absf(outer_y - y) * .23)
+		var local_x = x - float(strip.start)
+		var u = .085 + .83 * local_x / TERRAIN_REPEAT
+		var alpha = smoothstep(-strip.blend, strip.blend, local_x) if strip.blend > 0 else 1.0
+		var rows = [y - into_rock * 1.4, y, y + into_rock * bevel, outer_y]
+		for row in 4:
+			var v = clampf(inverse_lerp(v_min, v_max, rows[row]), 0.0, 1.0)
+			var shade = light if row < 2 else light * .83 if row == 2 else .66
+			points.append(Vector2(x, rows[row]))
+			uvs.append(material.position + Vector2(u, v) * material.size)
+			colors.append(Color(shade, shade, shade, 0.0 if row == 0 else alpha))
+	draw_textured_strip(painter, points, uvs, colors, 4)
+
+static func draw_textured_strip(painter, points: PackedVector2Array, uvs: PackedVector2Array,
+		colors: PackedColorArray, rows: int) -> void:
 	var indices = PackedInt32Array()
-	var inner_color = Color(rock_shadow, .54)
-	var outer_color = Color(rock_shadow, 0.0)
-	for i in edge.size():
-		points.append(edge[i])
-		points.append(edge[i] + Vector2(0, depth))
-		colors.append(inner_color)
-		colors.append(outer_color)
-		if i > 0:
-			var a = (i - 1) * 2
-			indices.append_array([a, a + 2, a + 1, a + 2, a + 3, a + 1])
-	RenderingServer.canvas_item_add_triangle_array(painter.get_canvas_item(), indices, points, colors,
-		PackedVector2Array(), PackedInt32Array(), PackedFloat32Array())
-	painter.draw_polyline(edge, Color(rock_shadow, .86), 5.0, true)
-	painter.draw_polyline(edge, Color(light_color, .72), 2.0, true)
+	var columns = int(points.size() / rows)
+	indices.resize((columns - 1) * (rows - 1) * 6)
+	var triangle = 0
+	for column in range(columns - 1):
+		for row in range(rows - 1):
+			var a = column * rows + row
+			var b = a + rows
+			indices[triangle] = a
+			indices[triangle + 1] = b
+			indices[triangle + 2] = a + 1
+			indices[triangle + 3] = b
+			indices[triangle + 4] = b + 1
+			indices[triangle + 5] = a + 1
+			triangle += 6
+	RenderingServer.canvas_item_add_triangle_array(painter.get_canvas_item(), indices, points, colors, uvs,
+		PackedInt32Array(), PackedFloat32Array(), texture.get_rid())
 
 static func objectives(a) -> void:
 	var w=a.world
