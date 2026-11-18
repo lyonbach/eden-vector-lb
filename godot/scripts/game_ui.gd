@@ -576,7 +576,21 @@ func select_ship(id: String) -> void:
 	if id in new_game_ids and new_game_page!=new_game_ids.find(id)/3:
 		new_game_page=new_game_ids.find(id)/3;rebuild_new_game_cards()
 	for key in ship_cards:
-		ship_cards[key].add_theme_stylebox_override("normal", style(Color("143b3cbb") if key == id else Color("0d1c27cc"), Catalog.ship_spec(key).accent if key == id else Color("8db6c039"), 2 if key == id else 1))
+		var card: Button = ship_cards[key]
+		var chosen = key == id
+		var accent = Catalog.ship_spec(key).accent
+		var background = Color("10232f").lerp(accent, .22) if chosen else Color("0d1c27cc")
+		var border = accent if chosen else Color("8db6c039")
+		var frame = style(background, border, 4 if chosen else 1)
+		if chosen:
+			frame.shadow_color = Color(accent, .28)
+			frame.shadow_size = 7
+			frame.shadow_offset = Vector2.ZERO
+		card.add_theme_stylebox_override("normal", frame)
+		card.add_theme_stylebox_override("pressed", frame)
+		card.add_theme_stylebox_override("hover_pressed", frame)
+		card.add_theme_stylebox_override("hover", style(background.lightened(.08), border.lightened(.12), 4 if chosen else 2))
+		card.set_pressed_no_signal(chosen)
 	var spec = Catalog.ship_spec(id); var specialty = ShipDoctrine.profile(spec)
 	widgets.new_ship_detail.text = "%s · %s / %d HIZ · %d KALKAN · ATEŞ ×%.2f" % [spec.title,specialty.title,spec.speed,ceilf(spec.shield*.45),spec.weapon_power]
 
@@ -1116,6 +1130,7 @@ func rebuild_new_game_cards() -> void:
 	for index in mini(3,new_game_ids.size()-new_game_page*3):
 		var id=str(new_game_ids[new_game_page*3+index]);var spec=Catalog.ship_spec(id)
 		var card=button(holder,"",Rect2(index*(width+8),0,width,108),"ship",id);card.clip_contents=true
+		card.toggle_mode = true
 		var art=TextureRect.new();art.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;art.texture=spec.art;art.position=Vector2(8,5);art.size=Vector2(80 if phone else 100,62);art.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;art.mouse_filter=Control.MOUSE_FILTER_IGNORE;card.add_child(art)
 		var left=94 if phone else 112
 		text(card,ShipDoctrine.profile(spec).title,Rect2(left,5,width-left-8,20),13,spec.accent)

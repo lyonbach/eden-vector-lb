@@ -11,8 +11,8 @@ static func background(a,size:Vector2,g:int,progress:float) -> void:
  a.draw_texture_rect(SPHERE,Rect2(Vector2.ONE*-radius,Vector2.ONE*radius*2),false,Color(.78,.84,.90,.94))
  a.draw_set_transform(Vector2.ZERO)
 
-static func enemy(a,e:Dictionary) -> void:
- a.draw_set_transform(e.p,sin(e.age*2)*.08)
+static func enemy(a,e:Dictionary,scale_factor:float=1.0) -> void:
+ a.draw_set_transform(e.p,sin(e.age*2)*.08,Vector2.ONE*scale_factor)
  var shell=Color("314b60").lerp(Color("f8e3b9"),minf(.65,e.hit*3))
  var edge=Color("98afae");var core=Color("ffd78b")
  var heavy=e.kind in ["carrier","bulwark"]

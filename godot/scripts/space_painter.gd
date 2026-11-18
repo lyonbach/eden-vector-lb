@@ -13,6 +13,7 @@ var shade: GradientTexture2D
 var damage_gradient: GradientTexture2D
 var fireball = preload("res://assets/fx/fireball-v1.png")
 var player_thrust := 0.34
+const ENEMY_VISUAL_SCALE := 1.08
 const ROCK_ATLAS = preload("res://assets/asteroids/rock-atlas-v2.png")
 # Frame each complete silhouette, including the two that cross the atlas grid.
 const ROCK_REGIONS = [
@@ -65,6 +66,9 @@ func _process(dt: float) -> void:
 		var target = exhaust_strength(world.velocity.x / maxf(1, world.run.maneuver_speed())) if moving else 0.34
 		player_thrust = lerpf(player_thrust, target, 1.0 - exp(-dt * 9.0))
 		depth.follow(world.player if world != null and world.run != null and mode in ["flight", "boss_exit"] else size * 0.5, size, dt)
+	position = Vector2.ZERO
+	if world != null and mode in ["flight", "boss_exit", "defeat", "game_over"]:
+		position = Vector2(sin(clock * 57), cos(clock * 71) * .65) * minf(world.shake, 7.0)
 	queue_redraw()
 
 func glow(at: Vector2, radius: float, color: Color, opacity: float = 1.0) -> void:
@@ -131,7 +135,7 @@ func _draw() -> void:
 	if light == null:
 		return
 	var size = get_viewport_rect().size
-	draw_rect(Rect2(Vector2.ZERO, size), Color("060d16"))
+	draw_rect(Rect2(Vector2.ONE * -8, size + Vector2.ONE * 16), Color("060d16"))
 	var local_scene=world!=null and world.run!=null and mode!="menu" and mode!="story" and ExpeditionLog.active(world.run) and world.run.exploration.activity.type in ["surface","cave"]
 	if local_scene:ExpeditionArt.background(self)
 	else:draw_space(size)
@@ -139,8 +143,7 @@ func _draw() -> void:
 	if world == null or world.run == null:
 		return
 	if mode == "story": return
-	var displacement = Vector2(sin(clock * 155), cos(clock * 173) * 0.6) * world.shake
-	draw_set_transform(displacement)
+	draw_set_transform(Vector2.ZERO)
 	for entity in world.entities:
 		if entity.dead or not entity.has("flock") or entity.get("flock_broken",false): continue
 		for neighbor in world.entities:
@@ -161,15 +164,16 @@ func _draw() -> void:
 		for i in 8:
 			var angle = clock * 0.12 + i * TAU / 8
 			draw_arc(world.player, world.run.magnet_radius(), angle, angle + 0.30, 10, Color("79d8c916"), 1, true)
+	draw_mineral_tractor()
 	for ore in world.minerals:
 		if not ore.dead: mineral(ore)
 	for missile in world.missiles:
 		if missile.trail.size() > 1:
 			draw_polyline(PackedVector2Array(missile.trail), Color("81bbaa88"), 2, true)
-		draw_set_transform(missile.p + displacement, missile.angle)
+		draw_set_transform(missile.p, missile.angle)
 		glow(Vector2(-8, 0), 20, Color("7ef4cc"), 0.5)
 		poly([Vector2(12, 0), Vector2(-8, -4), Vector2(-5, 0), Vector2(-8, 4)], Color("e0eee3"))
-		draw_set_transform(displacement)
+		draw_set_transform(Vector2.ZERO)
 	draw_mission()
 	for mine in world.player_mines:
 		glow(mine.p, 27, Color("ff9b55"), 0.5)
@@ -224,10 +228,10 @@ func _draw() -> void:
 	for shot in world.enemy_shots:
 		if shot.dead:continue
 		var c:Color=shot.get("color",Color("ff657c"))
-		draw_set_transform(shot.p+displacement,shot.v.angle())
+		draw_set_transform(shot.p,shot.v.angle())
 		if shot.get("delay",0)>0:
 			draw_arc(Vector2.ZERO,13,clock*5,clock*5+4.5,18,Color(c,.65),2,true)
-			draw_set_transform(displacement);continue
+			draw_set_transform(Vector2.ZERO);continue
 		draw_line(Vector2(-30,0),Vector2.ZERO,Color(c,.22),4,true);glow(Vector2.ZERO,19,c,.4)
 		match shot.get("look","bolt"):
 			"orb":draw_circle(Vector2.ZERO,shot.r,c);draw_arc(Vector2.ZERO,shot.r+5,0,TAU,18,Color(c,.5),1.2,true)
@@ -240,10 +244,10 @@ func _draw() -> void:
 			_:poly([Vector2(10,0),Vector2(-4,-5),Vector2(-7,0),Vector2(-4,5)],c,Color("331021"),1.2)
 		draw_circle(Vector2(1,0),2,Color("ffe8d9"))
 		if shot.get("pulse",false):draw_arc(Vector2.ZERO,16+sin(clock*8)*2,0,TAU,18,Color(c,.4),1,true)
-		draw_set_transform(displacement)
+		draw_set_transform(Vector2.ZERO)
 	if mode not in ["defeat", "game_over"]:
-		ship(world.run.ship_id, world.player + displacement, 0.43, world.bank, 0.5 if world.invulnerable > 0 and sin(clock * 32) > 0 else 1.0, player_thrust)
-		draw_set_transform(displacement)
+		ship(world.run.ship_id, world.player, 0.43, world.bank, 0.5 if world.invulnerable > 0 and sin(clock * 32) > 0 else 1.0, player_thrust)
+		draw_set_transform(Vector2.ZERO)
 		for ore in world.minerals.slice(0, 24):
 			var distance = world.player.distance_to(ore.p)
 			if distance < 150:
@@ -251,11 +255,11 @@ func _draw() -> void:
 				glow(surface, 38, Catalog.MINERALS[ore.type].color, (1 - distance / 150) * 0.28)
 		if world.run.side_level > 0:
 			for side in [-1, 1]:
-				draw_set_transform(world.player + displacement + Vector2(-7, side * 30), side * world.run.side_weapon().angle)
+				draw_set_transform(world.player + Vector2(-7, side * 30), side * world.run.side_weapon().angle)
 				poly([Vector2(-8, -4), Vector2(12, -3), Vector2(16, 0), Vector2(12, 3), Vector2(-8, 4)], Color("466175"), Color("b4cbd2"))
 				glow(Vector2(13, 0), 12 + world.run.side_level * 2, world.run.side_weapon().color, 0.6)
 				draw_line(Vector2(4, 0), Vector2(14, 0), world.run.side_weapon().color, 2, true)
-			draw_set_transform(displacement)
+			draw_set_transform(Vector2.ZERO)
 		if world.shield_delay > 4.5 and world.run.shield > 0:
 			draw_arc(world.player, 65, -1.3, 1.3, 40, Color("79edcb88"), 2, true)
 	for particle in world.particles:
@@ -309,6 +313,9 @@ func draw_target_impact(entity: Dictionary) -> void:
 	var radius = clampf(entity.r * .45, 12.0, 25.0)
 	var normal: Vector2 = entity.impact_normal
 	var contact: Vector2 = entity.p + normal * entity.r * .79
+	if entity.kind == "asteroid" and entity.has("impact_local"):
+		normal = Vector2(entity.impact_local).rotated(entity.angle).normalized()
+		contact = entity.p + Vector2(entity.impact_local).rotated(entity.angle)
 	var color = Color("ffd6a3") if entity.kind == "asteroid" else Color("cbe9ff")
 	glow(contact, radius, color, fade * .72)
 	draw_circle(contact, 3.6 * remaining, Color(color.lightened(.45), fade), true, -1, true)
@@ -401,12 +408,41 @@ func asteroid(entity: Dictionary) -> void:
 		for i in 3:
 			var p = Vector2.from_angle(seed % 19 * .33 + i * 1.7) * r * (.18 + .11 * i)
 			draw_line(p, p + Vector2(.075, -.04) * r, Color(color, .35), maxf(1, r * .026), true)
+	if entity.get("impact_heat", 0.0) > 0 and entity.has("impact_local"):
+		var heat = clampf(entity.impact_heat / FlightWorld.ROCK_HEAT_DURATION, 0, 1)
+		var at: Vector2 = entity.impact_local
+		var radius = clampf(r * .18, 6, 14)
+		var tint_heat = Color("7cdbff") if type in ["ice", "shard"] else Color("ff743b")
+		glow(at, radius * 2.0, tint_heat, heat * .62)
+		draw_circle(at, radius * .40, Color(tint_heat, heat * .48), true, -1, true)
+		var inward = -at.normalized()
+		var crack = PackedVector2Array([at, at + inward.rotated(.65) * radius * .6, at + inward * radius * 1.2])
+		draw_polyline(crack, Color(tint_heat.lightened(.4), heat * .75), 1.5, true)
 	draw_set_transform(Vector2.ZERO)
 	var special = int(entity.get("special", -1))
 	if special >= 0:
 		glow(entity.p, r * 1.5, color, 0.16)
 		draw_arc(entity.p, r * 1.18, clock * 0.6, clock * 0.6 + PI * 1.3, 40, Color(color, 0.65), 1.5, true)
 		draw_string(font, entity.p + Vector2(-r, -r - 18), AsteroidCatalog.SPECIAL[special].name, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, color)
+
+func draw_mineral_tractor() -> void:
+	var radius = world.run.magnet_radius()
+	var links := 0
+	for ore in world.minerals:
+		var distance = world.player.distance_to(ore.p)
+		if ore.dead or distance <= 31 or distance >= radius: continue
+		var tint: Color = Catalog.MINERALS[ore.type].color
+		var strength = .35 + .65 * (1.0 - distance / radius)
+		var direction = (ore.p - world.player).normalized()
+		var receiver = world.player + direction * 26
+		var mineral_at: Vector2 = ore.p - direction * 14
+		draw_line(receiver, mineral_at, Color(tint, strength * .18), 1.2, true)
+		var pulse = fposmod(clock * 1.45 + ore.spin, 1.0)
+		draw_line(mineral_at.lerp(receiver, pulse), mineral_at.lerp(receiver, minf(1, pulse + .09)), Color(tint.lightened(.3), strength * .65), 1.6, true)
+		glow(ore.p, 29, tint, strength * .22)
+		glow(receiver, 16, tint, strength * .18)
+		links += 1
+		if links >= 6: break
 
 func mineral(ore: Dictionary) -> void:
 	var c: Color = Catalog.MINERALS[ore.type].color
@@ -440,9 +476,9 @@ func mineral(ore: Dictionary) -> void:
 	draw_set_transform(Vector2.ZERO)
 
 func drone(entity: Dictionary) -> void:
-	if entity.get("technology","")=="solar":DysonArt.enemy(self,entity);return
+	if entity.get("technology","")=="solar":DysonArt.enemy(self,entity,ENEMY_VISUAL_SCALE);return
 	var heavy = entity.kind in ["carrier", "bulwark"]
-	var scale_factor = 0.28 if heavy else 0.23
+	var scale_factor = (0.28 if heavy else 0.23) * ENEMY_VISUAL_SCALE
 	draw_set_transform(entity.p, sin(entity.age * 0.7) * 0.04, Vector2.ONE * scale_factor)
 	for side in [-1, 1]:
 		glow(Vector2(135, side * 22), 50, Color("fa9f7c"), 0.6)
@@ -450,7 +486,7 @@ func drone(entity: Dictionary) -> void:
 	draw_texture_rect(enemy_art.get(entity.kind, enemy_art.drone), Rect2(-180, -130, 360, 260), false, Color.WHITE.lerp(Color("fff0ce"), entity.hit * 3))
 	draw_set_transform(Vector2.ZERO)
 	if entity.kind == "bulwark" and sin(entity.age * 1.4) > 0:
-		draw_arc(entity.p, 48, 1.8, 4.5, 24, Color("a4dfffaa"), 3, true)
+		draw_arc(entity.p, 48 * ENEMY_VISUAL_SCALE, 1.8, 4.5, 24, Color("a4dfffaa"), 3, true)
 	if entity.kind == "sniper" and entity.cooldown < 0.8:
 		draw_line(entity.p, world.player, Color("ff657c44"), 1, true)
 

@@ -31,3 +31,13 @@ Hızlı ilerleme için depo kökündeki `GalaxyMiner-F6-Test.command` veya Windo
 - `test_flow13.gd` — 7.152 başarılı, 0 başarısız. F6 ilerleme, ortalama mineral hesabı, boss ve isteğe bağlı görev geçişleri denetlendi.
 
 Bu kayıt oyun kaynaklarını ve oyuna entegre edilmiş ilk sinematiği içerir. İkinci sinematiğin üretimi sürüyor. Ham video çekimleri ve montaj arşivi yerel üretim klasöründe tutuluyor. Bu yükleme sırasında yeni iPhone veya Android kurulum paketi oluşturulmadı.
+
+## 19 Kasım · İsabet ve çekim rötuşları
+
+- Hasarda tüm oyun sahnesi kısa ve hafif sarsılır. Gövde hasarı kalkana göre biraz daha güçlü hissedilir. Sarsıntı yaklaşık 0,12–0,18 saniyede söner.
+- Çekim menzilindeki mineraller ile gemi arasında mineral renginde ince ışık çizgileri ve gemiye doğru ilerleyen küçük ışık darbeleri görünür. Aynı anda en fazla altı bağlantı çizilir.
+- Düşman gemilerinin görselleri yüzde 8 büyütüldü.
+- Seçilen geminin kartında daha kalın, gemi renginde çerçeve ve belirgin zemin vardır. Seçim dokunma ve fareyle üzerine gelme sırasında da görünür.
+- Mermi isabeti asteroidin çarpılan yüzeyinde kısa bir kor izi bırakır. İz taşla birlikte döner ve 0,36 saniyede soğur. Buzlu asteroidlerde soğuk mavi palet kullanılır.
+
+Godot 4.7.2 ile savaş efektleri 41, telefon arayüzü 593, genel kontroller 729, uçuş kontrolleri 1.323 ve bölüm temizleme geçişleri 23 başarılı sonuç verdi. Bu gruplarda başarısız kontrol yok. Telefon ölçülerinde gerçek OpenGL görüntüsü de incelendi. Fiziksel telefonda bu rötuşların denemesi henüz yapılmadı.

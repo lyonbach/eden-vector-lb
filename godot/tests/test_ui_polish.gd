@@ -51,6 +51,13 @@ func test() -> void:
 				check(help.text == Loc.t(Difficulty.rules(mode).description), "Each difficulty explains its fleet policy")
 				check(help.get_theme_font_size("font_size") >= 14, "Difficulty copy is readable")
 			main._on_action("ship", "aegis")
+			var chosen: Button = main.ui.ship_cards["aegis"]
+			check(chosen.button_pressed and not main.ui.ship_cards["kestrel"].button_pressed
+				and not main.ui.ship_cards["ravager"].button_pressed, "Exactly one ship card stays selected")
+			var selected_border = chosen.get_theme_stylebox("normal").border_width_left
+			check(selected_border > main.ui.ship_cards["kestrel"].get_theme_stylebox("normal").border_width_left
+				and chosen.get_theme_stylebox("hover_pressed").border_width_left == selected_border,
+				"The stronger selected frame persists while hovering over the chosen ship")
 			main._on_action("start_selected", "")
 			var confirmation: Control = main.ui.screens.confirm_new
 			check(confirmation.visible, "Ship selection opens the confirmation with an active save")

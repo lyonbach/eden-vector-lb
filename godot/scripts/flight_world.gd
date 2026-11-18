@@ -11,6 +11,7 @@ signal tactile(kind: String)
 
 const DAMAGE_PULSE_DURATION := 0.36
 const TARGET_HIT_DURATION := 0.15
+const ROCK_HEAT_DURATION := 0.36
 
 var run: RunState
 var active: bool = false
@@ -279,7 +280,7 @@ func can_target(entity: Dictionary, area: Vector2) -> bool:
 	var p: Vector2 = entity.p
 	return p.x >= -r * .25 and p.x <= area.x - inset and p.y >= -r * .25 and p.y <= area.y + r * .25
 
-func hit(entity: Dictionary, amount: float, source: String = "", shot_from: Vector2 = Vector2.INF) -> void:
+func hit(entity: Dictionary, amount: float, source: String = "", shot_from: Vector2 = Vector2.INF, shot_to: Vector2 = Vector2.INF) -> void:
 	if amount <= 0 or entity.dead or (not source.is_empty() and not can_target(entity, bounds())):
 		return
 	if Scenario.region(run.galaxy) == "swarm" and entity.kind in ["manta", "leech"] and not entity.get("flock_broken",false) and entities.any(func(e): return not e.dead and e.id != entity.id and e.get("flock", -1) == entity.get("flock", -2) and e.p.distance_to(entity.p) < 120): amount *= .75
@@ -292,8 +293,16 @@ func hit(entity: Dictionary, amount: float, source: String = "", shot_from: Vect
 		# Rapid weapons share a single local flash instead of piling up particles.
 		if entity.hit <= .055:
 			var normal = (shot_from - Vector2(entity.p)).normalized() if shot_from.is_finite() else Vector2.LEFT
+			if shot_from.is_finite() and shot_to.is_finite() and not shot_from.is_equal_approx(shot_to):
+				var contact = Geometry2D.get_closest_point_to_segment(entity.p, shot_from, shot_to)
+				var entry = Geometry2D.segment_intersects_circle(shot_from, shot_to, entity.p, entity.r)
+				if entry >= 0.0 and entry <= 1.0: contact = shot_from.lerp(shot_to, entry)
+				normal = (contact - Vector2(entity.p)).normalized()
 			entity.impact_normal = normal if not normal.is_zero_approx() else Vector2.LEFT
 			entity.hit = TARGET_HIT_DURATION
+			if entity.kind == "asteroid":
+				entity.impact_local = entity.impact_normal.rotated(-entity.angle) * entity.r * .85
+				entity.impact_heat = ROCK_HEAT_DURATION
 		if not source.is_empty() and Rect2(Vector2.ZERO, bounds()).grow(entity.r).has_point(entity.p):
 			sound.emit("hit_rock" if entity.kind == "asteroid" else "hit_hull")
 
@@ -309,6 +318,7 @@ func hurt(amount: float) -> void:
 	var destroyed = run.take_damage(amount)
 	damage_to_hull = run.hull < previous_hull
 	damage_pulse = DAMAGE_PULSE_DURATION
+	shake = maxf(shake, 4.5 if damage_to_hull else 3.0)
 	sound.emit("impact"); burst(player, Color("ff9479") if damage_to_hull else Color("79edcb"), 12)
 	tactile.emit("damage")
 	if run.weapon_fault > previous_fault: notice.emit("SİLAH ARIZASI %d/3 · HANGARDA BAKIM YAP" % run.weapon_fault)
@@ -511,6 +521,7 @@ func tick(dt: float) -> void:
 		var entity_dt = dt * (0.65 if entity.get("slow", 0) > 0 else 1.0)
 		entity.slow = maxf(0, float(entity.get("slow", 0)) - dt)
 		entity.hit = maxf(0.0, entity.hit - dt)
+		if entity.has("impact_heat"): entity.impact_heat = maxf(0.0, entity.impact_heat - dt)
 		if entity.kind == "asteroid":
 			entity.p += entity.v * entity_dt; entity.angle += entity.spin * entity_dt
 		else:
@@ -559,7 +570,7 @@ func tick(dt: float) -> void:
 				candidates.append(entity)
 		candidates.sort_custom(func(a, b): return shot.previous.distance_squared_to(a.p) < shot.previous.distance_squared_to(b.p))
 		for entity in candidates:
-			shot.hits.append(entity.id); hit(entity, shot.damage, shot.kind, tail); shot.remaining -= 1
+			shot.hits.append(entity.id); hit(entity, shot.damage, shot.kind, tail, shot.p); shot.remaining -= 1
 			apply_mod_hit(shot, entity)
 			if shot.kind == "microwave" and run.level >= 80 and shot.get("source", "") == "": entity.slow = .85
 			if shot.get("source") == "signature": SignatureArsenal.impact(self, shot, entity)
@@ -587,7 +598,7 @@ func tick(dt: float) -> void:
 		missile.p += Vector2.from_angle(missile.angle) * (570 + run.missile_level * 35) * dt
 		if not target.is_empty() and Geometry2D.get_closest_point_to_segment(target.p, previous, missile.p).distance_to(target.p) < target.r + 8:
 			var ion = run.exploration.active_gear=="ion" and ExpeditionLog.gear_tier(run)>0
-			hit(target, run.missile_stats().damage * run.damage_power() * (.80+ExpeditionLog.gear_tier(run)*.005 if ion else 1), "missile", previous); missile.dead = true
+			hit(target, run.missile_stats().damage * run.damage_power() * (.80+ExpeditionLog.gear_tier(run)*.005 if ion else 1), "missile", previous, missile.p); missile.dead = true
 			if ion:target.slow=.6+ExpeditionLog.gear_tier(run)*.05
 			if not target.dead: explosion(missile.p, 24)
 		if not active:
