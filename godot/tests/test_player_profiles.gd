@@ -1,0 +1,155 @@
+extends SceneTree
+
+var passed := 0
+var failed := 0
+var game
+
+func _initialize() -> void:
+	call_deferred("tests")
+
+func check(ok: bool, description: String) -> void:
+	if ok: passed += 1
+	else: failed += 1; push_error("FAIL " + description)
+
+func play(action: String, argument: String = "") -> void:
+	game._on_action(action, argument)
+
+func tap(control: Control) -> void:
+	var point = control.get_global_transform_with_canvas() * (control.size * 0.5)
+	for down in [true, false]:
+		var event = InputEventScreenTouch.new()
+		event.pressed = down
+		event.position = point
+		root.push_input(event, true)
+
+func create_player(name: String) -> String:
+	play("profiles")
+	game.ui.widgets.player_input.text = name
+	play("profile_create")
+	return game.player_id
+
+func open_game() -> void:
+	game = load("res://scenes/main.tscn").instantiate()
+	game.profiles_enabled = true
+	game.animate_transitions = false
+	root.add_child(game)
+	game.world.set_physics_process(false)
+
+func tests() -> void:
+	SaveStore.directory_override = "res://tests/.tmp/pilots-%d" % Time.get_ticks_usec()
+	var legacy = RunState.create("aegis")
+	legacy.score = 275
+	legacy.fleet_risk = true
+	var world = FlightWorld.new()
+	root.add_child(world)
+	world.begin(legacy)
+	var saved = {"phase": "paused", "run": legacy.serialize(), "world": world.snapshot()}
+	world.free()
+	SaveStore.write("preferences", {"difficulty": "explorer", "language": "en", "sound": false})
+	SaveStore.write("profile", {"best_score": 275, "ships": ["kestrel", "aegis", "ravager"]})
+	SaveStore.write("active", saved)
+	SaveStore.write("manual", saved)
+	SaveSlots.write(2, "Mert’s checkpoint", saved)
+
+	open_game()
+	check(game.ui.screens.profiles.visible and game.player_id.is_empty(), "Launch requires the profile picker")
+	play("continue")
+	check(game.run == null and not game.audio.music_enabled and not game.audio.effects_enabled, "No profile can access a save; legacy mute applies to both switches")
+	play("music")
+	check(game.audio.music_enabled and not game.audio.effects_enabled, "Music can be enabled separately")
+	play("sound")
+	play("music")
+	check(not game.audio.music_enabled and game.audio.effects_enabled, "Effects can be enabled separately")
+	var mert = create_player("Mert")
+	check(PlayerProfiles.valid_id(mert) and game.player_name == "Mert" and not game.ui.screens.profiles.visible, "Creating a nickname selects that profile")
+	check(game.selected_difficulty == "explorer" and SaveStore.read("active").is_empty(), "Only the first profile receives legacy files and difficulty")
+	check(SaveStore.read("manual", mert) == saved and SaveSlots.rows(mert)[2].name == "Mert’s checkpoint", "Manual saves and their names migrate")
+	play("continue")
+	check(game.run.ship_id == "aegis" and game.run.score == 275 and game.run.fleet_risk, "Older saves retain their historical fleet rules")
+	game.save_game()
+	play("menu")
+
+	var nova = create_player("Nova")
+	check(nova != mert and game.run == null and game.world.run == null and game.selected_difficulty == "standard", "Switching clears live pilot state and loads the new default")
+	check(not game.has_manual_save() and SaveStore.read("active", nova).is_empty() and game.profile.best_score == 0, "New pilot has no inherited progress or saves")
+	play("profiles")
+	game.ui.widgets.player_input.text = " nOvA "
+	play("profile_create")
+	check(PlayerProfiles.rows().size() == 2 and game.ui.widgets.profile_error.text == Loc.t("BU RUMUZ ZATEN KULLANILIYOR"), "A duplicate nickname is rejected visibly")
+	play("profiles_close")
+	play("start")
+	play("difficulty", "extreme")
+	play("start_selected")
+	check(game.run.difficulty_id == "extreme" and game.run.fleet_risk, "Extreme has fleet loss at the start of a real new voyage")
+	game.finish_story()
+	game.run.score = 1200
+	game.pause_game()
+	game.ui.widgets.save_names[0].text = "Nova’s checkpoint"
+	check(game.save_named(0) and SaveSlots.rows(nova)[0].name == "Nova’s checkpoint", "Named checkpoints are written only under the current pilot")
+	play("menu")
+	play("scores")
+	var ranks = PlayerProfiles.leaderboard()
+	check(game.ui.screens.scores.visible and ranks[0].id == nova and ranks[0].score == 1980 and ranks[1].score == 275,
+		"Local leaderboard ranks pilots by their best difficulty-weighted score")
+	play("scores_close")
+	play("profiles")
+	await process_frame
+	await process_frame
+	tap(game.ui.widgets.profile_rows.get_child(0).get_child(0))
+	check(game.player_id == mert, "A touch on a profile row selects the named pilot")
+	play("load_manual")
+	play("load_named", "2")
+	check(game.run != null and game.run.score == 275 and SaveSlots.rows(mert)[0].data.is_empty() and game.ui.save_name_drafts.is_empty(), "Returning to the first pilot restores their own save and clears old slot drafts")
+	play("menu")
+
+	for index in Difficulty.ORDER.size():
+		var mode = Difficulty.ORDER[index]
+		var voyage = RunState.create("kestrel", {}, mode)
+		check(voyage.fleet_risk == (index >= 2) and RunState.restore(voyage.serialize()).fleet_risk == (index >= 2), "Fleet loss round-trips for " + mode)
+		if index > 0:
+			var lower = Difficulty.rules(Difficulty.ORDER[index - 1])
+			var current = Difficulty.rules(mode)
+			check(current.damage > lower.damage and current.health > lower.health and current.tempo > lower.tempo, "Each difficulty increases actual pressure")
+		game.run = voyage
+		game.world.begin(voyage)
+		game.set_phase("flight")
+		game._on_defeat()
+		check(voyage.lost_ships.has("kestrel") == (index >= 2), "Actual destruction applies the fleet rule for " + mode)
+		game.set_phase("menu")
+	for locale in Loc.LANGUAGES:
+		Loc.configure(locale)
+		if locale == "tr": continue
+		for mode in Difficulty.ORDER:
+			check(Loc.messages.has(Difficulty.rules(mode).title) and Loc.messages.has(Difficulty.rules(mode).description), "Difficulty label and description supplied for " + locale)
+
+	play("profiles")
+	play("profile_delete_confirm")
+	check(PlayerProfiles.rows().size() == 2, "Direct confirmation cannot bypass the warning")
+	await process_frame
+	await process_frame
+	tap(game.ui.widgets.profile_rows.get_child(1).get_child(1))
+	check(game.ui.screens.profile_delete.visible and game.ui.widgets.delete_player_name.text == "Nova", "Warning names the correct pilot")
+	play("profile_delete_cancel")
+	check(not game.ui.screens.profile_delete.visible and not SaveStore.read("active", nova).is_empty(), "Cancel keeps the pilot and all files")
+	play("profile_delete_request", nova)
+	play("profile_delete_confirm")
+	check(PlayerProfiles.find(nova).is_empty() and not DirAccess.dir_exists_absolute(SaveStore.folder(nova)),
+		"Confirmed deletion removes the pilot directory, including backups and standings")
+	check(SaveSlots.rows(mert)[2].name == "Mert’s checkpoint" and game.player_id == mert, "Deleting another pilot cannot touch the active pilot")
+	play("profile_delete_request", mert)
+	play("profile_delete_confirm")
+	check(game.player_id.is_empty() and game.ui.screens.profiles.visible and PlayerProfiles.leaderboard().is_empty(), "Deleting the active pilot returns to the picker and clears their score")
+	var fresh = create_player("Mert")
+	check(fresh != mert and SaveStore.read("active", fresh).is_empty(), "Reusing a deleted nickname never resurfaces its previous save")
+	game.queue_free()
+	await process_frame
+
+	open_game()
+	check(game.ui.screens.profiles.visible and game.player_id.is_empty() and PlayerProfiles.rows().size() == 1,
+		"Relaunch still asks for a profile and shows only remaining pilots")
+	check(not game.audio.music_enabled and game.audio.effects_enabled, "Independent audio settings survive relaunch")
+	game.queue_free()
+	await process_frame
+	PlayerProfiles.remove_directory(SaveStore.folder())
+	print("PLAYER PROFILE TESTS: %d passed, %d failed" % [passed, failed])
+	quit(1 if failed else 0)

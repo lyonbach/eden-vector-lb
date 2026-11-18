@@ -6333,5 +6333,285 @@
     "at": [
       "godot/scripts/game_ui.gd:598"
     ]
+  },
+  {
+    "id": 896,
+    "source": "KOLAY",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 897,
+    "source": "NORMAL",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 898,
+    "source": "ZOR",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 899,
+    "source": "EKSTREM",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 900,
+    "source": "Düşmanlar daha zayıf, darbeler daha hafif. Kaybedilen gemiler krediyle geri alınabilir.",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 901,
+    "source": "Dengeli bir sefer. Kaybedilen gemiler krediyle geri alınabilir.",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 902,
+    "source": "Düşmanlar daha dayanıklı ve daha sık ateş eder. Yok edilen gemi bu seferde filodan çıkar.",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 903,
+    "source": "Darbeler çok daha sert ve ateş çok daha hızlı. Yok edilen gemi bu seferde filodan çıkar.",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 904,
+    "source": "100 galaksiyi Kolay zorlukta bitir.",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 905,
+    "source": "100 galaksiyi Normal zorlukta bitir.",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 906,
+    "source": "100 galaksiyi Zor zorlukta bitir.",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 907,
+    "source": "100 galaksiyi Ekstrem zorlukta bitir.",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 908,
+    "source": "SON SINIR",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 909,
+    "source": "MÜZİK: AÇIK",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 910,
+    "source": "MÜZİK: KAPALI",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 911,
+    "source": "SES EFEKTLERİ: AÇIK",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 912,
+    "source": "SES EFEKTLERİ: KAPALI",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 913,
+    "source": "PROFİLLER",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 914,
+    "source": "AKTİF PROFİL",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 915,
+    "source": "SKOR TABLOSU",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 916,
+    "source": "PROFİL SEÇ",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 917,
+    "source": "Devam etmek için bir profil seç veya yeni bir rumuz oluştur.",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 918,
+    "source": "Rumuzun",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 919,
+    "source": "PROFİL OLUŞTUR",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 920,
+    "source": "İlk profilini oluştur.",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 921,
+    "source": "SİL",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 922,
+    "source": "RUMUZ GİR",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 923,
+    "source": "BU RUMUZ ZATEN KULLANILIYOR",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 924,
+    "source": "PROFİL OLUŞTURULAMADI",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 925,
+    "source": "PROFİL SİLİNEMEDİ",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 926,
+    "source": "PROFİL SİLİNSİN Mİ?",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 927,
+    "source": "Bu profilin kayıtları, ilerlemesi ve skoru kalıcı olarak silinecek.",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 928,
+    "source": "KALICI OLARAK SİL",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 929,
+    "source": "Bu cihazdaki profiller en iyi sefer puanına göre sıralanır.",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 930,
+    "source": "PİLOT",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 931,
+    "source": "EN İYİ SKOR",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 932,
+    "source": "Zorluğu sefer başında seç. Kolay ve Normal’de yok edilen gemileri krediyle geri alabilirsin. Zor ve Ekstrem’de yok edilen gemi o seferde filodan çıkar. Kayıtlı seferler kendi kurallarını korur.",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 933,
+    "source": "PROFİLLER VE SKORLAR",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 934,
+    "source": "Her profilin kendi kayıtları, filosu ve başarımları vardır. Kaptan Sicili kişisel ilerlemeni, Skor Tablosu ise bu cihazdaki profillerin en iyi sefer puanlarını gösterir.",
+    "at": [
+      "godot/scripts"
+    ]
+  },
+  {
+    "id": 935,
+    "source": "Mevcut kayıtlar ve ilerleme, oluşturulan ilk profile aktarılacak.",
+    "at": [
+      "godot/scripts/game_ui.gd"
+    ]
   }
 ]

@@ -18,9 +18,10 @@ const BADGES = [
 	["rescue", "BİR HAYAT DAHA", "Bir kurtarma kapsülünü filoya ulaştır."],
 	["aid", "DÜNYA'YA UMUT", "Dünya'ya bir yardım kargosu gönder."],
 	["belt", "SESSİZ PİLOT", "Ateşsiz asteroid kuşağını geç."],
-	["win_explorer", "UMUDUN İZİNDE", "100 galaksiyi Keşif zorluğunda bitir."],
-	["win_standard", "İNSANLIĞIN KAPTANI", "100 galaksiyi Standart zorlukta bitir."],
-	["win_veteran", "BOŞLUĞUN EFSANESİ", "100 galaksiyi Usta zorluğunda bitir."]
+	["win_explorer", "UMUDUN İZİNDE", "100 galaksiyi Kolay zorlukta bitir."],
+	["win_standard", "İNSANLIĞIN KAPTANI", "100 galaksiyi Normal zorlukta bitir."],
+	["win_veteran", "BOŞLUĞUN EFSANESİ", "100 galaksiyi Zor zorlukta bitir."],
+	["win_extreme", "SON SINIR", "100 galaksiyi Ekstrem zorlukta bitir."]
 ]
 
 static func seed_profile(profile: Dictionary, mode: String) -> Dictionary:

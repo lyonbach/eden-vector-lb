@@ -1,0 +1,178 @@
+{
+  "timings": [
+    [
+      1.6,
+      5.35
+    ],
+    [
+      10.53,
+      14.55
+    ],
+    [
+      14.56,
+      17.24
+    ],
+    [
+      17.66,
+      20.18
+    ],
+    [
+      21.61,
+      26.08
+    ],
+    [
+      30.7,
+      32.39
+    ],
+    [
+      33.99,
+      36.46
+    ],
+    [
+      37.5,
+      39.69
+    ],
+    [
+      40.17,
+      43.12
+    ],
+    [
+      45.09,
+      46.54
+    ],
+    [
+      48.45,
+      50.02
+    ],
+    [
+      52.72,
+      55.69
+    ],
+    [
+      57.94,
+      59.75
+    ],
+    [
+      59.86,
+      61.77
+    ],
+    [
+      61.85,
+      63.24
+    ],
+    [
+      63.52,
+      65.17
+    ]
+  ],
+  "languages": {
+    "tr": [
+      "Yıl 17.813.",
+      "Savaş, tükenen kaynaklar\nve zehirli hava",
+      "insanlığın yüzde 97’sini\nhayattan kopardı.",
+      "Dünya artık yaşamımızı\nsürdürebileceğimiz bir yer değildi.",
+      "Bulutların altında, son bir göreve\nyetecek kadar kaynağımız kalmıştı.",
+      "Biz de gökyüzüne baktık.",
+      "Dünya’nın son kaynaklarıyla",
+      "üç keşif gemisi inşa ettik.",
+      "Adını Galaxy Miner Projesi koyduk.",
+      "Bulabildiğin kadar maden topla.",
+      "Gemini uçurmayı sürdür.",
+      "İnsanlığın yeniden yaşayabileceği\nbir dünya bul.",
+      "Kestrel, burası Atlas Kontrol.",
+      "Meridyen’in hava filtreleri\ndurmak üzere.",
+      "Enkaz koridorunu aç.",
+      "İşe yarayan ne bulursan getir."
+    ],
+    "en": [
+      "The year is 17,813.",
+      "War, dwindling resources,\nand poisoned air",
+      "took ninety-seven percent\nof humanity.",
+      "Earth could no longer sustain us.",
+      "Beneath the clouds, we had enough\nleft for one last mission.",
+      "So we looked to the sky.",
+      "With Earth’s last resources,",
+      "we built three scout ships.",
+      "We called it\nthe Galaxy Miner Project.",
+      "Mine what you can.",
+      "Keep your ship flying.",
+      "Find a world where humanity\ncan live again.",
+      "Kestrel, Atlas Control.",
+      "Meridyen’s air filters are failing.",
+      "Clear the debris lane.",
+      "Bring back anything useful."
+    ],
+    "it": [
+      "È l’anno 17.813.",
+      "La guerra, le risorse in esaurimento\ne l’aria avvelenata",
+      "costarono la vita al 97%\ndell’umanità.",
+      "La Terra non poteva più sostenerci.",
+      "Sotto le nubi restavano risorse\nper un’ultima missione.",
+      "Così alzammo lo sguardo al cielo.",
+      "Con le ultime risorse della Terra",
+      "costruimmo tre navi da ricognizione.",
+      "Lo chiamammo\nProgetto Galaxy Miner.",
+      "Estrai tutti i minerali che puoi.",
+      "Tieni la nave in volo.",
+      "Trova un mondo in cui l’umanità\npossa tornare a vivere.",
+      "Kestrel, qui Controllo Atlas.",
+      "I filtri dell’aria di Meridyen\nstanno cedendo.",
+      "Libera il corridoio dai detriti.",
+      "Riporta tutto ciò che può servirci."
+    ],
+    "de": [
+      "Wir schreiben das Jahr 17.813.",
+      "Krieg, schwindende Ressourcen\nund vergiftete Luft",
+      "kosteten 97 Prozent\nder Menschheit das Leben.",
+      "Die Erde konnte uns nicht mehr\nam Leben erhalten.",
+      "Unter den Wolken hatten wir noch genug\nfür eine letzte Mission.",
+      "Also blickten wir zum Himmel.",
+      "Mit den letzten Ressourcen der Erde",
+      "bauten wir drei Aufklärungsschiffe.",
+      "Wir nannten es\ndas Projekt Galaxy Miner.",
+      "Baue ab, was du kannst.",
+      "Halte dein Schiff flugfähig.",
+      "Finde eine Welt, auf der die\nMenschheit wieder leben kann.",
+      "Kestrel, hier Atlas-Kontrolle.",
+      "Meridyens Luftfilter fallen aus.",
+      "Räum den Korridor von Trümmern frei.",
+      "Bring alles Brauchbare zurück."
+    ],
+    "es": [
+      "Estamos en el año 17.813.",
+      "La guerra, la escasez de recursos\ny el aire envenenado",
+      "se cobraron la vida del 97 %\nde la humanidad.",
+      "La Tierra ya no podía mantenernos\ncon vida.",
+      "Bajo las nubes nos quedaban recursos\npara una última misión.",
+      "Así que miramos al cielo.",
+      "Con los últimos recursos de la Tierra,",
+      "construimos tres naves de exploración.",
+      "Lo llamamos\nProyecto Galaxy Miner.",
+      "Extrae todos los minerales que puedas.",
+      "Mantén tu nave en vuelo.",
+      "Encuentra un mundo donde la humanidad\npueda volver a vivir.",
+      "Kestrel, aquí Control Atlas.",
+      "Los filtros de aire de Meridyen\nestán fallando.",
+      "Despeja el corredor de escombros.",
+      "Trae de vuelta todo lo que sirva."
+    ],
+    "ru": [
+      "Идёт 17 813-й год.",
+      "Война, истощение ресурсов\nи отравленный воздух",
+      "унесли жизни 97 процентов\nчеловечества.",
+      "Земля больше не могла\nподдерживать нашу жизнь.",
+      "Под облаками у нас осталось ресурсов\nна одну последнюю миссию.",
+      "И мы подняли глаза к небу.",
+      "Из последних ресурсов Земли",
+      "мы построили три корабля-разведчика.",
+      "Мы назвали его\nпроектом «Galaxy Miner».",
+      "Добывай всё, что сможешь.",
+      "Сохрани корабль на ходу.",
+      "Найди мир, где человечество\nснова сможет жить.",
+      "«Кестрел», это центр управления «Атлас».",
+      "Воздушные фильтры Меридьена\nвыходят из строя.",
+      "Расчисти коридор от обломков.",
+      "Привези всё, что пригодится."
+    ]
+  }
+}

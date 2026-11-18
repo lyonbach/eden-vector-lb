@@ -1,11 +1,12 @@
 class_name Difficulty
 extends RefCounted
 
-const ORDER = ["explorer", "standard", "veteran"]
+const ORDER = ["explorer", "standard", "veteran", "extreme"]
 const MODES = {
-	"explorer": {"title":"KEŞİF", "damage":0.75, "health":0.85, "tempo":0.90, "projectile":0.90, "score":0.80, "description":"Daha hafif darbeler ve daha yavaş düşman ateşi. Hikâyeyi ve rotaları öğren."},
-	"standard": {"title":"STANDART", "damage":1.0, "health":1.0, "tempo":1.0, "projectile":1.0, "score":1.0, "description":"Kaynak, manevra ve ateş gücü arasında dengeli bir sefer."},
-	"veteran": {"title":"USTA", "damage":1.20, "health":1.15, "tempo":1.10, "projectile":1.08, "score":1.25, "description":"Daha sert darbeler ve daha sık ateş. Maden kazancı ve bakım bedelleri aynı."}
+	"explorer": {"title":"KOLAY", "damage":0.75, "health":0.85, "tempo":0.90, "projectile":0.90, "score":0.80, "belt_speed":0.95, "fleet_risk":false, "description":"Düşmanlar daha zayıf, darbeler daha hafif. Kaybedilen gemiler krediyle geri alınabilir."},
+	"standard": {"title":"NORMAL", "damage":1.0, "health":1.0, "tempo":1.0, "projectile":1.0, "score":1.0, "belt_speed":1.0, "fleet_risk":false, "description":"Dengeli bir sefer. Kaybedilen gemiler krediyle geri alınabilir."},
+	"veteran": {"title":"ZOR", "damage":1.20, "health":1.15, "tempo":1.10, "projectile":1.08, "score":1.25, "belt_speed":1.06, "fleet_risk":true, "description":"Düşmanlar daha dayanıklı ve daha sık ateş eder. Yok edilen gemi bu seferde filodan çıkar."},
+	"extreme": {"title":"EKSTREM", "damage":1.68, "health":1.55, "tempo":1.38, "projectile":1.25, "score":1.65, "belt_speed":1.17, "fleet_risk":true, "description":"Darbeler çok daha sert ve ateş çok daha hızlı. Yok edilen gemi bu seferde filodan çıkar."}
 }
 
 static func valid(id: String) -> String:

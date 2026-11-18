@@ -41,8 +41,8 @@ func tests() -> void:
 	check(not main.ui.ship_cards.kestrel.is_visible_in_tree(),"Main menu cannot suggest that Continue changes ships")
 	tap(main.ui.widgets.start_button)
 	check(main.ui.screens.new_game.visible and main.ui.ship_cards.kestrel.is_visible_in_tree(),"New Campaign opens its own ship selection")
-	tap(main.ui.ship_cards.ravager);tap(main.ui.widgets.risk_fleet)
-	check(main.selected_ship=="ravager" and main.selected_fleet_risk,"Native new-campaign controls choose hull and optional fleet risk")
+	tap(main.ui.ship_cards.ravager);tap(main.ui.widgets.difficulty_veteran)
+	check(main.selected_ship=="ravager" and main.selected_difficulty=="veteran","Native new-campaign controls choose a hull and Hard difficulty")
 	main.start_run();main.finish_story()
 	check(main.run.fleet_risk and main.run.ship_id=="ravager","New campaign applies the selected rules")
 	for stage in [1,4,7]:

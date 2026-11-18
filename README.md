@@ -2,9 +2,11 @@
 
 Godot 4.7.2 / GDScript. Mobil yatay arcade uzay keşfi:100 galaksi ×10 stage, madencilik, gemiye özel silahlar, ücretli geliştirme/tamir, bosslar ve isteğe bağlı yüzey/mağara/kurtarma görevleri.
 
-**1.7.2 bilgisayar denemesi:** kökte **GalaxyMiner-F6-Test.command**. **F6** kalan uçuşu tahmini ortalama maden ve aşınmayla tamamlar; gerçek hangarda geliştirmeleri kendin yaparsın. F6'ya basmadan normal oynayabilirsin. **F2** kısa test yardımı/kayıt menüsüdür. Eski test başlatıcıları kaldırıldı. Keşif sinyalleri artık ayrılırken seçim sunar; ekonomi yenilendi. 1.7.2’de keşif manzaraları görevle birlikte ilerler. Asteroid kadrajları, egzoz görünürlüğü ve patlama seviyesi düzenlendi. [1.7.1 değişiklik notları](godot/REVISION_1_7_1_TR.md).
+**1.8.0 açılış sinematikli demo:** yeni sefere başlarken ilk hikâye videosu oynar. Altyazılar seçilen altı dilden birinde gösterilir. Oyuncu profillerinin kayıtları ve ilerlemeleri ayrıdır. Skor tablosu, ayrı müzik/ses düğmeleri ve dört zorluk seviyesi bulunur. [1.8.0 değişiklik notları](godot/REVISION_1_8_0_TR.md).
 
-**Normal oyun:** `play-godot.command`; veya Godot'ta `godot/project.godot` dosyasını içe aktar. Test ayrı kayıt kullanır. 1.7.2/build25 iPhone test paketi hazırlandı. Son Android test paketi 1.6.0/build22 olarak korunur.
+**Normal oyun:** `play-godot.command`; veya Godot'ta `godot/project.godot` dosyasını içe aktar. İlk açılışta bir oyuncu profili oluştur veya seç. Yeni seferin başında video oynar. Ana menüdeki Hikâye düğmesiyle tekrar izlenebilir.
+
+**Hızlı ilerleme testi:** Mac’te `GalaxyMiner-F6-Test.command`, Windows’ta `GalaxyMiner-F6-Test.bat`. **F6** kalan uçuşu tahmini ortalama maden ve aşınmayla tamamlar. Gerçek hangarda geliştirmeleri kendin yaparsın. **F2** test yardımı/kayıt menüsüdür. Bu mod ayrı test kaydı kullanır. Açılış videosunu normal oyun girişinden dene.
 
 - [Godot proje rehberi](godot/README_TR.md)
 - [Kampanya/hikâye](godot/CAMPAIGN_TR.md)

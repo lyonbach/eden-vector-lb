@@ -4,11 +4,12 @@ extends RefCounted
 const VERSION = 1
 static var directory_override: String = ""
 
-static func folder() -> String:
-	return directory_override if not directory_override.is_empty() else "user://galaxy_miner"
+static func folder(player_id: String = "") -> String:
+	var base = directory_override if not directory_override.is_empty() else "user://galaxy_miner"
+	return base if player_id.is_empty() else base.path_join("players").path_join(player_id)
 
-static func write(slot: String, data: Dictionary) -> bool:
-	var path = ProjectSettings.globalize_path(folder())
+static func write(slot: String, data: Dictionary, player_id: String = "") -> bool:
+	var path = ProjectSettings.globalize_path(folder(player_id))
 	if DirAccess.make_dir_recursive_absolute(path) != OK:
 		return false
 	var target = path.path_join(slot + ".sav")
@@ -26,8 +27,8 @@ static func write(slot: String, data: Dictionary) -> bool:
 			return false
 	return DirAccess.rename_absolute(temp, target) == OK
 
-static func read(slot: String) -> Dictionary:
-	var target = folder().path_join(slot + ".sav")
+static func read(slot: String, player_id: String = "") -> Dictionary:
+	var target = folder(player_id).path_join(slot + ".sav")
 	for suffix in ["", ".bak"]:
 		if not FileAccess.file_exists(target + suffix):
 			continue
@@ -39,3 +40,11 @@ static func read(slot: String) -> Dictionary:
 		if envelope is Dictionary and envelope.get("version") == VERSION and envelope.get("data") is Dictionary:
 			return envelope.data
 	return {}
+
+static func erase(slot: String, player_id: String = "") -> bool:
+	var target = ProjectSettings.globalize_path(folder(player_id).path_join(slot + ".sav"))
+	var removed = true
+	for suffix in [".bak", ".tmp", ""]:
+		if FileAccess.file_exists(target + suffix) and DirAccess.remove_absolute(target + suffix) != OK:
+			removed = false
+	return removed

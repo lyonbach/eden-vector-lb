@@ -5,19 +5,22 @@ var painter: SpacePainter
 var ui: GameUI
 var audio: SoundSystem
 var haptics: HapticFeedback
-var preferences: Dictionary = {"sound": true, "haptics": true, "parallax": true}
+var preferences: Dictionary = {"music": true, "sound": true, "haptics": true, "parallax": true}
 var selected_difficulty: String = "standard"
 var run: RunState
 var phase: String = "menu"
 var selected_ship: String = "kestrel"
 var profile: Dictionary = {}
+var profiles_enabled := SaveStore.directory_override.is_empty()
+var player_id := ""
+var player_name := ""
+var pending_player_deletion := ""
 var autosave: float = 0.0
 var hud_timer: float = 0.0
 var outcome_left: float = 0.0
 var fleet_index: int = 0
 var replacement_fleet: bool = false
 var fleet_preview: bool = false
-var selected_fleet_risk: bool = false
 var gear_index: int = 0
 var excursion_return: Dictionary = {}
 var window_focused: bool = true
@@ -26,6 +29,7 @@ var story_index: int = 0
 var story_target: String = "flight"
 var story_kind: String = "intro"
 var story_payload: Dictionary = {}
+var cinematic_enabled := DisplayServer.get_name() != "headless"
 var transition_busy := false
 var animate_transitions := DisplayServer.get_name() != "headless"
 var fast_forwarding := false
@@ -33,21 +37,30 @@ var fast_forwarding := false
 func _ready() -> void:
 	if OS.get_cmdline_user_args().has("--test-session"):
 		SaveStore.directory_override = "res://tests/.tmp/session"
+		profiles_enabled = false
+		cinematic_enabled = false
 	if OS.get_cmdline_user_args().has("--phone-preview"):
 		get_window().size = Vector2i(1280, 590)
 	get_tree().auto_accept_quit = false
-	profile = CampaignProfile.normalize(SaveStore.read("profile"))
+	if profiles_enabled: PlayerProfiles.cleanup()
+	profile = CampaignProfile.normalize({} if profiles_enabled else SaveStore.read("profile"))
 	var saved_preferences = SaveStore.read("preferences")
 	for key in ["sound", "haptics", "parallax"]: preferences[key] = bool(saved_preferences.get(key, true))
+	preferences.music = bool(saved_preferences.get("music", preferences.sound))
+	if saved_preferences.has("difficulty"): preferences.difficulty = saved_preferences.difficulty
 	Loc.configure(str(saved_preferences.get("language","tr")))
-	selected_difficulty = Difficulty.valid(str(saved_preferences.get("difficulty","standard")))
-	preferences.language = Loc.locale; preferences.difficulty = selected_difficulty
+	if not profiles_enabled:
+		selected_difficulty = Difficulty.valid(str(saved_preferences.get("difficulty","standard")))
+	preferences.language = Loc.locale
 	world = FlightWorld.new(); add_child(world)
 	painter = SpacePainter.new(); painter.world = world; add_child(painter)
 	painter.parallax_enabled = preferences.parallax
 	haptics = HapticFeedback.new(); haptics.enabled = preferences.haptics; add_child(haptics)
-	audio = SoundSystem.new(); audio.enabled = preferences.sound; add_child(audio)
-	ui = GameUI.new(); add_child(ui)
+	audio = SoundSystem.new()
+	audio.music_enabled = preferences.music
+	audio.effects_enabled = preferences.sound
+	add_child(audio)
+	ui = GameUI.new(); ui.profiles_enabled = profiles_enabled; add_child(ui)
 	ui.action.connect(_on_action)
 	world.route_finished.connect(_on_route_finished)
 	world.victory.connect(_on_victory)
@@ -56,12 +69,15 @@ func _ready() -> void:
 	world.notice.connect(_on_notice)
 	world.comms.connect(_on_comms)
 	world.tactile.connect(haptics.request)
-	ui.update_preferences(audio.enabled, preferences.haptics, preferences.parallax)
+	ui.update_preferences(preferences)
 	ui.select_ship(selected_ship)
 	set_phase("menu")
+	if profiles_enabled: show_profiles()
 
 func set_phase(next: String) -> void:
 	var entering_ending = phase == "flight" and next == "game_over"
+	if ui.opening.visible and (next != "story" or story_kind != "opening"):
+		ui.opening.stop_playback()
 	replacement_fleet = false
 	phase = next
 	world.active = next == "flight"
@@ -78,15 +94,23 @@ func set_phase(next: String) -> void:
 		painter.selected_ship = selected_ship
 		audio.set_track("menu")
 		update_continue_label()
-		ui.update_settings(selected_difficulty)
+		ui.update_settings()
+		ui.update_difficulty(selected_difficulty)
 		ui.select_ship(selected_ship)
+		ui.show_player_name(player_name)
 	elif next == "hangar":
 		audio.set_track("hangar"); ui.update_hangar(run)
 	elif next == "flight":
 		audio.set_track(MusicCatalog.flight(run,world.boss_spawned))
 	elif next == "story":
-		audio.set_track("hangar")
-		show_story_page()
+		if story_kind == "opening" and cinematic_enabled:
+			audio.set_track("")
+			if not ui.show_opening(preferences, window_focused):
+				story_kind = "intro"
+		if story_kind != "opening" or not cinematic_enabled:
+			if story_kind == "opening": story_kind = "intro"
+			audio.set_track("hangar")
+			show_story_page()
 	elif next in ["defeat", "game_over"]:
 		audio.set_track("" if next == "game_over" else "menu")
 		var can_load = has_manual_save()
@@ -102,14 +126,22 @@ func set_phase(next: String) -> void:
 	ui.update_save_state(can_manual_save(), has_manual_save());ui.localize_visible()
 
 func start_run() -> void:
+	if profiles_enabled and player_id.is_empty(): return
 	var seed_profile=PilotLog.seed_profile(profile,selected_difficulty)
 	seed_profile.bank=Catalog.inventory();seed_profile.stages=0;seed_profile.routes=0
 	run = RunState.create(selected_ship,seed_profile,selected_difficulty)
-	run.fleet_risk=selected_fleet_risk;excursion_return.clear();gear_index=0
+	excursion_return.clear();gear_index=0
 	world.begin(run)
 	autosave = 0
-	story_index = 0; story_kind = "intro"; story_target = "flight"; set_phase("story")
+	start_intro("flight")
 	save_game()
+
+func start_intro(target: String) -> void:
+	story_kind = "opening" if cinematic_enabled else "intro"
+	story_index = 0
+	story_target = target
+	story_payload.clear()
+	set_phase("story")
 
 func show_route_banner() -> void:
 	ui.clear_comms()
@@ -118,15 +150,16 @@ func show_route_banner() -> void:
 	ui.banner(Campaign.position_text(run.galaxy, run.stage), ExpeditionText.t("dyson_region") if CosmicRegions.dyson(run.galaxy) else Campaign.stage_name(run.stage), ExpeditionText.t("dyson_warning") if CosmicRegions.dyson(run.galaxy) else run.route_spec().subtitle)
 
 func save_game(_checkpoint: bool = false) -> void:
-	if run == null or phase == "menu": return
+	if run == null or phase == "menu" or (profiles_enabled and player_id.is_empty()): return
 	if phase == "story" and story_target == "menu": return
 	record_progress()
 	var snapshot = snapshot_data()
-	if not SaveStore.write("active", snapshot):
+	if not SaveStore.write("active", snapshot, player_id):
 		ui.toast("KAYIT YAZILAMADI · DOSYA ERİŞİMİNİ KONTROL ET")
 
 func load_game(slot: String = "active") -> bool:
-	var data = SaveStore.read(slot)
+	if profiles_enabled and player_id.is_empty(): return false
+	var data = SaveStore.read(slot, player_id)
 	if data.is_empty() or not data.get("run") is Dictionary or not data.get("world") is Dictionary: return false
 	var loaded = RunState.restore(data.run)
 	if loaded == null: return false
@@ -192,7 +225,7 @@ func complete_route() -> void:
 	if phase != "flight" or run.route >= Campaign.STOPS: return
 	run.cleared_routes += 1
 	profile.routes = maxi(int(profile.get("routes", 0)), run.cleared_routes)
-	SaveStore.write("profile", profile)
+	SaveStore.write("profile", profile, player_id)
 	run.route += 1; run.route_time = 0
 	world.reset_field()
 	set_phase("hangar"); save_game(true); audio.effect("upgrade")
@@ -213,7 +246,7 @@ func _on_victory() -> void:
 	profile.routes = maxi(int(profile.get("routes", 0)), run.cleared_routes)
 	CampaignProfile.claim(profile, run)
 	PilotLog.observe(profile,run,true)
-	SaveStore.write("profile", profile)
+	SaveStore.write("profile", profile, player_id)
 	outcome_left = 2.8
 	set_phase("boss_exit"); save_game(true)
 
@@ -305,20 +338,63 @@ func purchase(command: String) -> void:
 
 func _on_action(command: String, argument: String) -> void:
 	if quitting or (transition_busy and command != "refresh"): return
+	if profiles_enabled and player_id.is_empty() and command not in [
+		"refresh", "profiles", "profile_create", "profile_select", "profile_delete_request",
+		"profile_delete_cancel", "profile_delete_confirm", "settings", "settings_close",
+		"language", "music", "sound", "haptics", "parallax"
+	]: return
 	match command:
+		"profiles":
+			if profiles_enabled and phase == "menu": show_profiles()
+		"profiles_close":
+			if not player_id.is_empty():
+				hide_profile_keyboard()
+				ui.screens.profiles.hide()
+		"profile_create":
+			if phase != "menu" or not profiles_enabled or not ui.screens.profiles.visible: return
+			var created = PlayerProfiles.create(ui.widgets.player_input.text)
+			if created.has("id"): activate_player(created)
+			else: ui.show_profile_error(created.error)
+		"profile_select":
+			if phase != "menu" or not profiles_enabled or not ui.screens.profiles.visible: return
+			var player = PlayerProfiles.find(argument)
+			if not player.is_empty(): activate_player(player)
+		"profile_delete_request":
+			if phase != "menu" or not profiles_enabled or not ui.screens.profiles.visible: return
+			var player = PlayerProfiles.find(argument)
+			if player.is_empty(): return
+			pending_player_deletion = argument
+			ui.show_profile_delete(player.name)
+		"profile_delete_cancel":
+			pending_player_deletion = ""
+			ui.screens.profile_delete.hide()
+		"profile_delete_confirm":
+			if phase != "menu" or not ui.screens.profile_delete.visible: return
+			var target = pending_player_deletion
+			_on_action("profile_delete_cancel", "")
+			if not PlayerProfiles.delete(target):
+				ui.show_profile_error("PROFİL SİLİNEMEDİ")
+				return
+			if target == player_id: activate_player({})
+			show_profiles()
+		"scores":
+			if profiles_enabled and phase == "menu": ui.show_scores(PlayerProfiles.leaderboard(), player_id)
+		"scores_close": ui.screens.scores.hide()
 		"ship":
 			if phase!="menu" or not ui.screens.new_game.visible or not profile.ships.has(argument): return
 			selected_ship = argument; painter.selected_ship = argument; ui.select_ship(argument)
-		"start": ui.show_new_game(selected_fleet_risk,profile.ships,selected_ship)
+		"start":
+			if phase == "menu": ui.show_new_game(selected_difficulty,profile.ships,selected_ship)
 		"new_ship_page":
 			if phase=="menu" and ui.screens.new_game.visible:_on_action("ship",ui.new_game_page_ship(argument.to_int()))
 		"new_game_close": ui.screens.new_game.hide();update_continue_label()
-		"fleet_risk":
-			selected_fleet_risk=argument=="on";ui.show_new_game(selected_fleet_risk,profile.ships,selected_ship)
 		"start_selected":
-			if SaveStore.read("active").is_empty(): start_run()
+			if phase != "menu" or not ui.screens.new_game.visible: return
+			if SaveStore.read("active", player_id).is_empty(): start_run()
 			else:
-				ui.root.move_child(ui.screens.confirm_new,ui.root.get_child_count()-1);ui.screens.confirm_new.show()
+				ui.root.move_child(ui.screens.confirm_new, ui.root.get_child_count() - 1)
+				ui.screens.confirm_new.show()
+				ui.localize_visible()
 		"confirm_start": start_run()
 		"story_next":
 			if phase != "story": return
@@ -328,7 +404,7 @@ func _on_action(command: String, argument: String) -> void:
 		"story_skip":
 			if phase == "story": finish_story()
 		"story_replay":
-			story_kind = "intro"; story_index = 0; story_target = "menu"; set_phase("story")
+			if phase == "menu": start_intro("menu")
 		"cancel_start": ui.screens.confirm_new.hide()
 		"next_stage": next_stage()
 		"next_galaxy": next_galaxy(argument)
@@ -365,7 +441,7 @@ func _on_action(command: String, argument: String) -> void:
 			if index>=0 and index<SaveSlots.COUNT and load_game(SaveSlots.key(index)):save_game()
 		"replacement": buy_replacement()
 		"loss_start":
-			if phase in ["defeat","game_over"]:set_phase("menu");ui.show_new_game(selected_fleet_risk,profile.ships,selected_ship)
+			if phase in ["defeat","game_over"]:set_phase("menu");ui.show_new_game(selected_difficulty,profile.ships,selected_ship)
 		"pause": pause_game()
 		"resume": resume_game()
 		"menu":
@@ -417,7 +493,7 @@ func _on_action(command: String, argument: String) -> void:
 			begin_expedition(true)
 		"settings":
 			if phase not in ["menu", "paused"]: return
-			ui.update_settings(selected_difficulty)
+			ui.update_settings()
 			ui.show_settings()
 		"settings_close": ui.screens.settings.hide()
 		"language":
@@ -426,31 +502,40 @@ func _on_action(command: String, argument: String) -> void:
 			ui.rebuild()
 			if not ui.screens.settings.visible: ui.show_settings()
 		"difficulty":
-			if phase not in ["menu", "paused"]: return
-			selected_difficulty=Difficulty.valid(argument);preferences.difficulty=selected_difficulty;SaveStore.write("preferences",preferences);ui.update_settings(selected_difficulty);ui.localize_visible()
+			if phase != "menu" or not ui.screens.new_game.visible or not Difficulty.MODES.has(argument): return
+			selected_difficulty = argument
+			if profiles_enabled: SaveStore.write("preferences", {"difficulty": selected_difficulty}, player_id)
+			else:
+				preferences.difficulty = selected_difficulty
+				SaveStore.write("preferences", preferences)
+			ui.update_difficulty(selected_difficulty)
+			ui.localize_visible()
 		"records": ui.show_records(profile)
 		"records_close": ui.screens.records.hide()
 		"help": ui.screens.help.show();ui.localize_visible()
 		"close_help": ui.screens.help.hide()
-		"sound", "haptics", "parallax":
+		"music", "sound", "haptics", "parallax":
 			preferences[command] = not preferences[command]
 			match command:
-				"sound": audio.enabled = preferences.sound
+				"music": audio.music_enabled = preferences.music
+				"sound": audio.effects_enabled = preferences.sound
 				"haptics": haptics.enabled = preferences.haptics
 				"parallax": painter.parallax_enabled = preferences.parallax
 			SaveStore.write("preferences", preferences)
-			ui.update_preferences(audio.enabled, preferences.haptics, preferences.parallax)
+			ui.update_preferences(preferences)
 			ui.localize_visible()
 		"refresh":
 			update_continue_label()
-			ui.update_settings(selected_difficulty)
-			ui.update_preferences(audio.enabled, preferences.haptics, preferences.parallax)
+			ui.update_settings()
+			ui.update_difficulty(selected_difficulty)
+			ui.update_preferences(preferences)
+			ui.show_player_name(player_name)
 			if run != null:
 				ui.update_hud(run, world)
 				if phase == "hangar": ui.update_hangar(run)
 				if phase in ["victory", "defeat", "game_over"]: ui.show_result(phase == "victory", run)
 				if phase in ["stage_clear", "galaxy_clear"]: ui.show_clear(run)
-			if phase == "story": show_story_page()
+			if phase == "story" and story_kind != "opening": show_story_page()
 			if phase in ["defeat", "game_over"]: ui.show_loss(run, ExpeditionLog.fleet(run,profile.ships), has_manual_save())
 			if phase == "game_over" and ui.screens.gameover_story.visible: ui.show_gameover(run, has_manual_save())
 			ui.update_save_state(can_manual_save(), has_manual_save())
@@ -477,14 +562,18 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	var key = event.physical_keycode if event.physical_keycode != 0 else event.keycode
 	match key:
 		KEY_ESCAPE, KEY_P:
-			if ui.screens.discovery.visible:_on_action("discovery_decline","")
+			if key == KEY_ESCAPE and phase == "story" and story_kind == "opening": finish_story()
+			elif ui.screens.settings.visible:ui.screens.settings.hide()
+			elif ui.screens.profile_delete.visible:_on_action("profile_delete_cancel","")
+			elif ui.screens.profiles.visible:_on_action("profiles_close","")
+			elif ui.screens.scores.visible:ui.screens.scores.hide()
+			elif ui.screens.discovery.visible:_on_action("discovery_decline","")
 			elif ui.screens.saves.visible:ui.screens.saves.hide()
 			elif ui.screens.exploration.visible:ui.screens.exploration.hide()
 			elif ui.screens.fleet.visible:close_fleet()
 			elif ui.screens.confirm_new.visible:ui.screens.confirm_new.hide()
 			elif ui.screens.new_game.visible:ui.screens.new_game.hide();update_continue_label()
 			elif ui.screens.gameover_story.visible:_on_action("gameover_close","")
-			elif ui.screens.settings.visible:ui.screens.settings.hide()
 			elif ui.screens.records.visible:ui.screens.records.hide()
 			elif ui.screens.help.visible:ui.screens.help.hide()
 			elif ui.screens.operations.visible:ui.screens.operations.hide()
@@ -512,9 +601,11 @@ func _notification(what: int) -> void:
 		window_focused = false
 		if not transition_busy: pause_game()
 		audio.suspend(true)
+		if is_instance_valid(ui): ui.opening.set_playback_paused(true)
 		if is_instance_valid(haptics): haptics.suspend(true)
 	elif what == NOTIFICATION_APPLICATION_FOCUS_IN and is_instance_valid(audio):
 		window_focused = true; audio.suspend(phase == "paused")
+		if is_instance_valid(ui): ui.opening.set_playback_paused(false)
 		if is_instance_valid(haptics): haptics.suspend(phase in ["paused", "menu", "story", "hangar"])
 	elif what == NOTIFICATION_WM_CLOSE_REQUEST:
 		request_quit()
@@ -525,6 +616,7 @@ func request_quit() -> void:
 	if is_instance_valid(world): save_game()
 	if is_instance_valid(world): world.active = false; world.effects_paused = true; world.cancel_drag()
 	if is_instance_valid(audio): audio.stop_all()
+	if is_instance_valid(ui) and ui.opening.visible: ui.opening.stop_playback()
 	# Allow the audio mixer to retire queued WAV playbacks before its driver exits.
 	await get_tree().create_timer(0.15).timeout
 	get_tree().quit()
@@ -556,18 +648,21 @@ func can_manual_save() -> bool:
 	return run != null and (phase in ["paused","hangar", "stage_clear", "galaxy_clear"] or (phase == "story" and story_kind in ["belt_warning","expedition_brief","expedition_result","arrival"]))
 
 func has_manual_save() -> bool:
-	if not SaveStore.read("manual").is_empty() or not SaveSlots.latest().is_empty(): return true
-	var old = SaveStore.read("checkpoint")
+	if profiles_enabled and player_id.is_empty(): return false
+	if not SaveStore.read("manual", player_id).is_empty() or not SaveSlots.latest(player_id).is_empty(): return true
+	var old = SaveStore.read("checkpoint", player_id)
 	return not old.is_empty() and int(old.get("run", {}).get("schema", 0)) < 4
 
 func manual_save() -> bool:
 	if not can_manual_save(): ui.toast("SEFER KAYDI İÇİN HANGARA VEYA BÖLÜM GEÇİŞİNE ULAŞ"); return false
-	var ok = SaveStore.write("manual", snapshot_data())
+	var ok = SaveStore.write("manual", snapshot_data(), player_id)
+	if ok: record_progress()
 	ui.toast("SEFER KAYDEDİLDİ · G%03d / STAGE %02d" % [run.galaxy + 1, run.stage + 1] if ok else "SEFER KAYDI YAZILAMADI")
 	ui.update_save_state(can_manual_save(), has_manual_save()); return ok
 
 func load_manual() -> bool:
-	var slot = "manual" if not SaveStore.read("manual").is_empty() else SaveSlots.latest() if not SaveSlots.latest().is_empty() else "checkpoint"
+	var latest = SaveSlots.latest(player_id)
+	var slot = "manual" if not SaveStore.read("manual", player_id).is_empty() else latest if not latest.is_empty() else "checkpoint"
 	if not has_manual_save() or not load_game(slot): ui.toast("SEFER KAYDI BULUNAMADI"); return false
 	save_game(); return true
 
@@ -582,8 +677,36 @@ func close_fleet() -> void:
 	replacement_fleet = false
 	ui.screens.fleet.hide();fleet_preview=false
 
+func show_profiles() -> void:
+	var players = PlayerProfiles.rows()
+	ui.show_profiles(players, player_id, players.is_empty() and PlayerProfiles.has_legacy_progress())
+
+func hide_profile_keyboard() -> void:
+	if DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD):
+		DisplayServer.virtual_keyboard_hide()
+
+func activate_player(player: Dictionary) -> void:
+	hide_profile_keyboard()
+	player_id = str(player.get("id", ""))
+	player_name = str(player.get("name", ""))
+	run = null
+	world.run = null
+	fleet_preview = false
+	fleet_index = 0
+	gear_index = 0
+	excursion_return.clear()
+	selected_ship = "kestrel"
+	var saved = {} if player_id.is_empty() else SaveStore.read("profile", player_id)
+	profile = CampaignProfile.normalize(saved)
+	var options = {} if player_id.is_empty() else SaveStore.read("preferences", player_id)
+	selected_difficulty = Difficulty.valid(str(options.get("difficulty", "standard")))
+	pending_player_deletion = ""
+	ui.save_name_drafts.clear()
+	ui.widgets.player_input.clear()
+	set_phase("menu")
+
 func update_continue_label() -> void:
-	var active = SaveStore.read("active")
+	var active = {} if profiles_enabled and player_id.is_empty() else SaveStore.read("active", player_id)
 	ui.update_campaign_preview(active)
 	ui.widgets.continue_button.disabled = active.is_empty()
 	var id = str(active.get("run",{}).get("ship_id",""))
@@ -591,27 +714,29 @@ func update_continue_label() -> void:
 	ui.widgets.continue_button.text = "DEVAM · " + Catalog.ship_spec(id).title if Catalog.valid_ship(id) else "DEVAM"
 
 func record_progress() -> void:
-	if run==null: return
+	if run == null or (profiles_enabled and player_id.is_empty()): return
 	PilotLog.observe(profile,run)
-	SaveStore.write("profile",profile)
+	SaveStore.write("profile",profile,player_id)
 
 func fleet_ids() -> Array:
 	if replacement_fleet and run!=null:return ExpeditionLog.fleet(run,profile.ships)
 	if fleet_preview:
-		var active=SaveStore.read("active")
+		var active=SaveStore.read("active", player_id)
 		if active.get("run") is Dictionary:
 			var state=RunState.restore(active.run)
 			if state!=null:return ExpeditionLog.fleet(state,profile.ships)
 	return profile.ships
 
 func show_saves() -> void:
-	var legacy=not SaveStore.read("manual").is_empty() or not SaveStore.read("checkpoint").is_empty()
-	ui.show_saves(can_manual_save(),legacy)
+	var legacy=not SaveStore.read("manual", player_id).is_empty() or not SaveStore.read("checkpoint", player_id).is_empty()
+	ui.show_saves(can_manual_save(),legacy,player_id)
 
 func save_named(index: int) -> bool:
 	if not can_manual_save() or index<0 or index>=SaveSlots.COUNT:return false
-	var ok=SaveSlots.write(index,ui.widgets.save_names[index].text,snapshot_data())
-	if ok:ui.save_name_drafts.erase(index)
+	var ok=SaveSlots.write(index,ui.widgets.save_names[index].text,snapshot_data(),player_id)
+	if ok:
+		ui.save_name_drafts.erase(index)
+		record_progress()
 	ui.toast(ExpeditionText.t("saved") if ok else Loc.t("KAYIT YAZILAMADI · DOSYA ERİŞİMİNİ KONTROL ET"))
 	ui.update_save_state(can_manual_save(),has_manual_save());show_saves()
 	return ok

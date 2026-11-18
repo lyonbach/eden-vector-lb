@@ -28,8 +28,11 @@ var loss_source_ship: String = ""
 var save_name_drafts: Dictionary = {}
 var new_game_ids:Array=[]
 var new_game_page=0
-var new_game_risk=false
+var new_game_mode := "standard"
+var profiles_enabled := true
 var transition_cover: ColorRect
+var opening: OpeningCinematic
+var opening_skip: Button
 
 func _ready() -> void:
 	normal_font = SystemFont.new(); normal_font.font_names = PackedStringArray(["Helvetica Neue", "Arial"])
@@ -38,6 +41,12 @@ func _ready() -> void:
 	var theme = Theme.new(); theme.default_font = normal_font; theme.default_font_size = 16; root.theme = theme
 	layout_root()
 	build()
+	opening = OpeningCinematic.new()
+	add_child(opening)
+	opening.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	opening.finished.connect(func(): action.emit("story_skip", ""))
+	opening_skip = button(opening, "ATLA", Rect2(0, 0, 132, 56), "story_skip")
+	layout_opening()
 	transition_cover = ColorRect.new()
 	transition_cover.color = Color("050c15", 0.0)
 	transition_cover.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -56,6 +65,18 @@ func layout_root() -> void:
 	root.position = safe.position
 	root.scale = Vector2.ONE * factor
 	root.size = safe.size / factor
+	if opening != null: layout_opening()
+
+func layout_opening() -> void:
+	var safe = ViewportLayout.safe_rect(get_viewport())
+	var factor = ViewportLayout.ui_scale(safe, phone)
+	opening.layout_captions(safe)
+	opening_skip.position = Vector2(safe.end.x - 150 * factor, safe.position.y + 14 * factor)
+	opening_skip.scale = Vector2.ONE * factor
+
+func show_opening(preferences: Dictionary, focused: bool) -> bool:
+	opening_skip.text = Loc.t("ATLA")
+	return opening.begin(Loc.locale, preferences.music, preferences.sound, not focused)
 
 func style(bg: Color, border: Color = Color("94b8c028"), border_width: int = 1) -> StyleBoxFlat:
 	var box = StyleBoxFlat.new(); box.bg_color = bg; box.border_color = border
@@ -133,6 +154,7 @@ func build() -> void:
 	build_new_game(s)
 	build_menu(s); build_hud(s); build_hangar(s); build_pause(s); build_result(s); build_help(s); build_galaxy_clear(s); build_fleet(s); build_new_confirmation(s); build_story(s); build_loss(s); build_operations(s); build_settings(s); build_records(s)
 	build_exploration(s); build_discovery(s); build_saves(s); build_gameover(s)
+	build_profiles(s); build_profile_delete(s); build_scores(s)
 	for label in screens.hud.find_children("*","Label",true,false):
 		label.add_theme_color_override("font_outline_color",Color("030912")); label.add_theme_constant_override("outline_size",2)
 		label.add_theme_color_override("font_shadow_color",Color("030912")); label.add_theme_constant_override("shadow_offset_y",1)
@@ -161,6 +183,10 @@ func rebuild() -> void:
 	var keep_new_game=screens.has("new_game") and screens.new_game.visible
 	var keep_settings = screens.settings.visible
 	var keep_ending = screens.gameover_story.visible
+	var keep_profiles = screens.profiles.visible
+	var keep_scores = screens.scores.visible
+	var delete_name: String = widgets.delete_player_name.text if screens.profile_delete.visible else ""
+	var profile_draft: String = widgets.player_input.text
 	if screens.has("saves") and screens.saves.visible and widgets.has("save_names"):
 		for i in widgets.save_names.size():save_name_drafts[i]=widgets.save_names[i].text
 	layout_root()
@@ -169,7 +195,12 @@ func rebuild() -> void:
 	localized_nodes.clear(); save_buttons.clear(); screens.clear(); widgets.clear(); ship_cards.clear(); hangar_pages.clear(); hangar_tabs.clear(); build(); select_ship(selected)
 	if keep_ending: screens.gameover_story.show()
 	action.emit("refresh", "")
-	if keep_new_game:show_new_game(new_game_risk,[],selected)
+	if keep_new_game:show_new_game(new_game_mode,[],selected)
+	if keep_profiles:
+		widgets.player_input.text = profile_draft
+		action.emit("profiles", "")
+		if not delete_name.is_empty(): show_profile_delete(delete_name)
+	if keep_scores: action.emit("scores", "")
 	if keep_settings: show_settings()
 
 func build_menu(s: Vector2) -> void:
@@ -191,6 +222,12 @@ func build_menu(s: Vector2) -> void:
 	widgets.continue_button = button(menu, "OTURUMA DEVAM", Rect2(315, 575, 220, 60), "continue")
 	widgets.manual_load = button(menu, "SEFER KAYDINI YÜKLE", Rect2(550, 575, 220, 60), "load_manual")
 	button(menu, "FİLO / GEMİLER", Rect2(785, 575, 190, 60), "fleet")
+	if profiles_enabled:
+		button(menu, "PROFİLLER", Rect2(990, 575, 150, 60), "profiles")
+		button(menu, "SKOR TABLOSU", Rect2(1155, 575, 220, 60), "scores")
+		text(menu, "AKTİF PROFİL", Rect2(990, 644, 170, 24), 13, MUTED)
+		widgets.player_name = text(menu, "", Rect2(1165, 640, 235, 30), 18, MINT, true)
+		widgets.player_name.set_meta("verbatim", true)
 	text(menu, "W A S D  /  OKLAR   HAREKET    ·    OTOMATİK ATEŞ", Rect2(100, 642, 700, 28), 12, MUTED)
 	widgets.hero_ship=text(menu,"",Rect2(100,s.y-198,s.x-200,104),21,MINT)
 	widgets.hero_ship.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
@@ -217,6 +254,12 @@ func build_phone_menu(s: Vector2) -> void:
 	button(menu, "FİLO", Rect2(52 + menu_width * 3, 232, menu_width, 56), "fleet")
 	widgets.hero_ship = text(menu,"",Rect2(22,295,s.x-44,90),17,MINT)
 	widgets.hero_ship.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	if profiles_enabled:
+		button(menu, "PROFİLLER", Rect2(22, 385, 146, 56), "profiles")
+		button(menu, "SKOR TABLOSU", Rect2(178, 385, 178, 56), "scores")
+		text(menu, "AKTİF PROFİL", Rect2(370, 388, s.x - 392, 20), 11, MUTED)
+		widgets.player_name = text(menu, "", Rect2(370, 408, s.x - 398, 25), 17, MINT, true)
+		widgets.player_name.set_meta("verbatim", true)
 	text(menu, Loc.t("1.0 / UZMAN FİLO").replace("1.0",str(ProjectSettings.get_setting("application/config/version"))), Rect2(s.x - 190, 434, 170, 16), 10, MUTED)
 
 func build_hud(s: Vector2) -> void:
@@ -414,11 +457,10 @@ func build_help(s: Vector2) -> void:
 		["GEMİNİ GELİŞTİR","Atış sekmesi silahın ateş temposunu, Manevra sekmesi geminin hızını artırır. İzci motor, Muhafız kalkan, Taarruz ateş gücünde üstündür. Araştırmalar gemi değişiminde korunur; her gövde kendi sınırına kadar kullanır. Füzeler Destek sekmesindedir."],
 		["KAYIT VE YEDEK GEMİ","Bölüm geçişlerinde SEFERİ KAYDET'e bas. Oturum kaydı kaldığın ekranı korur; ölümden önceki güvenli noktaya otomatik dönüş değildir. Kaybolan geminin yerine 1 krediyle yedek alırsın. Kredi biterse son sefer kaydını yükle veya yeniden başla."],
 		["GALAKSİLER ARASI KUŞAK","Geçiş kuşağında silah, Nova ve saha tamiri kapalıdır. Yalnızca boşluklardan manevra yaparak geç; çarpışmalar gemini yok edebilir. Çıkıştaki hangarda ücretli bakım yapabilirsin."],
-		["ZORLUK VE BAŞARIMLAR","Ayarlar'dan yeni seferin zorluğunu ve dilini seç. Kaptan Sicili toplam puanını, zorluk rekorlarını ve açılan başarımları gösterir. Kayıttaki sefer kendi zorluğunu korur."]]
+		["ZORLUK VE BAŞARIMLAR","Zorluğu sefer başında seç. Kolay ve Normal’de yok edilen gemileri krediyle geri alabilirsin. Zor ve Ekstrem’de yok edilen gemi o seferde filodan çıkar. Kayıtlı seferler kendi kurallarını korur."],
+		["PROFİLLER VE SKORLAR","Her profilin kendi kayıtları, filosu ve başarımları vardır. Kaptan Sicili kişisel ilerlemeni, Skor Tablosu ise bu cihazdaki profillerin en iyi sefer puanlarını gösterir."]]
 	entries.append([ExpeditionText.t("expedition"),ExpeditionText.t("no_signal")])
 	entries.append([ExpeditionText.t("slots"),ExpeditionText.t("save_here")])
-	entries.append([ExpeditionText.t("ship_recovery"), ExpeditionText.t("ship_recovery_help")])
-	entries.append([ExpeditionText.t("ship_loss"), ExpeditionText.t("ship_loss_help")])
 	for entry in entries:
 		var title=Label.new();title.mouse_filter=Control.MOUSE_FILTER_IGNORE;title.text=entry[0];title.add_theme_font_size_override("font_size",18 if phone else 20);title.add_theme_color_override("font_color",MINT);body.add_child(title);localized_nodes.append(title)
 		var paragraph=Label.new();paragraph.mouse_filter=Control.MOUSE_FILTER_IGNORE;paragraph.text=entry[1];paragraph.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;paragraph.size_flags_horizontal=Control.SIZE_EXPAND_FILL;paragraph.add_theme_font_size_override("font_size",17 if phone else 18);body.add_child(paragraph);localized_nodes.append(paragraph)
@@ -674,10 +716,11 @@ func banner(kicker: String, title: String, subtitle: String) -> void:
 	widgets.banner_kicker.text = kicker; widgets.banner_title.text = title; widgets.banner_subtitle.text = subtitle
 	banner_left = 2.5; widgets.banner.show()
 
-func update_preferences(sound: bool, haptics: bool, parallax: bool) -> void:
-	widgets.sound.text = "SES AÇIK" if sound else "SES KAPALI"
-	widgets.haptics.text = "TİTREŞİM: " + ("AÇIK" if haptics else "KAPALI")
-	widgets.parallax.text = "DERİNLİK: " + ("AÇIK" if parallax else "KAPALI")
+func update_preferences(options: Dictionary) -> void:
+	widgets.music.text = "MÜZİK: AÇIK" if options.music else "MÜZİK: KAPALI"
+	widgets.sound.text = "SES EFEKTLERİ: AÇIK" if options.sound else "SES EFEKTLERİ: KAPALI"
+	widgets.haptics.text = "TİTREŞİM: " + ("AÇIK" if options.haptics else "KAPALI")
+	widgets.parallax.text = "DERİNLİK: " + ("AÇIK" if options.parallax else "KAPALI")
 
 func _process(dt: float) -> void:
 	toast_left -= dt; banner_left -= dt; comms_left -= dt
@@ -833,7 +876,7 @@ func starter_readout(spec: ShipSpec) -> String:
 
 func build_settings(s: Vector2) -> void:
 	var overlay = screen("settings", true)
-	var size = Vector2(minf(s.x - 24, 900), 434)
+	var size = Vector2(minf(s.x - 24, 900), 354)
 	var p = box(overlay, Rect2((s - size) * .5, size))
 	text(p, "AYARLAR", Rect2(22, 15, size.x - 114, 42), 29, TEXT, true)
 	widgets.settings_close = close_button(p, "settings_close")
@@ -849,27 +892,22 @@ func build_settings(s: Vector2) -> void:
 		widgets["language_" + code] = button(p, Loc.LANGUAGES[code], rect, "language", code)
 		i += 1
 	var row = 0
-	for key in ["sound", "haptics", "parallax"]:
+	for key in ["music", "sound", "haptics", "parallax"]:
 		widgets[key] = button(p, "", Rect2(right_x, 102 + row * 60, right_width, 56), key)
 		row += 1
-	text(p, "YENİ SEFER ZORLUĞU", Rect2(22, 292, size.x - 44, 24), 14, MINT, true)
-	var difficulty_width = (size.x - 64) / 3
-	for n in Difficulty.ORDER.size():
-		var id = Difficulty.ORDER[n]
-		widgets["difficulty_" + id] = button(p, Difficulty.rules(id).title,
-			Rect2(22 + n * (difficulty_width + 10), 320, difficulty_width, 56), "difficulty", id)
-	widgets.difficulty_info = text(p, "", Rect2(22, 384, size.x - 44, 42), 14, MUTED)
-	widgets.difficulty_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 func show_settings() -> void:
 	root.move_child(screens.settings, root.get_child_count() - 1)
 	screens.settings.show()
 	localize_visible()
 
-func update_settings(mode: String) -> void:
+func update_settings() -> void:
 	for code in Loc.LANGUAGES: widgets["language_"+code].disabled=code==Loc.locale
+
+func update_difficulty(mode: String) -> void:
+	new_game_mode = mode
 	for id in Difficulty.ORDER: widgets["difficulty_"+id].disabled=id==mode
-	widgets.difficulty_info.text=Difficulty.rules(mode).description+" Yeni seçim kayıtlı seferini değiştirmez."
+	widgets.difficulty_info.text=Difficulty.rules(mode).description
 	widgets.start_button.text="YENİ · %s" % Difficulty.rules(mode).title
 
 func build_records(s: Vector2) -> void:
@@ -894,12 +932,137 @@ func show_records(profile: Dictionary) -> void:
 		var row: Label=widgets.badges[badge[0]];row.text=("✓ " if unlocked else "○ ")+badge[1]+"\n"+badge[2];row.add_theme_color_override("font_color",MINT if unlocked else MUTED)
 	screens.records.show();localize_visible()
 
+func show_player_name(value: String) -> void:
+	if widgets.has("player_name"): widgets.player_name.text = value
+
+func scroll_rows(parent: Control, rect: Rect2) -> VBoxContainer:
+	var scroll = ScrollContainer.new()
+	scroll.position = rect.position
+	scroll.size = rect.size
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	parent.add_child(scroll)
+	TextDragScroll.attach(scroll)
+	var rows = VBoxContainer.new()
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rows.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rows.add_theme_constant_override("separation", 6)
+	scroll.add_child(rows)
+	return rows
+
+func clear_rows(rows: VBoxContainer) -> void:
+	for node in rows.get_children():
+		rows.remove_child(node)
+		node.queue_free()
+	localized_nodes = localized_nodes.filter(func(n): return is_instance_valid(n) and n.is_inside_tree())
+	var scroll: ScrollContainer = rows.get_parent()
+	scroll.scroll_vertical = 0
+
+func open_player_panel(key: String) -> void:
+	var overlay: Control = screens[key]
+	root.move_child(overlay, root.get_child_count()-1)
+	overlay.show()
+	localize_visible()
+
+func build_profiles(s: Vector2) -> void:
+	var overlay = screen("profiles", true)
+	var size = Vector2(minf(s.x - 24, 810), minf(s.y - 20, 430))
+	var p = box(overlay, Rect2((s - size) * .5, size))
+	text(p, "PROFİL SEÇ", Rect2(22, 13, size.x - 320, 48), 27, MINT, true)
+	button(p, "AYARLAR", Rect2(size.x - 242, 8, 150, 56), "settings")
+	widgets.profiles_close = close_button(p, "profiles_close")
+	text(p, "Devam etmek için bir profil seç veya yeni bir rumuz oluştur.",
+		Rect2(22, 65, size.x - 44, 35), 15, TEXT).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	widgets.profile_rows = scroll_rows(p, Rect2(22, 201, size.x - 44, size.y - 216))
+	widgets.profile_error = text(p, "", Rect2(22, 167, size.x - 44, 28), 14, Color("ffb294"))
+	var name_edit = TouchNameEdit.new()
+	name_edit.max_length = PlayerProfiles.NAME_LENGTH
+	name_edit.placeholder_text = Loc.t("Rumuzun")
+	name_edit.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	name_edit.position = Vector2(22, 105)
+	name_edit.size = Vector2(size.x - 260, 56)
+	name_edit.add_theme_font_size_override("font_size", 18)
+	p.add_child(name_edit)
+	widgets.player_input = name_edit
+	name_edit.text_submitted.connect(func(_value): action.emit("profile_create", ""))
+	button(p, "PROFİL OLUŞTUR", Rect2(size.x - 228, 105, 206, 56), "profile_create", "", true)
+
+func show_profiles(players: Array, active_id: String, legacy: bool) -> void:
+	var rows: VBoxContainer = widgets.profile_rows
+	clear_rows(rows)
+	widgets.profile_error.text = ""
+	widgets.profiles_close.visible = not active_id.is_empty()
+	if players.is_empty():
+		var hint = "Mevcut kayıtlar ve ilerleme, oluşturulan ilk profile aktarılacak." if legacy else "İlk profilini oluştur."
+		text(rows, hint, Rect2(0, 0, rows.get_parent().size.x - 24, 50), 16, MINT).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	for player in players:
+		var row = Control.new()
+		row.custom_minimum_size.y = 56
+		rows.add_child(row)
+		var width: float = rows.get_parent().size.x - 18
+		var name_button = button(row, player.name, Rect2(0, 0, width - 108, 56), "profile_select", player.id, player.id == active_id)
+		name_button.set_meta("verbatim", true)
+		name_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button(row, "SİL", Rect2(width - 98, 0, 98, 56), "profile_delete_request", player.id)
+	open_player_panel("profiles")
+
+func show_profile_error(message: String) -> void:
+	widgets.profile_error.text = message
+	localize_visible()
+
+func build_profile_delete(s: Vector2) -> void:
+	var overlay = screen("profile_delete", true)
+	var size = Vector2(minf(s.x - 24, 690), 270)
+	var p = box(overlay, Rect2((s - size) * .5, size))
+	text(p, "PROFİL SİLİNSİN Mİ?", Rect2(22, 17, size.x - 44, 42), 25, TEXT, true)
+	widgets.delete_player_name = text(p, "", Rect2(22, 63, size.x - 44, 39), 22, MINT, true)
+	widgets.delete_player_name.set_meta("verbatim", true)
+	text(p, "Bu profilin kayıtları, ilerlemesi ve skoru kalıcı olarak silinecek.",
+		Rect2(22, 115, size.x - 44, 56), 17, TEXT).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var width = (size.x - 54) * .5
+	button(p, "VAZGEÇ", Rect2(22, 191, width, 56), "profile_delete_cancel", "", true)
+	var delete = button(p, "KALICI OLARAK SİL", Rect2(32 + width, 191, width, 56), "profile_delete_confirm")
+	delete.add_theme_color_override("font_color", Color("ffb294"))
+
+func show_profile_delete(name: String) -> void:
+	widgets.delete_player_name.text = name
+	open_player_panel("profile_delete")
+
+func build_scores(s: Vector2) -> void:
+	var overlay = screen("scores", true)
+	var size = Vector2(minf(s.x - 24, 810), minf(s.y - 20, 430))
+	var p = box(overlay, Rect2((s - size) * .5, size))
+	text(p, "SKOR TABLOSU", Rect2(22, 13, size.x - 130, 48), 26, MINT, true)
+	close_button(p, "scores_close")
+	text(p, "Bu cihazdaki profiller en iyi sefer puanına göre sıralanır.",
+		Rect2(22, 64, size.x - 44, 38), 15, TEXT).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text(p, "PİLOT", Rect2(88, 110, size.x - 360, 26), 14, MINT, true)
+	var heading = text(p, "EN İYİ SKOR", Rect2(size.x - 250, 110, 201, 26), 14, MINT, true)
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	widgets.score_rows = scroll_rows(p, Rect2(22, 143, size.x - 44, size.y - 157))
+
+func show_scores(players: Array, active_id: String) -> void:
+	var rows: VBoxContainer = widgets.score_rows
+	clear_rows(rows)
+	var width: float = rows.get_parent().size.x - 18
+	for i in players.size():
+		var player: Dictionary = players[i]
+		var row = Panel.new()
+		row.custom_minimum_size.y = 46
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_theme_stylebox_override("panel", style(Color("153136") if player.id == active_id else Color("102330")))
+		rows.add_child(row)
+		text(row, str(i + 1), Rect2(13, 5, 45, 35), 17, MINT, true)
+		text(row, player.name, Rect2(66, 5, width - 255, 35), 17, TEXT, true).set_meta("verbatim", true)
+		var score = text(row, str(player.score), Rect2(width - 174, 5, 166, 35), 17, MINT, true)
+		score.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	open_player_panel("scores")
+
 func localize_visible() -> void:
 	for node in localized_nodes:
 		if not is_instance_valid(node) or not node.is_visible_in_tree(): continue
 		if node.has_meta("localized_last") and node.get_meta("localized_last")==node.text: continue
 		var source: String=node.text
-		var result=Loc.t(source)
+		var result=source if node.has_meta("verbatim") else Loc.t(source)
 		node.text=result;node.set_meta("localized_last",result)
 		if node is Label and node.has_meta("layout_size") and node.autowrap_mode!=TextServer.AUTOWRAP_OFF:
 			var target:Vector2=node.get_meta("layout_size",node.size)
@@ -922,18 +1085,22 @@ func build_new_game(s: Vector2) -> void:
 	var overlay=screen("new_game",true)
 	var size=Vector2(minf(1040,s.x-24),minf(444,s.y-16))
 	var p=box(overlay,Rect2((s-size)*.5,size));s=size
-	text(p,ExpeditionText.t("new_run"),Rect2(22,12,s.x-160,36),27,MINT,true)
+	text(p,ExpeditionText.t("new_run"),Rect2(22,12,s.x-275,36),27,MINT,true)
+	button(p,"FİLO",Rect2(s.x-248,10,108,56),"fleet")
 	button(p,ExpeditionText.t("back"),Rect2(s.x-130,10,108,56),"new_game_close")
 	widgets.new_hangar_help=text(p,"",Rect2(22,55,s.x-44,40),17,TEXT);widgets.new_hangar_help.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	var cards=Control.new();cards.mouse_filter=Control.MOUSE_FILTER_IGNORE;cards.position=Vector2(74,98);cards.size=Vector2(s.x-148,108);p.add_child(cards);widgets.new_game_cards=cards
 	widgets.new_ship_prev=button(p,"‹",Rect2(10,122,56,56),"new_ship_page","-1")
 	widgets.new_ship_next=button(p,"›",Rect2(s.x-66,122,56,56),"new_ship_page","1")
 	widgets.new_ship_detail=text(p,"",Rect2(22,212,s.x-44,39),16,MINT);widgets.new_ship_detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	button(p,ExpeditionText.t("choose"),Rect2(22,254,170,56),"fleet")
-	widgets.risk_classic=button(p,ExpeditionText.t("ship_recovery"),Rect2(202,254,(s.x-234)*.5,56),"fleet_risk","off")
-	widgets.risk_fleet=button(p,ExpeditionText.t("ship_loss"),Rect2(212+(s.x-234)*.5,254,(s.x-234)*.5,56),"fleet_risk","on")
-	widgets.risk_detail=text(p,"",Rect2(22,316,s.x-44,57),17,TEXT)
-	widgets.risk_detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	text(p, "YENİ SEFER ZORLUĞU", Rect2(22, 250, s.x - 44, 22), 14, MINT, true)
+	var difficulty_width = (s.x - 44 - 30) / Difficulty.ORDER.size()
+	for n in Difficulty.ORDER.size():
+		var id = Difficulty.ORDER[n]
+		widgets["difficulty_" + id] = button(p, Difficulty.rules(id).title,
+			Rect2(22 + n * (difficulty_width + 10), 274, difficulty_width, 56), "difficulty", id)
+	widgets.difficulty_info = text(p, "", Rect2(22, 333, s.x - 44, 42), 16, TEXT)
+	widgets.difficulty_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	button(p,ExpeditionText.t("start"),Rect2(22,s.y-64,s.x-44,56),"start_selected","",true)
 	if new_game_ids.is_empty():new_game_ids=Catalog.SHIPS.keys()
 	rebuild_new_game_cards()
@@ -963,8 +1130,7 @@ func new_game_page_ship(direction:int) -> String:
 	new_game_page=clampi(new_game_page+direction,0,last);rebuild_new_game_cards()
 	return str(new_game_ids[new_game_page*3]) if not new_game_ids.is_empty() else ""
 
-func show_new_game(risk: bool,ids:Array=[],preferred:String="") -> void:
-	new_game_risk=risk
+func show_new_game(mode: String,ids:Array=[],preferred:String="") -> void:
 	if not ids.is_empty():
 		new_game_ids=[]
 		for id in ids:
@@ -973,9 +1139,7 @@ func show_new_game(risk: bool,ids:Array=[],preferred:String="") -> void:
 	if not preferred.is_empty() and preferred in new_game_ids:selected=preferred
 	if selected in new_game_ids:new_game_page=new_game_ids.find(selected)/3
 	rebuild_new_game_cards();select_ship(selected)
-	for option in [widgets.risk_classic, widgets.risk_fleet]:
-		option.add_theme_color_override("font_color", MINT if (option == widgets.risk_fleet) == risk else TEXT)
-	widgets.risk_detail.text = ExpeditionText.t("ship_loss_help" if risk else "ship_recovery_help")
+	update_difficulty(mode)
 	root.move_child(screens.new_game,root.get_child_count()-1);screens.new_game.show();localize_visible()
 
 func update_campaign_preview(data: Dictionary) -> void:
@@ -1006,8 +1170,8 @@ func build_saves(s: Vector2) -> void:
 		widgets.save_load.append(button(row,ExpeditionText.t("load"),Rect2(size.x-186,6,124,56),"load_named",str(i),true))
 	widgets.legacy_load=button(p,ExpeditionText.t("legacy"),Rect2(20,size.y-64,size.x-40,56),"load_quick")
 
-func show_saves(allowed: bool,legacy: bool) -> void:
-	for row in SaveSlots.rows():
+func show_saves(allowed: bool,legacy: bool,player_id: String = "") -> void:
+	for row in SaveSlots.rows(player_id):
 		var i=int(row.index);var data: Dictionary=row.data
 		widgets.save_names[i].text=save_name_drafts.get(i,row.name)
 		widgets.save_write[i].text=ExpeditionText.t("overwrite") if not data.is_empty() else ExpeditionText.t("save")

@@ -668,3 +668,43 @@
 887|Complete 25 galaxies.|Completa 25 galassie.|Schließe 25 Galaxien ab.|Completa 25 galaxias.|Пройди 25 галактик.
 888|Complete 50 galaxies.|Completa 50 galassie.|Schließe 50 Galaxien ab.|Completa 50 galaxias.|Пройди 50 галактик.
 889|Complete 75 galaxies.|Completa 75 galassie.|Schließe 75 Galaxien ab.|Completa 75 galaxias.|Пройди 75 галактик.
+896|EASY|FACILE|LEICHT|FÁCIL|ЛЁГКИЙ
+897|NORMAL|NORMALE|NORMAL|NORMAL|НОРМАЛЬНЫЙ
+898|HARD|DIFFICILE|SCHWER|DIFÍCIL|СЛОЖНЫЙ
+899|EXTREME|ESTREMO|EXTREM|EXTREMO|ЭКСТРЕМАЛЬНЫЙ
+900|Weaker enemies and lighter hits. Destroyed ships can be bought back with a credit.|Nemici più deboli e colpi più leggeri. Puoi riacquistare le navi distrutte con un credito.|Schwächere Gegner und leichtere Treffer. Zerstörte Schiffe lassen sich für einen Kredit zurückkaufen.|Enemigos más débiles y golpes más leves. Puedes recuperar naves destruidas con un crédito.|Слабее враги и удары. Уничтоженный корабль можно вернуть за кредит.
+901|A balanced voyage. Destroyed ships can be bought back with a credit.|Un viaggio equilibrato. Puoi riacquistare le navi distrutte con un credito.|Eine ausgewogene Reise. Zerstörte Schiffe lassen sich für einen Kredit zurückkaufen.|Un viaje equilibrado. Puedes recuperar naves destruidas con un crédito.|Сбалансированный поход. Уничтоженный корабль можно вернуть за кредит.
+902|Tougher enemies fire more often. Destroyed ships are lost for this voyage.|I nemici resistono di più e sparano più spesso. Le navi distrutte sono perse per questo viaggio.|Zähere Gegner feuern häufiger. Zerstörte Schiffe sind für diese Reise verloren.|Los enemigos resisten más y disparan con mayor frecuencia. Las naves destruidas se pierden en este viaje.|Враги выносливее и стреляют чаще. Уничтоженный корабль теряется до конца похода.
+903|Hits are much harder and enemy fire is much faster. Destroyed ships are lost for this voyage.|I colpi sono molto più forti e il fuoco nemico è molto più rapido. Le navi distrutte sono perse per questo viaggio.|Treffer sind viel härter und Feindfeuer ist deutlich schneller. Zerstörte Schiffe sind für diese Reise verloren.|Los golpes son mucho más fuertes y el fuego enemigo es mucho más rápido. Las naves destruidas se pierden en este viaje.|Удары намного сильнее, а огонь врагов значительно быстрее. Уничтоженный корабль теряется до конца похода.
+904|Finish 100 galaxies on Easy.|Completa 100 galassie in Facile.|Schließe 100 Galaxien auf Leicht ab.|Completa 100 galaxias en Fácil.|Пройди 100 галактик на лёгкой сложности.
+905|Finish 100 galaxies on Normal.|Completa 100 galassie in Normale.|Schließe 100 Galaxien auf Normal ab.|Completa 100 galaxias en Normal.|Пройди 100 галактик на нормальной сложности.
+906|Finish 100 galaxies on Hard.|Completa 100 galassie in Difficile.|Schließe 100 Galaxien auf Schwer ab.|Completa 100 galaxias en Difícil.|Пройди 100 галактик на сложном уровне.
+907|Finish 100 galaxies on Extreme.|Completa 100 galassie in Estremo.|Schließe 100 Galaxien auf Extrem ab.|Completa 100 galaxias en Extremo.|Пройди 100 галактик на экстремальной сложности.
+908|THE FINAL FRONTIER|L’ULTIMA FRONTIERA|DIE LETZTE GRENZE|LA ÚLTIMA FRONTERA|ПОСЛЕДНИЙ РУБЕЖ
+909|MUSIC: ON|MUSICA: SÌ|MUSIK: AN|MÚSICA: SÍ|МУЗЫКА: ВКЛ.
+910|MUSIC: OFF|MUSICA: NO|MUSIK: AUS|MÚSICA: NO|МУЗЫКА: ВЫКЛ.
+911|SOUND EFFECTS: ON|EFFETTI SONORI: SÌ|SOUNDEFFEKTE: AN|EFECTOS DE SONIDO: SÍ|ЗВУКОВЫЕ ЭФФЕКТЫ: ВКЛ.
+912|SOUND EFFECTS: OFF|EFFETTI SONORI: NO|SOUNDEFFEKTE: AUS|EFECTOS DE SONIDO: NO|ЗВУКОВЫЕ ЭФФЕКТЫ: ВЫКЛ.
+913|PROFILES|PROFILI|PROFILE|PERFILES|ПРОФИЛИ
+914|ACTIVE PROFILE|PROFILO ATTIVO|AKTIVES PROFIL|PERFIL ACTIVO|АКТИВНЫЙ ПРОФИЛЬ
+915|LEADERBOARD|CLASSIFICA|BESTENLISTE|CLASIFICACIÓN|ТАБЛИЦА РЕКОРДОВ
+916|SELECT PROFILE|SCEGLI PROFILO|PROFIL AUSWÄHLEN|ELIGE PERFIL|ВЫБЕРИ ПРОФИЛЬ
+917|Select a profile to continue, or create one with a new nickname.|Scegli un profilo per continuare o creane uno con un nuovo nome.|Wähle ein Profil zum Fortfahren oder erstelle eines mit einem neuen Namen.|Elige un perfil para continuar o crea uno con un nuevo alias.|Выбери профиль для продолжения или создай новый с другим именем.
+918|Your nickname|Il tuo nome|Dein Name|Tu alias|Твоё имя
+919|CREATE PROFILE|CREA PROFILO|PROFIL ERSTELLEN|CREAR PERFIL|СОЗДАТЬ ПРОФИЛЬ
+920|Create your first profile.|Crea il tuo primo profilo.|Erstelle dein erstes Profil.|Crea tu primer perfil.|Создай свой первый профиль.
+921|DELETE|ELIMINA|LÖSCHEN|BORRAR|УДАЛИТЬ
+922|ENTER A NICKNAME|INSERISCI UN NOME|GIB EINEN NAMEN EIN|ESCRIBE UN ALIAS|ВВЕДИ ИМЯ
+923|THAT NICKNAME IS ALREADY IN USE|QUESTO NOME È GIÀ IN USO|DIESER NAME WIRD BEREITS VERWENDET|ESE ALIAS YA ESTÁ EN USO|ЭТО ИМЯ УЖЕ ЗАНЯТО
+924|COULD NOT CREATE THE PROFILE|IMPOSSIBILE CREARE IL PROFILO|PROFIL KONNTE NICHT ERSTELLT WERDEN|NO SE PUDO CREAR EL PERFIL|НЕ УДАЛОСЬ СОЗДАТЬ ПРОФИЛЬ
+925|COULD NOT DELETE THE PROFILE|IMPOSSIBILE ELIMINARE IL PROFILO|PROFIL KONNTE NICHT GELÖSCHT WERDEN|NO SE PUDO BORRAR EL PERFIL|НЕ УДАЛОСЬ УДАЛИТЬ ПРОФИЛЬ
+926|DELETE PROFILE?|ELIMINARE IL PROFILO?|PROFIL LÖSCHEN?|¿BORRAR EL PERFIL?|УДАЛИТЬ ПРОФИЛЬ?
+927|This profile’s saves, progress and score will be permanently deleted.|I salvataggi, i progressi e il punteggio verranno eliminati definitivamente.|Spielstände, Fortschritt und Punkte dieses Profils werden dauerhaft gelöscht.|Las partidas, el progreso y la puntuación se borrarán de forma permanente.|Сохранения, прогресс и рекорд этого профиля будут удалены навсегда.
+928|DELETE PERMANENTLY|ELIMINA DEFINITIVAMENTE|DAUERHAFT LÖSCHEN|BORRAR PARA SIEMPRE|УДАЛИТЬ НАВСЕГДА
+929|Profiles on this device are ranked by their best voyage score.|I profili su questo dispositivo sono ordinati per miglior punteggio di viaggio.|Profile auf diesem Gerät werden nach ihrem besten Reiseergebnis sortiert.|Los perfiles de este dispositivo se ordenan por su mejor puntuación de viaje.|Профили на этом устройстве отсортированы по лучшему результату похода.
+930|PILOT|PILOTA|PILOT|PILOTO|ПИЛОТ
+931|BEST SCORE|RECORD|BESTPUNKTZAHL|MEJOR PUNTUACIÓN|ЛУЧШИЙ РЕЗУЛЬТАТ
+932|Choose difficulty when starting a voyage. On Easy and Normal, destroyed ships can be bought back with a credit. On Hard and Extreme, they are lost for that voyage. Saved voyages retain their rules.|Scegli la difficoltà all’inizio. In Facile e Normale puoi riacquistare le navi distrutte con un credito. In Difficile ed Estremo sono perse per quel viaggio. I viaggi salvati conservano le proprie regole.|Wähle beim Start die Schwierigkeit. Auf Leicht und Normal kannst du zerstörte Schiffe für einen Kredit zurückkaufen. Auf Schwer und Extrem sind sie für diese Reise verloren. Spielstände behalten ihre Regeln.|Elige la dificultad al iniciar el viaje. En Fácil y Normal puedes recuperar naves destruidas con un crédito. En Difícil y Extremo se pierden durante ese viaje. Las partidas guardadas mantienen sus reglas.|Выбери сложность в начале похода. На лёгкой и нормальной сложности уничтоженный корабль можно вернуть за кредит. На сложном и экстремальном уровне он теряется до конца похода. Сохранённые походы сохраняют свои правила.
+933|PROFILES AND SCORES|PROFILI E PUNTEGGI|PROFILE UND PUNKTE|PERFILES Y PUNTUACIONES|ПРОФИЛИ И РЕКОРДЫ
+934|Each profile has its own saves, fleet and achievements. The Captain’s Log shows your progress. The Leaderboard shows the best voyage scores of profiles on this device.|Ogni profilo ha i propri salvataggi, flotta e obiettivi. Il Registro del capitano mostra i tuoi progressi. La Classifica mostra i record dei profili su questo dispositivo.|Jedes Profil hat eigene Spielstände, eine Flotte und Erfolge. Das Kapitänsbuch zeigt deinen Fortschritt. Die Bestenliste zeigt die besten Reiseergebnisse der Profile auf diesem Gerät.|Cada perfil tiene sus propias partidas, flota y logros. El Registro del capitán muestra tu progreso. La Clasificación muestra los récords de los perfiles de este dispositivo.|У каждого профиля свои сохранения, флот и достижения. Журнал капитана показывает твой прогресс. В таблице рекордов — лучшие результаты профилей на этом устройстве.
+935|Existing saves and progress will move to the first profile you create.|I salvataggi e i progressi esistenti verranno trasferiti al primo profilo che crei.|Vorhandene Spielstände und Fortschritte werden ins erste erstellte Profil übertragen.|Las partidas y el progreso actuales se transferirán al primer perfil que crees.|Текущие сохранения и прогресс будут перенесены в первый созданный профиль.

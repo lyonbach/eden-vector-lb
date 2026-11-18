@@ -1,11 +1,20 @@
 class_name SoundSystem
 extends Node
 
-var enabled:bool=true:
+var music_enabled := true:
 	set(value):
-		enabled=value
-		AudioServer.set_bus_mute(0,not value)
+		music_enabled = value
 		for player in music_slots:player.stream_paused=paused or not value
+var effects_enabled := true:
+	set(value):
+		effects_enabled = value
+		if not value:
+			for voice in voices: voice.stop()
+var enabled: bool:
+	get: return music_enabled and effects_enabled
+	set(value):
+		music_enabled = value
+		effects_enabled = value
 var music: AudioStreamPlayer
 var music_slots:Array[AudioStreamPlayer]=[]
 var slot_names:Array[String]=[""]
@@ -34,9 +43,7 @@ var sfx_limiter: AudioEffectHardLimiter
 
 func _ready() -> void:
 	if DisplayServer.get_name() == "headless":
-		enabled = false
 		return
-	AudioServer.set_bus_mute(0,not enabled)
 	for i in 1:
 		var player=AudioStreamPlayer.new();player.volume_db=MUSIC_DB;player.max_polyphony=1;add_child(player);music_slots.append(player)
 	music=music_slots[0]
@@ -80,14 +87,14 @@ func set_track(name:String) -> void:
 	if stream==null:return
 	music.stream=stream;playing_track=name;slot_names[0]=name
 	music.pitch_scale=1.0;music.volume_db=MUSIC_DB
-	music.play();music.stream_paused=paused or not enabled
+	music.play();music.stream_paused=paused or not music_enabled
 
 func repeat_music() -> void:
 	if music==null or music.stream==null or playing_track.is_empty():return
-	music.play();music.stream_paused=paused or not enabled
+	music.play();music.stream_paused=paused or not music_enabled
 
 func effect(name: String) -> void:
-	if not enabled or (not sounds.has(name) and not variants.has(name)) or voices.is_empty():
+	if not effects_enabled or paused or (not sounds.has(name) and not variants.has(name)) or voices.is_empty():
 		return
 	var impact = name.begins_with("hit_")
 	var blast = name.begins_with("explosion") or name.begins_with("rock_") or name == "nova"
@@ -125,15 +132,9 @@ func effect(name: String) -> void:
 	voice.volume_db = db + (SHOT_GAIN[index % SHOT_GAIN.size()] if weapon else 0.0)
 	voice.play()
 
-func toggle() -> bool:
-	if music == null:
-		return false
-	enabled = not enabled
-	return enabled
-
 func suspend(value:bool) -> void:
 	paused=value
-	for player in music_slots:player.stream_paused=paused or not enabled
+	for player in music_slots:player.stream_paused=paused or not music_enabled
 	if value:
 		for voice in voices:voice.stop()
 

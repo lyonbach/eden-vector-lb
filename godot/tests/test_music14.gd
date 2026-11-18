@@ -33,8 +33,14 @@ func tests():
  sound.suspend(true);sound.set_track("sector_7_glitch")
  check(sound.music.stream_paused,"Changing songs while paused remains silent")
  sound.suspend(false);check(not sound.music.stream_paused and sound.music.playing,"The original song resumes on unpause")
- sound.toggle();check(not sound.enabled and sound.music.stream_paused and AudioServer.is_bus_mute(0),"Mute pauses music and SFX")
- sound.toggle();check(sound.enabled and not sound.music.stream_paused and not AudioServer.is_bus_mute(0),"Unmute keeps one music stream")
+ sound.music_enabled=false
+ sound.effect("warning")
+ check(sound.music.stream_paused and sound.counters.get("warning",0)==1 and not AudioServer.is_bus_mute(0),"Muting music leaves effects and Master available")
+ sound.music_enabled=true
+ sound.effects_enabled=false
+ sound.effect("warning")
+ check(not sound.music.stream_paused and sound.music.playing and sound.counters.get("warning",0)==1 and not sound.voices.any(func(v):return v.playing),"Muting effects stops active voices without touching music")
+ sound.effects_enabled=true
  sound.music.stop();sound.repeat_music()
  check(sound.music.playing and sound.playing_track=="sector_7_glitch","Whole-track repetition restarts the same original without a loop edit")
  sound.effect("hit_rock");sound.effect("hit_hull")
@@ -63,7 +69,9 @@ func tests():
  root.add_child(game);await process_frame
  var home=game.audio.music.stream
  game._on_action("story_replay","")
- check(game.audio.track=="hangar" and game.audio.music.stream!=home and game.audio.music_slots.filter(func(p):return p.playing).size()==1,"Menu to story uses a different song and one voice")
- game.queue_free();home=null;await process_frame
+ check(game.ui.opening.visible and game.audio.track.is_empty() and not game.audio.music.playing,"The cinematic's own score replaces the menu music")
+ game.animate_transitions=false;game.finish_story()
+ check(game.audio.track=="menu" and game.audio.music.stream==home and game.audio.music.playing,"Leaving the cinematic restores the menu music")
+ game.queue_free();home=null;await process_frame;await create_timer(.2).timeout
  AudioServer.set_bus_volume_db(0,0);AudioServer.set_bus_mute(0,false)
  print("OGG MUSIC NATIVE TESTS: %d passed, %d failed"%[passed,failed]);quit(1 if failed else 0)

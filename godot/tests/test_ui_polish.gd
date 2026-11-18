@@ -15,6 +15,7 @@ func test() -> void:
 	SaveStore.directory_override = "res://tests/.tmp/ui-polish"
 	for slot in ["active", "profile", "preferences", "manual", "checkpoint"]:
 		SaveStore.write(slot, {})
+	SaveStore.write("active", {"run": {"ship_id": "kestrel"}})
 	main = load("res://scenes/main.tscn").instantiate()
 	root.add_child(main)
 	await process_frame
@@ -22,13 +23,19 @@ func test() -> void:
 	main.world.set_process(false)
 	main.animate_transitions = false
 	var key_pattern = RegEx.create_from_string("(?i)\\b(WASD|ESC|SPACEBAR|F[0-9]+)\\b|N /|R tamir")
+	var confirmation_copy = [
+		"YENİ SEFER BAŞLATILSIN MI?",
+		"Aktif seferin yerine yeni bir kampanya kaydı oluşturulacak. Açtığın gemiler ve kalıcı ilerlemen korunur. Devam etmek için menüde Oturuma Devam’ı kullanabilirsin. Elle oluşturduğun sefer kaydı korunur.",
+		"VAZGEÇ",
+		"YENİ SEFERE BAŞLA",
+	]
 	for size in [Vector2i(1280,590), Vector2i(844,390)]:
 		root.size = size
 		await process_frame
 		for locale in ExpeditionText.LOCALES:
-			Loc.configure(locale)
-			main.ui.rebuild()
 			main.set_phase("menu")
+			main._on_action("language", locale)
+			main._on_action("settings_close", "")
 			main._on_action("help", "")
 			await process_frame
 			var body := ""
@@ -38,11 +45,24 @@ func test() -> void:
 			check(key_pattern.search(body) == null, "No keyboard shortcuts in " + locale + " mobile guide")
 			main._on_action("close_help", "")
 			main._on_action("start", "")
-			for risk in ["off", "on"]:
-				main._on_action("fleet_risk", risk)
-				var help: Label = main.ui.widgets.risk_detail
-				check(help.text == ExpeditionText.t("ship_recovery_help" if risk == "off" else "ship_loss_help"), "Each loss policy explains its result")
-				check(help.get_theme_font_size("font_size") >= 15, "Loss policy copy is readable")
+			for mode in Difficulty.ORDER:
+				main._on_action("difficulty", mode)
+				var help: Label = main.ui.widgets.difficulty_info
+				check(help.text == Loc.t(Difficulty.rules(mode).description), "Each difficulty explains its fleet policy")
+				check(help.get_theme_font_size("font_size") >= 14, "Difficulty copy is readable")
+			main._on_action("ship", "aegis")
+			main._on_action("start_selected", "")
+			var confirmation: Control = main.ui.screens.confirm_new
+			check(confirmation.visible, "Ship selection opens the confirmation with an active save")
+			var displayed: Array[String] = []
+			for kind in ["Label", "Button"]:
+				for node in confirmation.find_children("*", kind, true, false):
+					displayed.append(node.text)
+			for source in confirmation_copy:
+				var translated = Loc.t(source)
+				check(translated in displayed and (locale == "tr" or translated != source),
+					"New voyage confirmation text uses " + locale)
+			main._on_action("cancel_start", "")
 			main.ui.screens.new_game.hide()
 			main.run = RunState.create()
 			main.gear_index = 0

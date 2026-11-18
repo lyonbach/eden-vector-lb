@@ -40,7 +40,7 @@ func tests():
 		var win=RunState.create("aegis",{},mode);win.galaxy=99;win.stage=9;win.stage_resolved=true;win.campaign_complete=true;win.cleared_stages=1000
 		CampaignProfile.claim(profile,win);PilotLog.observe(profile,win,true)
 		check(profile.achievements.has("win_"+mode),"Campaign completion has a distinct "+mode+" badge")
-	check(profile.wins==3,"Completing the campaign again on another difficulty counts independently of hull unlocks")
+	check(profile.wins==Difficulty.ORDER.size(),"Completing the campaign again on another difficulty counts independently of hull unlocks")
 	check(PilotLog.seed_profile(CampaignProfile.normalize({"bank":{"ferrite":500},"stages":50}),"veteran").stages==0,"A new difficulty does not inherit another difficulty's research")
 	check(CampaignProfile.normalize({"bank":"bad"}).bank is Dictionary,"Malformed legacy profile inventory is normalized")
 	SaveStore.write("profile",profile);check(SaveStore.read("profile").achievements==profile.achievements,"Records and badges persist on disk")

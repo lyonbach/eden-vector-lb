@@ -59,6 +59,7 @@ var milestone_base: int = 0
 static func create(id: String = "kestrel", profile: Dictionary = {}, mode: String = "standard") -> RunState:
 	var state = RunState.new()
 	state.difficulty_id = Difficulty.valid(mode)
+	state.fleet_risk = Difficulty.rules(state.difficulty_id).fleet_risk
 	state.run_id = "%d-%d" % [int(Time.get_unix_time_from_system()*1000000),Time.get_ticks_usec()]
 	state.ship_id = id if Catalog.valid_ship(id) else "kestrel"
 	state.weapon_id = "hybrid" if state.ship().generation > 0 else "pulse"
@@ -370,9 +371,9 @@ static func restore(data: Dictionary) -> RunState:
 	var state = create(data.ship_id)
 	state.weapon_id = data.weapon_id
 	state.exploration = ExpeditionLog.restore(data.get("exploration",{}))
-	state.fleet_risk = bool(data.get("fleet_risk",false))
-	state.lost_ships = data.get("lost_ships",[]).filter(func(id):return id is String and Catalog.valid_ship(id)) if data.get("lost_ships") is Array else []
 	state.difficulty_id = Difficulty.valid(str(data.get("difficulty_id","standard")))
+	state.fleet_risk = bool(data.get("fleet_risk", Difficulty.rules(state.difficulty_id).fleet_risk))
+	state.lost_ships = data.get("lost_ships",[]).filter(func(id):return id is String and Catalog.valid_ship(id)) if data.get("lost_ships") is Array else []
 	state.run_id = str(data.get("run_id","legacy-campaign"))
 	state.stage_damage = maxi(-1,int(data.get("stage_damage",-1)))
 	state.practice = bool(data.get("practice",false))

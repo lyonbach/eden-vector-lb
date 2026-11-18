@@ -7,7 +7,7 @@ static func profile(state, rect: Rect2) -> Dictionary:
 	var start = maxf(minimum, minf(213, rect.size.y * .47))
 	var gap = maxf(minimum, start * (1 - p * .35))
 	var interval = 1.34 - p * .48
-	var tempo = .95 if state.difficulty_id == "explorer" else 1.06 if state.difficulty_id == "veteran" else 1.0
+	var tempo: float = Difficulty.rules(state.difficulty_id).belt_speed
 	return {"gap": gap, "interval": interval, "speed_min": (360 + p * 160) * tempo,
 		"speed_max": (382 + p * 166) * tempo, "count": 7 + int(p >= .35) + int(p >= .75),
 		"scatter": 166.0 + p * 66.0,

@@ -62,7 +62,7 @@ func saves():
 	main.show_saves()
 
 func modal_open() -> bool:
-	for key in ["fleet","saves","settings","help","operations","exploration","new_game","confirm_new","gameover_story","discovery"]:
+	for key in ["fleet","saves","settings","help","operations","exploration","new_game","confirm_new","gameover_story","discovery","scores","profiles","profile_delete"]:
 		if main.ui.screens.has(key) and main.ui.screens[key].visible:return true
 	return false
 

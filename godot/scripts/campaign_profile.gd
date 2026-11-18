@@ -27,7 +27,8 @@ static func normalize(data: Dictionary) -> Dictionary:
 static func claim(profile: Dictionary, run: RunState) -> bool:
 	if not run.stage_resolved: return false
 	profile.stages = maxi(int(profile.get("stages", 0)), run.galaxy * Campaign.STAGES + run.stage + 1)
-	profile.best_score = maxi(int(profile.get("best_score", 0)), Difficulty.score_for(run))
+	if not run.practice:
+		profile.best_score = maxi(int(profile.get("best_score", 0)), Difficulty.score_for(run))
 	if run.stage != Campaign.STAGES - 1: return false
 	var id = Campaign.reward_id(run.galaxy)
 	var fresh = not profile.ships.has(id)
