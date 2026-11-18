@@ -13,7 +13,7 @@ var shade: GradientTexture2D
 var damage_gradient: GradientTexture2D
 var fireball = preload("res://assets/fx/fireball-v1.png")
 var player_thrust := 0.34
-const ENEMY_VISUAL_SCALE := 1.08
+const ENEMY_VISUAL_SCALE := 1.16
 const ROCK_ATLAS = preload("res://assets/asteroids/rock-atlas-v2.png")
 # Frame each complete silhouette, including the two that cross the atlas grid.
 const ROCK_REGIONS = [
@@ -310,7 +310,9 @@ func draw_damage_edges(size: Vector2) -> void:
 func draw_target_impact(entity: Dictionary) -> void:
 	var remaining = clampf(entity.hit / FlightWorld.TARGET_HIT_DURATION, 0.0, 1.0)
 	var fade = remaining * remaining
-	var radius = clampf(entity.r * .45, 12.0, 25.0)
+	var impact_scale = 1.0
+	if entity.kind == "asteroid": impact_scale = 1.55 if ViewportLayout.phone_mode() else 1.12
+	var radius = clampf(entity.r * .45, 12.0, 25.0) * impact_scale
 	var normal: Vector2 = entity.impact_normal
 	var contact: Vector2 = entity.p + normal * entity.r * .79
 	if entity.kind == "asteroid" and entity.has("impact_local"):
@@ -318,11 +320,11 @@ func draw_target_impact(entity: Dictionary) -> void:
 		contact = entity.p + Vector2(entity.impact_local).rotated(entity.angle)
 	var color = Color("ffd6a3") if entity.kind == "asteroid" else Color("cbe9ff")
 	glow(contact, radius, color, fade * .72)
-	draw_circle(contact, 3.6 * remaining, Color(color.lightened(.45), fade), true, -1, true)
+	draw_circle(contact, 3.6 * remaining * impact_scale, Color(color.lightened(.45), fade), true, -1, true)
 	for i in [-1, 0, 1]:
 		var direction = normal.rotated(i * .58)
 		var spark = contact + direction * (3.0 + (1.0 - remaining) * 13.0)
-		draw_line(spark, spark + direction * radius * (.48 if i == 0 else .30), Color(color, fade * .90), 2.8, true)
+		draw_line(spark, spark + direction * radius * (.48 if i == 0 else .30), Color(color, fade * .90), 2.8 * impact_scale, true)
 
 static func exhaust_strength(horizontal_speed: float) -> float:
 	var speed = clampf(horizontal_speed, -1, 1)
@@ -411,13 +413,14 @@ func asteroid(entity: Dictionary) -> void:
 	if entity.get("impact_heat", 0.0) > 0 and entity.has("impact_local"):
 		var heat = clampf(entity.impact_heat / FlightWorld.ROCK_HEAT_DURATION, 0, 1)
 		var at: Vector2 = entity.impact_local
-		var radius = clampf(r * .18, 6, 14)
+		var impact_scale = 1.55 if ViewportLayout.phone_mode() else 1.12
+		var radius = clampf(r * .18, 6, 14) * impact_scale
 		var tint_heat = Color("7cdbff") if type in ["ice", "shard"] else Color("ff743b")
-		glow(at, radius * 2.0, tint_heat, heat * .62)
-		draw_circle(at, radius * .40, Color(tint_heat, heat * .48), true, -1, true)
+		glow(at, radius * 2.0, tint_heat, heat * .72)
+		draw_circle(at, radius * .40, Color(tint_heat, heat * .60), true, -1, true)
 		var inward = -at.normalized()
 		var crack = PackedVector2Array([at, at + inward.rotated(.65) * radius * .6, at + inward * radius * 1.2])
-		draw_polyline(crack, Color(tint_heat.lightened(.4), heat * .75), 1.5, true)
+		draw_polyline(crack, Color(tint_heat.lightened(.4), heat * .85), 1.5 * impact_scale, true)
 	draw_set_transform(Vector2.ZERO)
 	var special = int(entity.get("special", -1))
 	if special >= 0:

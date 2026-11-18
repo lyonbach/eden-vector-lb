@@ -50,6 +50,23 @@ func test() -> void:
 		and SaveStore.read("active").story_kind == "opening", "A new voyage pauses on the movie and can be resumed")
 	game.set_phase("menu")
 	check(game.load_game() and cinematic.visible and game.run.run_id == run_id, "Continuing an interrupted opening replays the movie")
+	var test_panel = load("res://tools/flow_test_panel.gd").new()
+	test_panel.main = game
+	root.add_child(test_panel)
+	test_panel.toggle()
+	var held_position = cinematic.player.stream_position
+	await create_timer(.12).timeout
+	check(cinematic.player.paused and absf(cinematic.player.stream_position - held_position) < .05,
+		"F2 test help pauses the movie instead of hiding a running cinematic")
+	test_panel.step()
+	check(game.phase == "story" and cinematic.visible, "F6 cannot skip a movie behind open test help")
+	test_panel.toggle()
+	check(not cinematic.player.paused, "Closing F2 test help resumes the same cinematic")
+	var cargo_before_skip = game.run.cargo.duplicate(true)
+	test_panel.step()
+	check(game.phase == "flight" and not cinematic.visible and game.run.run_id == run_id
+		and game.run.cargo == cargo_before_skip, "F6 skips only the cinematic and keeps the same voyage and minerals")
+	game.start_intro("flight")
 	cinematic.player.speed_scale = 4.0
 	await create_timer(0.55).timeout
 	check(cinematic.player.stream_position >= 1.6 and not cinematic.caption.text.is_empty(),
@@ -67,6 +84,7 @@ func test() -> void:
 	await create_timer(3.5).timeout
 	check(game.phase == "flight" and not cinematic.visible and SaveStore.read("active").phase == "flight",
 		"The natural end starts flight and saves the new checkpoint")
+	test_panel.queue_free()
 	game.queue_free()
 	await process_frame
 	PlayerProfiles.remove_directory(SaveStore.folder())

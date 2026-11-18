@@ -11,7 +11,7 @@ signal tactile(kind: String)
 
 const DAMAGE_PULSE_DURATION := 0.36
 const TARGET_HIT_DURATION := 0.15
-const ROCK_HEAT_DURATION := 0.36
+const ROCK_HEAT_DURATION := 0.48
 
 var run: RunState
 var active: bool = false

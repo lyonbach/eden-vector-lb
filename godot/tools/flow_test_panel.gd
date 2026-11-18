@@ -32,7 +32,7 @@ func rebuild():
 	var size=Vector2(minf(800,s.x-24),minf(580,s.y-16))
 	var p=main.ui.box(panel,Rect2((s-size)*.5,size))
 	main.ui.text(p,"AKIŞ TESTİ · NORMAL EKONOMİ",Rect2(22,16,size.x-44,34),23,GameUI.MINT,true)
-	var content="F6 / GEÇ: Kalan uçuşu tahmini ortalama normal maden ve aşınmayla tamamlar; gerçek hangarda durur. Yükseltmeleri ve tamiri kendin yap. İstediğinde tuşa basmadan normal oyna.\n\nVarsayım: en çok %55 yok etme, %60 toplama; zayıf silah daha az maden açar. Nadir bonuslar ve otomatik tamir yok. Boss becerisini ölçmek için savaşını normal oyna.\n\nKeşif sinyalinde önce OYNA / ANA ROTA seçersin. Manzarayı görmek için keşfi normal oyna; F6 onu da özetler.\n\nHikâye ekranında F6 bir sayfa ilerler. Galaksi sonunda gemi seçimini sen yaparsın. Bu pencere ayrı kayıt kullanır. Eski test kayıtları korunur."
+	var content="F6 / GEÇ: Kalan uçuşu tahmini ortalama normal maden ve aşınmayla tamamlar; gerçek hangarda durur. Yükseltmeleri ve tamiri kendin yap. İstediğinde tuşa basmadan normal oyna.\n\nVarsayım: en çok %55 yok etme, %60 toplama; zayıf silah daha az maden açar. Nadir bonuslar ve otomatik tamir yok. Boss becerisini ölçmek için savaşını normal oyna.\n\nKeşif sinyalinde önce OYNA / ANA ROTA seçersin. Manzarayı görmek için keşfi normal oyna; F6 onu da özetler.\n\nYeni seferde sinematik oynar. F6 / ATLA videoyu geçer; F2 yardım açıkken video duraklar. Yazılı hikâyede F6 bir sayfa ilerler. Galaksi sonunda gemi seçimini sen yaparsın. Bu pencere ayrı kayıt kullanır. Eski test kayıtları korunur."
 	main.ui.story_text(p,Rect2(22,64,size.x-44,size.y-236),17).text=content
 	notice=main.ui.text(p,"",Rect2(22,size.y-164,size.x-44,38),14,Color("edc68b"));notice.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	var w=(size.x-54)*.5
@@ -50,6 +50,8 @@ func toggle():
 		var steps=int(main.run.story_state.get("flow_test",{}).get("steps",0)) if main.run!=null else 0
 		notice.text="Ortalama geçilen uçuş: %d · Silah ve maden hilesi kapalı"%steps
 	elif resume_after_panel and main.phase=="paused":main.resume_game()
+	if main.ui.opening.visible:
+		main.ui.opening.set_playback_paused(opened or modal_open() or not main.window_focused)
 
 func new_campaign():
 	if main.transition_busy:return
@@ -123,6 +125,8 @@ func _unhandled_key_input(event):
 		elif key==KEY_F2:toggle();get_viewport().set_input_as_handled()
 
 func _process(_dt):
+	if main.ui.opening.visible:
+		main.ui.opening.set_playback_paused(opened or modal_open() or not main.window_focused)
 	if not is_instance_valid(skip_button):return
 	var usable=not opened and not modal_open() and main.phase!="story"
 	skip_button.visible=usable;test_button.visible=usable

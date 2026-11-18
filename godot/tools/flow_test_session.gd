@@ -4,7 +4,6 @@ func _initialize():
  call_deferred("launch")
 func launch():
  var main=load("res://scenes/main.tscn").instantiate()
- main.cinematic_enabled=false
  root.add_child(main);current_scene=main
  await process_frame;await process_frame
  if not main.load_game():main.set_phase("menu")

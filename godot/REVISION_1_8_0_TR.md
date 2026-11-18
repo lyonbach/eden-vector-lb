@@ -17,7 +17,7 @@ GitHub dalı `codex/intro-demo-1-8-0`.
 
 Godot 4.7.2 ile `project.godot` dosyasını açıp ana sahneyi çalıştır. Mac’te depo kökündeki `play-godot.command` aynı oyunu başlatır.
 
-Hızlı ilerleme için depo kökündeki `GalaxyMiner-F6-Test.command` veya Windows’ta `GalaxyMiner-F6-Test.bat` kullanılır. F6 ortalama mineral ve aşınmayla uçuşu tamamlar. Geliştirmeler hangarda yapılır. Test girişinde açılış sinematiği devre dışıdır ve ayrı kayıt kullanılır.
+Hızlı ilerleme için depo kökündeki `GalaxyMiner-F6-Test.command` veya Windows’ta `GalaxyMiner-F6-Test.bat` kullanılır. F6 ortalama mineral ve aşınmayla uçuşu tamamlar. Geliştirmeler hangarda yapılır. Test ayrı kayıt kullanır. Yeni seferde açılış sinematiği oynar. F6 veya Atla düğmesi videoyu geçer.
 
 ## Kontrol sonuçları
 
@@ -36,8 +36,11 @@ Bu kayıt oyun kaynaklarını ve oyuna entegre edilmiş ilk sinematiği içerir.
 
 - Hasarda tüm oyun sahnesi kısa ve hafif sarsılır. Gövde hasarı kalkana göre biraz daha güçlü hissedilir. Sarsıntı yaklaşık 0,12–0,18 saniyede söner.
 - Çekim menzilindeki mineraller ile gemi arasında mineral renginde ince ışık çizgileri ve gemiye doğru ilerleyen küçük ışık darbeleri görünür. Aynı anda en fazla altı bağlantı çizilir.
-- Düşman gemilerinin görselleri yüzde 8 büyütüldü.
+- Normal düşman gemilerinin görselleri ilk boyutlarına göre yüzde 16 büyütüldü. İkinci rötuş, yüzde 8’lik ilk artışın üzerine yaklaşık yüzde 7,4 ekler. Oyuncu ve boss ölçekleri korunur.
 - Seçilen geminin kartında daha kalın, gemi renginde çerçeve ve belirgin zemin vardır. Seçim dokunma ve fareyle üzerine gelme sırasında da görünür.
-- Mermi isabeti asteroidin çarpılan yüzeyinde kısa bir kor izi bırakır. İz taşla birlikte döner ve 0,36 saniyede soğur. Buzlu asteroidlerde soğuk mavi palet kullanılır.
+- Mermi isabeti asteroidin çarpılan yüzeyinde kısa bir kor izi bırakır. İz taşla birlikte döner ve 0,48 saniyede soğur. Telefonlarda isabet parlaması, kıvılcım ve kor izi yüzde 55 daha büyük çizilir. Buzlu asteroidlerde soğuk mavi palet kullanılır.
+- F6 testinde yeni seferin sinematiği ve menüdeki Hikâye seçeneği aktiftir. F2 yardım paneli videoyu duraklatır. F6 veya Atla düğmesi videoyu geçip aynı seferle devam eder.
 
 Godot 4.7.2 ile savaş efektleri 41, telefon arayüzü 593, genel kontroller 729, uçuş kontrolleri 1.323 ve bölüm temizleme geçişleri 23 başarılı sonuç verdi. Bu gruplarda başarısız kontrol yok. Telefon ölçülerinde gerçek OpenGL görüntüsü de incelendi. Fiziksel telefonda bu rötuşların denemesi henüz yapılmadı.
+
+Sinematik/F6 uyarlamasından sonra sinematik kontrolleri hem headless hem gerçek OpenGL penceresinde geçti. F2 ile duraklatma, F6 ile atlama, aynı seferin ve minerallerin korunması denetlendi. Savaş efektleri tekrar 41, hızlı ilerleme testi 7.152 başarılı sonuç verdi. Güçlendirilmiş isabetler 1280×590 ve 844×390 telefon ölçülerinde incelendi.

@@ -21,4 +21,6 @@ Diğer sistemlerde proje kökünden: `godot --path godot --script res://tools/fl
 
 Pencere başlığında **Akış Testi / F6** yazmalıdır. Açılan yardım panelini **OYUNA DÖN / F2** düğmesiyle kapat. **YENİ SEFER** üzerinden gemini seçip teste başla. Test panelindeki yeni sefer ve kayıt seçenekleri ayrı test kaydını kullanır. Gezegen/mağaralarda F6 seçersen görev özetlenir; manevra zorluğunu görmek için normal oyna.
 
-İlk açılış sinematiğini ve oyuncu profillerini denemek için Mac’te **play-godot.command** dosyasını aç. Windows’ta Godot editöründe **godot/project.godot** projesini açıp **F5** ile çalıştır. Sinematik hızlı ilerleme testinde kapalıdır.
+Açılış sinematiği test modunda da yeni seferin başında oynar. Menüdeki **HİKÂYE** seçeneğiyle mevcut seferi değiştirmeden tekrar izleyebilirsin. **F6** veya ekrandaki **ATLA** düğmesi videoyu geçer. **F2** yardım panelini açınca video duraklar, paneli kapatınca devam eder.
+
+Oyuncu profillerini denemek için Mac’te **play-godot.command** dosyasını aç. Windows’ta Godot editöründe **godot/project.godot** projesini açıp **F5** ile çalıştır.

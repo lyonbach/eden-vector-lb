@@ -6,7 +6,7 @@ Godot 4.7.2 / GDScript. Mobil yatay arcade uzay keşfi:100 galaksi ×10 stage, m
 
 **Normal oyun:** `play-godot.command`; veya Godot'ta `godot/project.godot` dosyasını içe aktar. İlk açılışta bir oyuncu profili oluştur veya seç. Yeni seferin başında video oynar. Ana menüdeki Hikâye düğmesiyle tekrar izlenebilir.
 
-**Hızlı ilerleme testi:** Mac’te `GalaxyMiner-F6-Test.command`, Windows’ta `GalaxyMiner-F6-Test.bat`. **F6** kalan uçuşu tahmini ortalama maden ve aşınmayla tamamlar. Gerçek hangarda geliştirmeleri kendin yaparsın. **F2** test yardımı/kayıt menüsüdür. Bu mod ayrı test kaydı kullanır. Açılış videosunu normal oyun girişinden dene.
+**Hızlı ilerleme testi:** Mac’te `GalaxyMiner-F6-Test.command`, Windows’ta `GalaxyMiner-F6-Test.bat`. **F6** kalan uçuşu tahmini ortalama maden ve aşınmayla tamamlar. Gerçek hangarda geliştirmeleri kendin yaparsın. **F2** test yardımı/kayıt menüsüdür. Bu mod ayrı test kaydı kullanır. Yeni seferde açılış sinematiği de oynar. F6 veya Atla düğmesi videoyu geçer. F2 yardım paneli videoyu duraklatır.
 
 - [Godot proje rehberi](godot/README_TR.md)
 - [Kampanya/hikâye](godot/CAMPAIGN_TR.md)
