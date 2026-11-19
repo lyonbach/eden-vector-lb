@@ -1,6 +1,6 @@
-# Galaxy Miner 1.8.0 — F6 hızlı ilerleme testi
+# Galaxy Miner 1.8.1 — F6 hızlı ilerleme testi
 
-Mac’te **GalaxyMiner-F6-Test.command** dosyasına çift tıkla. Windows’ta **GalaxyMiner-F6-Test.bat** dosyasını aç. Pencere başlığı **Galaxy Miner 1.8.0 — Akış Testi / F6** olur.
+Mac’te **GalaxyMiner-F6-Test.command** dosyasına çift tıkla. Windows’ta **GalaxyMiner-F6-Test.bat** dosyasını aç. Pencere başlığı **Galaxy Miner 1.8.1 — Akış Testi / F6** olur.
 
 - **F6 / GEÇ:** kalan uçuşu tahmini ortalama maden ve gerçek ücretli tamir gerektiren aşınmayla tamamlar. Hangarda geliştirmeleri kendin satın alırsın. F6 kullanmadan normal oynayabilirsin.
 - **F2:** yardım, yeni test seferi ve kayıt seçeneklerini açar. Mac işlev tuşu parlaklık değiştiriyorsa Fn+F6 kullan veya GEÇ düğmesine bas.

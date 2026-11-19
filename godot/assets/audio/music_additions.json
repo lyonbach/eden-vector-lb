@@ -19,6 +19,39 @@
       "wav_sha256": "f1fe722bb15e032f5be34309b68ffe7218d288b9a4082c4b8a2b95a50bc61b78",
       "pcm_sha256": "f9ab2d470c7afd8dbfee2c5ab9ebda91612a3399612d36576ebf2d65f56b74a8",
       "ogg_sha256": "3ae1f986c5851340599e3c6946cc9daffc65caff10942d6db76c97194acaf234"
+    },
+    {
+      "id": "unknown_planet",
+      "source_file": "Unknown Planet.wav",
+      "frames": 4266240,
+      "sample_rate": 48000,
+      "channels": 2,
+      "wav_sha256": "1217a1ae70a9b822a1ab0fbf17e12671de2c5dc5aa669f0b7067dbe17eac4e46",
+      "pcm_sha256": "3f9aaefda0e494661e2864a949fb65a56c742da57f7b3a674637247d6a3a1799",
+      "vorbis_quality": 6,
+      "ogg_sha256": "13f23ebbae6c34393eed67fbd364c8e4296e78e347afd2236213c2f819b0fe33"
+    },
+    {
+      "id": "unknown_planet_boss",
+      "source_file": "Unknown Planet- Boss Fight.wav",
+      "frames": 1582080,
+      "sample_rate": 48000,
+      "channels": 2,
+      "wav_sha256": "5b0d82dcf5659a32829cbae120bf5f071ed300d25c2ff171468498f3cdcc779e",
+      "pcm_sha256": "97ac99cb33249d74411926c356d759d6856dd7039f71931cfcff9278bd501b01",
+      "vorbis_quality": 6,
+      "ogg_sha256": "bf551636b2afb1be203ba1c9346a56971537ddd78816beb6c17a8f9931fed7bb"
+    },
+    {
+      "id": "particles",
+      "source_file": "Particles.wav",
+      "frames": 4308480,
+      "sample_rate": 48000,
+      "channels": 2,
+      "wav_sha256": "58c11f6d1e296898aa48fc984f1966b982afffe7e60d959e1d30deac85dcbe47",
+      "pcm_sha256": "bfd516ce542695cc09a1031736b53726d01a175d91f1d8c19d51397738a801f6",
+      "vorbis_quality": 6,
+      "ogg_sha256": "0a292119415ed27b181776bd60e6e416c6b92ed96824d8376563c6bb08d497b0"
     }
   ]
 }

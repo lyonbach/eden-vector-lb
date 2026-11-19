@@ -36,6 +36,28 @@ func test() -> void:
 		check(heard.size() == MusicCatalog.FLIGHT_PLAYLIST.size(), "Every ordinary score is heard once across each galaxy's first nine stages")
 		check(boss_heard.size() > 1, "Boss music has variety")
 	check(giant_count >= 300 and giant_count <= 340, "Large rock events are present but sparse across the campaign")
+	var exploration_scores := {}
+	var encounter_scores := {}
+	for galaxy in 6:
+		s.galaxy = galaxy
+		for stage in 10:
+			s.stage = stage
+			encounter_scores[MusicCatalog.flight(s, true)] = true
+			for kind in ["surface", "cave"]:
+				s.exploration.activity = {"type": kind}
+				exploration_scores[MusicCatalog.flight(s)] = true
+				s.exploration.activity = {}
+	check(exploration_scores.has("unknown_planet") and exploration_scores.has("particles"),
+		"New full-length tracks are reachable through ordinary surface and cave missions")
+	check(exploration_scores.has("digital_dojo") and exploration_scores.has("sector_7_glitch") and exploration_scores.has("hyperspace"),
+		"Exploration rotation retains the previous scores alongside the new music")
+	check(encounter_scores.has("unknown_planet_boss") and encounter_scores.has("boss"),
+		"Intermediate boss fights rotate both original and new battle tracks")
+	s.galaxy = 0
+	s.stage = 3
+	var selected_score = MusicCatalog.flight(s, true)
+	s.route_time += 25.0
+	check(MusicCatalog.flight(s, true) == selected_score, "Music selection is stable during the same boss fight")
 	s.galaxy = 1; s.in_belt = true
 	check(MusicCatalog.flight(s) == "escape" and EncounterRates.motherlode_time(s) < 0, "Escape is in the early belt rotation; no resource giant there")
 	s.in_belt = false

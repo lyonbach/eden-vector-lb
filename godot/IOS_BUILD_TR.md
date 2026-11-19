@@ -2,7 +2,7 @@
 
 ## Sürüm durumu
 
-**1.5.0 / build 21**: kaynak/arayüz/paket kontrolleri geçti. Mevcut iPhone kayıtları yedeklendi; eski sefer yeni paketle yüklenerek doğrulandı. Aynı uygulama kimliğiyle imzalanan güncelleme bağlı iPhone’a kuruldu ve başlatıldı. Uzun süreli fiziksel oynanış değerlendirmesi oyuncu geri bildirimini gerektirir.
+**1.8.1 / build 28**: üç yeni OGG müziği, sinematik ve güncel isabet efektleriyle iPhone’a kuruldu ve başlatıldı. Kurulu sürüm cihazdan doğrulandı. Güncelleme öncesinde mevcut kayıtlar yedeklendi ve güncelleme sonrasında 12 profil/kayıt dosyasının aynı kaldığı SHA-256 ile doğrulandı. Uzun süreli fiziksel oynanış değerlendirmesi oyuncu geri bildirimini gerektirir. [1.8.1 notları](REVISION_1_8_1_TR.md).
 
 ## Bilgisayarda dene
 
