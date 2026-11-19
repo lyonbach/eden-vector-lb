@@ -34,3 +34,7 @@ Kuşak hesabı, gemi hızının yüzde 55’iyle genişleyen erişilebilir konum
 1.8.2/build 29, aynı `com.setamod.galaxyminer` uygulama kimliğiyle iPhone’a kuruldu ve başlatıldı. Sürüm ve çalışan oyun süreci cihazdan doğrulandı. Güncelleme sonrasında 18 profil/kayıt dosyası kurulum öncesindeki yedekle SHA-256 üzerinden birebir eşleşti.
 
 Son kurulum yedeği yerelde `artifacts/backups/iphone-before-1.8.2-2026-11-19/connected-install-8wvns3z1` klasöründe tutuluyor.
+
+## 20 Kasım · Bilgisayar isabet görünürlüğü
+
+Bilgisayarda asteroid isabet parlaması, kıvılcım ve kor izi de telefondaki 1,55 büyütme ölçeğini kullanır. İki platform aynı çizim sabitini paylaşır. Savaş efektlerinin 41 kontrolü geçti ve bilgisayar görünümü gerçek OpenGL penceresinde incelendi.

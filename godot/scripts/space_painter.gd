@@ -14,6 +14,7 @@ var damage_gradient: GradientTexture2D
 var fireball = preload("res://assets/fx/fireball-v1.png")
 var player_thrust := 0.34
 const ENEMY_VISUAL_SCALE := 1.16
+const ROCK_IMPACT_SCALE := 1.55
 const ROCK_ATLAS = preload("res://assets/asteroids/rock-atlas-v2.png")
 # Frame each complete silhouette, including the two that cross the atlas grid.
 const ROCK_REGIONS = [
@@ -311,7 +312,7 @@ func draw_target_impact(entity: Dictionary) -> void:
 	var remaining = clampf(entity.hit / FlightWorld.TARGET_HIT_DURATION, 0.0, 1.0)
 	var fade = remaining * remaining
 	var impact_scale = 1.0
-	if entity.kind == "asteroid": impact_scale = 1.55 if ViewportLayout.phone_mode() else 1.12
+	if entity.kind == "asteroid": impact_scale = ROCK_IMPACT_SCALE
 	var radius = clampf(entity.r * .45, 12.0, 25.0) * impact_scale
 	var normal: Vector2 = entity.impact_normal
 	var contact: Vector2 = entity.p + normal * entity.r * .79
@@ -413,7 +414,7 @@ func asteroid(entity: Dictionary) -> void:
 	if entity.get("impact_heat", 0.0) > 0 and entity.has("impact_local"):
 		var heat = clampf(entity.impact_heat / FlightWorld.ROCK_HEAT_DURATION, 0, 1)
 		var at: Vector2 = entity.impact_local
-		var impact_scale = 1.55 if ViewportLayout.phone_mode() else 1.12
+		var impact_scale = ROCK_IMPACT_SCALE
 		var radius = clampf(r * .18, 6, 14) * impact_scale
 		var tint_heat = Color("7cdbff") if type in ["ice", "shard"] else Color("ff743b")
 		glow(at, radius * 2.0, tint_heat, heat * .72)
