@@ -56,8 +56,10 @@ func estimate(w) -> Dictionary:
 	if optional:
 		var spawn_interval=2.7*(duration/44.0 if type=="rescue" else 1.0)
 		rocks=count_events(remaining,w.spawn_timer,spawn_interval) if type in ["rescue","probe"] else 0
-		enemies=count_events(remaining,w.drone_timer,ExpeditionChallenge.spawn_interval(s))
-		enemies=minf(enemies,maxi(0,6-int(w.mission.get("salvage_kills",0))))
+		var waves=count_events(remaining,w.drone_timer,ExpeditionChallenge.spawn_interval(s))
+		var wave_index=int(w.mission.get("wave",0))
+		var extra=(wave_index+waves)/3-wave_index/3 if ExpeditionChallenge.profile(s).active else 0
+		enemies=(waves+extra)*ExpeditionFlight.salvage_chance(w)
 		result.wear=s.max_hull()*.12*fraction
 		result.success=outcome(s, "excursion")
 	if s.route==3 and not optional:
@@ -89,9 +91,9 @@ func estimate(w) -> Dictionary:
 			ore[entity.ore]+=amount*destruction*pickup_fraction*multiplier
 		else:
 			var actual=Economy.mean_enemy(s,entity.kind)
-			ore.ferrite+=actual.ferrite*destruction*pickup_fraction*multiplier
-			ore.iridium+=actual.iridium_chance*destruction*pickup_fraction*multiplier
-	if optional:enemies=minf(enemies,maxi(0,6-int(w.mission.get("salvage_kills",0))))
+			var salvage=ExpeditionFlight.salvage_chance(w) if optional else 1.0
+			ore.ferrite+=actual.ferrite*destruction*pickup_fraction*multiplier*salvage
+			ore.iridium+=actual.iridium_chance*destruction*pickup_fraction*multiplier*salvage
 	var recipe=Economy.mean_enemy(s,"manta" if optional else "")
 	ore.ferrite+=enemies*recipe.ferrite*destruction*pickup_fraction*multiplier
 	ore.iridium+=enemies*recipe.iridium_chance*destruction*pickup_fraction*multiplier

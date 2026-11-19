@@ -4,6 +4,7 @@ extends SceneTree
 const STEP = .05
 var checked := 0
 var failed := 0
+var stationary_collisions := 0
 
 func _initialize() -> void:
 	call_deferred("test")
@@ -41,8 +42,9 @@ func route_has_path(w: FlightWorld, s: RunState, seed: int) -> bool:
 			events.append(Vector4(contact - span, contact + span, rock.p.y - radius, rock.p.y + radius))
 			lo = minf(lo, rock.p.x); hi = maxf(hi, rock.p.x)
 		spacing_ok = spacing_ok and hi-lo >= profile.scatter * .65
-		t += profile.interval
+		t += BeltCourse.wave_interval(profile, w.rng)
 	events.sort_custom(func(a, b): return a.x < b.x)
+	if events.any(func(e): return w.player.y >= e.z and w.player.y <= e.w): stationary_collisions += 1
 	var reachable: Array[Vector2] = [Vector2(w.player.y - .1, w.player.y + .1)]
 	var amount = s.maneuver_speed() * STEP * .55
 	var start := 0
@@ -76,12 +78,18 @@ func test() -> void:
 		await process_frame
 		for g in 99:
 			s.galaxy = g
-			for sample in 2:
-				checked += 1
-				if not route_has_path(w, s, Campaign.encounter_seed(g, 9, 9 + sample)):
-					failed += 1
-					push_error("FAIL Reachable scattered belt G%d seed %d size %s" % [g + 1, sample, size])
+			for mode in Difficulty.ORDER:
+				s.difficulty_id = mode
+				for sample in 2:
+					checked += 1
+					if not route_has_path(w, s, Campaign.encounter_seed(g, 9, 9 + sample)):
+						failed += 1
+						push_error("FAIL Reachable scattered belt G%d seed %d size %s mode %s" % [g + 1, sample, size, mode])
 	w.queue_free()
 	await process_frame
+	if stationary_collisions < checked * .90:
+		failed += 1
+		push_error("FAIL At least 90% of belt samples must require actual vertical maneuvering")
 	print("BELT ROUTES TESTS: %d passed, %d failed" % [checked - failed, failed])
+	print("BELT MOVEMENT: %d/%d courses hit a stationary ship" % [stationary_collisions, checked])
 	quit(1 if failed else 0)

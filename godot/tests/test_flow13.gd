@@ -77,5 +77,12 @@ func tests():
  setup();var sample={"key":"fraction1","ore":{"ferrite":.6,"crystal":.6,"iridium":.6,"cobalt":.6}}
  before=main.run.cargo.duplicate();Model.award(main.run,sample);main.run=RunState.restore(main.run.serialize());sample.key="fraction2";Model.award(main.run,sample)
  check(main.run.cargo.ferrite==before.ferrite+1 and main.run.story_state.flow_test.fractions.ferrite<1,"Fractional averages do not vanish or duplicate across saves")
+ setup(0,1,2)
+ main.run.exploration.activity={"type":"surface","duration":124.0,"challenge":1,"challenge_progress":1,"seed":17813,"biome":0}
+ main.world.begin(main.run)
+ var fresh=panel.model.estimate(main.world)
+ main.world.mission.salvage_kills=6
+ var continued=panel.model.estimate(main.world)
+ check(fresh.ore==continued.ore and continued.ore.ferrite>0,"F6 uses the same ongoing salvage probability after six earlier payouts")
  panel.queue_free();main.queue_free();await process_frame
  print("FLOW 13 TESTS: %d passed, %d failed"%[passed,failed]);quit(1 if failed else 0)

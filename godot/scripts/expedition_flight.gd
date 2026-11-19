@@ -169,9 +169,17 @@ static func friendly_hit(world,previous: Vector2,at: Vector2,damage: float,radiu
 		return true
 	return false
 
+static func salvage_chance(world) -> float:
+	if not ExpeditionLog.active(world.run): return 1.0
+	var duration = maxf(1.0, float(world.run.exploration.activity.get("duration", 124.0)))
+	var interval = ExpeditionChallenge.spawn_interval(world.run)
+	var waves = maxi(1, ceili(maxf(0.0, duration - 7.0) / interval))
+	var enemies = waves + waves / 3 if ExpeditionChallenge.profile(world.run).active else waves
+	# Budget six normal salvage payouts across the entire planned sortie.
+	return minf(.75, 6.0 / enemies)
+
 static func salvage_allowed(world) -> bool:
-	if not ExpeditionLog.active(world.run):return true
-	var taken=int(world.mission.get("salvage_kills",0))
-	if taken>=6:return false
-	world.mission.salvage_kills=taken+1
+	if not ExpeditionLog.active(world.run): return true
+	if world.rng.randf() >= salvage_chance(world): return false
+	world.mission.salvage_kills = int(world.mission.get("salvage_kills", 0)) + 1
 	return true

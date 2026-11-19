@@ -92,6 +92,7 @@ func reset_field() -> void:
 	support_timer=0; lattice_cooldown=0
 	rng.seed = Campaign.encounter_seed(run.galaxy, run.stage, run.route)
 	player = Vector2(285, bounds().y * 0.5)
+	belt_gap = .5
 	cancel_drag()
 	invulnerable = 2.0
 	fire_timer = 0.0
@@ -500,7 +501,9 @@ func tick(dt: float) -> void:
 	if clearing_field():
 		pass
 	elif run.in_belt:
-		if spawn_timer <= 0: spawn_belt_wall(); spawn_timer = BeltCourse.profile(run,ViewportLayout.flight_rect(get_viewport())).interval
+		if spawn_timer <= 0:
+			spawn_belt_wall()
+			spawn_timer = BeltCourse.wave_interval(BeltCourse.profile(run, ViewportLayout.flight_rect(get_viewport())), rng)
 	elif ExpeditionLog.active(run):
 		ExpeditionFlight.spawn(self)
 	elif not boss_spawned:
@@ -701,7 +704,7 @@ func spawn_belt_wall() -> void:
 	var height = maxf(1, rect.size.y)
 	var margin = minf(.48, (course.gap * .5 + 19) / height)
 	var direction = 1 if rng.randf() >= .5 else -1
-	var change = direction * rng.randf_range(.35, 1.0) * course.shift / height
+	var change = direction * rng.randf_range(.65, 1.0) * course.shift / height
 	if belt_gap + change < margin or belt_gap + change > 1 - margin: change = -change
 	belt_gap = clampf(belt_gap + change, margin, 1 - margin)
 	var center = lerpf(rect.position.y, rect.end.y, belt_gap)
@@ -712,10 +715,11 @@ func spawn_belt_wall() -> void:
 	var first_side = 1 if rng.randf() >= .5 else -1
 	for i in count:
 		if entities.size() >= 42: break
-		var radius = rng.randf_range(20, 63)
+		var radius = rng.randf_range(20, 68)
 		var side = first_side if i % 2 == 0 else -first_side
 		var y = BeltCourse.safe_y(rect, center, course.gap, radius, side, rng)
-		var lead = 68 + course.scatter * (i + rng.randf()) / count
+		var spread = clampf((i + rng.randf_range(-.3, 1.3)) / (count - 1), 0, 1)
+		var lead = 68 + course.scatter * spread
 		spawn_asteroid(bounds().x + lead, {"r":radius, "y":y, "vy":0, "split":true})
 		entities[-1].v.x = speed
 		entities[-1].spin = rng.randf_range(-1.2, 1.2)

@@ -100,9 +100,18 @@ func tests():
  main.world.reset_field();main.world.minerals.clear()
  for i in 10:
   main.world.spawn_drone("manta");main.world.destroy(main.world.entities[-1])
- check(main.world.mission.salvage_kills==6 and main.world.minerals.size()==12,"Long optional flights cannot multiply ordinary enemy salvage indefinitely")
- var flight=main.world.snapshot();main.world.restore(main.run,flight)
- check(not ExpeditionFlight.salvage_allowed(main.world),"Loading a sortie does not reset its salvage budget")
+ check(main.world.mission.get("salvage_kills",0)>0 and main.world.mission.get("salvage_kills",0)<10,"Optional enemy drops are intermittent through the normal destroy entry point")
+ var chance=ExpeditionFlight.salvage_chance(main.world)
+ main.world.mission.salvage_kills=6
+ main.run.route_time=110
+ check(is_equal_approx(ExpeditionFlight.salvage_chance(main.world),chance),"Late sortie enemies retain the same drop probability after six payouts")
+ var flight=main.world.snapshot()
+ var rolls=[]
+ for i in 24:rolls.append(ExpeditionFlight.salvage_allowed(main.world))
+ main.world.restore(main.run,flight)
+ var replay=[]
+ for i in 24:replay.append(ExpeditionFlight.salvage_allowed(main.world))
+ check(rolls==replay and rolls.has(true) and rolls.has(false),"Loading preserves the loot sequence and old six-payout saves can still drop minerals")
  main.run.exploration.activity.clear()
  main.world.reset_field();var rng_state=main.world.rng.state;var durations={}
  for id in ExplosionDesign.STYLES:

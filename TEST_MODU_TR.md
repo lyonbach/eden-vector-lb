@@ -1,11 +1,12 @@
-# Galaxy Miner 1.8.1 — F6 hızlı ilerleme testi
+# Galaxy Miner 1.8.2 — F6 hızlı ilerleme testi
 
-Mac’te **GalaxyMiner-F6-Test.command** dosyasına çift tıkla. Windows’ta **GalaxyMiner-F6-Test.bat** dosyasını aç. Pencere başlığı **Galaxy Miner 1.8.1 — Akış Testi / F6** olur.
+Mac’te **GalaxyMiner-F6-Test.command** dosyasına çift tıkla. Windows’ta **GalaxyMiner-F6-Test.bat** dosyasını aç. Pencere başlığı **Galaxy Miner 1.8.2 — Akış Testi / F6** olur.
 
 - **F6 / GEÇ:** kalan uçuşu tahmini ortalama maden ve gerçek ücretli tamir gerektiren aşınmayla tamamlar. Hangarda geliştirmeleri kendin satın alırsın. F6 kullanmadan normal oynayabilirsin.
 - **F2:** yardım, yeni test seferi ve kayıt seçeneklerini açar. Mac işlev tuşu parlaklık değiştiriyorsa Fn+F6 kullan veya GEÇ düğmesine bas.
 - **KEŞİF SİNYALİ:** ikinci hangarda yüzey, mağara veya kurtarma seçimi çıkınca KEŞFİ OYNA ile gerçek görev açıklamasına gir. F6 seçim ekranını atlamaz. ANA ROTADA KAL dersen aynı durakta KEŞİF menüsünden tekrar seçebilirsin.
 - Galaksi sonundaki gemi seçimini oyuncu yapar. Yetersiz donanımla 180 saniyeyi aşan boss tahmininde otomatik zafer verilmez; gerçek savaşı oynayabilir veya kaydından farklı donanımla devam edebilirsin.
+- Keşiflerde F6 hesabı görev süresine bağlı yeni maden düşüş olasılığını kullanır. Meteor kuşağının manevra zorluğunu görmek için kuşağı normal uçarak oyna.
 
 Ölümsüzlük, bedava mineral, otomatik yükseltme veya ikinci bir test konsolu yoktur. Bu, refleksleri ölçen bir otopilot değildir. Tahmin varsayımları ve sınırları [1.5 notlarında](godot/REVISION_1_5_TR.md).
 
