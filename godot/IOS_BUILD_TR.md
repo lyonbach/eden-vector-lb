@@ -2,7 +2,7 @@
 
 ## Sürüm durumu
 
-**1.8.2 / build 29**: keşiflerde görev boyunca rastgele mineral düşüşü ve zorlaştırılmış meteor kuşaklarıyla iPhone’a kuruldu ve başlatıldı. Kurulu sürüm ve çalışan oyun süreci cihazdan doğrulandı. Güncelleme öncesinde mevcut kayıtlar yedeklendi ve güncelleme sonrasında 18 profil/kayıt dosyasının aynı kaldığı SHA-256 ile doğrulandı. Uzun süreli fiziksel oynanış değerlendirmesi oyuncu geri bildirimini gerektirir. [1.8.2 notları](REVISION_1_8_2_TR.md).
+**1.8.2 / build 30**: daha görünür magnet çekim çizgileri, ışık darbeleri ve renk yansımalarıyla iPhone’a kuruldu ve başlatıldı. Kurulu sürüm cihazdan doğrulandı. Güncelleme öncesinde mevcut kayıtlar yedeklendi ve kurulum sonrasında 10 profil/kayıt dosyasının aynı kaldığı SHA-256 ile doğrulandı. Telefon paketi kontrolleri hatasız geçti ve uygulama imzası doğrulandı. Keşif madenleri ve meteor kuşağı düzenlemeleri de bu pakette bulunur. Uzun süreli fiziksel oynanış değerlendirmesi oyuncu geri bildirimini gerektirir. [1.8.2 notları](REVISION_1_8_2_TR.md).
 
 ## Bilgisayarda dene
 

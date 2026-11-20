@@ -54,4 +54,10 @@ Mac üzerinde gerçek OpenGL penceresinde dört ayrı 20 saniyelik uçuş ölç�
 
 Tekrarlayan bir takılma saptanmadı. Yoğun çatışmada tek bir 25,37 ms kare görüldü; nedeni bu örneklerle kesinleştirilemedi. Otomatik kayıtlar yaklaşık 1,6–1,9 ms sürdü. F6 aracının ilk açılıştaki ekonomi kalibrasyonu yaklaşık 441–447 ms aldı; bu hesap uçuş sırasında tekrarlanmıyor. Oyun döngüsü, fizik ve kayıt sistemi değiştirilmedi.
 
-Savaş efektlerinin 41 kontrolü başarılı. Magnet gerçek OpenGL çiziminde 1280×720 bilgisayar ve 844×390 telefon arayüzünde incelendi. Ölçümler ayrı test kayıt klasörlerinde çalıştırıldı. Bu kaynak güncellemesi için yeni iPhone/Android paketi kurulmadı.
+Savaş efektlerinin 41 kontrolü başarılı. Magnet gerçek OpenGL çiziminde 1280×720 bilgisayar ve 844×390 telefon arayüzünde incelendi. Ölçümler ayrı test kayıt klasörlerinde çalıştırıldı.
+
+## 20 Kasım · Magnet güncellemesinin iPhone kurulumu
+
+1.8.2/build 30, geliştirilmiş magnet efektiyle aynı uygulama kimliği üzerinden iPhone’a kuruldu ve başlatıldı. Kurulu sürüm cihazdan doğrulandı. Telefon paketi kontrolleri hatasız geçti. İmzalı uygulamanın içindeki oyun paketi dışa aktarılan paketle SHA-256 üzerinden eşleşti; uygulama imzası da doğrulandı. Telefon paketi F6 test araçlarını içermez.
+
+Kurulumdan önce son kayıtlar yedeklendi. Güncelleme sonrasında ve oyun başlatılmadan önce 10 profil/kayıt dosyası yedekle birebir eşleşti. Yedekler yerelde `artifacts/backups/iphone-before-magnet-build30-2026-11-20` altında tutulur. Android paketi bu rötuş için yeniden üretilmedi.
