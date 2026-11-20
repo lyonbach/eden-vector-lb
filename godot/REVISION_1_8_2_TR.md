@@ -38,3 +38,20 @@ Son kurulum yedeği yerelde `artifacts/backups/iphone-before-1.8.2-2026-11-19/co
 ## 20 Kasım · Bilgisayar isabet görünürlüğü
 
 Bilgisayarda asteroid isabet parlaması, kıvılcım ve kor izi de telefondaki 1,55 büyütme ölçeğini kullanır. İki platform aynı çizim sabitini paylaşır. Savaş efektlerinin 41 kontrolü geçti ve bilgisayar görünümü gerçek OpenGL penceresinde incelendi.
+
+## 20 Kasım · Magnet görünürlüğü ve akıcılık incelemesi
+
+Mineral çekim çizgileri daha parlak ve kalın. Minerallerden gemiye doğru akan ışık darbesi uzatıldı, mineral ve gemi tarafındaki renk yansımaları güçlendirildi. Aynı anda en fazla altı bağlantı çizilir; çizim komutu sayısı ve maden toplama kuralları değişmedi.
+
+Mac üzerinde gerçek OpenGL penceresinde dört ayrı 20 saniyelik uçuş ölçüldü. Her ölçümün ilk iki saniyesi ısınma için dışarıda tutuldu. Bunlar uzun bir oyun seansı yerine kısa, hedefli performans örnekleridir.
+
+| Senaryo | %99 kare aralığı | En uzun kare aralığı |
+| --- | --- | --- |
+| Mevcut test seferi, F6 paneli olmadan | 12,97 ms | 13,28 ms |
+| Aynı sefer, F6 paneliyle | 13,41 ms | 16,47 ms |
+| Galaksi 50, gelişmiş silahlar, F6 paneliyle | 11,85 ms | 25,37 ms |
+| Galaksi 50, mağara görevi, F6 paneliyle | 12,15 ms | 15,74 ms |
+
+Tekrarlayan bir takılma saptanmadı. Yoğun çatışmada tek bir 25,37 ms kare görüldü; nedeni bu örneklerle kesinleştirilemedi. Otomatik kayıtlar yaklaşık 1,6–1,9 ms sürdü. F6 aracının ilk açılıştaki ekonomi kalibrasyonu yaklaşık 441–447 ms aldı; bu hesap uçuş sırasında tekrarlanmıyor. Oyun döngüsü, fizik ve kayıt sistemi değiştirilmedi.
+
+Savaş efektlerinin 41 kontrolü başarılı. Magnet gerçek OpenGL çiziminde 1280×720 bilgisayar ve 844×390 telefon arayüzünde incelendi. Ölçümler ayrı test kayıt klasörlerinde çalıştırıldı. Bu kaynak güncellemesi için yeni iPhone/Android paketi kurulmadı.

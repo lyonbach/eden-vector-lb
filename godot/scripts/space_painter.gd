@@ -436,15 +436,15 @@ func draw_mineral_tractor() -> void:
 		var distance = world.player.distance_to(ore.p)
 		if ore.dead or distance <= 31 or distance >= radius: continue
 		var tint: Color = Catalog.MINERALS[ore.type].color
-		var strength = .35 + .65 * (1.0 - distance / radius)
+		var strength = .50 + .50 * (1.0 - distance / radius)
 		var direction = (ore.p - world.player).normalized()
 		var receiver = world.player + direction * 26
 		var mineral_at: Vector2 = ore.p - direction * 14
-		draw_line(receiver, mineral_at, Color(tint, strength * .18), 1.2, true)
+		draw_line(receiver, mineral_at, Color(tint, strength * .35), 1.8, true)
 		var pulse = fposmod(clock * 1.45 + ore.spin, 1.0)
-		draw_line(mineral_at.lerp(receiver, pulse), mineral_at.lerp(receiver, minf(1, pulse + .09)), Color(tint.lightened(.3), strength * .65), 1.6, true)
-		glow(ore.p, 29, tint, strength * .22)
-		glow(receiver, 16, tint, strength * .18)
+		draw_line(mineral_at.lerp(receiver, pulse), mineral_at.lerp(receiver, minf(1, pulse + .16)), Color(tint.lightened(.55), strength * .95), 2.6, true)
+		glow(ore.p, 32, tint, strength * .38)
+		glow(receiver, 21, tint, strength * .34)
 		links += 1
 		if links >= 6: break
 
