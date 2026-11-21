@@ -868,5 +868,7 @@
   "100 galaksiyi İmkânsız zorlukta bitir.": "Пройдите 100 галактик на сложности «Невозможно».",
   "Zorluğu yeni seferde seç. Kolay ve Normal’de kaybettiğin gemiyi krediyle geri alabilirsin. Zor ve üstünde yok edilen gemi seferin filosundan çıkar. 100 galaksiyi bitirince dört ek zorluk açılır. Kayıtlı sefer kendi kurallarını korur.": "Выберите сложность нового похода. На лёгком и обычном уровнях потерянные корабли можно заменить за кредиты. Начиная со сложного, уничтоженные корабли покидают флот похода. После 100 галактик откроются ещё четыре уровня. Сохранённые походы сохраняют свои правила.",
   "Dev kaya sütunlarının açık aralığından geç. Kayalar yok edilemez; dar geçitte manevra yap.": "Пролети в просвет между огромными каменными колоннами. Их нельзя уничтожить — маневрируй в узком проходе.",
-  "KAYA GEÇİDİ · AÇIK KORİDORU İZLE": "КАМЕННЫЙ ПРОХОД · ДЕРЖИСЬ ОТКРЫТОГО КОРИДОРА"
+  "KAYA GEÇİDİ · AÇIK KORİDORU İZLE": "КАМЕННЫЙ ПРОХОД · ДЕРЖИСЬ ОТКРЫТОГО КОРИДОРА",
+  "DEV ASTEROİDLER · ARADAN GEÇ": "ГИГАНТСКИЕ АСТЕРОИДЫ · ПРОЛЕТИ МЕЖДУ НИМИ",
+  "Birbirine yakın geçen iki dev asteroidin arasından geç. Dev kütleler yok edilemez; açık aralıkta manevra yap.": "Пролети между двумя гигантскими астероидами, проходящими близко друг к другу. Эти огромные тела нельзя уничтожить — маневрируй в просвете."
 }

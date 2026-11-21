@@ -1,6 +1,9 @@
 class_name FlightWorld
 extends Node2D
 
+const AlienHull = preload("res://scripts/enemy_hull.gd")
+const Hull = preload("res://scripts/player_hull.gd")
+const Encounters = preload("res://scripts/encounter_visuals.gd")
 const Passage = preload("res://scripts/rock_passage.gd")
 const Fittings = preload("res://scripts/ship_fittings.gd")
 const TouchDrive=preload("res://scripts/touch_steering.gd")
@@ -192,6 +195,7 @@ func spawn_drone(forced: String = "") -> void:
 	entities.append({"id": next_id, "kind": kind, "p": Vector2(bounds().x + 90, y), "base_y": y,
 		"r": 39.0 if kind == "carrier" else 28.0, "hp": health, "max_hp": health, "age": 0.0, "phase": rng.randf() * TAU,
 		"cooldown": 3.0 if kind == "sniper" else 2.4, "hit": 0.0, "dead": false, "stolen": {}})
+	Encounters.normalize_size(entities[-1])
 	if CosmicRegions.dyson(run.galaxy) and not ExpeditionLog.active(run):
 		entities[-1].technology="solar";entities[-1].hp*=1.12;entities[-1].max_hp=entities[-1].hp
 	next_id += 1
@@ -517,7 +521,7 @@ func tick(dt: float) -> void:
 	if run.side_level > 0 and side_timer <= 0:
 		fire_side_weapons(); side_timer = run.side_weapon().intervals[run.side_level - 1]
 	spawn_timer -= dt; drone_timer -= dt; special_delay -= dt; hazard_timer -= dt; repair_cooldown = maxf(0, repair_cooldown - dt)
-	tick_hazards(dt); tick_gates(dt,previous_player)
+	tick_hazards(dt,previous_player); tick_gates(dt,previous_player)
 	if not active: return
 	if clearing_field():
 		pass
@@ -564,7 +568,7 @@ func tick(dt: float) -> void:
 				enemy_attack(entity)
 		if entity.kind=="asteroid" and ExpeditionFlight.friendly_hit(self,previous_entity,entity.p,22,float(entity.r)):
 			entity.dead=true;rock_blast(entity, .7)
-		if Geometry2D.get_closest_point_to_segment(Vector2.ZERO, previous_entity - previous_player, entity.p - player).length() < entity.r * 0.84 + 17:
+		if Hull.collides(run.ship_id, previous_entity-previous_player, entity.p-player, entity.r*(.95 if entity.kind=="asteroid" else .84), bank):
 			hurt((38 + entity.r * 0.15 if run.in_belt else 28 if entity.kind == "boss" else 23 if entity.r > 45 else 17) * Campaign.damage_scale(run.galaxy, run.stage))
 			if entity.kind != "boss" and not entity.dead:
 				entity.dead = true
@@ -590,7 +594,7 @@ func tick(dt: float) -> void:
 		for entity in targets:
 			if entity.dead or shot.hits.has(entity.id):
 				continue
-			if Geometry2D.get_closest_point_to_segment(entity.p, tail, shot.p).distance_to(entity.p) < entity.r + shot.width:
+			if AlienHull.collides(entity,tail,shot.p,shot.width) if AlienHull.supports(entity) else Geometry2D.get_closest_point_to_segment(entity.p,tail,shot.p).distance_to(entity.p)<entity.r+shot.width:
 				candidates.append(entity)
 		candidates.sort_custom(func(a, b): return shot.previous.distance_squared_to(a.p) < shot.previous.distance_squared_to(b.p))
 		for entity in candidates:
@@ -620,7 +624,7 @@ func tick(dt: float) -> void:
 		if missile.trail.size() > 14: missile.trail.pop_back()
 		var previous = missile.p
 		missile.p += Vector2.from_angle(missile.angle) * (570 + run.missile_level * 35) * dt
-		if not target.is_empty() and Geometry2D.get_closest_point_to_segment(target.p, previous, missile.p).distance_to(target.p) < target.r + 8:
+		if not target.is_empty() and (AlienHull.collides(target,previous,missile.p,8) if AlienHull.supports(target) else Geometry2D.get_closest_point_to_segment(target.p,previous,missile.p).distance_to(target.p)<target.r+8):
 			var ion = run.exploration.active_gear=="ion" and ExpeditionLog.gear_tier(run)>0
 			hit(target, run.missile_stats().damage * run.damage_power() * (.80+ExpeditionLog.gear_tier(run)*.005 if ion else 1), "missile", previous, missile.p); missile.dead = true
 			if ion:target.slow=.6+ExpeditionLog.gear_tier(run)*.05
@@ -650,7 +654,7 @@ func tick(dt: float) -> void:
 		if ExpeditionFlight.friendly_hit(self,previous,shot.p,float(shot.get("damage",14))):shot.dead=true
 		if mission.get("type") == "escort" and not mission.get("done", false) and Geometry2D.get_closest_point_to_segment(mission.p, previous, shot.p).distance_to(mission.p) < 38:
 			mission.hp -= shot.get("damage", 14); shot.dead = true
-		if not shot.dead and Geometry2D.get_closest_point_to_segment(player, previous, shot.p).distance_to(player) < shot.r + 16:
+		if not shot.dead and Hull.collides(run.ship_id, previous-previous_player, shot.p-player, shot.r, bank):
 			hurt(shot.get("damage", 14.0)); shot.dead = true
 		if not active:
 			return
@@ -679,6 +683,7 @@ func restore(state: RunState, data: Dictionary) -> void:
 	player = data.get("player", Vector2(285, bounds().y * 0.5))
 	bank = data.get("bank", 0.0); invulnerable = data.get("invulnerable", 1.0); shield_delay = data.get("shield_delay", 0.0)
 	entities = valid_list(data.get("entities", []))
+	for entity in entities:Encounters.normalize_size(entity)
 	motherlode_spawned = bool(data.get("motherlode_spawned", entities.any(func(e): return e.get("motherlode",false))))
 	shots = valid_list(data.get("shots", []))
 	enemy_shots = valid_list(data.get("enemy_shots", [])); minerals = valid_list(data.get("minerals", [])); missiles = valid_list(data.get("missiles", []))
@@ -702,17 +707,22 @@ func spawn_hazard() -> void:
 	notice.emit("HIZLI ENKAZ · KIRMIZI HATTI BOŞALT")
 	sound.emit("warning")
 
-func tick_hazards(dt: float) -> void:
+func tick_hazards(dt: float, prior_player: Vector2 = Vector2.INF) -> void:
 	for hazard in hazards:
 		if hazard.get("kind") == "gate": continue
 		if hazard.warning > 0: hazard.warning -= dt; continue
 		var previous = hazard.p
 		hazard.p += hazard.v * dt; hazard.life -= dt
-		var collision = absf(player.y - hazard.p.y) < hazard.r + 14 if hazard.get("kind") == "pulsar" else Geometry2D.get_closest_point_to_segment(player, previous, hazard.p).distance_to(player) < 33
+		var collision: bool
+		if hazard.get("kind")=="pulsar":
+			var span=Hull.vertical_span(run.ship_id,bank)
+			collision=player.y+span.y>hazard.p.y-hazard.r and player.y+span.x<hazard.p.y+hazard.r
+		else:
+			collision=Hull.collides(run.ship_id,previous-(player if prior_player==Vector2.INF else prior_player),hazard.p-player,hazard.r,bank)
 		if collision:
 			hurt(28 * Campaign.damage_scale(run.galaxy, run.stage))
 			if hazard.get("kind") != "pulsar": hazard.life = 0
-	hazards = hazards.filter(func(h): return h.life > 0 and h.p.x > -150)
+	hazards = hazards.filter(func(h): return h.life>0 and (h.get("kind")=="gate" or h.p.x>-150))
 
 func spawn_pulsar_beam(y: float) -> void:
 	if hazards.size() >= 4: return
@@ -879,17 +889,17 @@ func tick_gates(dt: float, prior_player: Vector2 = Vector2.INF) -> void:
 	if not boss_spawned and not clearing_field() and Scenario.region(run.galaxy) == "wreck" and (run.galaxy > 0 or run.stage >= 2):
 		gate_timer -= dt
 		if gate_timer <= 0 and hazards.filter(func(h): return h.get("kind") == "gate").size() < 2:
-			hazards.append({"kind": "gate", "rock_profile":1, "p": Vector2(bounds().x + 180, bounds().y * rng.randf_range(.38,.62)), "v": Vector2(-145,0), "warning": 1.5, "life": 16.0, "r": 30.0, "age": 0.0, "gap": 210.0})
-			gate_timer = 16.0; notice.emit("KAYA GEÇİDİ · AÇIK KORİDORU İZLE")
+			hazards.append({"kind": "gate", "rock_profile":2, "rock_seed":Campaign.encounter_seed(run.galaxy,run.stage,int(run.time)), "p": Vector2(bounds().x + Passage.spawn_margin(bounds()), bounds().y * rng.randf_range(.38,.62)), "v": Vector2(-145,0), "warning": 1.5, "life":(bounds().x+Passage.spawn_margin(bounds())*2+180)/145.0+3.0, "r": 30.0, "age": 0.0, "gap": 210.0})
+			gate_timer = 16.0; notice.emit("DEV ASTEROİDLER · ARADAN GEÇ")
 			if run.stage >= 4: spawn_drone("interceptor")
 	for gate in hazards:
 		if gate.get("kind") != "gate": continue
 		var previous = gate.p.x
 		gate.age += dt; gate.warning = maxf(0, gate.warning - dt); gate.life -= dt; gate.p += gate.v * dt; gate.gap = 210 + sin(gate.age * 1.2) * 40
-		var collision = Passage.collision(gate,bounds(),(player if prior_player==Vector2.INF else prior_player)+Vector2(gate.p.x-previous,0),player) if int(gate.get("rock_profile",0))>=1 else absf(player.y-gate.p.y)>gate.gap*.5-18 and player.x>gate.p.x-35 and player.x<previous+35
+		var collision = Passage.collision(gate,bounds(),(player if prior_player==Vector2.INF else prior_player)+Vector2(gate.p.x-previous,0),player,18.0,run.ship_id,bank) if int(gate.get("rock_profile",0))>=1 else absf(player.y-gate.p.y)>gate.gap*.5-18 and player.x>gate.p.x-35 and player.x<previous+35
 		if collision:
 			hurt(32 * Campaign.damage_scale(run.galaxy, run.stage))
-	hazards = hazards.filter(func(h): return h.life > 0 and h.p.x > -150)
+	hazards = hazards.filter(func(h): return h.life>0 and not Passage.fully_left(h,bounds()) if h.get("kind")=="gate" else h.life>0 and h.p.x>-150)
 
 # A route deadline closes the incoming wave; surviving threats must leave or be defeated.
 # Friendly shots, loot and rescue/escort actors never block the transition.

@@ -868,5 +868,7 @@
   "100 galaksiyi İmkânsız zorlukta bitir.": "Complete 100 galaxies on Impossible.",
   "Zorluğu yeni seferde seç. Kolay ve Normal’de kaybettiğin gemiyi krediyle geri alabilirsin. Zor ve üstünde yok edilen gemi seferin filosundan çıkar. 100 galaksiyi bitirince dört ek zorluk açılır. Kayıtlı sefer kendi kurallarını korur.": "Choose difficulty for a new voyage. Easy and Normal let you replace lost ships with credits. Hard and above remove destroyed ships from that voyage's fleet. Completing 100 galaxies unlocks four additional tiers. Existing voyages keep their rules.",
   "Dev kaya sütunlarının açık aralığından geç. Kayalar yok edilemez; dar geçitte manevra yap.": "Fly through the open gap between huge rock columns. They cannot be destroyed; maneuver through the narrow passage.",
-  "KAYA GEÇİDİ · AÇIK KORİDORU İZLE": "ROCK PASSAGE · FOLLOW THE OPEN CORRIDOR"
+  "KAYA GEÇİDİ · AÇIK KORİDORU İZLE": "ROCK PASSAGE · FOLLOW THE OPEN CORRIDOR",
+  "DEV ASTEROİDLER · ARADAN GEÇ": "GIANT ASTEROIDS · FLY BETWEEN THEM",
+  "Birbirine yakın geçen iki dev asteroidin arasından geç. Dev kütleler yok edilemez; açık aralıkta manevra yap.": "Fly between two giant asteroids passing close together. These huge bodies cannot be destroyed; maneuver through the open gap."
 }

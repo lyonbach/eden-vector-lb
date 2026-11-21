@@ -1,0 +1,138 @@
+{
+  "version": "1.9.1",
+  "method": "built-in image_gen",
+  "assets": [
+    {
+      "id": "drone",
+      "kind": "enemy",
+      "file": "enemies/drone_v4.webp",
+      "width": 720,
+      "height": 520,
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: final raster sprite for a cinematic 2D arcade space shooter. Make ONE unmistakably ALIEN SPACECRAFT, not human hardware, not an airplane, not an insect animal. Camera: strict orthographic overhead top view, no side faces, slight realistic surface relief only. Flight/weapon direction faces LEFT, rear to RIGHT. Full isolated silhouette centered with generous transparent padding, no cropping. True transparent background. Photoreal cinematic materials, high-end detailed 3D rendering, strong readable macro silhouette at small phone size. A vessel grown from alien bioceramic shell and exotic metamaterial, uninterrupted curved interlocking carapace, unusual negative spaces and asymmetric internal organs, embedded energy apertures. No cockpit, no glass canopy, no familiar jet wings, no conventional gun barrels, no rivets, no human engine bells, no warning stripes, no logos, no exhaust plume, no detached pieces, no text, no watermark. Avoid obvious Earth fighter symmetry. No eyes, legs, faces or tentacles; it must still read as an alien vessel. Neutral overhead key light, subtle material shading, crisp complete alpha outline. Specific alien design: Compact trilobite-shaped vessel with three fused uneven shell lobes, a crescent cleft at the LEFT front, one off-centre embedded plasma aperture. Deep garnet and dark iridescent graphite shell with fine pale amber capillary seams. Broad teardrop body, curved lobes, not a pointed jet.",
+      "sha256": "869a30bcab9e2ee62064473b9da581ad4d334d5473c2a2b0af2d69572d4befb5",
+      "bytes": 96930
+    },
+    {
+      "id": "interceptor",
+      "kind": "enemy",
+      "file": "enemies/interceptor_v4.webp",
+      "width": 720,
+      "height": 520,
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: final raster sprite for a cinematic 2D arcade space shooter. Make ONE unmistakably ALIEN SPACECRAFT, not human hardware, not an airplane, not an insect animal. Camera: strict orthographic overhead top view, no side faces, slight realistic surface relief only. Flight/weapon direction faces LEFT, rear to RIGHT. Full isolated silhouette centered with generous transparent padding, no cropping. True transparent background. Photoreal cinematic materials, high-end detailed 3D rendering, strong readable macro silhouette at small phone size. A vessel grown from alien bioceramic shell and exotic metamaterial, uninterrupted curved interlocking carapace, unusual negative spaces and asymmetric internal organs, embedded energy apertures. No cockpit, no glass canopy, no familiar jet wings, no conventional gun barrels, no rivets, no human engine bells, no warning stripes, no logos, no exhaust plume, no detached pieces, no text, no watermark. Avoid obvious Earth fighter symmetry. No eyes, legs, faces or tentacles; it must still read as an alien vessel. Neutral overhead key light, subtle material shading, crisp complete alpha outline. Specific alien design: Very fast narrow alien crescent, two long curved black shell prongs curve forward to the LEFT around an empty crescent void, joined by a smooth round membrane at RIGHT. Obsidian, petrol iridescence, thin violet organ-light. Sleek crescent outline rather than triangular airplane.",
+      "sha256": "3fbd1cfb12ca22c39bcd90c21e485b271c0bc745ed5579259b2dbd98dbdba257",
+      "bytes": 74350
+    },
+    {
+      "id": "carrier",
+      "kind": "enemy",
+      "file": "enemies/carrier_v4.webp",
+      "width": 720,
+      "height": 520,
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: final raster sprite for a cinematic 2D arcade space shooter. Make ONE unmistakably ALIEN SPACECRAFT, not human hardware, not an airplane, not an insect animal. Camera: strict orthographic overhead top view, no side faces, slight realistic surface relief only. Flight/weapon direction faces LEFT, rear to RIGHT. Full isolated silhouette centered with generous transparent padding, no cropping. True transparent background. Photoreal cinematic materials, high-end detailed 3D rendering, strong readable macro silhouette at small phone size. A vessel grown from alien bioceramic shell and exotic metamaterial, uninterrupted curved interlocking carapace, unusual negative spaces and asymmetric internal organs, embedded energy apertures. No cockpit, no glass canopy, no familiar jet wings, no conventional gun barrels, no rivets, no human engine bells, no warning stripes, no logos, no exhaust plume, no detached pieces, no text, no watermark. Avoid obvious Earth fighter symmetry. No eyes, legs, faces or tentacles; it must still read as an alien vessel. Neutral overhead key light, subtle material shading, crisp complete alpha outline. Specific alien design: Heavy broad oval nautilus/bivalve alien carrier, scalloped overlapping curved plates and three nested mandible-like hull arches facing LEFT. Dark jade and worn ochre ceramic, softly glowing amber fissures. A dense rounded seedpod vessel, no boxy cargo containers.",
+      "sha256": "38886cfa36d009574f991c2b11603ad26b295d6fdd89898c733d71ad2e9728f2",
+      "bytes": 126342
+    },
+    {
+      "id": "scavenger",
+      "kind": "enemy",
+      "file": "enemies/scavenger_v4.webp",
+      "width": 720,
+      "height": 520,
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: final raster sprite for a cinematic 2D arcade space shooter. Make ONE unmistakably ALIEN SPACECRAFT, not human hardware, not an airplane, not an insect animal. Camera: strict orthographic overhead top view, no side faces, slight realistic surface relief only. Flight/weapon direction faces LEFT, rear to RIGHT. Full isolated silhouette centered with generous transparent padding, no cropping. True transparent background. Photoreal cinematic materials, high-end detailed 3D rendering, strong readable macro silhouette at small phone size. A vessel grown from alien bioceramic shell and exotic metamaterial, uninterrupted curved interlocking carapace, unusual negative spaces and asymmetric internal organs, embedded energy apertures. No cockpit, no glass canopy, no familiar jet wings, no conventional gun barrels, no rivets, no human engine bells, no warning stripes, no logos, no exhaust plume, no detached pieces, no text, no watermark. Avoid obvious Earth fighter symmetry. No eyes, legs, faces or tentacles; it must still read as an alien vessel. Neutral overhead key light, subtle material shading, crisp complete alpha outline. Specific alien design: Asymmetrical coiled shell salvage vessel: offset spiral core with two broad crescent cutting shields facing LEFT, one short and one broad. Moss bronze and oxidised teal bioceramic with small warm green embedded apertures. Coherent solid shell, no external grappling machinery.",
+      "sha256": "7382a3a67aeab55b77f636b5c221befd32cf11604b4f376d7a7055e83b80dc2f",
+      "bytes": 92870
+    },
+    {
+      "id": "bulwark",
+      "kind": "enemy",
+      "file": "enemies/bulwark_v4.webp",
+      "width": 720,
+      "height": 520,
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: final raster sprite for a cinematic 2D arcade space shooter. Make ONE unmistakably ALIEN SPACECRAFT, not human hardware, not an airplane, not an insect animal. Camera: strict orthographic overhead top view, no side faces, slight realistic surface relief only. Flight/weapon direction faces LEFT, rear to RIGHT. Full isolated silhouette centered with generous transparent padding, no cropping. True transparent background. Photoreal cinematic materials, high-end detailed 3D rendering, strong readable macro silhouette at small phone size. A vessel grown from alien bioceramic shell and exotic metamaterial, uninterrupted curved interlocking carapace, unusual negative spaces and asymmetric internal organs, embedded energy apertures. No cockpit, no glass canopy, no familiar jet wings, no conventional gun barrels, no rivets, no human engine bells, no warning stripes, no logos, no exhaust plume, no detached pieces, no text, no watermark. Avoid obvious Earth fighter symmetry. No eyes, legs, faces or tentacles; it must still read as an alien vessel. Neutral overhead key light, subtle material shading, crisp complete alpha outline. Specific alien design: Thick defensive alien vessel, five overlapping curved shield lobes arranged around a recessed off-centre core, squat beetle-carapace outline without any animal legs. Deep indigo and pale violet ceramic, subtle plum internal energy. Broad armored body unlike a tank or fighter.",
+      "sha256": "2b050d4bcd01111fd24142ff7024dd9ffd8b4923bc803dd19967b6b7f650802a",
+      "bytes": 98026
+    },
+    {
+      "id": "sniper",
+      "kind": "enemy",
+      "file": "enemies/sniper_v4.webp",
+      "width": 720,
+      "height": 520,
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: final raster sprite for a cinematic 2D arcade space shooter. Make ONE unmistakably ALIEN SPACECRAFT, not human hardware, not an airplane, not an insect animal. Camera: strict orthographic overhead top view, no side faces, slight realistic surface relief only. Flight/weapon direction faces LEFT, rear to RIGHT. Full isolated silhouette centered with generous transparent padding, no cropping. True transparent background. Photoreal cinematic materials, high-end detailed 3D rendering, strong readable macro silhouette at small phone size. A vessel grown from alien bioceramic shell and exotic metamaterial, uninterrupted curved interlocking carapace, unusual negative spaces and asymmetric internal organs, embedded energy apertures. No cockpit, no glass canopy, no familiar jet wings, no conventional gun barrels, no rivets, no human engine bells, no warning stripes, no logos, no exhaust plume, no detached pieces, no text, no watermark. Avoid obvious Earth fighter symmetry. No eyes, legs, faces or tentacles; it must still read as an alien vessel. Neutral overhead key light, subtle material shading, crisp complete alpha outline. Specific alien design: Long narrow ribbed alien horseshoe hull with two curved osseous crescents forming a deep firing slit toward LEFT; fused organic spine across the rear RIGHT, only one small red-orange energy slit. Dark bone, graphite and oxidised copper. No straight human rifle barrel, wings or canopy.",
+      "sha256": "75496627a0a11d417b6cb324b6e467f343220484f24f4fcbb9ef0eb53b3dfe84",
+      "bytes": 79916
+    },
+    {
+      "id": "solar_scout",
+      "kind": "enemy",
+      "file": "enemies/solar_scout_v4.webp",
+      "width": 720,
+      "height": 520,
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: final raster sprite for a cinematic 2D arcade space shooter. Make ONE unmistakably ALIEN SPACECRAFT, not human hardware, not an airplane, not an insect animal. Camera: strict orthographic overhead top view, no side faces, slight realistic surface relief only. Flight/weapon direction faces LEFT, rear to RIGHT. Full isolated silhouette centered with generous transparent padding, no cropping. True transparent background. Photoreal cinematic materials, high-end detailed 3D rendering, strong readable macro silhouette at small phone size. A vessel grown from alien bioceramic shell and exotic metamaterial, uninterrupted curved interlocking carapace, unusual negative spaces and asymmetric internal organs, embedded energy apertures. No cockpit, no glass canopy, no familiar jet wings, no conventional gun barrels, no rivets, no human engine bells, no warning stripes, no logos, no exhaust plume, no detached pieces, no text, no watermark. Avoid obvious Earth fighter symmetry. No eyes, legs, faces or tentacles; it must still read as an alien vessel. Neutral overhead key light, subtle material shading, crisp complete alpha outline. Specific alien design: Advanced Dyson-culture alien vessel, three curved pearl-ivory shell petals arranged unequally around one tiny amber stellar organ. A small crescent-prow faces LEFT and a smooth enclosed rear is at RIGHT. Gold capillary filigree grows into the shell; unsettling organic nonhuman architecture, no human thrusters.",
+      "sha256": "5caf1bff8c1bdebf918725d596c95a9e1f09f61cbd361cbe8b294ce5ed314345",
+      "bytes": 90924
+    },
+    {
+      "id": "solar_heavy",
+      "kind": "enemy",
+      "file": "enemies/solar_heavy_v4.webp",
+      "width": 720,
+      "height": 520,
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: final raster sprite for a cinematic 2D arcade space shooter. Make ONE unmistakably ALIEN SPACECRAFT, not human hardware, not an airplane, not an insect animal. Camera: strict orthographic overhead top view, no side faces, slight realistic surface relief only. Flight/weapon direction faces LEFT, rear to RIGHT. Full isolated silhouette centered with generous transparent padding, no cropping. True transparent background. Photoreal cinematic materials, high-end detailed 3D rendering, strong readable macro silhouette at small phone size. A vessel grown from alien bioceramic shell and exotic metamaterial, uninterrupted curved interlocking carapace, unusual negative spaces and asymmetric internal organs, embedded energy apertures. No cockpit, no glass canopy, no familiar jet wings, no conventional gun barrels, no rivets, no human engine bells, no warning stripes, no logos, no exhaust plume, no detached pieces, no text, no watermark. Avoid obvious Earth fighter symmetry. No eyes, legs, faces or tentacles; it must still read as an alien vessel. Neutral overhead key light, subtle material shading, crisp complete alpha outline. Specific alien design: Advanced massive Dyson alien hull: an open crescent crown wrapped around a recessed sun-amber organ, six thick swept bioceramic ribs forming a broad rounded shell. Ivory, dark charcoal voids and ancient gold capillary veins, flowing grown architecture, no recognisable human spaceship modules.",
+      "sha256": "ccf7b5cfb12f79f5b095cf51e4d8dd8a1b95315812c106ffa78d430967f53f0a",
+      "bytes": 110816
+    },
+    {
+      "id": "solar_sniper",
+      "kind": "enemy",
+      "file": "enemies/solar_sniper_v4.webp",
+      "width": 720,
+      "height": 520,
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: final raster sprite for a cinematic 2D arcade space shooter. Make ONE unmistakably ALIEN SPACECRAFT, not human hardware, not an airplane, not an insect animal. Camera: strict orthographic overhead top view, no side faces, slight realistic surface relief only. Flight/weapon direction faces LEFT, rear to RIGHT. Full isolated silhouette centered with generous transparent padding, no cropping. True transparent background. Photoreal cinematic materials, high-end detailed 3D rendering, strong readable macro silhouette at small phone size. A vessel grown from alien bioceramic shell and exotic metamaterial, uninterrupted curved interlocking carapace, unusual negative spaces and asymmetric internal organs, embedded energy apertures. No cockpit, no glass canopy, no familiar jet wings, no conventional gun barrels, no rivets, no human engine bells, no warning stripes, no logos, no exhaust plume, no detached pieces, no text, no watermark. Avoid obvious Earth fighter symmetry. No eyes, legs, faces or tentacles; it must still read as an alien vessel. Neutral overhead key light, subtle material shading, crisp complete alpha outline. Specific alien design: Advanced elongated Dyson alien cutter, an off-axis spiral membrane and a single long curved ivory shell petal pointing LEFT, black opalescent understructure and narrow amber stellar fissures. Organic asymmetric crescent, not a white-and-gold Earth jet.",
+      "sha256": "2c041ce1a72b48c0d297d53afb34362f5bcc26b4a12ed399949a72a57f832203",
+      "bytes": 63876
+    },
+    {
+      "id": "passage_0",
+      "kind": "asteroid",
+      "file": "asteroids/passage_0_v1.webp",
+      "width": 1024,
+      "height": 1024,
+      "transparent": true,
+      "prompt": "Use case: photorealistic-natural. Asset type: large asteroid sprite for a cinematic 2D space shooter. ONE entire irregular roughly spherical asteroid, full natural silhouette isolated on a truly transparent background. Strict orthographic view from above, detailed realistic photographed rock surface, consistent soft light from upper LEFT, shadow lower RIGHT. Very large geological body that will be used partly outside the screen to form the upper/lower edges of an asteroid passage. It must look like a complete asteroid, never a wall, pillar, cliff slab or terrain tile. Keep the complete body centered and inside the frame with at least 8 percent empty alpha padding around all edges. No separate fragments, no fog, no atmosphere, no space background, no ring, no text, no painted glow, no shadow outside the solid body. High-resolution surface microdetail and large geological forms. Specific geology: Charcoal silicate asteroid, dense fine fractured stone, many irregular eroded depressions and small craters, dusty blue-grey shadow and warm grey stone. A blunt roughly spherical boulder with a few large lobes, never a narrow spike.",
+      "sha256": "4e23c880b218379b3d0eb6bbc0c81738fc506c1f334e8ac5047f70b981f126f7",
+      "bytes": 285922
+    },
+    {
+      "id": "passage_1",
+      "kind": "asteroid",
+      "file": "asteroids/passage_1_v1.webp",
+      "width": 1024,
+      "height": 1024,
+      "transparent": true,
+      "prompt": "Use case: photorealistic-natural. Asset type: large asteroid sprite for a cinematic 2D space shooter. ONE entire irregular roughly spherical asteroid, full natural silhouette isolated on a truly transparent background. Strict orthographic view from above, detailed realistic photographed rock surface, consistent soft light from upper LEFT, shadow lower RIGHT. Very large geological body that will be used partly outside the screen to form the upper/lower edges of an asteroid passage. It must look like a complete asteroid, never a wall, pillar, cliff slab or terrain tile. Keep the complete body centered and inside the frame with at least 8 percent empty alpha padding around all edges. No separate fragments, no fog, no atmosphere, no space background, no ring, no text, no painted glow, no shadow outside the solid body. High-resolution surface microdetail and large geological forms. Specific geology: Brown-grey iron-rich asteroid with many worn impact craters and rugged eroded ridges, dark ochre seams, deeply textured stony body, asymmetrical broad rounded contour. No glowing ore, no metallic ship wreckage.",
+      "sha256": "e38c106750975af261038dbdd883e07eaadeaafbaa154a653a1b2096f6201d13",
+      "bytes": 275824
+    },
+    {
+      "id": "passage_2",
+      "kind": "asteroid",
+      "file": "asteroids/passage_2_v1.webp",
+      "width": 1024,
+      "height": 1024,
+      "transparent": true,
+      "prompt": "Use case: photorealistic-natural. Asset type: large asteroid sprite for a cinematic 2D space shooter. ONE entire irregular roughly spherical asteroid, full natural silhouette isolated on a truly transparent background. Strict orthographic view from above, detailed realistic photographed rock surface, consistent soft light from upper LEFT, shadow lower RIGHT. Very large geological body that will be used partly outside the screen to form the upper/lower edges of an asteroid passage. It must look like a complete asteroid, never a wall, pillar, cliff slab or terrain tile. Keep the complete body centered and inside the frame with at least 8 percent empty alpha padding around all edges. No separate fragments, no fog, no atmosphere, no space background, no ring, no text, no painted glow, no shadow outside the solid body. High-resolution surface microdetail and large geological forms. Specific geology: Ancient dark slate asteroid, large shallow offset crater and broken rocky ridges, irregular wide rounded potato-like contour, grey taupe surface with subtle cold highlights. No icy glow, no geometric columns.",
+      "sha256": "12d7b4909282675a790efbed678f6edb91cdbbbb307fa876c28445e188585c55",
+      "bytes": 264636
+    }
+  ]
+}

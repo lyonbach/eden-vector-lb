@@ -1,5 +1,6 @@
 class_name ExpeditionFlight
 extends RefCounted
+const Hull = preload("res://scripts/player_hull.gd")
 
 static func setup(world) -> void:
 	world.mission={"type":"expedition","nodes":[],"taken":0,"emitted":0,"next_node":3.0,"progress":0.0,"hp":100.0,"done":false,"failed":false,"age":0.0,"p":Vector2(world.bounds().x*.62,world.bounds().y*.5)}
@@ -70,16 +71,25 @@ static func tick(world,dt: float) -> void:
 	world.mission.done=world.mission.taken>=ExpeditionBiomes.target_count(event)
 
 static func after_move(world) -> void:
-	if not ExpeditionLog.active(world.run): return
-	var type = str(world.run.exploration.activity.type)
-	if type=="cave":
-		var gap = corridor(world,world.player.x)
-		if world.player.y<gap.x+18 or world.player.y>gap.y-18:
-			world.hurt(20*Campaign.damage_scale(world.run.galaxy,world.run.stage))
-			world.player.y=clampf(world.player.y,gap.x+20,gap.y-20)
-	elif type=="surface" and world.player.y>surface_floor(world,world.player.x)-18:
-		world.hurt(18*Campaign.damage_scale(world.run.galaxy,world.run.stage))
-		world.player.y=surface_floor(world,world.player.x)-20
+	if not ExpeditionLog.active(world.run):return
+	var type=str(world.run.exploration.activity.type)
+	if type not in ["cave","surface"]:return
+	var profile=ExpeditionBiomes.for_world(world)
+	var rect=ViewportLayout.flight_rect(world.get_viewport())
+	var travel=terrain_travel(world,profile)
+	var legacy=not world.run.exploration.activity.has("min_duration")
+	var low=-INF
+	var high=INF
+	for point in Hull.shape(world.run.ship_id).support:
+		var offset=Vector2(point).rotated(world.bank)
+		var distance=world.player.x+offset.x+travel
+		if type=="cave":
+			var gap=corridor_at(profile,rect,distance,legacy)
+			low=maxf(low,gap.x-offset.y);high=minf(high,gap.y-offset.y)
+		else:high=minf(high,floor_at(profile,rect,distance,legacy)-offset.y)
+	if world.player.y<low or world.player.y>high:
+		world.hurt((20 if type=="cave" else 18)*Campaign.damage_scale(world.run.galaxy,world.run.stage))
+		world.player.y=clampf(world.player.y,low+1.0,high-1.0) if high>low+2.0 else (low+high)*.5
 
 static func spawn(world) -> void:
 	var type = str(world.run.exploration.activity.type)

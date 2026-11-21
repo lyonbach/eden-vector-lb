@@ -488,18 +488,24 @@ func mineral(ore: Dictionary) -> void:
 	draw_set_transform(Vector2.ZERO)
 
 func drone(entity: Dictionary) -> void:
-	var heavy = entity.kind in ["carrier", "bulwark"]
 	var solar = entity.get("technology", "") == "solar"
-	var scale_factor = (0.28 if heavy else 0.23) * ENEMY_VISUAL_SCALE
+	var scale_factor = Encounters.draw_scale(entity)
 	draw_set_transform(entity.p, sin(entity.age * .7) * .04, Vector2.ONE * scale_factor)
 	draw_texture_rect(Encounters.enemy(entity.kind, solar), Rect2(-180, -130, 360, 260), false, Color.WHITE.lerp(Color("fff0ce"), entity.hit * 3))
 	draw_set_transform(Vector2.ZERO)
 	if entity.kind == "bulwark" and sin(entity.age * 1.4) > 0:
-		draw_arc(entity.p, 48 * ENEMY_VISUAL_SCALE, 1.8, 4.5, 24, Color("a4dfffaa"), 3, true)
+		draw_arc(entity.p, 48 * ENEMY_VISUAL_SCALE * Encounters.SHIP_GROWTH, 1.8, 4.5, 24, Color("a4dfffaa"), 3, true)
 	if entity.kind == "sniper" and entity.cooldown < .8:
 		draw_line(entity.p, world.player, Color("ff657c44"), 1, true)
 
 func draw_rock_passage(hazard: Dictionary, size: Vector2) -> void:
+	if int(hazard.get("rock_profile",0))>=2:
+		for side in [-1,1]:
+			var body=Passage.pose(hazard,size,side)
+			draw_set_transform(body.center,body.angle,body.radii)
+			draw_texture_rect(Encounters.passage_asteroid(body.variant),Rect2(-1,-1,2,2),false,Color(.87,.89,.91))
+		draw_set_transform(Vector2.ZERO)
+		return
 	for side in [-1, 1]:
 		var points = Passage.face(hazard,size,side)
 		var uvs = PackedVector2Array()
