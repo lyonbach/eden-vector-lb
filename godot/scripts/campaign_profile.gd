@@ -4,9 +4,23 @@ extends RefCounted
 static func normalize(data: Dictionary) -> Dictionary:
 	var profile = data.duplicate(true)
 	var legacy = int(profile.get("schema",0))<3
-	profile["schema"] = 3
+	profile["schema"] = 4
 	for key in ["achievements","run_scores","difficulty_records","completed_runs"]:
 		if not profile.get(key) is Dictionary: profile[key] = {}
+	if int(data.get("schema",0))<4:
+		if profile.difficulty_records.has("extreme"):
+			var old:Dictionary=profile.difficulty_records.extreme
+			var kept:Dictionary=profile.difficulty_records.get("hardest",{}).duplicate(true)
+			kept.best=maxi(int(kept.get("best",0)),int(old.get("best",0)))
+			kept.stages=maxi(int(kept.get("stages",0)),int(old.get("stages",0)))
+			kept.completed=bool(kept.get("completed",false)) or bool(old.get("completed",false))
+			if old.has("bank") and int(old.get("stages",0))>=int(profile.difficulty_records.get("hardest",{}).get("stages",0)):kept.bank=old.bank.duplicate(true)
+			profile.difficulty_records.hardest=kept;profile.difficulty_records.erase("extreme")
+		if profile.achievements.has("win_extreme"):
+			if not profile.achievements.has("win_hardest"):profile.achievements.win_hardest=profile.achievements.win_extreme
+			profile.achievements.erase("win_extreme")
+		for award in profile.achievements.values():
+			if award is Dictionary and award.get("difficulty","")=="extreme":award.difficulty="hardest"
 	if not profile.difficulty_records.has("standard"):
 		profile.difficulty_records.standard={"stages":int(profile.get("stages",0)),"bank":profile.get("bank",{}).duplicate() if profile.get("bank",{}) is Dictionary else {},"best":int(profile.get("best_score",0))}
 	profile["total_score"] = maxi(0,int(profile.get("total_score",profile.get("best_score",0))))

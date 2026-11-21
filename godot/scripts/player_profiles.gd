@@ -90,7 +90,7 @@ static func copy_legacy(id: String) -> bool:
 		var saved = SaveStore.read(slot)
 		if not saved.is_empty() and not SaveStore.write(slot, saved, id): return false
 	var previous = SaveStore.read("preferences")
-	return not previous.has("difficulty") or SaveStore.write("preferences", {"difficulty": previous.difficulty}, id)
+	return not previous.has("difficulty") or SaveStore.write("preferences", {"difficulty": previous.difficulty,"difficulty_version":int(previous.get("difficulty_version",0))}, id)
 
 static func cleanup() -> void:
 	var data = registry()

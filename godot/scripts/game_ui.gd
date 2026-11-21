@@ -34,6 +34,9 @@ var save_name_drafts: Dictionary = {}
 var new_game_ids:Array=[]
 var new_game_page=0
 var new_game_mode := "standard"
+var difficulty_page:=0
+var difficulty_profile:Dictionary={}
+var difficulty_preview:=false
 var profiles_enabled := true
 var transition_cover: ColorRect
 var opening: OpeningCinematic
@@ -951,11 +954,36 @@ func show_settings() -> void:
 func update_settings() -> void:
 	for code in Loc.LANGUAGES: widgets["language_"+code].disabled=code==Loc.locale
 
+func update_difficulty_profile(profile: Dictionary, preview: bool=false) -> void:
+	difficulty_profile=profile;difficulty_preview=preview
+	update_difficulty(new_game_mode)
+
 func update_difficulty(mode: String) -> void:
-	new_game_mode = mode
-	for id in Difficulty.ORDER: widgets["difficulty_"+id].disabled=id==mode
-	widgets.difficulty_info.text=Difficulty.rules(mode).description
-	widgets.start_button.text="YENİ · %s" % Difficulty.rules(mode).title
+	new_game_mode=Difficulty.valid(mode)
+	difficulty_page=Difficulty.ORDER.find(new_game_mode)/4
+	refresh_difficulty_page()
+	widgets.start_button.text="YENİ · %s" % Difficulty.rules(new_game_mode).title
+
+func refresh_difficulty_page() -> void:
+	if not widgets.has("difficulty_heading"):return
+	for n in Difficulty.ORDER.size():
+		var id=Difficulty.ORDER[n];var choice:Button=widgets["difficulty_"+id]
+		var locked=not difficulty_preview and not Difficulty.available(id,difficulty_profile)
+		choice.visible=n/4==difficulty_page;choice.disabled=id==new_game_mode
+		choice.add_theme_stylebox_override("disabled",choice.get_theme_stylebox("pressed"))
+		choice.add_theme_color_override("font_disabled_color",MINT)
+		choice.text=Difficulty.rules(id).title+("\nKİLİTLİ" if locked else "")
+		choice.tooltip_text=Loc.t(Difficulty.LOCK_HELP) if locked else ""
+		choice.self_modulate=MUTED if locked else Color.WHITE
+		choice.add_theme_font_size_override("font_size",18 if locked else 20)
+		choice.set_meta("original_font_size",18 if locked else 20)
+	widgets.difficulty_heading.text=("YENİ SEFER ZORLUĞU" if difficulty_page==0 else "BİTİRME SONRASI")+" · %d/2"%(difficulty_page+1)
+	widgets.difficulty_prev.disabled=difficulty_page==0;widgets.difficulty_next.disabled=difficulty_page==1
+	var shown=new_game_mode if Difficulty.ORDER.find(new_game_mode)/4==difficulty_page else Difficulty.ORDER[difficulty_page*4]
+	widgets.difficulty_info.text=Difficulty.LOCK_HELP if difficulty_page==1 and not difficulty_preview and not Difficulty.completed(difficulty_profile) else Difficulty.rules(shown).description
+
+func shift_difficulty_page(direction: int) -> void:
+	difficulty_page=clampi(difficulty_page+direction,0,1);refresh_difficulty_page()
 
 func build_records(s: Vector2) -> void:
 	var overlay=screen("records",true)
@@ -963,8 +991,8 @@ func build_records(s: Vector2) -> void:
 	var p=box(overlay,Rect2((s-size)*.5,size))
 	text(p,"KAPTAN SİCİLİ",Rect2(20,12,size.x-110,28),21,MINT,true)
 	close_button(p, "records_close")
-	widgets.records_summary=text(p,"",Rect2(20,72,size.x-40,61),14,TEXT);widgets.records_summary.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	var scroll=ScrollContainer.new();scroll.position=Vector2(20,140);scroll.size=Vector2(size.x-40,size.y-154);scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;p.add_child(scroll);TextDragScroll.attach(scroll)
+	widgets.records_summary=text(p,"",Rect2(20,72,size.x-40,82),14,TEXT);widgets.records_summary.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	var scroll=ScrollContainer.new();scroll.position=Vector2(20,163);scroll.size=Vector2(size.x-40,size.y-177);scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;p.add_child(scroll);TextDragScroll.attach(scroll)
 	var body=VBoxContainer.new();body.mouse_filter=Control.MOUSE_FILTER_IGNORE;body.size_flags_horizontal=Control.SIZE_EXPAND_FILL;body.add_theme_constant_override("separation",12);scroll.add_child(body)
 	widgets.badges={}
 	for badge in PilotLog.BADGES:
@@ -1142,12 +1170,14 @@ func build_new_game(s: Vector2) -> void:
 	widgets.new_ship_prev=button(p,"‹",Rect2(10,122,56,56),"new_ship_page","-1")
 	widgets.new_ship_next=button(p,"›",Rect2(s.x-66,122,56,56),"new_ship_page","1")
 	widgets.new_ship_detail=text(p,"",Rect2(22,212,s.x-44,39),16,MINT);widgets.new_ship_detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	text(p, "YENİ SEFER ZORLUĞU", Rect2(22, 250, s.x - 44, 22), 14, MINT, true)
-	var difficulty_width = (s.x - 44 - 30) / Difficulty.ORDER.size()
+	widgets.difficulty_heading=text(p, "YENİ SEFER ZORLUĞU", Rect2(22, 250, s.x - 44, 22), 14, MINT, true)
+	var difficulty_width = (s.x - 148 - 30) / 4
+	widgets.difficulty_prev=button(p,"‹",Rect2(10,274,56,56),"difficulty_page","-1")
+	widgets.difficulty_next=button(p,"›",Rect2(s.x-66,274,56,56),"difficulty_page","1")
 	for n in Difficulty.ORDER.size():
 		var id = Difficulty.ORDER[n]
 		widgets["difficulty_" + id] = button(p, Difficulty.rules(id).title,
-			Rect2(22 + n * (difficulty_width + 10), 274, difficulty_width, 56), "difficulty", id)
+			Rect2(74 + (n%4) * (difficulty_width + 10), 274, difficulty_width, 56), "difficulty", id)
 	widgets.difficulty_info = text(p, "", Rect2(22, 333, s.x - 44, 42), 16, TEXT)
 	widgets.difficulty_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	button(p,ExpeditionText.t("start"),Rect2(22,s.y-64,s.x-44,56),"start_selected","",true)

@@ -11,8 +11,8 @@ static var cache: Dictionary = {}
 
 static func homing_efficiency(state) -> float:
 	# Tracking converts more shots into hits. Pay for that accuracy with lower
-	# early damage; research gradually restores most of the core's output.
-	return .70 + .22 * clampf((state.level-1)/59.0,0,1)
+	# early damage; research restores its full output without a permanent late-game penalty.
+	return .70 + .30 * clampf((state.level-1)/59.0,0,1)
 
 static func profile(generation: int) -> Dictionary:
 	var n = clampi(generation, 1, 100) - 1

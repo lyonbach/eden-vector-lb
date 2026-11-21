@@ -22,6 +22,7 @@ func test() -> void:
 	main.world.set_physics_process(false)
 	main.world.set_process(false)
 	main.animate_transitions = false
+	main.profile.difficulty_records.standard={"completed":true}
 	var key_pattern = RegEx.create_from_string("(?i)\\b(WASD|ESC|SPACEBAR|F[0-9]+)\\b|N /|R tamir")
 	var confirmation_copy = [
 		"YENİ SEFER BAŞLATILSIN MI?",

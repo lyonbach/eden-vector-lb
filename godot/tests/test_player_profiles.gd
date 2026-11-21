@@ -78,9 +78,9 @@ func tests() -> void:
 	check(PlayerProfiles.rows().size() == 2 and game.ui.widgets.profile_error.text == Loc.t("BU RUMUZ ZATEN KULLANILIYOR"), "A duplicate nickname is rejected visibly")
 	play("profiles_close")
 	play("start")
-	play("difficulty", "extreme")
+	play("difficulty", "hardest")
 	play("start_selected")
-	check(game.run.difficulty_id == "extreme" and game.run.fleet_risk, "Extreme has fleet loss at the start of a real new voyage")
+	check(game.run.difficulty_id == "hardest" and game.run.fleet_risk, "Hardest has fleet loss at the start of a real new voyage")
 	game.finish_story()
 	game.run.score = 1200
 	game.pause_game()

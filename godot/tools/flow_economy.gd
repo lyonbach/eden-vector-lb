@@ -54,9 +54,9 @@ func estimate(w) -> Dictionary:
 	var rocks=count_events(remaining,w.spawn_timer,interval) if not optional else 0
 	var enemies=float(count_events(remaining,w.drone_timer,EncounterRates.drones(s))*EncounterRates.wave_size(s))
 	if optional:
-		var spawn_interval=2.7*(duration/44.0 if type=="rescue" else 1.0)
+		var spawn_interval=2.7*(duration/44.0 if type=="rescue" else 1.0)/float(Difficulty.rules(s.difficulty_id).get("rocks",1.0))
 		rocks=count_events(remaining,w.spawn_timer,spawn_interval) if type in ["rescue","probe"] else 0
-		var waves=count_events(remaining,w.drone_timer,ExpeditionChallenge.spawn_interval(s))
+		var waves=count_events(remaining,w.drone_timer,ExpeditionChallenge.spawn_interval(s)/float(Difficulty.rules(s.difficulty_id).get("drones",1.0)))
 		var wave_index=int(w.mission.get("wave",0))
 		var extra=(wave_index+waves)/3-wave_index/3 if ExpeditionChallenge.profile(s).active else 0
 		enemies=(waves+extra)*ExpeditionFlight.salvage_chance(w)
@@ -64,7 +64,7 @@ func estimate(w) -> Dictionary:
 		result.success=outcome(s, "excursion")
 	if s.route==3 and not optional:
 		var boss=w.get_boss()
-		var hp=float(boss.hp) if not boss.is_empty() else Campaign.boss_health(s.galaxy,s.stage)*Difficulty.rules(s.difficulty_id).health
+		var hp=float(boss.hp) if not boss.is_empty() else Campaign.boss_health(s.galaxy,s.stage)*Difficulty.boss_multiplier(s)
 		var full=float(boss.max_hp) if not boss.is_empty() else hp
 		var eta=hp/(potential(s)*.72)
 		result.boss_seconds=eta
@@ -72,7 +72,7 @@ func estimate(w) -> Dictionary:
 		result.blocked=eta>180
 		result.wear=s.max_hull()*.09*clampf(sqrt(eta/45.0),.65,2)*hp/maxf(1,full)
 		if w.boss_spawned:rocks=0;enemies=0
-		if s.galaxy>0 or s.stage>=4:enemies+=minf(9,eta/10.0)
+		if s.galaxy>0 or s.stage>=4 or Difficulty.rank(s)>0:enemies+=minf(18,eta/10.0*float(Difficulty.rules(s.difficulty_id).get("drones",1.0)))
 	for ore_type in ore:
 		ore[ore_type]+=mean_drop.get(ore_type,0.0)*Economy.ore_weights(s)[ore_type]/base_weights[ore_type]*rocks*destruction*pickup_fraction*multiplier
 	# The planned giant replaces one ordinary spawn; skipping does not grant its

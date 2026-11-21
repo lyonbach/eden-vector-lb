@@ -353,7 +353,7 @@ func award_credit() -> bool:
 
 func serialize() -> Dictionary:
 	store_weapon()
-	return {"schema": 8, "exploration":exploration.duplicate(true),"fleet_risk":fleet_risk,"lost_ships":lost_ships.duplicate(),"difficulty_id":difficulty_id, "run_id":run_id, "stage_damage":stage_damage, "practice":practice, "engine_level": engine_level, "signature_bank": signature_bank.duplicate(), "story_state": story_state.duplicate(true), "credits": credits, "deaths": deaths, "mission_records": mission_records.duplicate(), "weapon_mods": weapon_mods.duplicate(), "mods_enabled": mods_enabled.duplicate(),
+	return {"schema": 9, "exploration":exploration.duplicate(true),"fleet_risk":fleet_risk,"lost_ships":lost_ships.duplicate(),"difficulty_id":difficulty_id, "run_id":run_id, "stage_damage":stage_damage, "practice":practice, "engine_level": engine_level, "signature_bank": signature_bank.duplicate(), "story_state": story_state.duplicate(true), "credits": credits, "deaths": deaths, "mission_records": mission_records.duplicate(), "weapon_mods": weapon_mods.duplicate(), "mods_enabled": mods_enabled.duplicate(),
 		"speed_level": speed_level, "weapon_fault": weapon_fault, "damage_wear": damage_wear,
 		"weapon_bank": weapon_bank.duplicate(true), "side_bank": side_bank.duplicate(true), "in_belt": in_belt,
 		"belt_completed": belt_completed, "discoveries": discoveries.duplicate(),
@@ -371,7 +371,7 @@ static func restore(data: Dictionary) -> RunState:
 	var state = create(data.ship_id)
 	state.weapon_id = data.weapon_id
 	state.exploration = ExpeditionLog.restore(data.get("exploration",{}))
-	state.difficulty_id = Difficulty.valid(str(data.get("difficulty_id","standard")))
+	state.difficulty_id = Difficulty.legacy_id(str(data.get("difficulty_id","standard")),2 if int(data.get("schema",0))>=9 else 0)
 	state.fleet_risk = bool(data.get("fleet_risk", Difficulty.rules(state.difficulty_id).fleet_risk))
 	state.lost_ships = data.get("lost_ships",[]).filter(func(id):return id is String and Catalog.valid_ship(id)) if data.get("lost_ships") is Array else []
 	state.run_id = str(data.get("run_id","legacy-campaign"))

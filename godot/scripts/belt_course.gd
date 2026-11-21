@@ -6,11 +6,13 @@ static func profile(state, rect: Rect2) -> Dictionary:
 	var minimum = minf(112, rect.size.y * .42)
 	var start = maxf(minimum, minf(178, rect.size.y * .43))
 	var gap = maxf(minimum, start * (1 - p * .25))
-	var interval = 1.20 - p * .34
+	var rank=Difficulty.rank(state)
+	gap=maxf(minimum,gap*(1-rank*.035))
+	var interval = (1.20 - p * .34)/float(Difficulty.rules(state.difficulty_id).get("belt_density",1.0))
 	var tempo: float = Difficulty.rules(state.difficulty_id).belt_speed
 	var speed = (380 + p * 160) * tempo
 	return {"gap": gap, "interval": interval, "speed_min": speed,
-		"speed_max": speed + (18 + p * 6) * tempo, "count": 7 + int(p >= .35) + int(p >= .75),
+		"speed_max": speed + (18 + p * 6) * tempo, "count": 7 + int(p >= .35) + int(p >= .75) + int(rank>=2),
 		"scatter": speed * interval * .48,
 		"shift": minf(rect.size.y * (.24 + p * .04), state.maneuver_speed() * interval * .90 * .30)}
 

@@ -99,7 +99,7 @@ func reset_field() -> void:
 	missile_timer = 1.0
 	side_timer = 0.5
 	spawn_timer = 1.0
-	drone_timer = 22.0 if run.galaxy == 0 and run.stage == 0 and run.route == 0 else 7.0
+	drone_timer = 3.0 if Difficulty.rank(run)>0 else 22.0 if run.galaxy == 0 and run.stage == 0 and run.route == 0 else 7.0
 	shield_delay = 0.0
 	boss_spawned = false; defeated_boss.clear(); cleanup_announced = false
 	shock = -1.0; flash = 0.0; shake = 0.0
@@ -192,9 +192,9 @@ func spawn_drone(forced: String = "") -> void:
 	next_id += 1
 
 func spawn_boss() -> void:
-	cleanup_announced = false; drone_timer = 10.0
+	cleanup_announced = false; drone_timer = 10.0/float(Difficulty.rules(run.difficulty_id).get("drones",1.0))
 	var spec = Campaign.boss(run.galaxy)
-	var health = Campaign.boss_health(run.galaxy, run.stage) * Difficulty.rules(run.difficulty_id).health
+	var health = Campaign.boss_health(run.galaxy, run.stage) * Difficulty.boss_multiplier(run)
 	entities.append({"id": next_id, "kind": "boss", "p": Vector2(bounds().x + 180, bounds().y * 0.5), "r": 108.0,
 		"hp": health, "max_hp": health, "age": 0.0, "cooldown": 3.5, "hit": 0.0, "dead": false,
 		"archetype": spec.archetype, "identity": run.galaxy, "volley":0, "color": spec.color, "rank": run.stage})
@@ -518,8 +518,8 @@ func tick(dt: float) -> void:
 			spawn_asteroid(); spawn_timer = EncounterRates.asteroids(run)
 		if drone_timer <= 0:
 			spawn_enemy_wave(); drone_timer = EncounterRates.drones(run)
-	elif (run.stage >= 4 or run.galaxy > 0) and drone_timer <= 0 and entities.size() < 8:
-		spawn_drone(); drone_timer = 10.0
+	elif (run.stage >= 4 or run.galaxy > 0 or Difficulty.rank(run)>0) and drone_timer <= 0 and entities.size() < 8:
+		spawn_drone(); drone_timer = 10.0/float(Difficulty.rules(run.difficulty_id).get("drones",1.0))
 	for entity in entities.duplicate():
 		if entity.dead:
 			continue
@@ -833,6 +833,8 @@ func tick_status(dt: float) -> void:
 	status_effects = status_effects.filter(func(e): return e.time > 0)
 
 func spawn_enemy_wave() -> void:
+	for extra in int(Difficulty.rules(run.difficulty_id).get("extra",0)):
+		spawn_drone("interceptor" if extra%2==0 else "bulwark")
 	if CosmicRegions.dyson(run.galaxy):
 		for kind in CosmicRegions.wave(run):spawn_drone(kind)
 		return

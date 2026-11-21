@@ -7,6 +7,7 @@ var audio: SoundSystem
 var haptics: HapticFeedback
 var preferences: Dictionary = {"music": true, "sound": true, "haptics": true, "parallax": true}
 var selected_difficulty: String = "standard"
+var postgame_preview:=false
 var run: RunState
 var phase: String = "menu"
 var selected_ship: String = "kestrel"
@@ -47,10 +48,11 @@ func _ready() -> void:
 	var saved_preferences = SaveStore.read("preferences")
 	for key in ["sound", "haptics", "parallax"]: preferences[key] = bool(saved_preferences.get(key, true))
 	preferences.music = bool(saved_preferences.get("music", preferences.sound))
-	if saved_preferences.has("difficulty"): preferences.difficulty = saved_preferences.difficulty
+	if saved_preferences.has("difficulty"): preferences.difficulty = Difficulty.preference(saved_preferences)
+	preferences.difficulty_version=2
 	Loc.configure(str(saved_preferences.get("language","tr")))
 	if not profiles_enabled:
-		selected_difficulty = Difficulty.valid(str(saved_preferences.get("difficulty","standard")))
+		selected_difficulty = Difficulty.allowed(Difficulty.preference(saved_preferences),profile)
 	preferences.language = Loc.locale
 	world = FlightWorld.new(); add_child(world)
 	painter = SpacePainter.new(); painter.world = world; add_child(painter)
@@ -100,6 +102,7 @@ func set_phase(next: String) -> void:
 		audio.set_track("menu")
 		update_continue_label()
 		ui.update_settings()
+		ui.update_difficulty_profile(profile,postgame_preview)
 		ui.update_difficulty(selected_difficulty)
 		ui.select_ship(selected_ship)
 		ui.show_player_name(player_name)
@@ -132,9 +135,12 @@ func set_phase(next: String) -> void:
 
 func start_run() -> void:
 	if profiles_enabled and player_id.is_empty(): return
+	if not postgame_preview and not Difficulty.available(selected_difficulty,profile):
+		ui.toast(Difficulty.LOCK_HELP);return
 	var seed_profile=PilotLog.seed_profile(profile,selected_difficulty)
 	seed_profile.bank=Catalog.inventory();seed_profile.stages=0;seed_profile.routes=0
 	run = RunState.create(selected_ship,seed_profile,selected_difficulty)
+	if postgame_preview and not Difficulty.available(selected_difficulty,profile):run.practice=true
 	excursion_return.clear();gear_index=0
 	world.begin(run)
 	autosave = 0
@@ -507,12 +513,17 @@ func _on_action(command: String, argument: String) -> void:
 			Loc.configure(argument);preferences.language=argument;SaveStore.write("preferences",preferences)
 			ui.rebuild()
 			if not ui.screens.settings.visible: ui.show_settings()
+		"difficulty_page":
+			if phase=="menu" and ui.screens.new_game.visible:ui.shift_difficulty_page(argument.to_int());ui.localize_visible()
 		"difficulty":
 			if phase != "menu" or not ui.screens.new_game.visible or not Difficulty.MODES.has(argument): return
+			if not postgame_preview and not Difficulty.available(argument,profile):
+				ui.widgets.difficulty_info.text=Difficulty.LOCK_HELP;ui.localize_visible();return
 			selected_difficulty = argument
-			if profiles_enabled: SaveStore.write("preferences", {"difficulty": selected_difficulty}, player_id)
+			if profiles_enabled: SaveStore.write("preferences", {"difficulty": selected_difficulty,"difficulty_version":2}, player_id)
 			else:
 				preferences.difficulty = selected_difficulty
+				preferences.difficulty_version=2
 				SaveStore.write("preferences", preferences)
 			ui.update_difficulty(selected_difficulty)
 			ui.localize_visible()
@@ -712,7 +723,7 @@ func activate_player(player: Dictionary) -> void:
 	var saved = {} if player_id.is_empty() else SaveStore.read("profile", player_id)
 	profile = CampaignProfile.normalize(saved)
 	var options = {} if player_id.is_empty() else SaveStore.read("preferences", player_id)
-	selected_difficulty = Difficulty.valid(str(options.get("difficulty", "standard")))
+	selected_difficulty = Difficulty.allowed(Difficulty.preference(options),profile)
 	pending_player_deletion = ""
 	ui.save_name_drafts.clear()
 	ui.widgets.player_input.clear()

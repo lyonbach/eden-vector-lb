@@ -85,7 +85,7 @@ static func spawn(world) -> void:
 	var type = str(world.run.exploration.activity.type)
 	if world.spawn_timer<=0:
 		if type in ["rescue","probe"]: world.spawn_asteroid()
-		world.spawn_timer=2.7*(float(world.run.exploration.activity.duration)/44.0 if type=="rescue" else 1.0)
+		world.spawn_timer=2.7*(float(world.run.exploration.activity.duration)/44.0 if type=="rescue" else 1.0)/float(Difficulty.rules(world.run.difficulty_id).get("rocks",1.0))
 	if world.drone_timer<=0:
 		var challenge=ExpeditionChallenge.profile(world.run)
 		var wave=int(world.mission.get("wave",0));world.mission.wave=wave+1
@@ -104,7 +104,7 @@ static func spawn(world) -> void:
 				adjust_enemy(world,e)
 			e.hp*=challenge.health;e.max_hp=e.hp
 			e.expedition_attack=challenge.attack
-		world.drone_timer=ExpeditionChallenge.spawn_interval(world.run)
+		world.drone_timer=ExpeditionChallenge.spawn_interval(world.run)/float(Difficulty.rules(world.run.difficulty_id).get("drones",1.0))
 
 static func inside(world,at: Vector2) -> bool:
 	if not ExpeditionLog.active(world.run) or world.run.exploration.activity.type!="cave":return true

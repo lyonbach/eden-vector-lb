@@ -49,7 +49,7 @@ func test():
     var arrival_before=MissionAftermath.capture(r);var dest=int(r.exploration.passenger.destination);r.galaxy=dest/10;r.stage=dest%10;var captain=ExpeditionLog.arrive(r)
     check(not captain.is_empty() and MissionAftermath.arrival(r,captain,arrival_before).contains("+2 "+MissionAftermath.t("xenite")),locale+" captain thanks the player at the actual arrival reward")
  Loc.configure("tr")
- r=RunState.create("relic_009");r.level=1;var first=SignatureArsenal.homing_efficiency(r);r.level=60;check(first==.70 and is_equal_approx(SignatureArsenal.homing_efficiency(r),.92),"Research progressively restores guided-core output")
+ r=RunState.create("relic_009");r.level=1;var first=SignatureArsenal.homing_efficiency(r);r.level=60;check(first==.70 and is_equal_approx(SignatureArsenal.homing_efficiency(r),1.0),"Research progressively restores guided-core output")
  var main=load("res://scenes/main.tscn").instantiate();main.cinematic_enabled=false;main.animate_transitions=false;root.add_child(main)
  main.run=RunState.create();main.run.exploration.activity={"key":"lang-result","type":"rescue","seed":1,"biome":0,"duration":90.0};var before=MissionAftermath.capture(main.run);var ev=ExpeditionLog.finish(main.run,true)
  main.custom_story("expedition_result","","",4,"hangar",{"after_event":ev,"after_success":true,"after_before":before})
