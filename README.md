@@ -2,6 +2,8 @@
 
 Godot 4.7.2 / GDScript. Mobil yatay arcade uzay keşfi:100 galaksi ×10 stage, madencilik, gemiye özel silahlar, ücretli geliştirme/tamir, bosslar ve isteğe bağlı yüzey/mağara/kurtarma görevleri.
 
+**1.9.1 alien filoları ve siluet isabetleri:** Dokuz düşman gövdesi daha yabansı tasarımlarla yenilendi ve %20 büyüdü. Geçitler iki dev asteroidin ekranda görünen kenarlarına dönüştü. 103 oyuncu gemisinde kanatları ve gövde boşluklarını izleyen önceden hesaplanmış isabet alanları; yeni, kısa füze fırlatma/itki sesi. [1.9.1 değişiklik ve test notları](godot/REVISION_1_9_1_TR.md).
+
 **1.9.0 uçuş ve görsel rötuşları:** Telefonda kısa kaydırıp basılı tutarak kesintisiz yön verme, boss konuşmasında sakinleşen silahlar, belirgin yakın uzay tozu, ayrıntılı düşman/enkaz/yan silahlar ve doğal kaya geçitleri. Altı gezegen türünde üçer bağlı manzara; daha yoğun yüzey canlıları, aynı ortalama maden bütçesi. [1.9.0 değişiklik ve test notları](godot/REVISION_1_9_0_TR.md).
 
 **1.8.6 ses ve menü düzeltmesi:** Firefly/Arctic çapraz atışları, Ember güdümlü atışları ve aynı ailedeki diğer gemiler ayrı ana silah sesi kullanır. 103 geminin ses eşlemesi ve gerçek ses çıkışı tarandı. Kilitli zorluk düğmelerinin açıklamaya taşması ve seçenekleri örten bilgi balonu düzeltildi. [1.8.6 doğrulama notları](godot/REVISION_1_8_6_TR.md).
