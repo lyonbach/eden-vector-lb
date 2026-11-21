@@ -1,6 +1,6 @@
-# Galaxy Miner · Godot 1.8.5
+# Galaxy Miner · Godot 1.8.6
 
-Motor: Godot 4.7.2, Compatibility, GDScript. Proje: `project.godot`. Sürüm 1.8.5/build 33.
+Motor: Godot 4.7.2, Compatibility, GDScript. Proje: `project.godot`. Sürüm 1.8.6/build 34.
 
 ## Çalıştırma
 
@@ -23,3 +23,5 @@ Başlangıçta Easy / Normal / Hard / Hardest seçilir. Gerçek bir kampanya bit
 Mobil paketler `tools/`, `tests/` ve çıktı klasörlerini dışarıda tutar. [iPhone hazırlığı](IOS_BUILD_TR.md), [Android hazırlığı](ANDROID_BUILD_TR.md), [paket paylaşma](../TEST_PAYLASIM_TR.md).
 
 Örnek kontrol: `godot --headless --path godot --script res://tests/test_postgame185.gd -- --phone-preview`. Sayısal ekonomi ve atış sonuçları, bir insanın bütün kampanyayı oynadığı anlamına gelmez; varsayımlar sürüm notlarında açıklanır.
+
+[1.8.6 silah sesi ve menü düzeltmesi](REVISION_1_8_6_TR.md): tüm filo ses eşlemeleri ve altı dilde kilitli zorluk yerleşimi doğrulandı.

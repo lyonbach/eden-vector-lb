@@ -2,6 +2,8 @@
 
 Godot 4.7.2 / GDScript. Mobil yatay arcade uzay keşfi:100 galaksi ×10 stage, madencilik, gemiye özel silahlar, ücretli geliştirme/tamir, bosslar ve isteğe bağlı yüzey/mağara/kurtarma görevleri.
 
+**1.8.6 ses ve menü düzeltmesi:** Firefly/Arctic çapraz atışları, Ember güdümlü atışları ve aynı ailedeki diğer gemiler ayrı ana silah sesi kullanır. 103 geminin ses eşlemesi ve gerçek ses çıkışı tarandı. Kilitli zorluk düğmelerinin açıklamaya taşması ve seçenekleri örten bilgi balonu düzeltildi. [1.8.6 doğrulama notları](godot/REVISION_1_8_6_TR.md).
+
 **1.8.5 bitirme sonrası zorluklar:** Easy / Normal / Hard / Hardest ile başlanır. Gerçek bir 100 galaksilik kampanya tamamlanınca Extreme / Insane / Hell / Impossible açılır. Eski Extreme kayıtları aynı değerlerle Hardest olarak sürer. Güdümlü çekirdekler ileri araştırmada tam hasara ulaşır. F6 testinde yeni modlar bitirmeden de denenebilir. [1.8.5 denge, kayıt ve test notları](godot/REVISION_1_8_5_TR.md).
 
 **1.8.4 insan filosu ve savaş geri bildirimleri:** 103 oyuncu gemisi ile üç kurtarma/probe/konvoy gemisi ayrı, ayrıntılı insan tasarımlarıyla yenilendi. Füzelerde yeni ses ve isabet etkileri; görev sonlarında altı dilde teşekkür ve gerçek ödül dökümü; son stage bosslarında 2,8 saniyelik parçalanma sahnesi var. Güdümlü özel silahların erken oyun avantajı hedefli testlerle azaltıldı. [1.8.4 değişiklik ve doğrulama notları](godot/REVISION_1_8_4_TR.md).
