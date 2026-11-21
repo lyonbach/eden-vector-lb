@@ -1,0 +1,1065 @@
+{
+  "generator": "Built-in image_gen; 106 separate human ship images",
+  "prompts": "human_briefs_v2.json",
+  "ships": [
+    {
+      "id": "kestrel",
+      "name": "KESTREL",
+      "generation": 0,
+      "palette": "worn silver and faded petrol-teal panels",
+      "era": 0,
+      "file": "kestrel_v2.webp",
+      "sha256": "c70e5ba56d7c3d4adb7d02fbd2f5bb19abfd09cd4b58a8dde06617a4fa708818",
+      "bytes": 76848
+    },
+    {
+      "id": "aegis",
+      "name": "AEGIS",
+      "generation": 0,
+      "palette": "ivory white with deep navy armor",
+      "era": 0,
+      "file": "aegis_v2.webp",
+      "sha256": "ca56ac1fd174c324e92db501fe8aa771613635a07c0b7393fd975bda72d126ac",
+      "bytes": 101398
+    },
+    {
+      "id": "ravager",
+      "name": "RAVAGER",
+      "generation": 0,
+      "palette": "charcoal gunmetal with burnt orange and dark crimson panels",
+      "era": 0,
+      "file": "ravager_v2.webp",
+      "sha256": "07b5190ae180a31bb167854326af364b2dab35697216f7abee777508d0cc72ea",
+      "bytes": 86302
+    },
+    {
+      "id": "relic_001",
+      "name": "AURORA",
+      "generation": 1,
+      "palette": "warm ivory ceramic and petrol teal",
+      "era": 0,
+      "file": "relic_001_v2.webp",
+      "sha256": "a3a34dbb29f7ea3cf1f77ae4561568dbc4c1d5af7c1008358f34f16db024fb78",
+      "bytes": 69608
+    },
+    {
+      "id": "relic_002",
+      "name": "BASTION",
+      "generation": 2,
+      "palette": "deep navy and glacier silver",
+      "era": 0,
+      "file": "relic_002_v2.webp",
+      "sha256": "1481064a44015c79173e95dabf7a5aacbd85de87d09e0e475ef93f7d1ed1817e",
+      "bytes": 86996
+    },
+    {
+      "id": "relic_003",
+      "name": "PRISM",
+      "generation": 3,
+      "palette": "dark graphite and burnt vermilion",
+      "era": 0,
+      "file": "relic_003_v2.webp",
+      "sha256": "b44f8809a842f2e0447cec4901d0571c16209cf7e8eead885e37573295aeb8c9",
+      "bytes": 69430
+    },
+    {
+      "id": "relic_004",
+      "name": "SERAPH",
+      "generation": 4,
+      "palette": "sandstone beige and midnight blue",
+      "era": 0,
+      "file": "relic_004_v2.webp",
+      "sha256": "1b401ecc068f14ea374d2758cc3946b508fa500614e6003db6d855236a4a22fe",
+      "bytes": 78642
+    },
+    {
+      "id": "relic_005",
+      "name": "PHOENIX",
+      "generation": 5,
+      "palette": "forest green and satin copper",
+      "era": 0,
+      "file": "relic_005_v2.webp",
+      "sha256": "1c2468ca815a8070dc330bc04eb9d7ca812301b36cade971baca986944a3326e",
+      "bytes": 88306
+    },
+    {
+      "id": "relic_006",
+      "name": "DAYBREAK",
+      "generation": 6,
+      "palette": "pearl white and cobalt blue",
+      "era": 0,
+      "file": "relic_006_v2.webp",
+      "sha256": "ff0020c3c340bd33aa184c668b3d43f8e812a5fa74d5c6a270e111f9f92fe3c0",
+      "bytes": 77816
+    },
+    {
+      "id": "relic_007",
+      "name": "ECHO",
+      "generation": 7,
+      "palette": "matte crimson and pale titanium",
+      "era": 0,
+      "file": "relic_007_v2.webp",
+      "sha256": "cfee1a56f3dd9512ebc01493a027b7a9b4ce050cc945e8527f0ab8031fa23f9d",
+      "bytes": 83444
+    },
+    {
+      "id": "relic_008",
+      "name": "BOREAS",
+      "generation": 8,
+      "palette": "charcoal and muted brass",
+      "era": 0,
+      "file": "relic_008_v2.webp",
+      "sha256": "70652e8380ee50771d6cc5e2fb77bd6d18c8126a53a5fe361dfd1ada7a00f681",
+      "bytes": 71384
+    },
+    {
+      "id": "relic_009",
+      "name": "FULGUR",
+      "generation": 9,
+      "palette": "indigo and cool platinum",
+      "era": 0,
+      "file": "relic_009_v2.webp",
+      "sha256": "25deafdbcf3d17f40bf99308204fea7950d15a82439871316a4d4ff2f1b3ac88",
+      "bytes": 86838
+    },
+    {
+      "id": "relic_010",
+      "name": "FIREFLY",
+      "generation": 10,
+      "palette": "pale sage and rust orange",
+      "era": 0,
+      "file": "relic_010_v2.webp",
+      "sha256": "d227512adb54997c73ec3f4fd9652265dfa066bfe9681ada477820e321d73f63",
+      "bytes": 76988
+    },
+    {
+      "id": "relic_011",
+      "name": "GLACIER",
+      "generation": 11,
+      "palette": "slate blue and pale orange",
+      "era": 0,
+      "file": "relic_011_v2.webp",
+      "sha256": "58568d3065396516758640bf5660f61e5bd649a62d1577d4768447d8bc31af66",
+      "bytes": 78924
+    },
+    {
+      "id": "relic_012",
+      "name": "POLARIS",
+      "generation": 12,
+      "palette": "white ceramic and ruby red",
+      "era": 0,
+      "file": "relic_012_v2.webp",
+      "sha256": "150035a3368fc3e5f2d609f86ddf53411059113a2b12dc8ae889c15e23005174",
+      "bytes": 86298
+    },
+    {
+      "id": "relic_013",
+      "name": "CRIMSON",
+      "generation": 13,
+      "palette": "aubergine and champagne silver",
+      "era": 0,
+      "file": "relic_013_v2.webp",
+      "sha256": "6f0d19fccf816142f366cac7785d9dc0870a94d69a61adc7db979ba8497dce92",
+      "bytes": 68086
+    },
+    {
+      "id": "relic_014",
+      "name": "TEMPEST",
+      "generation": 14,
+      "palette": "dark olive and warm bone",
+      "era": 0,
+      "file": "relic_014_v2.webp",
+      "sha256": "205dc35810c56a7f46a0c08efb4eed2d955e40be31c4b66962d5d293d9ab0fd6",
+      "bytes": 104132
+    },
+    {
+      "id": "relic_015",
+      "name": "CORAL",
+      "generation": 15,
+      "palette": "smoked titanium and turquoise",
+      "era": 0,
+      "file": "relic_015_v2.webp",
+      "sha256": "6b21a32d5b3d11e2a91b931cf50bd9ae1296090ae0733d0438a3b1e06609e45c",
+      "bytes": 78884
+    },
+    {
+      "id": "relic_016",
+      "name": "STARBLADE",
+      "generation": 16,
+      "palette": "cobalt and restrained copper",
+      "era": 0,
+      "file": "relic_016_v2.webp",
+      "sha256": "2f8355329f36474c18220f9a402ad9e069ed9c9bad99ce265650b1b372e067dc",
+      "bytes": 78626
+    },
+    {
+      "id": "relic_017",
+      "name": "HORIZON",
+      "generation": 17,
+      "palette": "burnt orange and graphite",
+      "era": 0,
+      "file": "relic_017_v2.webp",
+      "sha256": "a8e7eb90e3adebab47b10d1fa80c0f31cea8974b42b8a13465d0838f98340591",
+      "bytes": 82922
+    },
+    {
+      "id": "relic_018",
+      "name": "SPECTER",
+      "generation": 18,
+      "palette": "warm silver and burgundy",
+      "era": 0,
+      "file": "relic_018_v2.webp",
+      "sha256": "a4b118852c070752e33460aeb200b34ec5c463eb3a516df0ea35078cf5e1e730",
+      "bytes": 78304
+    },
+    {
+      "id": "relic_019",
+      "name": "AGATE",
+      "generation": 19,
+      "palette": "deep emerald and porcelain",
+      "era": 0,
+      "file": "relic_019_v2.webp",
+      "sha256": "f720f9af18bc5831de5c6fb4cc778c5d951da904c1198bccd34ad6b8b5e4ed5a",
+      "bytes": 65152
+    },
+    {
+      "id": "relic_020",
+      "name": "ARCTIC",
+      "generation": 20,
+      "palette": "matte black and pale gold",
+      "era": 0,
+      "file": "relic_020_v2.webp",
+      "sha256": "e40b4d64be90ebaaba1322e55418bdc76fdb06dcf0957ed29e95ce4c20d257ee",
+      "bytes": 94424
+    },
+    {
+      "id": "relic_021",
+      "name": "SPARROW",
+      "generation": 21,
+      "palette": "warm ivory ceramic and petrol teal",
+      "era": 1,
+      "file": "relic_021_v2.webp",
+      "sha256": "4da20470cc33b3554651a5420dfa72dddddf7ba88ca875303de5b47ff92c42d8",
+      "bytes": 85638
+    },
+    {
+      "id": "relic_022",
+      "name": "RAVEN",
+      "generation": 22,
+      "palette": "deep navy and glacier silver",
+      "era": 1,
+      "file": "relic_022_v2.webp",
+      "sha256": "20f79a4f1698bea75c3aeb24fc29fbcdf8712b112a94eec71cb83d71f896e68e",
+      "bytes": 74456
+    },
+    {
+      "id": "relic_023",
+      "name": "SAHARA",
+      "generation": 23,
+      "palette": "dark graphite and burnt vermilion",
+      "era": 1,
+      "file": "relic_023_v2.webp",
+      "sha256": "1f472394b32c6a69292d8e362dd19090e15669c473e0e38077aaa129b275e964",
+      "bytes": 91460
+    },
+    {
+      "id": "relic_024",
+      "name": "EMERALD",
+      "generation": 24,
+      "palette": "sandstone beige and midnight blue",
+      "era": 1,
+      "file": "relic_024_v2.webp",
+      "sha256": "ef61b67eded841571035f852c5d7dd1a4c776f9d970c40ef11518344ee437f40",
+      "bytes": 95806
+    },
+    {
+      "id": "relic_025",
+      "name": "SNOWDROP",
+      "generation": 25,
+      "palette": "forest green and satin copper",
+      "era": 1,
+      "file": "relic_025_v2.webp",
+      "sha256": "0199a4fd01d93668bf4b1bb50865246ee5b2cbfb241bcd17163df7393d791d3f",
+      "bytes": 74200
+    },
+    {
+      "id": "relic_026",
+      "name": "CYCLONE",
+      "generation": 26,
+      "palette": "pearl white and cobalt blue",
+      "era": 1,
+      "file": "relic_026_v2.webp",
+      "sha256": "00a9a6a9c415b32c432ea21527954de280ea8acfb90d93a7869091e8769c5d35",
+      "bytes": 78518
+    },
+    {
+      "id": "relic_027",
+      "name": "COMPASS",
+      "generation": 27,
+      "palette": "matte crimson and pale titanium",
+      "era": 1,
+      "file": "relic_027_v2.webp",
+      "sha256": "a1105172d78c7d72f8fdd687d31b5040f3455d135ee85c50a022cc673b16d835",
+      "bytes": 65392
+    },
+    {
+      "id": "relic_028",
+      "name": "NOMAD",
+      "generation": 28,
+      "palette": "charcoal and muted brass",
+      "era": 1,
+      "file": "relic_028_v2.webp",
+      "sha256": "d3679ef660a473863bd4fc73c85a53e99edab3a37186b40731cbd7a14df998b9",
+      "bytes": 71350
+    },
+    {
+      "id": "relic_029",
+      "name": "EMBER",
+      "generation": 29,
+      "palette": "indigo and cool platinum",
+      "era": 1,
+      "file": "relic_029_v2.webp",
+      "sha256": "9c711b3ce104476849fbf94188e0cf24a86bdbb9f76904dc563392fea10c4bfa",
+      "bytes": 83080
+    },
+    {
+      "id": "relic_030",
+      "name": "AMBER",
+      "generation": 30,
+      "palette": "pale sage and rust orange",
+      "era": 1,
+      "file": "relic_030_v2.webp",
+      "sha256": "98e215585c7d56cde09f9dceaf9085f44c1e0c75479794fbd196ec1956b53968",
+      "bytes": 91924
+    },
+    {
+      "id": "relic_031",
+      "name": "CURRENT",
+      "generation": 31,
+      "palette": "slate blue and pale orange",
+      "era": 1,
+      "file": "relic_031_v2.webp",
+      "sha256": "018e030a7defbbb46a2183e579662ef8df453f88721cff3502e14504a9c30cfa",
+      "bytes": 62234
+    },
+    {
+      "id": "relic_032",
+      "name": "NIGHTWIND",
+      "generation": 32,
+      "palette": "white ceramic and ruby red",
+      "era": 1,
+      "file": "relic_032_v2.webp",
+      "sha256": "dd7bb612b9048fd8ecb3229a10f48786fdebff8f1d6ea6e4d56629c2e2653e85",
+      "bytes": 88546
+    },
+    {
+      "id": "relic_033",
+      "name": "VOLT",
+      "generation": 33,
+      "palette": "aubergine and champagne silver",
+      "era": 1,
+      "file": "relic_033_v2.webp",
+      "sha256": "3e84244d41563ea3e060382e16afb659db2ef6b0f749e31a9a3e8578f74d3ce6",
+      "bytes": 68164
+    },
+    {
+      "id": "relic_034",
+      "name": "PEARL",
+      "generation": 34,
+      "palette": "dark olive and warm bone",
+      "era": 1,
+      "file": "relic_034_v2.webp",
+      "sha256": "daeae12a6db818a9504975ccfcbb88449d8ecb37daab0698c399070efb3b2c44",
+      "bytes": 68226
+    },
+    {
+      "id": "relic_035",
+      "name": "BREAKWATER",
+      "generation": 35,
+      "palette": "smoked titanium and turquoise",
+      "era": 1,
+      "file": "relic_035_v2.webp",
+      "sha256": "0898883ede33b199d1fc5a29429bc7c63a266213b8f5cdeed1647fa2daf627de",
+      "bytes": 96190
+    },
+    {
+      "id": "relic_036",
+      "name": "CRANE",
+      "generation": 36,
+      "palette": "cobalt and restrained copper",
+      "era": 1,
+      "file": "relic_036_v2.webp",
+      "sha256": "a16cce2d7ffdb833d4dbd5011eeae69d6386f04103f111bea5fb3d2137da7c00",
+      "bytes": 83324
+    },
+    {
+      "id": "relic_037",
+      "name": "SAIL",
+      "generation": 37,
+      "palette": "burnt orange and graphite",
+      "era": 1,
+      "file": "relic_037_v2.webp",
+      "sha256": "cf00e8fdcf73096556c7890190db59dafe35b801a31ae43e44a3c1f94411b01f",
+      "bytes": 101518
+    },
+    {
+      "id": "relic_038",
+      "name": "VEIL",
+      "generation": 38,
+      "palette": "warm silver and burgundy",
+      "era": 1,
+      "file": "relic_038_v2.webp",
+      "sha256": "cfdd8cff0ede1d0d80d600993dc8ed7e52700269ad6fbd1985f8ae1e2ee2eeeb",
+      "bytes": 84018
+    },
+    {
+      "id": "relic_039",
+      "name": "PYRE",
+      "generation": 39,
+      "palette": "deep emerald and porcelain",
+      "era": 1,
+      "file": "relic_039_v2.webp",
+      "sha256": "02819e18b91ebd5ace84079824c24df76c0081d910f11278e7c85894840a7c96",
+      "bytes": 70688
+    },
+    {
+      "id": "relic_040",
+      "name": "BULWARK",
+      "generation": 40,
+      "palette": "matte black and pale gold",
+      "era": 1,
+      "file": "relic_040_v2.webp",
+      "sha256": "526771b66e50ad34a378bed4d1941dbb034ec2e443012565a0c4cdb4955df26d",
+      "bytes": 78414
+    },
+    {
+      "id": "relic_041",
+      "name": "SILVERWING",
+      "generation": 41,
+      "palette": "warm ivory ceramic and petrol teal",
+      "era": 2,
+      "file": "relic_041_v2.webp",
+      "sha256": "65413c7f6a6c0f041ed6b599d3102ad44e2f47a26e2ef91b9c4cac834ea63001",
+      "bytes": 81002
+    },
+    {
+      "id": "relic_042",
+      "name": "RUBICON",
+      "generation": 42,
+      "palette": "deep navy and glacier silver",
+      "era": 2,
+      "file": "relic_042_v2.webp",
+      "sha256": "cf28926cc25ad902efacfd760d9380e59af24fee71e31eb4e0bbd1aedebbe33d",
+      "bytes": 93968
+    },
+    {
+      "id": "relic_043",
+      "name": "DEEPBLUE",
+      "generation": 43,
+      "palette": "dark graphite and burnt vermilion",
+      "era": 2,
+      "file": "relic_043_v2.webp",
+      "sha256": "09f0eeb6d18372e54f445a9f059dfcf8532afecdcfbc404818312159143380c2",
+      "bytes": 73382
+    },
+    {
+      "id": "relic_044",
+      "name": "MOONDUST",
+      "generation": 44,
+      "palette": "sandstone beige and midnight blue",
+      "era": 2,
+      "file": "relic_044_v2.webp",
+      "sha256": "70fea4c9fe2bd540968b864355dbf6392c8aa558502d1e51c12a1339c6e3546c",
+      "bytes": 97988
+    },
+    {
+      "id": "relic_045",
+      "name": "SILENTSTEP",
+      "generation": 45,
+      "palette": "forest green and satin copper",
+      "era": 2,
+      "file": "relic_045_v2.webp",
+      "sha256": "274b6a594ee8c26eb6e3d13f0ff702885f602e8bef7c0a30dae6197d5ebe5a62",
+      "bytes": 94106
+    },
+    {
+      "id": "relic_046",
+      "name": "PIONEER",
+      "generation": 46,
+      "palette": "pearl white and cobalt blue",
+      "era": 2,
+      "file": "relic_046_v2.webp",
+      "sha256": "a134cd1953e46ee8b510e35f340a1eb9cdf78708e49d5a8729d0dae6c38e30df",
+      "bytes": 76752
+    },
+    {
+      "id": "relic_047",
+      "name": "CINDER",
+      "generation": 47,
+      "palette": "matte crimson and pale titanium",
+      "era": 2,
+      "file": "relic_047_v2.webp",
+      "sha256": "b975faceba833d5dac0e9b6930c2c2d6b088a996929ce3cb6702d2c24a160733",
+      "bytes": 80122
+    },
+    {
+      "id": "relic_048",
+      "name": "STARDUST",
+      "generation": 48,
+      "palette": "charcoal and muted brass",
+      "era": 2,
+      "file": "relic_048_v2.webp",
+      "sha256": "f901d0125dccd977ae0a3c5004034f4b8953ddd1f553dd5a2aea063bddf226ae",
+      "bytes": 80430
+    },
+    {
+      "id": "relic_049",
+      "name": "METEOR",
+      "generation": 49,
+      "palette": "indigo and cool platinum",
+      "era": 2,
+      "file": "relic_049_v2.webp",
+      "sha256": "f184a3cd58d74bb90b3225a01f4a9b19245a13843f058f4d33debe80ac78ee70",
+      "bytes": 78234
+    },
+    {
+      "id": "relic_050",
+      "name": "HELIOS",
+      "generation": 50,
+      "palette": "pale sage and rust orange",
+      "era": 2,
+      "file": "relic_050_v2.webp",
+      "sha256": "1013b4ca04083d7859d1196e5fe6ffb456b3bcf8f5c0e55c4a7bdcfbb8945dff",
+      "bytes": 101986
+    },
+    {
+      "id": "relic_051",
+      "name": "SILKROAD",
+      "generation": 51,
+      "palette": "slate blue and pale orange",
+      "era": 2,
+      "file": "relic_051_v2.webp",
+      "sha256": "04ffa1b2041ff02bc2ecf9e8d5ce1436fb6488a8bb98e83e1603950c841a6a78",
+      "bytes": 71264
+    },
+    {
+      "id": "relic_052",
+      "name": "DEFIANCE",
+      "generation": 52,
+      "palette": "white ceramic and ruby red",
+      "era": 2,
+      "file": "relic_052_v2.webp",
+      "sha256": "4d62dcad3ab053f2d78ed463b6f08fc30714cbedb9e178f5796d5fa7726f50b1",
+      "bytes": 62370
+    },
+    {
+      "id": "relic_053",
+      "name": "HERALD",
+      "generation": 53,
+      "palette": "aubergine and champagne silver",
+      "era": 2,
+      "file": "relic_053_v2.webp",
+      "sha256": "319d7afb9a2aada12bc872ff23a47b4e58221c8b9464b0bed2f0c3bf3450e0e1",
+      "bytes": 86536
+    },
+    {
+      "id": "relic_054",
+      "name": "VANGUARD",
+      "generation": 54,
+      "palette": "dark olive and warm bone",
+      "era": 2,
+      "file": "relic_054_v2.webp",
+      "sha256": "eb5fd6a96d7f02361f392ab70a7c292be2235dc3407b9ee60283db1503a373b9",
+      "bytes": 97158
+    },
+    {
+      "id": "relic_055",
+      "name": "WISP",
+      "generation": 55,
+      "palette": "smoked titanium and turquoise",
+      "era": 2,
+      "file": "relic_055_v2.webp",
+      "sha256": "50ff8c142be18ab5fd2215dfbb0d60206d9cbdd7f609091f71dfb065cf23bb2e",
+      "bytes": 86268
+    },
+    {
+      "id": "relic_056",
+      "name": "ORCHID",
+      "generation": 56,
+      "palette": "cobalt and restrained copper",
+      "era": 2,
+      "file": "relic_056_v2.webp",
+      "sha256": "49813f5fb5ecd3fb639cd7c3085243f843fdcfe6a5e59969ee2ab1a15b8dc27f",
+      "bytes": 87980
+    },
+    {
+      "id": "relic_057",
+      "name": "VALOR",
+      "generation": 57,
+      "palette": "burnt orange and graphite",
+      "era": 2,
+      "file": "relic_057_v2.webp",
+      "sha256": "c888b30a725383443dc19d00910ed889fb74f093a5a896ad2770c5080b832ba0",
+      "bytes": 78446
+    },
+    {
+      "id": "relic_058",
+      "name": "LANCER",
+      "generation": 58,
+      "palette": "warm silver and burgundy",
+      "era": 2,
+      "file": "relic_058_v2.webp",
+      "sha256": "2b0247c691f41a2a5c7f52856854bf1d03e6c44689fc6fcabf86c977df63ebf2",
+      "bytes": 87060
+    },
+    {
+      "id": "relic_059",
+      "name": "AURUM",
+      "generation": 59,
+      "palette": "deep emerald and porcelain",
+      "era": 2,
+      "file": "relic_059_v2.webp",
+      "sha256": "ee8b20d2818c9b8aa36fe50f358a5c1deb82c292d2b5a1232246fdfc43564f92",
+      "bytes": 76852
+    },
+    {
+      "id": "relic_060",
+      "name": "FRONTIER",
+      "generation": 60,
+      "palette": "matte black and pale gold",
+      "era": 2,
+      "file": "relic_060_v2.webp",
+      "sha256": "b17bff328dc3e0a2193237c54c11598d6ac72424e83bfa5dd8aed862a9f2edbc",
+      "bytes": 86306
+    },
+    {
+      "id": "relic_061",
+      "name": "MIRAGE",
+      "generation": 61,
+      "palette": "warm ivory ceramic and petrol teal",
+      "era": 3,
+      "file": "relic_061_v2.webp",
+      "sha256": "015cc8d9181378ac2e1d01e685842bb4356df634f8bb7d81a8d878fe0a1c70e4",
+      "bytes": 70254
+    },
+    {
+      "id": "relic_062",
+      "name": "ALLIANCE",
+      "generation": 62,
+      "palette": "deep navy and glacier silver",
+      "era": 3,
+      "file": "relic_062_v2.webp",
+      "sha256": "f2df2bd71a21160da8281982830a7bcad0aa798f47f4ff7236094c637e10b902",
+      "bytes": 76510
+    },
+    {
+      "id": "relic_063",
+      "name": "MONSOON",
+      "generation": 63,
+      "palette": "dark graphite and burnt vermilion",
+      "era": 3,
+      "file": "relic_063_v2.webp",
+      "sha256": "35ebaf0cfd521b65f6a7b252234b97027d93afebe0102d5c6868dac2911b423b",
+      "bytes": 80388
+    },
+    {
+      "id": "relic_064",
+      "name": "HAZE",
+      "generation": 64,
+      "palette": "sandstone beige and midnight blue",
+      "era": 3,
+      "file": "relic_064_v2.webp",
+      "sha256": "7ca629f3aec7872923b5cf7d8f33e93038b0f1f1fbd8364ed44f83ad831aec36",
+      "bytes": 82674
+    },
+    {
+      "id": "relic_065",
+      "name": "DESIRE",
+      "generation": 65,
+      "palette": "forest green and satin copper",
+      "era": 3,
+      "file": "relic_065_v2.webp",
+      "sha256": "e2d00442d4dad43db0ce84f7dd045baa8586eee32079ccf096f402ca451bb34c",
+      "bytes": 95270
+    },
+    {
+      "id": "relic_066",
+      "name": "TIGRIS",
+      "generation": 66,
+      "palette": "pearl white and cobalt blue",
+      "era": 3,
+      "file": "relic_066_v2.webp",
+      "sha256": "4b70c439869e5beb9329157c182af7ecba775b8d386471517afc12025326aa88",
+      "bytes": 77696
+    },
+    {
+      "id": "relic_067",
+      "name": "EUPHRATES",
+      "generation": 67,
+      "palette": "matte crimson and pale titanium",
+      "era": 3,
+      "file": "relic_067_v2.webp",
+      "sha256": "ac02646b938ca975c7088c9e698b9bbb342c71332a04c74e4bb288da7a8885c9",
+      "bytes": 70752
+    },
+    {
+      "id": "relic_068",
+      "name": "VELA",
+      "generation": 68,
+      "palette": "charcoal and muted brass",
+      "era": 3,
+      "file": "relic_068_v2.webp",
+      "sha256": "f577fcf86cc1220587b62d6cb0ff0da5d74f00ea7f266f30fedafe8313b880de",
+      "bytes": 81210
+    },
+    {
+      "id": "relic_069",
+      "name": "CARAVAN",
+      "generation": 69,
+      "palette": "indigo and cool platinum",
+      "era": 3,
+      "file": "relic_069_v2.webp",
+      "sha256": "81806c73fe940a76c6a549bc9d57fe767f0cb80f26e2bf3c724a6c1ba82cb70c",
+      "bytes": 88258
+    },
+    {
+      "id": "relic_070",
+      "name": "BEACON",
+      "generation": 70,
+      "palette": "pale sage and rust orange",
+      "era": 3,
+      "file": "relic_070_v2.webp",
+      "sha256": "9dfd54732dd80d20ff6333803ea421cd4c32059a5e5c4da22c6d2a0cb88dd8aa",
+      "bytes": 85756
+    },
+    {
+      "id": "relic_071",
+      "name": "LOTUS",
+      "generation": 71,
+      "palette": "slate blue and pale orange",
+      "era": 3,
+      "file": "relic_071_v2.webp",
+      "sha256": "b4e47ee61d52c3727260d8555a4258d186b30fc51cb94222b2271e140fea9c8d",
+      "bytes": 82304
+    },
+    {
+      "id": "relic_072",
+      "name": "LEGACY",
+      "generation": 72,
+      "palette": "white ceramic and ruby red",
+      "era": 3,
+      "file": "relic_072_v2.webp",
+      "sha256": "13643597146a6bc7709d2678ec020908b5e80cea811da18c10eeda83ce760f3c",
+      "bytes": 95774
+    },
+    {
+      "id": "relic_073",
+      "name": "CONFIDANT",
+      "generation": 73,
+      "palette": "aubergine and champagne silver",
+      "era": 3,
+      "file": "relic_073_v2.webp",
+      "sha256": "59d9f2ccdce7eddbd8b56494859c8de4a7b0bad9bb4601d17e3df5e3fba40874",
+      "bytes": 73714
+    },
+    {
+      "id": "relic_074",
+      "name": "SENTINEL",
+      "generation": 74,
+      "palette": "dark olive and warm bone",
+      "era": 3,
+      "file": "relic_074_v2.webp",
+      "sha256": "8954a441e07a925c441ea770e164baa33f3f05babdb3a24c48681ec4d6cf9ac4",
+      "bytes": 94514
+    },
+    {
+      "id": "relic_075",
+      "name": "AZURE",
+      "generation": 75,
+      "palette": "smoked titanium and turquoise",
+      "era": 3,
+      "file": "relic_075_v2.webp",
+      "sha256": "4d0a27ec65009c6c762a7c9056a842e93092bf54d44a6cd596ee7a690e215397",
+      "bytes": 94374
+    },
+    {
+      "id": "relic_076",
+      "name": "IRONHEART",
+      "generation": 76,
+      "palette": "cobalt and restrained copper",
+      "era": 3,
+      "file": "relic_076_v2.webp",
+      "sha256": "04f9d76479395e1a83ccaaa61feee9027cef152fec4bccf1f3da29942d9493a9",
+      "bytes": 78796
+    },
+    {
+      "id": "relic_077",
+      "name": "LIGHTHOUSE",
+      "generation": 77,
+      "palette": "burnt orange and graphite",
+      "era": 3,
+      "file": "relic_077_v2.webp",
+      "sha256": "fbff0772e4f5dda662131cfc66f9ac4e062b45c055620ab1ecc821f0d89fda10",
+      "bytes": 81374
+    },
+    {
+      "id": "relic_078",
+      "name": "FARSHORE",
+      "generation": 78,
+      "palette": "warm silver and burgundy",
+      "era": 3,
+      "file": "relic_078_v2.webp",
+      "sha256": "25eff9e10b477997882de7a5780eb24db8d6a43d9af39bd0066d9c16d46570be",
+      "bytes": 119422
+    },
+    {
+      "id": "relic_079",
+      "name": "TRACKER",
+      "generation": 79,
+      "palette": "deep emerald and porcelain",
+      "era": 3,
+      "file": "relic_079_v2.webp",
+      "sha256": "283bc09e2803ef6b536b5facb62d29380421ea10a1aa4a59849594040a3ae718",
+      "bytes": 61218
+    },
+    {
+      "id": "relic_080",
+      "name": "HOURGLASS",
+      "generation": 80,
+      "palette": "matte black and pale gold",
+      "era": 3,
+      "file": "relic_080_v2.webp",
+      "sha256": "bbc1c9bf6063d5fc9cdecb721672fbe0a2208dbb0d470ef583895ad9d2ba4e00",
+      "bytes": 84362
+    },
+    {
+      "id": "relic_081",
+      "name": "SUNRISE",
+      "generation": 81,
+      "palette": "warm ivory ceramic and petrol teal",
+      "era": 4,
+      "file": "relic_081_v2.webp",
+      "sha256": "6e47e1651c3035da701f90c861a98189b2babb323a3f86043b476f9bf5e889e4",
+      "bytes": 78928
+    },
+    {
+      "id": "relic_082",
+      "name": "LUNA",
+      "generation": 82,
+      "palette": "deep navy and glacier silver",
+      "era": 4,
+      "file": "relic_082_v2.webp",
+      "sha256": "a0264349b6c109e6dce844140e8dca470f6a12b6e61e5507f1c52ad2740bda73",
+      "bytes": 94662
+    },
+    {
+      "id": "relic_083",
+      "name": "LIBERTY",
+      "generation": 83,
+      "palette": "dark graphite and burnt vermilion",
+      "era": 4,
+      "file": "relic_083_v2.webp",
+      "sha256": "1d6a44952ffef72ab39d94e6a2ac45d71b463f52ce779a4be17d03f39e26aab7",
+      "bytes": 82534
+    },
+    {
+      "id": "relic_084",
+      "name": "AETHER",
+      "generation": 84,
+      "palette": "sandstone beige and midnight blue",
+      "era": 4,
+      "file": "relic_084_v2.webp",
+      "sha256": "98502befb10f6ce9264fb771a40a569ee57dd44b04366de292fb3c14f3682248",
+      "bytes": 96828
+    },
+    {
+      "id": "relic_085",
+      "name": "RESOLVE",
+      "generation": 85,
+      "palette": "forest green and satin copper",
+      "era": 4,
+      "file": "relic_085_v2.webp",
+      "sha256": "32e56d6b8894d3d530f5e638f831174d79c57c8ea164d9a8efc4ae8d9d1063c5",
+      "bytes": 75648
+    },
+    {
+      "id": "relic_086",
+      "name": "ODYSSEY",
+      "generation": 86,
+      "palette": "pearl white and cobalt blue",
+      "era": 4,
+      "file": "relic_086_v2.webp",
+      "sha256": "c17345fe7fc7656f2cb7f9f52e94cca8e7c130aa62298eb390987ec8ecafd73c",
+      "bytes": 87760
+    },
+    {
+      "id": "relic_087",
+      "name": "VARYA",
+      "generation": 87,
+      "palette": "matte crimson and pale titanium",
+      "era": 4,
+      "file": "relic_087_v2.webp",
+      "sha256": "668d4833cc38ef0df9deba47d94818744efda233e9df896e5295e354b6d76c05",
+      "bytes": 76192
+    },
+    {
+      "id": "relic_088",
+      "name": "ALTAR",
+      "generation": 88,
+      "palette": "charcoal and muted brass",
+      "era": 4,
+      "file": "relic_088_v2.webp",
+      "sha256": "54dd4c4b751e458b3fff9f9e48736b3a5db17fc6ff90529ece60143ca370cfcc",
+      "bytes": 70364
+    },
+    {
+      "id": "relic_089",
+      "name": "NERIS",
+      "generation": 89,
+      "palette": "indigo and cool platinum",
+      "era": 4,
+      "file": "relic_089_v2.webp",
+      "sha256": "1e0269dfdf51b68d57239a7637cb74bf40d043da766a299d8c08e96930f0d131",
+      "bytes": 94104
+    },
+    {
+      "id": "relic_090",
+      "name": "AVALON",
+      "generation": 90,
+      "palette": "pale sage and rust orange",
+      "era": 4,
+      "file": "relic_090_v2.webp",
+      "sha256": "c9d60c3b16650ec00a097e53ea947d2b4c4b74d4c57c99f61654ffb124fb2478",
+      "bytes": 92794
+    },
+    {
+      "id": "relic_091",
+      "name": "LIORA",
+      "generation": 91,
+      "palette": "slate blue and pale orange",
+      "era": 4,
+      "file": "relic_091_v2.webp",
+      "cleanup_prompt": "Use case: background-extraction. Edit this exact human spacecraft sprite. Remove ONLY the entire baked checkerboard, white/grey halo, drop shadow, floating pixels and all background. Replace them with truly transparent alpha. Keep the spacecraft itself identical: same geometry, color, realistic material details, nose pointing RIGHT, two engine nozzles at LEFT, same camera and overall scale. Every fin and engine must remain intact, fully inside the canvas with clean clear margin. Do not paint a checkerboard, white or black backdrop; no shadows or glow in the empty space. This is a precise clean game-sprite cutout, not a redesign.",
+      "sha256": "3a30082689de4bbd81ce0decf153c4aff6d01c5a48507bd87e446f69faf5ac79",
+      "bytes": 85264
+    },
+    {
+      "id": "relic_092",
+      "name": "SYLVA",
+      "generation": 92,
+      "palette": "white ceramic and ruby red",
+      "era": 4,
+      "file": "relic_092_v2.webp",
+      "sha256": "bc76a45173f12cbaa649b915ab226859c3259a4ef98c29d3b6a444e8f37b9781",
+      "bytes": 87956
+    },
+    {
+      "id": "relic_093",
+      "name": "KAVRA",
+      "generation": 93,
+      "palette": "aubergine and champagne silver",
+      "era": 4,
+      "file": "relic_093_v2.webp",
+      "sha256": "c9e5e94c1e13cf4218f5b9e128ba671eadba840d7cc67b140d764c24b2fc6f60",
+      "bytes": 80642
+    },
+    {
+      "id": "relic_094",
+      "name": "ELARA",
+      "generation": 94,
+      "palette": "dark olive and warm bone",
+      "era": 4,
+      "file": "relic_094_v2.webp",
+      "sha256": "5431d7d2f80afe2bc7ce15e22d6c83885bbeebf57efd702de7ae221bdeaa526d",
+      "bytes": 69944
+    },
+    {
+      "id": "relic_095",
+      "name": "NAHIR",
+      "generation": 95,
+      "palette": "smoked titanium and turquoise",
+      "era": 4,
+      "file": "relic_095_v2.webp",
+      "sha256": "af1b85447d75d0e8dd8b187ec349180dc853a89fc0270d8ca08e841b132476fc",
+      "bytes": 92622
+    },
+    {
+      "id": "relic_096",
+      "name": "SOLEN",
+      "generation": 96,
+      "palette": "cobalt and restrained copper",
+      "era": 4,
+      "file": "relic_096_v2.webp",
+      "cleanup_prompt": "Use case: background-extraction. Edit this exact human spacecraft sprite. Remove ONLY the entire baked checkerboard, white/grey halo, drop shadow, floating pixels and all background. Replace them with truly transparent alpha. Keep the spacecraft itself identical: same geometry, color, realistic material details, nose pointing RIGHT, two engine nozzles at LEFT, same camera and overall scale. Every fin and engine must remain intact, fully inside the canvas with clean clear margin. Do not paint a checkerboard, white or black backdrop; no shadows or glow in the empty space. This is a precise clean game-sprite cutout, not a redesign.",
+      "sha256": "ddfc9aebafa07ed85ba4c6259be73d59a58880e41465d7383526a59694fd81d2",
+      "bytes": 87852
+    },
+    {
+      "id": "relic_097",
+      "name": "TALYA",
+      "generation": 97,
+      "palette": "burnt orange and graphite",
+      "era": 4,
+      "file": "relic_097_v2.webp",
+      "sha256": "9709e54bef652403d6b0373ebe0c4851341ea27059f6dbab195bf04b53c2c9fa",
+      "bytes": 61032
+    },
+    {
+      "id": "relic_098",
+      "name": "ZEPHYR",
+      "generation": 98,
+      "palette": "warm silver and burgundy",
+      "era": 4,
+      "file": "relic_098_v2.webp",
+      "sha256": "bcd301572157dd5db245f20a3f5c147f7697324e9b5e2dcb1ea1ef3e386d4ce2",
+      "bytes": 99690
+    },
+    {
+      "id": "relic_099",
+      "name": "LASTHOPE",
+      "generation": 99,
+      "palette": "deep emerald and porcelain",
+      "era": 4,
+      "file": "relic_099_v2.webp",
+      "sha256": "bda045ee03b3447d8e82fc5a382514a0eb5a6fe29a50edb845ad9aab5860e807",
+      "bytes": 75850
+    },
+    {
+      "id": "relic_100",
+      "name": "GENESIS",
+      "generation": 100,
+      "palette": "matte black and pale gold",
+      "era": 4,
+      "file": "relic_100_v2.webp",
+      "sha256": "2a9403a3e7a427c067f73f0619756905f8ce286f885b6a643077d95c2ed27856",
+      "bytes": 83446
+    },
+    {
+      "id": "rescue_transport",
+      "name": "RESCUE_TRANSPORT",
+      "mission": true,
+      "palette": "ivory white, weathered mustard safety panels and subtle turquoise running lights",
+      "file": "rescue_transport_v2.webp",
+      "sha256": "9c73a623a3fc2c1e3b7fbe221d892c6767b7f9c304195ab67b593c75d0cb4fc9",
+      "bytes": 114074
+    },
+    {
+      "id": "cargo_probe",
+      "name": "CARGO_PROBE",
+      "mission": true,
+      "palette": "steel blue, warm white and ochre cargo braces",
+      "file": "cargo_probe_v2.webp",
+      "sha256": "7aac330bc331d8b4d949e32ab1b930d395f931a3d716f463c6fe1382c6b085ac",
+      "bytes": 86900
+    },
+    {
+      "id": "atlas_escort",
+      "name": "ATLAS_ESCORT",
+      "mission": true,
+      "palette": "warm titanium, desaturated teal and burnt-orange safety panels",
+      "file": "atlas_escort_v2.webp",
+      "sha256": "575f470e595829a51c51576380d447e4341aa3f9046aea9ec0be97a939e9f5ad",
+      "bytes": 101838
+    }
+  ]
+}

@@ -660,6 +660,9 @@ func update_hud(run: RunState, world: FlightWorld) -> void:
 	if world.clearing_field():
 		widgets.objective.text = "SON ASTEROİDLERDEN KAÇIN" if run.in_belt else "YENİ GELİŞ DURDU · EKRANI TEMİZLE"
 		widgets.progress_label.text = "SON DALGA TEMİZLENİYOR"
+		if BossCollapse.active(world) and world.field_clear():
+			widgets.objective.text=MissionAftermath.t("collapse")
+			widgets.progress_label.text="%d%%"%clampi(roundi(world.defeated_boss.collapse_age/BossCollapse.DURATION*100),0,100)
 	widgets.repair_button.text = "TAMİR %d KİT\n%s" % [run.kits, Catalog.cost_text(run.field_repair_cost())]; widgets.repair_button.disabled = run.in_belt or world.repair_cooldown > 0 or run.kits == 0 or run.hull >= run.max_hull() or not run.affordable(run.field_repair_cost())
 	widgets.nova_button.text = ("✧ NOVA\n%d HAK" if phone else "✧ NOVA  %d\nN / BOŞLUK") % run.novas; widgets.nova_button.disabled = run.novas == 0 or run.in_belt
 	var side = "%s %s" % [run.side_weapon().title, Catalog.ROMAN[run.side_level]] if run.side_level > 0 else "YAN SİLAH / BOŞ"
