@@ -21,16 +21,16 @@ static func chapter(state) -> int:
 
 static func aid_report(state, index: int) -> String:
 	var stats = state.chapter_stats(index)
-	var result = Loc.t("DÜNYA / ATLAS GERİ BİLDİRİMİ")+"\n"
+	var result = "DÜNYA / ATLAS GERİ BİLDİRİMİ\n"
 	if stats.aid >= 3:
-		result += Loc.t("Gönderdiğin %d yardım kargosu Meridyen’deki arıtma ve sığınak sistemlerini ayakta tuttu. Tahliye için bekleyen ailelerin güç kaynağı güvende.") % stats.aid
+		result += "Gönderdiğin %d yardım kargosu Meridyen’deki arıtma ve sığınak sistemlerini ayakta tuttu. Tahliye için bekleyen ailelerin güç kaynağı güvende." % stats.aid
 	elif stats.aid > 0:
-		result += Loc.t("Gönderdiğin %d yardım kargosu acil onarıma yetti. Arıtma kapasitesi sınırlı; Atlas kalan aileleri öncelikli tahliyeye aldı.") % stats.aid
+		result += "Gönderdiğin %d yardım kargosu acil onarıma yetti. Arıtma kapasitesi sınırlı; Atlas kalan aileleri öncelikli tahliyeye aldı." % stats.aid
 	else:
-		result += Loc.t("Bu bölümde Dünya’ya ek yardım kargosu gönderilmedi. Atlas acil stoklarını kullandı; Meridyen’in bazı alanları kapatılıp aileler ortak sığınağa taşındı. Sonraki duraklarda yardım gönderebilirsin.")
-	result += Loc.t("\n\nKurtarılan kapsül: %d · Korunan konvoy: %d · Etkin röle: %d. ") % [stats.rescue, stats.escort, stats.relay]
-	if stats.rescue + stats.escort > 0: result += Loc.t("Kurtarma listesine eklediğin insanlar, filonun mühendislik ve tahliye ekiplerine katıldı.")
-	else: result += Loc.t("Yan görevler tamamlanamadı; Atlas otomatik kayıtlardan yolu doğruladı ama kayıp konvoyları aramak için bir ekip ayırdı.")
+		result += "Bu bölümde Dünya’ya ek yardım kargosu gönderilmedi. Atlas acil stoklarını kullandı; Meridyen’in bazı alanları kapatılıp aileler ortak sığınağa taşındı. Sonraki duraklarda yardım gönderebilirsin."
+	result += "\n\nKurtarılan kapsül: %d · Korunan konvoy: %d · Etkin röle: %d.\n" % [stats.rescue, stats.escort, stats.relay]
+	if stats.rescue + stats.escort > 0: result += "Kurtarma listesine eklediğin insanlar, filonun mühendislik ve tahliye ekiplerine katıldı."
+	else: result += "Yan görevler tamamlanamadı; Atlas otomatik kayıtlardan yolu doğruladı ama kayıp konvoyları aramak için bir ekip ayırdı."
 	return result
 
 static func resolution(state) -> Array:

@@ -1,23 +1,25 @@
-# Galaxy Miner — Godot 1.3
+# Galaxy Miner · Godot 1.8.5
 
-Motor: Godot4.7.2, Compatibility, GDScript. Proje: `project.godot`. Sürüm1.3.0/build17.
+Motor: Godot 4.7.2, Compatibility, GDScript. Proje: `project.godot`. Sürüm 1.8.5/build 33.
 
 ## Çalıştırma
 
-Proje kökünde yalnız bir kullanıcı test başlatıcısı var: **GalaxyMiner-Test.command**. F6 veya GEÇ düğmesi kalan uçuşu tahmini ortalama maden/aşınmayla tamamlar. Gerçek hangarda durup ücretli yükseltme ve tamir yaparsın. F2 test yardımını açar. Tuşa basmadan normal oyna; kaydet/yükle aynı test seferini sürdürür.
+Normal oyun için proje kökündeki **play-godot.command** dosyasını aç veya Godot editöründe projeyi içe aktar. Her oyuncunun profil, sefer ve isimli kayıtları ayrıdır. Açılış sinematiği seçilen dilin altyazılarıyla oynar.
 
-Normal kampanyayı **play-godot.command** açar. Godot editöründen ana sahneyi de çalıştırabilirsin. Test kayıtları `user://galaxy_miner_flow13_test`; normal kayıtlar ve eski test profilleri korunur. Eski test başlatıcıları kaldırıldı. Ayrıntı: [1.3 sürüm notları](REVISION_1_3_TR.md).
+Hızlı deneme için **GalaxyMiner-F6-Test.command** (Mac) veya **GalaxyMiner-F6-Test.bat** (Windows) kullanılır. F6 kalan uçuşu tahmini ortalama maden/aşınmayla tamamlar; gerçek hangarda ücretli geliştirme/tamir yaparsın. F2 yardım panelidir. Test kayıtları `user://galaxy_miner_flow13_test` altında normal kayıtlardan ayrıdır. [Test rehberi](../TEST_MODU_TR.md).
 
 ## İçerik
 
-100 galaksi,10'ar stage, üç bakım durağı ve boss yaklaşımı. Her galakside üç isteğe bağlı keşif; her beşinci galakside iki ek rota:120 yüzey,120 mağara ve100 kurtarma fırsatı. Dünya sondaları ayrıca vardır. Altı dil, üç zorluk, dört isimli kayıt, gemi rolleri, altı ana silah ailesi ve ödül gemilerinin özel silahları korunur.
+100 galaksi × 10 stage; üç bakım durağı, boss yaklaşımı, madencilik, gemiye özel silahlar, isteğe bağlı yüzey/mağara/kurtarma ve Dünya kargosu görevleri. 103 oyuncu gemisi, 100 ayrı boss gemisi/kaptanı ve ortama ait keşif canlıları bulunur. Müzik ve efektler ayrı açılıp kapanabilir. Altı dil, oyuncu profilleri, skor tablosu, başarımlar ve isimli kayıt yuvaları vardır.
 
-- `scripts/`: normal oyun, ekonomi, görevler, çizim, arayüz.
-- `assets/audio/`: menü/galaksi müzikleri ve ses efektleri.
-- `data/locales/`: altı dil.
-- `tests/`: işlevsel/UI kontrolleri; `fixtures/` geçmiş test panelinin yalnız regresyon kaynağıdır.
-- `tools/flow_test_session.gd`: tek geçici test girişi; model ve küçük panel aynı klasördedir.
+Başlangıçta Easy / Normal / Hard / Hardest seçilir. Gerçek bir kampanya bitince Extreme / Insane / Hell / Impossible açılır. Adlar seçilen dile çevrilir. F6 penceresinde bu ek seçenekler deneme olarak önceden seçilebilir. Eski Extreme kayıtları aynı kurallarla Hardest olarak devam eder. [1.8.5 değişiklik ve ölçümleri](REVISION_1_8_5_TR.md).
 
-Normal export `tools/`, `tests/` ve üretilen çıktı klasörlerini dışarıda tutar. Mobil1.3 paketini yayımlamadan önce yeni cihaz turu gerekir. Son telefon paketi1.0.4 ayrı korunur. [iPhone](IOS_BUILD_TR.md), [Android](ANDROID_BUILD_TR.md).
+- `scripts/`: oyun, ekonomi, görevler, çizim ve arayüz.
+- `assets/`: görseller, kısa QOA olarak içe aktarılan WAV kaynakları, OGG müzikler ve sinematik.
+- `data/locales/`: altı dil; Türkçe kaynak metinleri betiklerde bulunur.
+- `tests/`: işlev/arayüz regresyonları.
+- `tools/`: ayrı F6 test girişi ve geliştirici ölçüm araçları.
 
-Örnek otomatik kontrol: `godot --headless --path godot --script res://tests/test_flow13.gd`. Mobil arayüz kontrollerinde `-- --phone-preview` eklenir. Sayısal ekonomi sonuçları oyuncunun bütün oyunu oynadığı anlamına gelmez; varsayımlar sürüm notlarında açıklanır.
+Mobil paketler `tools/`, `tests/` ve çıktı klasörlerini dışarıda tutar. [iPhone hazırlığı](IOS_BUILD_TR.md), [Android hazırlığı](ANDROID_BUILD_TR.md), [paket paylaşma](../TEST_PAYLASIM_TR.md).
+
+Örnek kontrol: `godot --headless --path godot --script res://tests/test_postgame185.gd -- --phone-preview`. Sayısal ekonomi ve atış sonuçları, bir insanın bütün kampanyayı oynadığı anlamına gelmez; varsayımlar sürüm notlarında açıklanır.

@@ -51,6 +51,12 @@ func tests():
    previous=current
    check(world.entities.size()<=32 and world.shots.size()<=200 and world.enemy_shots.size()<=160,"Existing entity budgets remain bounded")
  world.queue_free();await process_frame
+ var receipt_state=RunState.create();receipt_state.story_state.aid={"0":true};Loc.configure("tr");var canonical=CampaignStory.aid_report(receipt_state,0)
+ for locale in Loc.LANGUAGES:
+  Loc.configure(locale)
+  check(CampaignStory.aid_report(receipt_state,0)==canonical,"Stored chapter receipt remains canonical after locale changes "+locale)
+  check(Loc.t(canonical).contains(Loc.t("Kurtarılan kapsül: %d · Korunan konvoy: %d · Etkin röle: %d.")%[0,0,0]),"Dynamic chapter counters translate together "+locale)
+ Loc.configure("tr")
  var main=load("res://scenes/main.tscn").instantiate();main.profiles_enabled=false;main.cinematic_enabled=false;main.animate_transitions=false;root.add_child(main)
  main.world.set_process(false);main.world.set_physics_process(false);main._on_action("start","")
  main._on_action("difficulty_page","1");main._on_action("difficulty","impossible")

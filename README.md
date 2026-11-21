@@ -2,6 +2,8 @@
 
 Godot 4.7.2 / GDScript. Mobil yatay arcade uzay keşfi:100 galaksi ×10 stage, madencilik, gemiye özel silahlar, ücretli geliştirme/tamir, bosslar ve isteğe bağlı yüzey/mağara/kurtarma görevleri.
 
+**1.8.5 bitirme sonrası zorluklar:** Easy / Normal / Hard / Hardest ile başlanır. Gerçek bir 100 galaksilik kampanya tamamlanınca Extreme / Insane / Hell / Impossible açılır. Eski Extreme kayıtları aynı değerlerle Hardest olarak sürer. Güdümlü çekirdekler ileri araştırmada tam hasara ulaşır. F6 testinde yeni modlar bitirmeden de denenebilir. [1.8.5 denge, kayıt ve test notları](godot/REVISION_1_8_5_TR.md).
+
 **1.8.4 insan filosu ve savaş geri bildirimleri:** 103 oyuncu gemisi ile üç kurtarma/probe/konvoy gemisi ayrı, ayrıntılı insan tasarımlarıyla yenilendi. Füzelerde yeni ses ve isabet etkileri; görev sonlarında altı dilde teşekkür ve gerçek ödül dökümü; son stage bosslarında 2,8 saniyelik parçalanma sahnesi var. Güdümlü özel silahların erken oyun avantajı hedefli testlerle azaltıldı. [1.8.4 değişiklik ve doğrulama notları](godot/REVISION_1_8_4_TR.md).
 
 **1.8.3 görsel ve arayüz rötuşları:** 100 ayrı alien boss portresi, karakterlere uygun 100 ayrıntılı savaş gemisi ve 12 ortama özel keşif canlısı. Boss/bakım metinleri altı dilde senkronize; yeni görev ve araştırmalar okunana kadar ilgili sekmelerde hafif bir ışık işareti gösterilir. [1.8.3 değişiklik ve test notları](godot/REVISION_1_8_3_TR.md).

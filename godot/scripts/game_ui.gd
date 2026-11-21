@@ -485,7 +485,7 @@ func build_help(s: Vector2) -> void:
 		["GEMİNİ GELİŞTİR","Atış sekmesi silahın ateş temposunu, Manevra sekmesi geminin hızını artırır. İzci motor, Muhafız kalkan, Taarruz ateş gücünde üstündür. Araştırmalar gemi değişiminde korunur; her gövde kendi sınırına kadar kullanır. Füzeler Destek sekmesindedir."],
 		["KAYIT VE YEDEK GEMİ","Bölüm geçişlerinde SEFERİ KAYDET'e bas. Oturum kaydı kaldığın ekranı korur; ölümden önceki güvenli noktaya otomatik dönüş değildir. Kaybolan geminin yerine 1 krediyle yedek alırsın. Kredi biterse son sefer kaydını yükle veya yeniden başla."],
 		["GALAKSİLER ARASI KUŞAK","Geçiş kuşağında silah, Nova ve saha tamiri kapalıdır. Yalnızca boşluklardan manevra yaparak geç; çarpışmalar gemini yok edebilir. Çıkıştaki hangarda ücretli bakım yapabilirsin."],
-		["ZORLUK VE BAŞARIMLAR","Zorluğu sefer başında seç. Kolay ve Normal’de yok edilen gemileri krediyle geri alabilirsin. Zor ve Ekstrem’de yok edilen gemi o seferde filodan çıkar. Kayıtlı seferler kendi kurallarını korur."],
+		["ZORLUK VE BAŞARIMLAR","Zorluğu yeni seferde seç. Kolay ve Normal’de kaybettiğin gemiyi krediyle geri alabilirsin. Zor ve üstünde yok edilen gemi seferin filosundan çıkar. 100 galaksiyi bitirince dört ek zorluk açılır. Kayıtlı sefer kendi kurallarını korur."],
 		["PROFİLLER VE SKORLAR","Her profilin kendi kayıtları, filosu ve başarımları vardır. Kaptan Sicili kişisel ilerlemeni, Skor Tablosu ise bu cihazdaki profillerin en iyi sefer puanlarını gösterir."]]
 	entries.append([ExpeditionText.t("expedition"),ExpeditionText.t("no_signal")])
 	entries.append([ExpeditionText.t("slots"),ExpeditionText.t("save_here")])
