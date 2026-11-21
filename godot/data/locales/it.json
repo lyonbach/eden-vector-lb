@@ -743,6 +743,7 @@
   "PROFİLLER VE SKORLAR": "PROFILI E PUNTEGGI",
   "Her profilin kendi kayıtları, filosu ve başarımları vardır. Kaptan Sicili kişisel ilerlemeni, Skor Tablosu ise bu cihazdaki profillerin en iyi sefer puanlarını gösterir.": "Ogni profilo ha i propri salvataggi, flotta e obiettivi. Il Registro del capitano mostra i tuoi progressi. La Classifica mostra i record dei profili su questo dispositivo.",
   "Mevcut kayıtlar ve ilerleme, oluşturulan ilk profile aktarılacak.": "I salvataggi e i progressi esistenti verranno trasferiti al primo profilo che crei.",
+  "ÖNCÜ": "AVANGUARDIA",
   "YANKI UFUK": "ECO ORIZZONTE",
   "YANKI TAKIMYILDIZI": "ECO COSTELLAZIONE",
   "YANKI SİSİ": "ECO NEBBIA",
@@ -843,5 +844,8 @@
   "YENİ BOŞLUĞU": "NUOVO VUOTO",
   "YENİ IŞIĞI": "NUOVO LUCE",
   "%s UZMANLIĞI": "SPECIALIZZAZIONE: %s",
-  "%s SINIFI": "%s CLASSE"
+  "%s SINIFI": "%s CLASSE",
+  "GALAKSİ %03d / 100 · STAGE %02d / 10 · BAKIM %d/3 · SEFER KAYDI MANUEL": "GALASSIA %03d / 100 · LIVELLO %02d / 10 · SOSTA %d/3 · SALVATAGGIO MANUALE",
+  "120 güç / 100 hız, son galaksiye dek.\nToplu ücret: %s": "120 potenza / 100 cadenza, fino all'ultima galassia.\nCosto totale: %s",
+  "MODÜLÜ TAK · %s": "INSTALLA MODULO · %s"
 }

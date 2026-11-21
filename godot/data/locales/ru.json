@@ -743,6 +743,7 @@
   "PROFİLLER VE SKORLAR": "ПРОФИЛИ И РЕКОРДЫ",
   "Her profilin kendi kayıtları, filosu ve başarımları vardır. Kaptan Sicili kişisel ilerlemeni, Skor Tablosu ise bu cihazdaki profillerin en iyi sefer puanlarını gösterir.": "У каждого профиля свои сохранения, флот и достижения. Журнал капитана показывает твой прогресс. В таблице рекордов — лучшие результаты профилей на этом устройстве.",
   "Mevcut kayıtlar ve ilerleme, oluşturulan ilk profile aktarılacak.": "Текущие сохранения и прогресс будут перенесены в первый созданный профиль.",
+  "ÖNCÜ": "АВАНГАРД",
   "YANKI UFUK": "ЭХО ГОРИЗОНТ",
   "YANKI TAKIMYILDIZI": "ЭХО СОЗВЕЗДИЕ",
   "YANKI SİSİ": "ЭХО ТУМАН",
@@ -843,5 +844,8 @@
   "YENİ BOŞLUĞU": "НОВЫЙ ПУСТОТА",
   "YENİ IŞIĞI": "НОВЫЙ СВЕТ",
   "%s UZMANLIĞI": "СПЕЦИАЛИЗАЦИЯ: %s",
-  "%s SINIFI": "%s КЛАСС"
+  "%s SINIFI": "%s КЛАСС",
+  "GALAKSİ %03d / 100 · STAGE %02d / 10 · BAKIM %d/3 · SEFER KAYDI MANUEL": "ГАЛАКТИКА %03d / 100 · ЭТАП %02d / 10 · СТОЯНКА %d/3 · РУЧНОЕ СОХРАНЕНИЕ",
+  "120 güç / 100 hız, son galaksiye dek.\nToplu ücret: %s": "120 мощности / 100 темпа до последней галактики.\nПолная цена: %s",
+  "MODÜLÜ TAK · %s": "УСТАНОВИТЬ МОДУЛЬ · %s"
 }

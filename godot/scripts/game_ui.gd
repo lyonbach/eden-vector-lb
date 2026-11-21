@@ -2,10 +2,13 @@ class_name GameUI
 extends CanvasLayer
 
 signal action(name: String, argument: String)
+signal station_notice_read(key: String)
 
 const MINT = Color("79edcb")
 const TEXT = Color("e5efeb")
 const MUTED = Color("8da6b2")
+const StationAlerts = preload("res://scripts/station_notices.gd")
+const NoticeCue = preload("res://scripts/notice_pulse.gd")
 var root: Control
 var screens: Dictionary = {}
 var widgets: Dictionary = {}
@@ -20,6 +23,8 @@ var phone: bool = false
 var hangar_tab: String = "weapons"
 var hangar_pages: Dictionary = {}
 var hangar_tabs: Dictionary = {}
+var notice_cues: Dictionary = {}
+var attention_run: RunState
 var comms_left: float = 0.0
 var save_buttons: Array = []
 var localized_nodes: Array = []
@@ -192,7 +197,7 @@ func rebuild() -> void:
 	layout_root()
 	for child in root.get_children():
 		root.remove_child(child); child.queue_free()
-	localized_nodes.clear(); save_buttons.clear(); screens.clear(); widgets.clear(); ship_cards.clear(); hangar_pages.clear(); hangar_tabs.clear(); build(); select_ship(selected)
+	localized_nodes.clear(); save_buttons.clear(); screens.clear(); widgets.clear(); ship_cards.clear(); hangar_pages.clear(); hangar_tabs.clear(); notice_cues.clear(); build(); select_ship(selected)
 	if keep_ending: screens.gameover_story.show()
 	action.emit("refresh", "")
 	if keep_new_game:show_new_game(new_game_mode,[],selected)
@@ -353,7 +358,7 @@ func build_hangar(s: Vector2) -> void:
 		var stripe = ColorRect.new(); stripe.color = [Color("79edcb"), Color("86baff"), Color("ffac7e"), Color("e69dff"), Color("79edcb"), Color("ff8bc8"), Color("efcd75"), Color("8bb2e8"), Color("f4d274"), Color("f4d274")][i]; stripe.position = Vector2.ZERO; stripe.size = Vector2(3, card_size.y); stripe.mouse_filter = Control.MOUSE_FILTER_IGNORE; card.add_child(stripe)
 		var inset = 10.0 if phone else 22.0
 		var inner = card_size.x - inset * 2
-		text(card, "0%d / %s" % [i + 1, titles[i]], Rect2(inset, 4 if phone else 13, inner, 18 if phone else 25), 10 if phone else 12, MINT)
+		text(card, "%02d / %s" % [i + 1, titles[i]], Rect2(inset, 4 if phone else 13, inner, 18 if phone else 25), 10 if phone else 12, MINT)
 		widgets["card_title_%d" % i] = text(card, "", Rect2(inset, 23 if phone else 48, inner, 26 if phone else 36), 21 if phone else 27, TEXT, true)
 		var detail = story_text(card,Rect2(inset,50 if phone else 98,inner,36 if phone else 67),14 if phone else 16)
 		detail.add_theme_color_override("default_color",MUTED);widgets["card_detail_%d" % i]=detail
@@ -378,13 +383,32 @@ func build_hangar(s: Vector2) -> void:
 	var explore_w=minf(210,width*.24)
 	var depart_x=margin+save_w+earth_w+explore_w+30
 	add_save_button(panel,Rect2(margin,footer_y,save_w,56))
-	button(panel,"DÜNYA / SEFER",Rect2(margin+save_w+10,footer_y,earth_w,56),"operations")
+	widgets.operations_button=button(panel,"DÜNYA / SEFER",Rect2(margin+save_w+10,footer_y,earth_w,56),"operations")
 	widgets.next_route=text(panel,"",Rect2(margin,footer_y,0,0),12,MUTED)
 	widgets.explore_button=button(panel,ExpeditionText.t("expedition"),Rect2(margin+save_w+earth_w+20,footer_y,explore_w,56),"exploration")
 	widgets.depart_button=button(panel,"ROTAYA DEVAM  →",Rect2(depart_x,footer_y,size.x-margin-depart_x,56 if phone else 64),"depart","",true)
 	build_module_page(hangar_pages.modules)
 	build_maneuver_page(hangar_pages.maneuver)
+	for key in hangar_tabs: attach_notice(key, hangar_tabs[key])
+	attach_notice("exploration", widgets.explore_button)
+	attach_notice("operations", widgets.operations_button)
 	select_hangar_tab(hangar_tab)
+
+func attach_notice(key: String, button_node: Button) -> void:
+	var cue = NoticeCue.new(); button_node.add_child(cue); notice_cues[key] = cue
+	if key == "exploration": cue.tint = Color("c5a6ff")
+	elif key in hangar_tabs: cue.tint = MINT
+
+func refresh_station_notices(run: RunState) -> void:
+	attention_run = run
+	var unread: Dictionary = StationAlerts.pending(run)
+	for key in notice_cues: notice_cues[key].active = bool(unread.get(key, false))
+
+func read_station_notice(run: RunState, key: String) -> void:
+	var was_unread = bool(StationAlerts.pending(run).get(key, false))
+	StationAlerts.acknowledge(run, key)
+	refresh_station_notices(run)
+	if was_unread: station_notice_read.emit(key)
 
 func select_hangar_tab(key: String) -> void:
 	if not hangar_pages.has(key):
@@ -395,6 +419,7 @@ func select_hangar_tab(key: String) -> void:
 		hangar_tabs[id].add_theme_color_override("font_color", MINT if id == key else MUTED)
 		hangar_tabs[id].add_theme_stylebox_override("normal", style(Color("183b42") if id == key else Color("0d202bdc"), MINT if id == key else Color("8db6c039")))
 		if phone: hangar_tabs[id].get_theme_stylebox("normal").set_content_margin_all(6)
+	if attention_run != null and phase == "hangar": read_station_notice(attention_run, key)
 
 func build_pause(s: Vector2) -> void:
 	var overlay = screen("paused", true)
@@ -597,6 +622,7 @@ func select_ship(id: String) -> void:
 func update_hud(run: RunState, world: FlightWorld) -> void:
 	if run == null:
 		return
+	if not run.story_state.get("station_notices") is Dictionary: StationAlerts.initialize(run)
 	var route = run.route_spec()
 	widgets.route.text = "G%03d · STAGE %02d · %s" % [run.galaxy + 1, run.stage + 1, "BOSS" if run.route == 3 else "ROTA %d/3" % (run.route + 1)]
 	widgets.objective.text = "%s · %s" % [Campaign.stage_name(run.stage), route.objective]
@@ -712,6 +738,9 @@ func update_hangar(run: RunState) -> void:
 	if run.hull_refit >= run.refit_limit(): widgets.upgrade_refit.text = "GALAKSİ KADEMESİ TAMAM"
 	widgets.next_route.text = "STAGE %02d · %s" % [run.stage + 1, run.route_spec().title]
 	hangar_tabs.maintenance.text = "BAKIM · !" if run.hull < run.max_hull() else "BAKIM"
+	attention_run = run
+	if phase == "hangar": read_station_notice(run, hangar_tab)
+	else: refresh_station_notices(run)
 
 func show_result(won: bool, run: RunState) -> void:
 	widgets.result_kicker.text = "100 GALAKSİ / 1.000 STAGE TAMAMLANDI" if won else "BAĞLANTI KESİLDİ / GEMİ KAYBEDİLDİ"
@@ -842,6 +871,7 @@ func build_operations(s: Vector2) -> void:
 	widgets.send_aid = button(p,"",Rect2(22,size.y-70,size.x-44,56),"send_aid","",true)
 
 func show_operations(run: RunState) -> void:
+	read_station_notice(run, "operations")
 	var chapter = CampaignStory.chapter(run); var stats = run.chapter_stats(chapter)
 	widgets.ops_title.text = "BÖLÜM %d / %s" % [chapter+1,Story.CHAPTERS[chapter][0]]
 	widgets.ops_art.texture = Story.IMAGES[CampaignStory.ARCS[chapter].image]
@@ -1074,10 +1104,12 @@ func show_scores(players: Array, active_id: String) -> void:
 func localize_visible() -> void:
 	for node in localized_nodes:
 		if not is_instance_valid(node) or not node.is_visible_in_tree(): continue
-		if node.has_meta("localized_last") and node.get_meta("localized_last")==node.text: continue
-		var source: String=node.text
+		var unchanged = node.has_meta("localized_last") and node.get_meta("localized_last") == node.text
+		if unchanged and node.get_meta("localized_locale", "") == Loc.locale: continue
+		var source: String = str(node.get_meta("localized_source", node.text)) if unchanged else node.text
 		var result=source if node.has_meta("verbatim") else Loc.t(source)
 		node.text=result;node.set_meta("localized_last",result)
+		node.set_meta("localized_source",source);node.set_meta("localized_locale",Loc.locale)
 		if node is Label and node.has_meta("layout_size") and node.autowrap_mode!=TextServer.AUTOWRAP_OFF:
 			var target:Vector2=node.get_meta("layout_size",node.size)
 			var font=node.get_theme_font("font");var original=int(node.get_meta("original_font_size",node.get_theme_font_size("font_size")))
@@ -1220,6 +1252,7 @@ func build_exploration(s: Vector2) -> void:
 	widgets.gear_off=button(p,ExpeditionText.t("off"),Rect2(size.x*.53,size.y-64,size.x*.47-20,56),"gear_off")
 
 func show_exploration(run: RunState,index: int) -> void:
+	read_station_notice(run, "exploration")
 	var offer=ExpeditionLog.offer(run)
 	widgets.expedition_title.text=ExpeditionText.t("expedition") if offer.is_empty() else MissionBriefing.title(offer,run.galaxy)
 	widgets.expedition_help.text=ExpeditionText.t("no_signal") if offer.is_empty() else MissionBriefing.body(run,offer)

@@ -743,6 +743,7 @@
   "PROFİLLER VE SKORLAR": "PROFILE UND PUNKTE",
   "Her profilin kendi kayıtları, filosu ve başarımları vardır. Kaptan Sicili kişisel ilerlemeni, Skor Tablosu ise bu cihazdaki profillerin en iyi sefer puanlarını gösterir.": "Jedes Profil hat eigene Spielstände, eine Flotte und Erfolge. Das Kapitänsbuch zeigt deinen Fortschritt. Die Bestenliste zeigt die besten Reiseergebnisse der Profile auf diesem Gerät.",
   "Mevcut kayıtlar ve ilerleme, oluşturulan ilk profile aktarılacak.": "Vorhandene Spielstände und Fortschritte werden ins erste erstellte Profil übertragen.",
+  "ÖNCÜ": "VORHUT",
   "YANKI UFUK": "ECHO HORIZONT",
   "YANKI TAKIMYILDIZI": "ECHO STERNBILD",
   "YANKI SİSİ": "ECHO NEBEL",
@@ -843,5 +844,8 @@
   "YENİ BOŞLUĞU": "NEUER LEERE",
   "YENİ IŞIĞI": "NEUER LICHT",
   "%s UZMANLIĞI": "SPEZIALISIERUNG: %s",
-  "%s SINIFI": "%s KLASSE"
+  "%s SINIFI": "%s KLASSE",
+  "GALAKSİ %03d / 100 · STAGE %02d / 10 · BAKIM %d/3 · SEFER KAYDI MANUEL": "GALAXIE %03d / 100 · ABSCHNITT %02d / 10 · STOPP %d/3 · MANUELLER SPIELSTAND",
+  "120 güç / 100 hız, son galaksiye dek.\nToplu ücret: %s": "120 Stärke / 100 Tempo bis zur letzten Galaxie.\nGesamtkosten: %s",
+  "MODÜLÜ TAK · %s": "MODUL EINBAUEN · %s"
 }

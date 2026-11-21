@@ -743,6 +743,7 @@
   "PROFİLLER VE SKORLAR": "PROFILES AND SCORES",
   "Her profilin kendi kayıtları, filosu ve başarımları vardır. Kaptan Sicili kişisel ilerlemeni, Skor Tablosu ise bu cihazdaki profillerin en iyi sefer puanlarını gösterir.": "Each profile has its own saves, fleet and achievements. The Captain’s Log shows your progress. The Leaderboard shows the best voyage scores of profiles on this device.",
   "Mevcut kayıtlar ve ilerleme, oluşturulan ilk profile aktarılacak.": "Existing saves and progress will move to the first profile you create.",
+  "ÖNCÜ": "VANGUARD",
   "YANKI UFUK": "ECHO HORIZON",
   "YANKI TAKIMYILDIZI": "ECHO CONSTELLATION",
   "YANKI SİSİ": "ECHO MIST",
@@ -843,5 +844,8 @@
   "YENİ BOŞLUĞU": "NEW VOID",
   "YENİ IŞIĞI": "NEW LIGHT",
   "%s UZMANLIĞI": "%s SPECIALIZATION",
-  "%s SINIFI": "%s CLASS"
+  "%s SINIFI": "%s CLASS",
+  "GALAKSİ %03d / 100 · STAGE %02d / 10 · BAKIM %d/3 · SEFER KAYDI MANUEL": "GALAXY %03d / 100 · STAGE %02d / 10 · STOP %d/3 · MANUAL VOYAGE SAVE",
+  "120 güç / 100 hız, son galaksiye dek.\nToplu ücret: %s": "120 power / 100 rate, through the last galaxy.\nTotal cost: %s",
+  "MODÜLÜ TAK · %s": "INSTALL MODULE · %s"
 }

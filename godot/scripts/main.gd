@@ -62,6 +62,7 @@ func _ready() -> void:
 	add_child(audio)
 	ui = GameUI.new(); ui.profiles_enabled = profiles_enabled; add_child(ui)
 	ui.action.connect(_on_action)
+	ui.station_notice_read.connect(_on_station_notice_read)
 	world.route_finished.connect(_on_route_finished)
 	world.victory.connect(_on_victory)
 	world.defeat.connect(_on_defeat)
@@ -73,6 +74,10 @@ func _ready() -> void:
 	ui.select_ship(selected_ship)
 	set_phase("menu")
 	if profiles_enabled: show_profiles()
+
+func _on_station_notice_read(_key: String) -> void:
+	# Persist a read marker even if iOS later retires the app in the hangar.
+	save_game()
 
 func set_phase(next: String) -> void:
 	var entering_ending = phase == "flight" and next == "game_over"

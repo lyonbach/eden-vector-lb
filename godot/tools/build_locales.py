@@ -26,6 +26,13 @@ for locale,column in zip(['en','it','de','es','ru'],range(5)):
   for right in range(44,54): data[lookup[left]+' '+lookup[right]]=rows[left][column]+' '+rows[right][column]
  data['%s UZMANLIĞI']=['%s SPECIALIZATION','SPECIALIZZAZIONE: %s','SPEZIALISIERUNG: %s','ESPECIALIDAD: %s','СПЕЦИАЛИЗАЦИЯ: %s'][column]
  data['%s SINIFI']='%s '+['CLASS','CLASSE','KLASSE','CLASE','КЛАСС'][column]
+ # Keep dynamic compound fields as complete templates. Splitting their
+ # slash-separated counters or multiline prefixes loses the original key.
+ position='GALAKSİ %03d / 100 · STAGE %02d / 10'
+ stop=' · BAKIM %d/3 · SEFER KAYDI MANUEL'
+ data[position+stop]=data[position]+data[stop]
+ for prefix in ['120 güç / 100 hız, son galaksiye dek.\nToplu ücret: ', 'MODÜLÜ TAK · ']:
+  data[prefix+'%s']=data[prefix]+'%s'
  (root/'data/locales'/f'{locale}.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
 print('Translated rows:',len(rows),'intentional proper/technical names:',len(proper),'missing:',len(missing))
 for e in missing:print(e['id'],e['source'].replace('\n','\\n'))

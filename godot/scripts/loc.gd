@@ -70,17 +70,20 @@ static func render(source: String, depth: int) -> String:
 			var captured = render(match_value.get_string(i+1),depth+1) if entry.slots[i].ends_with("s") else match_value.get_string(i+1)
 			value = value.substr(0,item.get_start())+captured+value.substr(item.get_end())
 		return value.replace("%%","%")
-	var numeric=amount_prefix.search(source)
-	if numeric!=null: return numeric.get_string(1)+render(numeric.get_string(2),depth+1)
 	for prefix in ["✓ ","○ ","● "]:
 		if source.begins_with(prefix): return prefix+render(source.substr(prefix.length()),depth+1)
-	for fragment in fragments:
-		if fragment==source: continue
-		if source.begins_with(fragment): return str(messages[fragment])+render(source.substr(fragment.length()),depth+1)
-		if source.ends_with(fragment): return render(source.substr(0,source.length()-fragment.length()),depth+1)+str(messages[fragment])
+	# Split complete UI fields before trimming a translated suffix or an amount.
+	# Otherwise "01 / FÜZE" loses the space before '/', and "HESAPLAŞMA · ..."
+	# loses the space after '·', leaving the remaining Turkish field unmatched.
 	for separator in ["\n\n","\n"," · "," / "," → "," + ","   "]:
 		if source.contains(separator):
 			var pieces = source.split(separator); var translated: PackedStringArray=[]
 			for piece in pieces: translated.append(render(piece,depth+1))
 			return separator.join(translated)
+	var numeric=amount_prefix.search(source)
+	if numeric!=null: return numeric.get_string(1)+render(numeric.get_string(2),depth+1)
+	for fragment in fragments:
+		if fragment==source: continue
+		if source.begins_with(fragment): return str(messages[fragment])+render(source.substr(fragment.length()),depth+1)
+		if source.ends_with(fragment): return render(source.substr(0,source.length()-fragment.length()),depth+1)+str(messages[fragment])
 	return source
