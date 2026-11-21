@@ -1,6 +1,10 @@
 class_name FlightWorld
 extends Node2D
 
+const Passage = preload("res://scripts/rock_passage.gd")
+const Fittings = preload("res://scripts/ship_fittings.gd")
+const TouchDrive=preload("res://scripts/touch_steering.gd")
+
 signal route_finished
 signal victory
 signal defeat
@@ -134,6 +138,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			start_drag(event.index, event.position - event.relative)
 		if event.index == drag_index:
 			drag_current = event.position
+			drag_start = TouchDrive.anchor(drag_start,drag_current,TouchDrive.radius(get_viewport()))
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.device == InputEvent.DEVICE_ID_EMULATION:
 			return
@@ -356,7 +361,7 @@ func repair_kit() -> void:
 	notice.emit("TAMİR TAMAMLANDI · +%d GÖVDE" % int(repaired))
 
 func fire_weapon() -> void:
-	if run.in_belt or shots.size() >= 200: return
+	if not weapons_can_fire() or shots.size() >= 200: return
 	if run.weapon_id == "hybrid" and run.ship().generation > 0: SignatureArsenal.emit(self); return
 	var stats = run.weapon_stats()
 	for angle in Armory.angles(run):
@@ -378,13 +383,13 @@ func fire_weapon() -> void:
 	sound.emit(run.weapon_id)
 
 func fire_side_weapons() -> void:
-	if run.in_belt or run.side_level <= 0 or shots.size() >= 200:
+	if not weapons_can_fire() or run.side_level <= 0 or shots.size() >= 200:
 		return
 	var spec = run.side_weapon()
 	var tier = run.side_level - 1
 	for side in [-1, 1]:
 		if shots.size() >= 200: break
-		var origin = player + Vector2(-7, side * 30)
+		var origin = Fittings.muzzle(run.ship_id, player, bank, side, spec.angle)
 		shots.append({"p": origin, "previous": origin, "v": Vector2.from_angle(side * spec.angle) * (1600 if spec.id == "laser" else 1050),
 			"kind": spec.id, "source": "side", "color": spec.color, "damage": spec.damage[tier] * run.damage_power(), "width": 2.0 + run.side_level * 0.65,
 			"length": spec.lengths[tier], "travel": 0.0, "previous_travel": 0.0,
@@ -404,6 +409,7 @@ func nearest_target(at: Vector2) -> Dictionary:
 	return closest
 
 func fire_missiles() -> void:
+	if not weapons_can_fire():return
 	if run.in_belt or missiles.size() >= 18: return
 	var target = nearest_target(player)
 	if target.is_empty():
@@ -481,12 +487,24 @@ func tick(dt: float) -> void:
 	if shield_delay == 0.0 and run.shield < run.max_shield() * 0.35:
 		run.shield = minf(run.max_shield() * 0.35, run.shield + 1.1 * dt)
 	var movement = Vector2(float(Input.is_physical_key_pressed(KEY_D) or Input.is_physical_key_pressed(KEY_RIGHT)) - float(Input.is_physical_key_pressed(KEY_A) or Input.is_physical_key_pressed(KEY_LEFT)), float(Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN)) - float(Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_UP)))
+	var flight_area = ViewportLayout.flight_rect(get_viewport())
 	if dragging:
-		movement = (drag_origin + (drag_current - drag_start) * 1.35 - player) / 30.0
+		if drag_index>=0:
+			movement=TouchDrive.direction(drag_start,drag_current,TouchDrive.radius(get_viewport()))
+		else:
+			var wanted=drag_origin+(drag_current-drag_start)*1.35
+			var limited=wanted.clamp(flight_area.position,flight_area.end)
+			drag_origin+=limited-wanted
+			movement=(limited-player)/30.0
 	velocity = velocity.move_toward(movement.limit_length(1.0) * run.maneuver_speed(), run.maneuver_acceleration(movement.length() < 0.1) * dt)
 	player += velocity * dt
-	var flight_area = ViewportLayout.flight_rect(get_viewport())
+	var before_clamp=player
 	player = player.clamp(flight_area.position, flight_area.end)
+	if dragging and drag_index>=0:
+		# Pressure beyond an edge must not accumulate a reverse-direction dead zone.
+		for axis in 2:
+			if not is_equal_approx(before_clamp[axis],player[axis]):
+				drag_start[axis]=drag_current[axis];velocity[axis]=0
 	ExpeditionFlight.after_move(self)
 	if not active:return
 	ExpeditionFlight.gear_tick(self,dt)
@@ -499,7 +517,7 @@ func tick(dt: float) -> void:
 	if run.side_level > 0 and side_timer <= 0:
 		fire_side_weapons(); side_timer = run.side_weapon().intervals[run.side_level - 1]
 	spawn_timer -= dt; drone_timer -= dt; special_delay -= dt; hazard_timer -= dt; repair_cooldown = maxf(0, repair_cooldown - dt)
-	tick_hazards(dt); tick_gates(dt)
+	tick_hazards(dt); tick_gates(dt,previous_player)
 	if not active: return
 	if clearing_field():
 		pass
@@ -856,19 +874,20 @@ func move_flock(entity: Dictionary) -> void:
 			entity.p = entity.p.lerp(leader.p + Vector2(entity.formation * 40, (entity.formation - 2) * 48), .18)
 			entity.base_y = entity.p.y; return
 
-func tick_gates(dt: float) -> void:
+func tick_gates(dt: float, prior_player: Vector2 = Vector2.INF) -> void:
 	if run.in_belt or ExpeditionLog.active(run): return
 	if not boss_spawned and not clearing_field() and Scenario.region(run.galaxy) == "wreck" and (run.galaxy > 0 or run.stage >= 2):
 		gate_timer -= dt
 		if gate_timer <= 0 and hazards.filter(func(h): return h.get("kind") == "gate").size() < 2:
-			hazards.append({"kind": "gate", "p": Vector2(bounds().x + 120, bounds().y * rng.randf_range(.38,.62)), "v": Vector2(-145,0), "warning": 1.5, "life": 16.0, "r": 30.0, "age": 0.0, "gap": 210.0})
-			gate_timer = 16.0; notice.emit("ENKAZ KAPISI · AYDINLIK GEÇİDİ İZLE")
+			hazards.append({"kind": "gate", "rock_profile":1, "p": Vector2(bounds().x + 180, bounds().y * rng.randf_range(.38,.62)), "v": Vector2(-145,0), "warning": 1.5, "life": 16.0, "r": 30.0, "age": 0.0, "gap": 210.0})
+			gate_timer = 16.0; notice.emit("KAYA GEÇİDİ · AÇIK KORİDORU İZLE")
 			if run.stage >= 4: spawn_drone("interceptor")
 	for gate in hazards:
 		if gate.get("kind") != "gate": continue
 		var previous = gate.p.x
 		gate.age += dt; gate.warning = maxf(0, gate.warning - dt); gate.life -= dt; gate.p += gate.v * dt; gate.gap = 210 + sin(gate.age * 1.2) * 40
-		if absf(player.y - gate.p.y) > gate.gap * .5 - 18 and player.x > gate.p.x - 35 and player.x < previous + 35:
+		var collision = Passage.collision(gate,bounds(),(player if prior_player==Vector2.INF else prior_player)+Vector2(gate.p.x-previous,0),player) if int(gate.get("rock_profile",0))>=1 else absf(player.y-gate.p.y)>gate.gap*.5-18 and player.x>gate.p.x-35 and player.x<previous+35
+		if collision:
 			hurt(32 * Campaign.damage_scale(run.galaxy, run.stage))
 	hazards = hazards.filter(func(h): return h.life > 0 and h.p.x > -150)
 
@@ -879,6 +898,15 @@ func clearing_field() -> bool:
 
 func field_clear() -> bool:
 	return not entities.any(func(e): return not e.dead) and not enemy_shots.any(func(s): return not s.dead and s.life > 0) and not hazards.any(func(h): return h.life > 0)
+
+func weapons_can_fire() -> bool:
+	if run==null or run.in_belt:return false
+	if not escape_actor.is_empty():return false
+	if not defeated_boss.is_empty():return entities.any(func(e):return not e.dead)
+	return not (boss_spawned and run.stage_resolved)
+
+func calm_ordnance() -> void:
+	shots.clear();missiles.clear();player_mines.clear();status_effects.clear()
 
 func announce_cleanup() -> void:
 	if not clearing_field() or cleanup_announced or field_clear(): return

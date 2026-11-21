@@ -31,3 +31,10 @@ func object_position(point: Vector2, layer: int, size: Vector2, travel: float, r
 	var at = point * size + offset(layer)
 	at.x = fposmod(at.x + extent - travel * rate * DEPTHS[layer] * size.x, span) - extent
 	return at
+
+func travel_mote_position(index: int, size: Vector2, elapsed: float) -> Vector2:
+	var speed = 148.0 + posmod(index * 53, 115)
+	var span = size.x + 100
+	var x = fposmod(index * 179.3 - elapsed * speed + offset(2).x, span) - 50
+	var band = .06 + float(posmod(index * 7, 17)) / 17.0 * .88
+	return Vector2(x, band * size.y + offset(2).y * .4)

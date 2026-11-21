@@ -13,6 +13,9 @@ var shade: GradientTexture2D
 var damage_gradient: GradientTexture2D
 var fireball = preload("res://assets/fx/fireball-v1.png")
 var player_thrust := 0.34
+const Passage = preload("res://scripts/rock_passage.gd")
+const Encounters = preload("res://scripts/encounter_visuals.gd")
+const Fittings = preload("res://scripts/ship_fittings.gd")
 const ENEMY_VISUAL_SCALE := 1.16
 const ROCK_IMPACT_SCALE := 1.55
 const ROCK_ATLAS = preload("res://assets/asteroids/rock-atlas-v2.png")
@@ -27,10 +30,7 @@ const ROCK_CELLS = {"carbon": [0,1,2], "metal": [3,4,5], "ice": [6,7], "shard": 
 const DISTANT_PLANET = preload("res://assets/backgrounds/parallax/ring-world-v1.png")
 const ORBITAL_STATION = preload("res://assets/backgrounds/parallax/orbital-ruin-v1.png")
 var backgrounds = [preload("res://assets/backgrounds/wreck-v1.png"), preload("res://assets/backgrounds/pulsar-v1.png"), preload("res://assets/backgrounds/supernova-v1.png"), preload("res://assets/backgrounds/nebula-v1.png")]
-var enemy_art = {
-	"drone": preload("res://assets/enemies/drone.svg"), "interceptor": preload("res://assets/enemies/interceptor.svg"),
-	"carrier": preload("res://assets/enemies/carrier.svg"), "scavenger": preload("res://assets/enemies/scavenger.svg"),
-	"bulwark": preload("res://assets/enemies/bulwark.svg"), "sniper": preload("res://assets/enemies/sniper.svg")}
+
 
 var font: Font
 
@@ -87,10 +87,19 @@ func draw_depth_clouds(size: Vector2, travel: float, tint: Color, galaxy: int, r
 		draw_polyline(points, Color(gas, 0.025), 18, true)
 		draw_polyline(points, Color(gas, 0.07), 2, true)
 	draw_set_transform(Vector2.ZERO)
+	if mode in ["flight", "boss_exit", "paused"]: draw_travel_motes(size, travel)
 	for i in depth.dust.size():
 		var dust: Vector4 = depth.dust[i]
 		var at = depth.position_at(Vector2(dust.x, dust.y), 2, size, travel, rate * 1.15)
 		draw_line(at, at + Vector2(7 * dust.z, 0), Color("9cc7d2", dust.w), dust.z, true)
+
+func draw_travel_motes(size: Vector2, elapsed: float) -> void:
+	if not parallax_enabled: return
+	for i in 18:
+		var at = depth.travel_mote_position(i, size, elapsed)
+		var length = 8.0 + posmod(i * 7, 13)
+		var alpha = .16 + (i % 4) * .045
+		draw_line(at, at+Vector2(length,0), Color("a5b7c4", alpha), 1.0 + (i % 3) * .35, true)
 
 func draw_orbital_layers(size: Vector2, course: Dictionary, elapsed: float) -> void:
 	# The planet is distant and large. The small station is closer and moves faster.
@@ -104,12 +113,12 @@ func draw_orbital_layers(size: Vector2, course: Dictionary, elapsed: float) -> v
 	draw_texture_rect(ORBITAL_STATION, Rect2(station_at - station_size * .5, station_size), false, Color(.75, .78, .82, .85))
 
 func draw_edge_debris(size: Vector2, elapsed: float, galaxy: int) -> void:
-	for i in 6:
+	for i in 8:
 		var radius = size.y * (.017 + .006 * (i % 3))
 		var at = depth.object_position(Vector2(fposmod(.23 + .27 * i + galaxy * .097, 1.0), .11 if i % 2 == 0 else .91),
 			2, size, elapsed, .0038, radius * 1.8)
 		draw_set_transform(at, sin(elapsed * .07 + i * 1.6) * .32)
-		draw_texture_rect_region(ROCK_ATLAS, Rect2(-Vector2.ONE * radius, Vector2.ONE * radius * 2), ROCK_REGIONS[i], Color(.28, .37, .46, .39))
+		draw_texture_rect_region(ROCK_ATLAS, Rect2(-Vector2.ONE * radius, Vector2.ONE * radius * 2), ROCK_REGIONS[i % ROCK_REGIONS.size()], Color(.38, .43, .48, .53))
 	draw_set_transform(Vector2.ZERO)
 
 func current_course() -> Dictionary:
@@ -183,12 +192,7 @@ func _draw() -> void:
 		draw_circle(mine.p, 4, Color("fff1ce"))
 	for hazard in world.hazards:
 		if hazard.get("kind") == "gate":
-			var x = hazard.p.x; var top = hazard.p.y - hazard.gap*.5; var bottom = hazard.p.y + hazard.gap*.5
-			for rect in [Rect2(x-28,0,56,maxf(1,top)),Rect2(x-28,bottom,56,maxf(1,size.y-bottom))]:
-				draw_rect(rect,Color("243e50")); draw_rect(rect,Color("88a6b1"),false,2)
-				for n in int(rect.size.y/24): draw_line(rect.position+Vector2(0,n*24),rect.position+Vector2(56,n*24+14),Color("75848b"),3,true)
-			glow(Vector2(x,top),30,Color("79edcb"),.55); glow(Vector2(x,bottom),30,Color("79edcb"),.55)
-			draw_line(Vector2(x-24,top),Vector2(x+24,top),Color("b3ffe8"),3,true); draw_line(Vector2(x-24,bottom),Vector2(x+24,bottom),Color("b3ffe8"),3,true)
+			draw_rock_passage(hazard, size)
 			continue
 		var pulsar = hazard.get("kind") == "pulsar"
 		var color = Color("a4cbff") if pulsar else Color("ff967d")
@@ -200,9 +204,11 @@ func _draw() -> void:
 			draw_line(Vector2(0, hazard.p.y), Vector2(size.x, hazard.p.y), Color(color, 0.8), hazard.r * 2, true)
 			draw_line(Vector2(0, hazard.p.y), Vector2(size.x, hazard.p.y), Color("f0f7ff"), 6, true)
 		else:
-			draw_line(hazard.p + Vector2(160, 0), hazard.p, Color("ff946c44"), 15, true)
-			glow(hazard.p, 36, Color("ff975d"), 0.65)
-			poly([hazard.p + Vector2(-23, 0), hazard.p + Vector2(18, -13), hazard.p + Vector2(28, 9)], Color("b4a9a1"), Color("ffe5c9"))
+			var variant = posmod(hash(Vector2i(roundi(hazard.p.y), roundi(hazard.v.x))), 3)
+			draw_line(hazard.p + Vector2(85, 0), hazard.p, Color("c7b29b33"), 6, true)
+			draw_set_transform(hazard.p, float(hazard.get("age", 4.0-hazard.life)) * (.9 + variant * .35))
+			draw_texture_rect(Encounters.debris(variant), Rect2(-35, -29, 70, 58), false)
+			draw_set_transform(Vector2.ZERO)
 	for shot in world.shots:
 		if shot.get("delay",0) > 0: continue
 		if shot.get("source") == "signature": draw_signature_mark(shot)
@@ -256,11 +262,12 @@ func _draw() -> void:
 				var surface = world.player + (ore.p - world.player).normalized() * 18
 				glow(surface, 38, Catalog.MINERALS[ore.type].color, (1 - distance / 150) * 0.28)
 		if world.run.side_level > 0:
+			var spec = world.run.side_weapon()
 			for side in [-1, 1]:
-				draw_set_transform(world.player + Vector2(-7, side * 30), side * world.run.side_weapon().angle)
-				poly([Vector2(-8, -4), Vector2(12, -3), Vector2(16, 0), Vector2(12, 3), Vector2(-8, 4)], Color("466175"), Color("b4cbd2"))
-				glow(Vector2(13, 0), 12 + world.run.side_level * 2, world.run.side_weapon().color, 0.6)
-				draw_line(Vector2(4, 0), Vector2(14, 0), world.run.side_weapon().color, 2, true)
+				var anchor = Fittings.at(world.run.ship_id, world.player, world.bank, side)
+				draw_set_transform(anchor, side * spec.angle)
+				draw_texture_rect(Encounters.module(spec.id), Rect2(-6, -10, 30, 20), false)
+				glow(Vector2(Fittings.MUZZLE, 0), 6 + world.run.side_level, spec.color, .25)
 			draw_set_transform(Vector2.ZERO)
 		if world.shield_delay > 4.5 and world.run.shield > 0:
 			draw_arc(world.player, 65, -1.3, 1.3, 40, Color("79edcb88"), 2, true)
@@ -481,19 +488,26 @@ func mineral(ore: Dictionary) -> void:
 	draw_set_transform(Vector2.ZERO)
 
 func drone(entity: Dictionary) -> void:
-	if entity.get("technology","")=="solar":DysonArt.enemy(self,entity,ENEMY_VISUAL_SCALE);return
 	var heavy = entity.kind in ["carrier", "bulwark"]
+	var solar = entity.get("technology", "") == "solar"
 	var scale_factor = (0.28 if heavy else 0.23) * ENEMY_VISUAL_SCALE
-	draw_set_transform(entity.p, sin(entity.age * 0.7) * 0.04, Vector2.ONE * scale_factor)
-	for side in [-1, 1]:
-		glow(Vector2(135, side * 22), 50, Color("fa9f7c"), 0.6)
-		poly([Vector2(127, side * 22 - 5), Vector2(185 + sin(clock * 28) * 12, side * 22), Vector2(127, side * 22 + 5)], Color("ffd2aa99"))
-	draw_texture_rect(enemy_art.get(entity.kind, enemy_art.drone), Rect2(-180, -130, 360, 260), false, Color.WHITE.lerp(Color("fff0ce"), entity.hit * 3))
+	draw_set_transform(entity.p, sin(entity.age * .7) * .04, Vector2.ONE * scale_factor)
+	draw_texture_rect(Encounters.enemy(entity.kind, solar), Rect2(-180, -130, 360, 260), false, Color.WHITE.lerp(Color("fff0ce"), entity.hit * 3))
 	draw_set_transform(Vector2.ZERO)
 	if entity.kind == "bulwark" and sin(entity.age * 1.4) > 0:
 		draw_arc(entity.p, 48 * ENEMY_VISUAL_SCALE, 1.8, 4.5, 24, Color("a4dfffaa"), 3, true)
-	if entity.kind == "sniper" and entity.cooldown < 0.8:
+	if entity.kind == "sniper" and entity.cooldown < .8:
 		draw_line(entity.p, world.player, Color("ff657c44"), 1, true)
+
+func draw_rock_passage(hazard: Dictionary, size: Vector2) -> void:
+	for side in [-1, 1]:
+		var points = Passage.face(hazard,size,side)
+		var uvs = PackedVector2Array()
+		for point in points:
+			uvs.append(Vector2(.5+(point.x-hazard.p.x)/768.0,clampf(point.y/768.0,0,1)))
+		draw_polygon(points, PackedColorArray([Color(.82,.79,.75)]), uvs, Encounters.rock())
+		var rim = points.slice(2)
+		draw_polyline(rim, Color("c3b49b66"), 2, true)
 
 func boss(entity: Dictionary) -> void:
 	if BossCollapse.opacity(entity)<=0:return

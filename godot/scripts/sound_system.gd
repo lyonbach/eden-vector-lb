@@ -165,6 +165,10 @@ func stop_all() -> void:
 	sounds.clear()
 	variants.clear()
 
+func stop_weapons() -> void:
+	for voice in pools.weapon:
+		voice.stop();voice.stream=null
+
 func _exit_tree() -> void:
 	stop_all()
 	if not sfx_bus_name.is_empty():

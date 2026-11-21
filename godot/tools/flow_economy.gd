@@ -58,7 +58,8 @@ func estimate(w) -> Dictionary:
 		rocks=count_events(remaining,w.spawn_timer,spawn_interval) if type in ["rescue","probe"] else 0
 		var waves=count_events(remaining,w.drone_timer,ExpeditionChallenge.spawn_interval(s)/float(Difficulty.rules(s.difficulty_id).get("drones",1.0)))
 		var wave_index=int(w.mission.get("wave",0))
-		var extra=(wave_index+waves)/3-wave_index/3 if ExpeditionChallenge.profile(s).active else 0
+		var extra=0
+		for wave in waves:extra+=ExpeditionChallenge.wave_size(s,wave_index+wave)-1
 		enemies=(waves+extra)*ExpeditionFlight.salvage_chance(w)
 		result.wear=s.max_hull()*.12*fraction
 		result.success=outcome(s, "excursion")

@@ -89,7 +89,7 @@ static func spawn(world) -> void:
 	if world.drone_timer<=0:
 		var challenge=ExpeditionChallenge.profile(world.run)
 		var wave=int(world.mission.get("wave",0));world.mission.wave=wave+1
-		var count=2 if challenge.active and wave%3==2 else 1
+		var count=ExpeditionChallenge.wave_size(world.run,wave)
 		for i in count:
 			var before=world.entities.size()
 			world.spawn_drone("leech" if type=="cave" else "manta" if type=="surface" else "interceptor")
@@ -176,7 +176,7 @@ static func salvage_chance(world) -> float:
 	var duration = maxf(1.0, float(world.run.exploration.activity.get("duration", 124.0)))
 	var interval = ExpeditionChallenge.spawn_interval(world.run)
 	var waves = maxi(1, ceili(maxf(0.0, duration - 7.0) / interval))
-	var enemies = waves + waves / 3 if ExpeditionChallenge.profile(world.run).active else waves
+	var enemies = ExpeditionChallenge.planned_enemies(world.run, waves)
 	# Budget six normal salvage payouts across the entire planned sortie.
 	return minf(.75, 6.0 / enemies)
 

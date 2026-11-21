@@ -18,3 +18,14 @@ static func complete(world) -> bool:
 static func spawn_interval(state) -> float:
 	if state.exploration.activity.get("type","")=="probe":return 5.5
 	return profile(state).spawn
+
+static func wave_size(state, wave: int) -> int:
+	var active = profile(state).active
+	var extra = active and wave % 3 == 2
+	if active and state.exploration.activity.get("type") == "surface" and wave % 3 == 1: extra = true
+	return 2 if extra else 1
+
+static func planned_enemies(state, waves: int) -> int:
+	var count = 0
+	for wave in waves: count += wave_size(state, wave)
+	return maxi(1,count)

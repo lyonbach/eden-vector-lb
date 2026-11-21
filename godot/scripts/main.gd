@@ -89,6 +89,7 @@ func set_phase(next: String) -> void:
 	phase = next
 	world.active = next == "flight"
 	world.effects_paused = next in ["paused", "menu", "story"]
+	if next=="boss_exit":world.calm_ordnance();audio.stop_weapons()
 	if not world.active: world.cancel_drag()
 	painter.mode = next
 	ui.set_phase("result" if next in ["victory", "stage_clear"] else "loss" if next in ["defeat", "game_over"] else next)
@@ -781,6 +782,7 @@ func begin_expedition(probe: bool) -> bool:
 	excursion_return=world.snapshot()
 	if not ExpeditionLog.start(run,proposal):excursion_return.clear();return false
 	world.begin(run)
+	if proposal.type in ["surface", "cave"]: ExpeditionArt.prepare(ExpeditionBiomes.for_world(world))
 	custom_story("expedition_brief",MissionBriefing.title(proposal,run.galaxy),MissionBriefing.body(run,proposal),4 if proposal.type=="surface" else 5 if proposal.type=="cave" else 1,"flight")
 	return true
 

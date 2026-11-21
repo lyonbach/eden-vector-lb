@@ -20,6 +20,29 @@ const CAVE_FLOOR_MATERIAL := Rect2(.04, .68, .92, .31)
 const CAVE_CEILING_MATERIAL := Rect2(.04, .01, .92, .29)
 static var last_atlas := -1
 static var texture: Texture2D
+const SURFACE_NAMES = ["obsidian", "glacier", "mycelium", "dunes", "leviathan", "tidal"]
+static var surface_index := -1
+static var surface_scenes: Array[Texture2D] = []
+
+static func prepare(profile: Dictionary) -> void:
+	var slot = art_slot(profile.cave, profile.index)
+	if last_atlas != slot.x or texture == null:
+		texture = load(ATLASES[slot.x])
+		last_atlas = slot.x
+	if profile.cave:
+		surface_scenes.clear(); surface_index = -1
+	elif surface_index != profile.index or surface_scenes.size() != 2:
+		surface_scenes.clear()
+		for variant in 2:
+			surface_scenes.append(load("res://assets/revision190/surfaces/%s_%d_v2.jpg" % [SURFACE_NAMES[profile.index], variant]))
+		surface_index = profile.index
+
+static func surface_scene(profile: Dictionary, section: int, legacy_region: Rect2) -> Dictionary:
+	var variant = posmod(section + posmod(profile.seed, 3), 3)
+	return {"texture":texture if variant == 2 else surface_scenes[variant],
+		"region":legacy_region if variant == 2 else Rect2(0,0,1,1),
+		"mirror":posmod(hash(Vector2i(profile.seed,section)),2)==1}
+
 
 static func art_slot(cave: bool, index: int) -> Vector2i:
 	var strip = CAVE_STRIP[index] if cave else index
@@ -32,9 +55,7 @@ static func background(painter) -> void:
 	var profile = ExpeditionBiomes.for_world(world)
 	var size: Vector2 = world.bounds()
 	var slot = art_slot(profile.cave, profile.index)
-	if last_atlas != slot.x or texture == null:
-		texture = load(ATLASES[slot.x])
-		last_atlas = slot.x
+	prepare(profile)
 
 	var travel = ExpeditionFlight.terrain_travel(world, profile)
 	var inset = 2.0 / texture.get_height()
@@ -72,8 +93,12 @@ static func section_anchor(seed: int, section: int) -> float:
 	return inset if posmod(section, 2) == 0 else 1.0 - inset
 
 static func draw_panorama_strip(painter, height: float, region: Rect2, profile: Dictionary, strip: Dictionary) -> void:
-	var left_u = section_anchor(profile.seed, strip.section)
-	var right_u = section_anchor(profile.seed, strip.section + 1)
+	var source = {"texture":texture,"region":region,"mirror":false} if profile.cave else surface_scene(profile, strip.section, region)
+	var source_region: Rect2 = source.region
+	var left_u = section_anchor(profile.seed, strip.section) if profile.cave else .08
+	var right_u = section_anchor(profile.seed, strip.section + 1) if profile.cave else .92
+	if source.mirror:
+		left_u = 1.0-left_u; right_u = 1.0-right_u
 	var columns = 8 if strip.blend > 0 else 1
 	var positions = [0.0, .23, .77, 1.0] if profile.cave else [0.0, 1.0]
 	var image_rows = [0.0, .08, .92, 1.0] if profile.cave else positions
@@ -88,9 +113,9 @@ static func draw_panorama_strip(painter, height: float, region: Rect2, profile: 
 		var alpha = smoothstep(-strip.blend, strip.blend, local_x) if strip.blend > 0 else 1.0
 		for row in positions.size():
 			points.append(Vector2(x, height * positions[row]))
-			uvs.append(region.position + Vector2(u, image_rows[row]) * region.size)
+			uvs.append(source_region.position + Vector2(u, image_rows[row]) * source_region.size)
 			colors.append(Color(light, light, light, alpha))
-	draw_textured_strip(painter, points, uvs, colors, positions.size())
+	draw_textured_strip(painter, points, uvs, colors, positions.size(), source.texture)
 
 static func draw_terrain(painter, size: Vector2, atlas_region: Rect2, profile: Dictionary, travel: float) -> void:
 	var world = painter.world
@@ -112,18 +137,19 @@ static func draw_terrain(painter, size: Vector2, atlas_region: Rect2, profile: D
 	var mid = rect.get_center().y
 	if profile.cave:
 		var ceiling_material = texture_region(atlas_region, CAVE_CEILING_MATERIAL)
-		draw_terrain_face(painter, ceiling_edge, ceiling_material, -2.0, mid, phase + 443.0)
+		draw_terrain_face(painter, ceiling_edge, ceiling_material, -2.0, mid, phase + 443.0, profile, atlas_region)
 	var floor_material = texture_region(atlas_region, CAVE_FLOOR_MATERIAL if profile.cave else SURFACE_MATERIALS[profile.index])
 	var floor_anchor = mid if profile.cave else rect.position.y + rect.size.y * .51
-	draw_terrain_face(painter, floor_edge, floor_material, size.y + 2.0, floor_anchor, phase)
+	draw_terrain_face(painter, floor_edge, floor_material, size.y + 2.0, floor_anchor, phase, profile, atlas_region)
 
 static func draw_terrain_face(painter, edge: PackedVector2Array, material: Rect2,
-		outer_y: float, inner_y: float, travel: float) -> void:
+		outer_y: float, inner_y: float, travel: float, profile: Dictionary, atlas_region: Rect2) -> void:
 	for strip in scroll_strips(edge[-1].x, travel, TERRAIN_REPEAT, TERRAIN_BLEND):
-		draw_terrain_strip(painter, edge, material, outer_y, inner_y, strip)
+		draw_terrain_strip(painter, edge, material, outer_y, inner_y, strip, profile, atlas_region)
 
 static func draw_terrain_strip(painter, edge: PackedVector2Array, material: Rect2,
-		outer_y: float, inner_y: float, strip: Dictionary) -> void:
+		outer_y: float, inner_y: float, strip: Dictionary, profile: Dictionary, atlas_region: Rect2) -> void:
+	var source = {"texture":texture,"mirror":not profile.cave and posmod(strip.section,2)==1}
 	var into_rock = signf(outer_y - inner_y)
 	var points = PackedVector2Array()
 	var uvs = PackedVector2Array()
@@ -146,6 +172,7 @@ static func draw_terrain_strip(painter, edge: PackedVector2Array, material: Rect
 		var bevel = minf(24.0, absf(outer_y - y) * .23)
 		var local_x = x - float(strip.start)
 		var u = .085 + .83 * local_x / TERRAIN_REPEAT
+		if source.mirror: u = 1.0-u
 		var alpha = smoothstep(-strip.blend, strip.blend, local_x) if strip.blend > 0 else 1.0
 		var rows = [y - into_rock * 1.4, y, y + into_rock * bevel, outer_y]
 		for row in 4:
@@ -154,10 +181,10 @@ static func draw_terrain_strip(painter, edge: PackedVector2Array, material: Rect
 			points.append(Vector2(x, rows[row]))
 			uvs.append(material.position + Vector2(u, v) * material.size)
 			colors.append(Color(shade, shade, shade, 0.0 if row == 0 else alpha))
-	draw_textured_strip(painter, points, uvs, colors, 4)
+	draw_textured_strip(painter, points, uvs, colors, 4, source.texture)
 
 static func draw_textured_strip(painter, points: PackedVector2Array, uvs: PackedVector2Array,
-		colors: PackedColorArray, rows: int) -> void:
+		colors: PackedColorArray, rows: int, source_texture: Texture2D) -> void:
 	var indices = PackedInt32Array()
 	var columns = int(points.size() / rows)
 	indices.resize((columns - 1) * (rows - 1) * 6)
@@ -174,7 +201,7 @@ static func draw_textured_strip(painter, points: PackedVector2Array, uvs: Packed
 			indices[triangle + 5] = a + 1
 			triangle += 6
 	RenderingServer.canvas_item_add_triangle_array(painter.get_canvas_item(), indices, points, colors, uvs,
-		PackedInt32Array(), PackedFloat32Array(), texture.get_rid())
+		PackedInt32Array(), PackedFloat32Array(), source_texture.get_rid())
 
 static func objectives(a) -> void:
 	var w=a.world
