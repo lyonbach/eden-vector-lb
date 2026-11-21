@@ -180,7 +180,7 @@ static func objectives(a) -> void:
 	var w=a.world
 	if ExpeditionLog.active(w.run):
 		if w.run.exploration.activity.type in ["probe","rescue"]:
-			a.ship("aegis",w.mission.p,.24,0,.6 if w.mission.failed else 1)
+			a.support_ship("cargo_probe" if w.run.exploration.activity.type=="probe" else "rescue_transport",w.mission.p,.85,0,.6 if w.mission.failed else 1)
 			a.draw_arc(w.mission.p,38,0,TAU,40,Color("c5a6ff"),2,true)
 			if w.run.exploration.activity.type=="rescue":
 				for arc in 4:a.draw_arc(w.mission.p,120,arc*TAU/4,arc*TAU/4+1.1,22,Color("79edcb55"),1.5,true)
@@ -201,7 +201,7 @@ static func objectives(a) -> void:
 					a.poly([tip+delta.normalized()*8,tip-delta.normalized()*7+side,tip-delta.normalized()*7-side],Color("d7c4ffaa"))
 	if not w.run.exploration.passenger.is_empty():
 		var at=ExpeditionFlight.companion(w)
-		a.ship(str(w.run.exploration.passenger.ship),at,.22,w.bank*.5)
+		a.support_ship("rescue_transport",at,.75,w.bank*.5)
 		a.draw_line(at+Vector2(-20,27),at+Vector2(-20+40*w.run.exploration.passenger.hp/100,27),Color("79edcb"),3)
 	var id=w.run.exploration.active_gear
 	if id=="wingmate":a.ship("kestrel",w.player+Vector2(-35,-50+sin(a.clock*3)*5),.12,0)

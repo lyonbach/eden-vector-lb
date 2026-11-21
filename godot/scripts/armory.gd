@@ -21,6 +21,8 @@ static func stats(state) -> Dictionary:
 	if state.weapon_id == "microwave" and state.level >= 110: result.pierce += 2
 	if state.weapon_id == "laser": result.pierce += int(state.level >= 50) + int(state.level >= 80) + int(state.level >= 110)
 	if state.weapon_id == "hybrid": result.damage *= 1 + maxf(0, state.signature_tier() - 1) * .04
+	if state.weapon_id == "hybrid" and state.ship().generation>0 and (state.ship().generation-1)%10==8:
+		result.damage *= SignatureArsenal.homing_efficiency(state)
 	if state.mod_active():
 		if state.weapon_id == "hybrid": result.damage *= 1.06
 		if state.weapon_id == "laser": result.damage *= 1.45; result.interval *= 1.35; result.pierce += 1

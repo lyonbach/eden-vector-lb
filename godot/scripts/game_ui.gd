@@ -643,7 +643,7 @@ func update_hud(run: RunState, world: FlightWorld) -> void:
 	widgets.boss_bar.visible = not boss.is_empty() or boss_defeated; widgets.boss_title.visible = widgets.boss_bar.visible
 	if boss_defeated:
 		widgets.boss_bar.value = 0
-		widgets.boss_title.text = "BOSS YENİLDİ · GERİ ÇEKİLİYOR" if run.stage < 9 else "BOSS YOK EDİLDİ"
+		widgets.boss_title.text = "BOSS YENİLDİ · GERİ ÇEKİLİYOR" if run.stage < 9 else MissionAftermath.t("collapse") if BossCollapse.active(world) else "BOSS YOK EDİLDİ"
 	if not world.mission.is_empty(): widgets.objective.text = world.mission_label()
 	if run.in_belt: widgets.route.text = "GEÇİT KUŞAĞI · ATEŞ KAPALI"
 	var progress = clampf(run.route_time / route.duration, 0, 1)

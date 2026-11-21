@@ -232,14 +232,14 @@ func destroy(entity: Dictionary, split: bool = true) -> void:
 	run.kills += 1
 	if entity.kind == "boss":
 		run.score += 4000
-		notice.emit("BOSS YENİLDİ · GERİ ÇEKİLİYOR" if run.stage < 9 else "BOSS YOK EDİLDİ · GALAKSİ KURTARILDI")
+		notice.emit("BOSS YENİLDİ · GERİ ÇEKİLİYOR" if run.stage < 9 else MissionAftermath.t("collapse"))
 		flash = 0.16; flash_color = Color("ffd89a"); shake = 9.0
 		defeated_boss = entity.duplicate(true)
 		if run.stage < Campaign.STAGES - 1:
 			defeated_boss.retreating=true
 			burst(entity.p+Vector2(-65,12),Color("b5d9ec"),22,170);sound.emit("impact");sound.emit("warning")
 		else:
-			explosion(entity.p,190,true,"boss");sound.emit("explosion_boss")
+			BossCollapse.begin(self,entity)
 		for shot in enemy_shots:
 			if shot.get("owner",-1)==entity.id and shot.get("delay",0)>0:shot.dead=true
 		for hazard in hazards:
@@ -468,6 +468,9 @@ func enemy_attack(entity: Dictionary) -> void:
 			"r": 7.0 if entity.kind == "boss" else 6.0, "damage": 14.0 * factor, "life": 9.0, "dead": false,"look":"orb" if entity.get("technology","")=="solar" else "bolt","color":Color("f3cb79") if entity.get("technology","")=="solar" else Color("fa7a85")})
 
 func tick(dt: float) -> void:
+	if not active or run==null:return
+	BossCollapse.tick(self,dt)
+	if not active:return
 	var area = bounds()
 	run.time += dt; run.route_time += dt
 	announce_cleanup()
@@ -603,7 +606,7 @@ func tick(dt: float) -> void:
 			var ion = run.exploration.active_gear=="ion" and ExpeditionLog.gear_tier(run)>0
 			hit(target, run.missile_stats().damage * run.damage_power() * (.80+ExpeditionLog.gear_tier(run)*.005 if ion else 1), "missile", previous, missile.p); missile.dead = true
 			if ion:target.slow=.6+ExpeditionLog.gear_tier(run)*.05
-			if not target.dead: explosion(missile.p, 24)
+			explosion(missile.p, 38, false, "missile");sound.emit("explosion_missile")
 		if not active:
 			return
 	for ore in minerals:
@@ -775,6 +778,7 @@ func tick_mission(dt: float) -> void:
 			elif run.route_time >= run.route_spec().duration - 2: complete_mission()
 
 func complete_mission() -> void:
+	var reward_before=MissionAftermath.capture(run)
 	if mission.is_empty() or mission.done: return
 	mission.done = true
 	var key = Scenario.mission_key(run)
@@ -782,7 +786,7 @@ func complete_mission() -> void:
 		run.mission_records[key] = true; run.collect("ferrite", 12 * run.mineral_yield()); run.collect("crystal", 8 * run.mineral_yield())
 		if mission.type=="rescue":run.award_credit()
 		run.record_story_task(mission.type)
-	notice.emit("GÖREV TAMAMLANDI · " + Scenario.TITLES[mission.type]); sound.emit("upgrade")
+	notice.emit(MissionAftermath.quick(run,mission.type,reward_before)); sound.emit("upgrade")
 
 func mission_label() -> String:
 	if ExpeditionLog.active(run):
@@ -881,6 +885,7 @@ func announce_cleanup() -> void:
 
 func finish_transition_if_clear() -> void:
 	if not active or not clearing_field() or not field_clear(): return
+	if BossCollapse.active(self): return
 	if not defeated_boss.is_empty():
 		var actor = defeated_boss.duplicate(true); defeated_boss.clear()
 		var spec = Campaign.boss(run.galaxy)

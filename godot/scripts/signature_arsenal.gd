@@ -9,6 +9,11 @@ const TRAIT_HELP = ["Hedefte gecikmeli bir yankı bırakır.", "Yakındaki ikinc
 const RECIPES = [{"crystal":10,"iridium":3,"cobalt":1},{"ferrite":12,"iridium":4,"cobalt":1},{"crystal":12,"cobalt":2},{"ferrite":8,"crystal":6,"iridium":2},{"ferrite":10,"crystal":7,"cobalt":1},{"ferrite":16,"iridium":3},{"crystal":14,"cobalt":2},{"crystal":10,"iridium":5,"cobalt":2},{"ferrite":12,"crystal":5,"iridium":3},{"ferrite":10,"iridium":4,"cobalt":1}]
 static var cache: Dictionary = {}
 
+static func homing_efficiency(state) -> float:
+	# Tracking converts more shots into hits. Pay for that accuracy with lower
+	# early damage; research gradually restores most of the core's output.
+	return .70 + .22 * clampf((state.level-1)/59.0,0,1)
+
 static func profile(generation: int) -> Dictionary:
 	var n = clampi(generation, 1, 100) - 1
 	return {"id": "signature_%03d" % (n + 1), "form": n % 10, "trait": n / 10, "title": FORMS[n % 10] + " / " + TRAITS[n / 10], "description": FORM_HELP[n % 10] + " " + TRAIT_HELP[n / 10], "recipe": RECIPES[n%10].duplicate(), "color": Color.from_hsv(fposmod(.43 + generation * .087, 1), .55, .95)}

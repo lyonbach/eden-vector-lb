@@ -87,6 +87,15 @@ func advance_once():
 	if main.phase=="paused":main.resume_game()
 	if main.phase!="flight":return
 	var s=main.run
+	# F6 may be pressed during the real breakup or cleanup. That boss has
+	# already been defeated; never create or charge for another encounter.
+	if not main.world.defeated_boss.is_empty():
+		s.practice=true
+		for entity in main.world.entities:entity.dead=true
+		main.world.enemy_shots.clear();main.world.hazards.clear()
+		if BossCollapse.active(main.world):BossCollapse.tick(main.world,BossCollapse.DURATION)
+		main.world.finish_transition_if_clear();main.save_game(true)
+		return
 	var estimate=model.estimate(main.world)
 	if estimate.blocked:
 		main.pause_game()
@@ -113,6 +122,7 @@ func advance_once():
 	elif s.route==3:
 		if main.world.get_boss().is_empty():main.world.spawn_boss()
 		main.world.destroy(main.world.get_boss(),false)
+		if BossCollapse.active(main.world):BossCollapse.tick(main.world,BossCollapse.DURATION)
 	else:
 		s.route_time=s.route_spec().duration;main.world.finish_transition_if_clear()
 	main.save_game(true);main.ui.update_hud(main.run,main.world)

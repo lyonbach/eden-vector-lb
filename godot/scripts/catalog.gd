@@ -51,8 +51,8 @@ static func ship_spec(id: String) -> ShipSpec:
 	spec.role += " · " + ShipDoctrine.profile(spec).title
 	spec.speed = minf(560, base.speed + generation * 0.3)
 	spec.magnet = base.magnet + generation * 0.3
-	spec.accent = Color.from_hsv(fposmod(0.43 + generation * 0.087, 1), 0.40, 0.96)
-	spec.art = load("res://assets/ships/%s.svg" % id)
+	spec.accent = HumanFleet.accent(generation)
+	spec.art = HumanFleet.texture(id)
 	if ship_cache.size() >= 12: ship_cache.erase(ship_cache.keys()[0])
 	ship_cache[id] = spec
 	return spec

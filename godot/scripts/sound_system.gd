@@ -34,7 +34,7 @@ var last_blast_priority := 0
 var last_hit: int = -1000
 var pools := {"blast": [], "weapon": [], "hit": [], "ui": []}
 const BLAST_PRIORITY = {"rock_medium": 2, "explosion_medium": 2, "rock_large": 3, "explosion_large": 3,
-	"explosion_boss": 4, "nova": 4}
+	"explosion_boss": 5, "explosion_boss_rupture":4, "explosion_missile":3, "nova": 4}
 const ROCK_CUES = ["rock_small", "rock_medium", "rock_large", "hit_rock", "hit_hull"]
 const WEAPONS = ["pulse", "laser", "plasma", "magma", "microwave", "side_pulse", "side_laser", "side_plasma", "hybrid", "missile"]
 const SHOT_PITCH = [1.0, .973, 1.026, .988, 1.014]
@@ -72,6 +72,9 @@ func _ready() -> void:
 		variants[key] = []
 		for index in range(1, 4):
 			variants[key].append(load("res://assets/audio/rock_sfx/%s_%d.wav" % [key, index]))
+	for cue in ["missile", "explosion_missile", "explosion_boss_rupture"]:
+		variants[cue]=[]
+		for index in [1,2]: variants[cue].append(load("res://assets/audio/%s_%d.wav" % ["missile_launch" if cue=="missile" else cue,index]))
 	set_track("menu")
 
 # Play the complete encoded song from beginning to end, with a single music voice.
@@ -128,6 +131,9 @@ func effect(name: String) -> void:
 	elif name == "rock_small": db = -12.5
 	elif name == "rock_medium": db = -9.0
 	elif name == "rock_large": db = -6.5
+	elif name == "missile": db = -10.5
+	elif name == "explosion_missile": db = -9.0
+	elif name == "explosion_boss_rupture": db = -9.5
 	if blast: db += BLAST_GAIN_DB
 	voice.volume_db = db + (SHOT_GAIN[index % SHOT_GAIN.size()] if weapon else 0.0)
 	voice.play()

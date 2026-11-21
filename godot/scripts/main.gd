@@ -179,7 +179,7 @@ func load_game(slot: String = "active") -> bool:
 		world.reset_field(); saved_phase = "hangar"
 	story_index = clampi(int(data.get("story_index", 0)), 0, 2); story_kind = str(data.get("story_kind", "intro")); story_target = str(data.get("story_target", "flight")); story_payload = data.get("story_payload", {}).duplicate()
 	if not saved_phase in ["flight", "paused", "hangar", "boss_exit", "stage_clear", "galaxy_clear", "victory", "defeat", "game_over", "story"]: saved_phase = "flight"
-	if saved_phase == "boss_exit": outcome_left = 2.5
+	if saved_phase == "boss_exit": outcome_left = .75 if run.stage==9 else 2.5
 	set_phase("paused" if saved_phase == "flight" else saved_phase)
 	if legacy: ui.toast("ÖNCEKİ SEFER KORUNDU · UZUN KAMPANYAYA DEVAM")
 	return true
@@ -234,8 +234,9 @@ func complete_route() -> void:
 	run.route += 1; run.route_time = 0
 	world.reset_field()
 	set_phase("hangar"); save_game(true); audio.effect("upgrade")
+	var arrival_before=MissionAftermath.capture(run)
 	var arrival=ExpeditionLog.arrive(run)
-	if not arrival.is_empty():custom_story("arrival",ExpeditionText.t("rescue"),ExpeditionText.t("arrived") % arrival,4,"hangar")
+	if not arrival.is_empty():custom_story("arrival",ExpeditionText.t("rescue"),MissionAftermath.arrival(run,arrival,arrival_before),4,"hangar",{"after_arrival":arrival,"after_before":arrival_before})
 
 func _on_victory() -> void:
 	if phase != "flight" or run.stage_resolved: return
@@ -252,7 +253,7 @@ func _on_victory() -> void:
 	CampaignProfile.claim(profile, run)
 	PilotLog.observe(profile,run,true)
 	SaveStore.write("profile", profile, player_id)
-	outcome_left = 2.8
+	outcome_left = .75 if run.stage==9 else 2.8
 	set_phase("boss_exit"); save_game(true)
 
 func finish_boss_exit() -> void:
@@ -627,7 +628,7 @@ func request_quit() -> void:
 	get_tree().quit()
 
 func _exit_tree() -> void:
-	Catalog.ship_cache.clear();BossRoster.clear_cache();ExpeditionCreatures.clear_cache()
+	Catalog.ship_cache.clear();BossRoster.clear_cache();ExpeditionCreatures.clear_cache();HumanFleet.clear_cache()
 
 func finish_story() -> void:
 	transition_to(complete_story)
@@ -643,6 +644,13 @@ func story_page_count() -> int:
 
 func show_story_page() -> void:
 	var page = Story.intro_page(story_index) if story_kind == "intro" else Story.ending_page(story_index, run) if story_kind == "ending" else story_payload.pages[story_index] if story_kind == "chapter" else story_payload if story_kind in ["event", "belt_warning","expedition_brief","expedition_result","arrival"] else Story.transmission(run.galaxy, run)
+	if story_kind=="expedition_result" and story_payload.has("after_event"):
+		page=story_payload.duplicate(true)
+		page.title=ExpeditionText.t("success" if story_payload.after_success else "failure")
+		page.text=MissionAftermath.result(run,story_payload.after_event,story_payload.after_success,story_payload.after_before)
+	elif story_kind=="arrival" and story_payload.has("after_arrival"):
+		page=story_payload.duplicate(true);page.title=ExpeditionText.t("rescue")
+		page.text=MissionAftermath.arrival(run,story_payload.after_arrival,story_payload.after_before)
 	ui.show_story(page, story_index + 1, story_page_count())
 	if story_kind=="expedition_brief" and ExpeditionLog.active(run):ui.show_site_illustration(world)
 
@@ -746,8 +754,9 @@ func save_named(index: int) -> bool:
 	ui.update_save_state(can_manual_save(),has_manual_save());show_saves()
 	return ok
 
-func custom_story(kind: String,title: String,body: String,image: int,target: String) -> void:
+func custom_story(kind: String,title: String,body: String,image: int,target: String,context: Dictionary={}) -> void:
 	story_kind=kind;story_index=0;story_target=target;story_payload={"title":title,"text":body,"image":image}
+	story_payload.merge(context,true)
 	set_phase("story");save_game()
 
 func begin_expedition(probe: bool) -> bool:
@@ -766,14 +775,13 @@ func begin_expedition(probe: bool) -> bool:
 
 func finish_expedition(success: bool) -> void:
 	if not ExpeditionLog.active(run):return
+	var reward_before=MissionAftermath.capture(run)
 	var event=ExpeditionLog.finish(run,success)
 	if not excursion_return.is_empty():world.restore(run,excursion_return)
 	else:world.reset_field()
 	excursion_return.clear()
-	var body=ExpeditionText.t("success_help" if success else "failure_help")
-	if event.type=="probe":body=ExpeditionText.t("probe_result_ok" if success else "probe_result_fail")
+	var body=MissionAftermath.result(run,event,success,reward_before)
 	if success:
 		var gear=ExpeditionBiomes.reward(event,run.galaxy)
 		gear_index=maxi(0, ExpeditionLog.available_gears(run).find(gear))
-		body+="\n\n"+ExpeditionText.t(gear)+"\n"+ExpeditionText.t(gear+"_help")
-	custom_story("expedition_result",ExpeditionText.t("success" if success else "failure"),body,4 if success else 1,"hangar")
+	custom_story("expedition_result",ExpeditionText.t("success" if success else "failure"),body,4 if success else 1,"hangar",{"after_event":event,"after_success":success,"after_before":reward_before})

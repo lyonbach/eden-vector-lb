@@ -24,6 +24,7 @@ func finish_stage(main, galaxy: int, stage: int) -> int:
 			main._on_action("depart", "")
 	if main.world.get_boss().is_empty(): return -1
 	main.world.hit(main.world.get_boss(), 1000000000)
+	if BossCollapse.active(main.world):BossCollapse.tick(main.world,BossCollapse.DURATION)
 	return stops
 
 func run_tests() -> void:

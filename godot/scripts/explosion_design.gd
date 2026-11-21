@@ -1,8 +1,8 @@
 class_name ExplosionDesign
 extends RefCounted
 
-const STYLES=["rock","ice","metal","crystal","organic","fighter","capital","boss","player"]
-const COLORS={"rock":"d4ae85","ice":"9deaff","metal":"ffcb7c","crystal":"ceacff","organic":"a6efa5","fighter":"ffb673","capital":"ff9e66","boss":"dcc0ff","player":"92dfff"}
+const STYLES=["rock","ice","metal","crystal","organic","fighter","capital","boss","player","missile"]
+const COLORS={"rock":"d4ae85","ice":"9deaff","metal":"ffcb7c","crystal":"ceacff","organic":"a6efa5","fighter":"ffb673","capital":"ff9e66","boss":"dcc0ff","player":"92dfff","missile":"ffc477"}
 
 static func for_entity(entity: Dictionary) -> String:
 	if entity.kind=="boss":return "boss"
@@ -13,7 +13,7 @@ static func for_entity(entity: Dictionary) -> String:
 static func create(world,at: Vector2,radius: float,heavy: bool,style: String) -> void:
 	if not STYLES.has(style):style="capital" if heavy else "fighter"
 	if world.explosions.size()>=14:world.explosions.pop_front()
-	var duration={"rock":.7,"ice":.85,"metal":.8,"crystal":.95,"organic":1.0,"fighter":.85,"capital":1.4,"boss":2.1,"player":1.6}[style]
+	var duration={"rock":.7,"ice":.85,"metal":.8,"crystal":.95,"organic":1.0,"fighter":.85,"capital":1.4,"boss":2.1,"player":1.6,"missile":.85}[style]
 	world.explosions.append({"p":at,"r":radius,"age":0.0,"duration":duration,"rotation":world.fx.randf()*TAU,"heavy":heavy,"style":style,"variant":world.fx.randi_range(0,2)})
 	var color=Color(COLORS[style])
 	world.burst(at,color,mini(50,8+int(radius*.16)) if not heavy else 42,140+minf(radius*1.4,230))
@@ -22,7 +22,7 @@ static func create(world,at: Vector2,radius: float,heavy: bool,style: String) ->
 			if world.particles.size()>=450:break
 			var life=world.fx.randf_range(.4,1.1)
 			world.particles.append({"p":at,"v":Vector2.from_angle(world.fx.randf()*TAU)*world.fx.randf_range(45,180),"life":life,"total":life,"size":world.fx.randf_range(1,3),"color":color,"mote":style=="organic","shard_fx":style!="organic"})
-	world.shake=maxf(world.shake,minf(7,radius*(.025 if style in ["ice","organic"] else .045)))
+	if style!="missile":world.shake=maxf(world.shake,minf(7,radius*(.025 if style in ["ice","organic"] else .045)))
 	if heavy or radius>=78:world.tactile.emit("blast")
 
 static func draw(a,b: Dictionary) -> void:
@@ -61,7 +61,7 @@ static func draw(a,b: Dictionary) -> void:
 		a.draw_arc(at,radius*(.2+u),rot,rot+PI*1.3,32,Color(c,(1-u)*.25),2,true)
 		return
 	# Ships ignite; larger reactors cascade into delayed secondary detonations.
-	var cores=4 if kind=="boss" else 3 if kind in ["capital","player"] else 1
+	var cores=4 if kind=="boss" else 3 if kind in ["capital","player"] else 2 if kind=="missile" else 1
 	for i in cores:
 		var local_age=age-i*(.19 if kind=="boss" else .12)
 		if local_age<0:continue

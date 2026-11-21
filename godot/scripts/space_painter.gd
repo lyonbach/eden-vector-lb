@@ -155,7 +155,7 @@ func _draw() -> void:
 		elif entity.kind == "boss": boss(entity)
 		elif entity.kind in ["manta", "leech"]: creature(entity)
 		else: drone(entity)
-	if not world.defeated_boss.is_empty() and world.defeated_boss.get("retreating",false):boss(world.defeated_boss)
+	if not world.defeated_boss.is_empty() and (world.defeated_boss.get("retreating",false) or world.defeated_boss.get("breaking",false)):boss(world.defeated_boss)
 	if not world.escape_actor.is_empty():
 		boss(world.escape_actor)
 		glow(world.escape_actor.p + Vector2(-110, 0), 100, Color("ffb56f"), 0.8)
@@ -170,7 +170,8 @@ func _draw() -> void:
 		if not ore.dead: mineral(ore)
 	for missile in world.missiles:
 		if missile.trail.size() > 1:
-			draw_polyline(PackedVector2Array(missile.trail), Color("81bbaa88"), 2, true)
+			draw_polyline(PackedVector2Array(missile.trail), Color("8bd9dca0"), 3.2, true)
+			draw_polyline(PackedVector2Array(missile.trail), Color("e0fcffb0"), 1.1, true)
 		draw_set_transform(missile.p, missile.angle)
 		glow(Vector2(-8, 0), 20, Color("7ef4cc"), 0.5)
 		poly([Vector2(12, 0), Vector2(-8, -4), Vector2(-5, 0), Vector2(-8, 4)], Color("e0eee3"))
@@ -334,16 +335,16 @@ static func exhaust_strength(horizontal_speed: float) -> float:
 func ship(id: String, at: Vector2, scale_factor: float, rotation: float, alpha: float = 1.0, thrust: float = .34) -> void:
 	var spec: ShipSpec = Catalog.ship_spec(id)
 	draw_set_transform(at, rotation, Vector2.ONE * scale_factor)
-	for side in [-1, 1]:
-		var y = side * 27.0
+	for engine in (HumanFleet.engines(id) if spec.art.resource_path.ends_with("_v2.webp") else [Vector2(-106,-27),Vector2(-106,27)]):
+		var side=signf(engine.y);var y=engine.y;var rear=engine.x
 		var length = 35 + 103 * thrust + sin(clock * 42 + side) * (2.5 + thrust * 4)
 		var width = 6 + 6 * thrust
 		var accent = Color("9ceaff").lerp(spec.accent, .30)
-		glow(Vector2(-126 - length * .18, y), 20 + thrust * 13, accent, .54 * alpha)
-		draw_polygon(PackedVector2Array([Vector2(-106, y - width), Vector2(-106 - length * .48, y - width * .53),
-			Vector2(-106 - length, y), Vector2(-106 - length * .46, y + width * .6), Vector2(-106, y + width)]),
+		glow(Vector2(rear - 20 - length * .18, y), 20 + thrust * 13, accent, .54 * alpha)
+		draw_polygon(PackedVector2Array([Vector2(rear, y - width), Vector2(rear - length * .48, y - width * .53),
+			Vector2(rear - length, y), Vector2(rear - length * .46, y + width * .6), Vector2(rear, y + width)]),
 			PackedColorArray([Color(accent, .90 * alpha), Color(accent, .49 * alpha), Color(accent, 0), Color(accent, .42 * alpha), Color(accent, .90 * alpha)]))
-		poly([Vector2(-107, y - 3.5), Vector2(-112 - length * .56, y), Vector2(-107, y + 3.5)], Color("e6faff", .94 * alpha))
+		poly([Vector2(rear-1, y - 3.5), Vector2(rear-6 - length * .56, y), Vector2(rear-1, y + 3.5)], Color("e6faff", .94 * alpha))
 	draw_texture_rect(spec.art, Rect2(-160, -100, 330, 200), false, Color(1, 1, 1, alpha))
 	draw_set_transform(Vector2.ZERO)
 
@@ -495,6 +496,7 @@ func drone(entity: Dictionary) -> void:
 		draw_line(entity.p, world.player, Color("ff657c44"), 1, true)
 
 func boss(entity: Dictionary) -> void:
+	if BossCollapse.opacity(entity)<=0:return
 	var accent: Color = entity.get("color", Color("ee9d69"))
 	var type = int(entity.get("archetype", 0)) % 10
 	var identity=int(entity.get("identity",world.run.galaxy if world!=null and world.run!=null else 0))
@@ -507,9 +509,12 @@ func boss(entity: Dictionary) -> void:
 		for side in [-1, 1]:
 			glow(Vector2(145, side * 65), 49, accent, 0.35)
 			poly([Vector2(143, side * 65 - 8), Vector2(209 + sin(clock * 22) * 10, side * 65), Vector2(143, side * 65 + 8)], Color(accent, 0.6))
-	draw_texture_rect(hull_art, Rect2(-180, -130, 360, 260), false, Color.WHITE.lerp(Color("ffe6bb"), entity.hit * 3))
+	var hull_tint = Color.WHITE.lerp(Color("ffe6bb"), entity.hit * 3)
+	if entity.get("breaking",false): hull_tint=hull_tint.lerp(Color("6a5450"),clampf(entity.get("collapse_age",0)/2.8,0,.65))
+	hull_tint.a=BossCollapse.opacity(entity)
+	draw_texture_rect(hull_art, Rect2(-180, -130, 360, 260), false, hull_tint)
 	if CosmicRegions.dyson(identity) and not detailed:DysonArt.boss(self,entity)
-	if int(entity.get("rank",0))>=3 and not entity.get("retreating",false):
+	if int(entity.get("rank",0))>=3 and not entity.get("retreating",false) and not entity.get("breaking",false):
 		var armored=BossArsenal.armor(entity)<1
 		for i in 3:
 			var angle=PI*.65+i*.3
@@ -536,7 +541,7 @@ func boss(entity: Dictionary) -> void:
 			var at=Vector2(55+n*18,sin(clock*3+n)*18+30)
 			glow(at,24+n*3,Color("405269"),.30)
 		draw_polyline(PackedVector2Array([Vector2(-75,-12),Vector2(-40,6),Vector2(-15,-5),Vector2(23,15)]),Color("b9e8ff"),1.8,true)
-	if entity.cooldown < 0.70 and not entity.get("retreating",false):
+	if entity.cooldown < 0.70 and not entity.get("retreating",false) and not entity.get("breaking",false):
 		glow(Vector2(-115, 0), 44, accent, 0.45 + sin(clock * 25) * 0.25)
 	draw_set_transform(Vector2.ZERO)
 
@@ -548,18 +553,29 @@ func draw_mission() -> void:
 	draw_set_transform(p)
 	glow(Vector2.ZERO, 75, color, 0.3)
 	if m.type == "rescue":
-		poly([Vector2(-25, -15), Vector2(17, -22), Vector2(29, 0), Vector2(17, 22), Vector2(-25, 15)], Color("d1d8cc"), color, 2)
-		draw_rect(Rect2(-12, -8, 20, 16), Color("2c6579")); draw_line(Vector2(-2, -5), Vector2(-2, 5), color, 3, true)
+		var art=HumanFleet.support("rescue_transport")
+		if art!=null:draw_texture_rect(art,Rect2(-48,-30,96,60),false)
 		draw_arc(Vector2.ZERO, 68, clock, clock + 4, 40, Color(color, 0.35), 1.5, true)
 	elif m.type == "relay":
 		poly([Vector2(-20, 0), Vector2.ZERO + Vector2(0, -27), Vector2(20, 0), Vector2(0, 27)], Color("405972"), color, 2)
 		draw_arc(Vector2.ZERO, 120, 0, TAU, 70, Color(color, 0.2), 1, true)
 		draw_arc(Vector2.ZERO, 34, -PI / 2, -PI / 2 + maxf(0.01, TAU * m.progress / 4), 40, color, 4, true)
 	else:
-		poly([Vector2(-62, -22), Vector2(19, -30), Vector2(54, 0), Vector2(19, 30), Vector2(-62, 22)], Color("4c6576"), color, 2)
-		for i in 4: draw_rect(Rect2(-49 + i * 17, -16, 12, 32), Color("95aaa1"))
+		var art=HumanFleet.support("atlas_escort")
+		if art!=null:draw_texture_rect(art,Rect2(-76,-46,152,92),false)
 		draw_rect(Rect2(-58, 41, 116, 5), Color("172d36")); draw_rect(Rect2(-58, 41, 116 * maxf(0, m.hp / 180), 5), color)
 	draw_string(font, Vector2(-65, -45), Loc.t("KURTARMA KAPSÜLÜ" if m.type == "rescue" else "RÖLE / YAKININDA KAL" if m.type == "relay" else "ATLAS KONVOYU"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, color)
+	draw_set_transform(Vector2.ZERO)
+
+func support_ship(kind: String, at: Vector2, scale_factor: float=1.0, rotation: float=0.0, alpha: float=1.0) -> void:
+	var art=HumanFleet.support(kind)
+	if art==null:return
+	draw_set_transform(at,rotation,Vector2.ONE*scale_factor)
+	var engines=[Vector2(-46,0)] if kind=="cargo_probe" else [Vector2(-46,-12),Vector2(-46,12)]
+	for engine in engines:
+		glow(engine+Vector2(-6,0),11,Color("a4e7ef"),.35*alpha)
+		draw_line(engine,engine+Vector2(-19-sin(clock*31)*4,0),Color("c7f4f7"),2,true)
+	draw_texture_rect(art,Rect2(-64,-39,128,78),false,Color(1,1,1,alpha))
 	draw_set_transform(Vector2.ZERO)
 
 func creature(entity: Dictionary) -> void:
