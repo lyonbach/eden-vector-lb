@@ -973,7 +973,8 @@ func refresh_difficulty_page() -> void:
 		choice.add_theme_stylebox_override("disabled",choice.get_theme_stylebox("pressed"))
 		choice.add_theme_color_override("font_disabled_color",MINT)
 		choice.text=Difficulty.rules(id).title+("\nKİLİTLİ" if locked else "")
-		choice.tooltip_text=Loc.t(Difficulty.LOCK_HELP) if locked else ""
+		# The requirement already has a dedicated line below; a tooltip covers choices.
+		choice.tooltip_text=""
 		choice.self_modulate=MUTED if locked else Color.WHITE
 		choice.add_theme_font_size_override("font_size",18 if locked else 20)
 		choice.set_meta("original_font_size",18 if locked else 20)
@@ -1178,9 +1179,13 @@ func build_new_game(s: Vector2) -> void:
 		var id = Difficulty.ORDER[n]
 		widgets["difficulty_" + id] = button(p, Difficulty.rules(id).title,
 			Rect2(74 + (n%4) * (difficulty_width + 10), 274, difficulty_width, 56), "difficulty", id)
-	widgets.difficulty_info = text(p, "", Rect2(22, 333, s.x - 44, 42), 16, TEXT)
+		# Two-line locked labels otherwise exceed 56px with desktop's 12px padding.
+		for state in ["normal","hover","pressed","disabled","focus"]:
+			widgets["difficulty_"+id].get_theme_stylebox(state).set_content_margin_all(6)
+	var start_y=s.y-60
+	widgets.difficulty_info = text(p, "", Rect2(22,333,s.x-44,minf(42,start_y-333-6)),16,TEXT)
 	widgets.difficulty_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	button(p,ExpeditionText.t("start"),Rect2(22,s.y-64,s.x-44,56),"start_selected","",true)
+	widgets.new_game_start=button(p,ExpeditionText.t("start"),Rect2(22,start_y,s.x-44,56),"start_selected","",true)
 	if new_game_ids.is_empty():new_game_ids=Catalog.SHIPS.keys()
 	rebuild_new_game_cards()
 

@@ -7,6 +7,7 @@ const TRAITS = ["YANKI", "ZİNCİR", "BUZ", "KOR", "PARÇALANMA", "ÇEKİM", "SE
 const FORM_HELP = ["Birbirine dolanan iki enerji akışı.", "Ardışık uzun delici darbeler.", "Kısa yörüngeden fırlayan enerji küreleri.", "İleri gidip geri kıvrılan bıçaklar.", "Beş parçalı geniş kristal yelpaze.", "Kısa menzilli, geniş etkili sıcak plazma.", "Yayılan hilal biçimli enerji cephesi.", "Yavaş şarjlı, güçlü iyon mızrağı.", "Yakın hedefe yönelen avcı atışları.", "Önü ve çapraz yanları koruyan atışlar."]
 const TRAIT_HELP = ["Hedefte gecikmeli bir yankı bırakır.", "Yakındaki ikinci hedefe enerji zincirler.", "Hedefi kısa süre yavaşlatır.", "Zırhta kısa süre yanan iz bırakır.", "Vuruşta iki küçük parça saçar.", "Atışların çevresindeki madenleri çeker.", "Yakın hedefe bir kez seker.", "Bir ek hedefi deler.", "Küçük bir alana şok hasarı verir.", "Her sekiz vuruşta küçük bir alan darbesi üretir."]
 const RECIPES = [{"crystal":10,"iridium":3,"cobalt":1},{"ferrite":12,"iridium":4,"cobalt":1},{"crystal":12,"cobalt":2},{"ferrite":8,"crystal":6,"iridium":2},{"ferrite":10,"crystal":7,"cobalt":1},{"ferrite":16,"iridium":3},{"crystal":14,"cobalt":2},{"crystal":10,"iridium":5,"cobalt":2},{"ferrite":12,"crystal":5,"iridium":3},{"ferrite":10,"iridium":4,"cobalt":1}]
+const FIRE_CUES = ["hybrid","laser","plasma","signature_return","pulse","magma","microwave","laser","signature_hunter","signature_crossfire"]
 static var cache: Dictionary = {}
 
 static func homing_efficiency(state) -> float:
@@ -55,7 +56,7 @@ static func emit(world) -> void:
 				"travel": 0.0, "previous_travel": 0.0, "remaining": remaining + int(effect_id == 7) + int(effect_id == 7 and state.signature_tier() >= 3), "hits": [],
 				"life": 0.65 if form == 5 else 1.65, "dead": false, "source": "signature", "form": form, "trait": effect_id,
 				"delay": i*.055 if form == 1 else 0.0, "age": 0.0, "phase": float(i) * TAU / count, "color": p.color, "sig_tier": state.signature_tier(), "resonance": 0})
-	world.sound.emit(["hybrid","laser","plasma","side_plasma","pulse","magma","microwave","laser","missile","side_pulse"][form])
+	world.sound.emit(FIRE_CUES[form])
 
 static func steer(world, shot: Dictionary, dt: float) -> void:
 	shot.age += dt

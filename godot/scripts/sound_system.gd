@@ -36,7 +36,13 @@ var pools := {"blast": [], "weapon": [], "hit": [], "ui": []}
 const BLAST_PRIORITY = {"rock_medium": 2, "explosion_medium": 2, "rock_large": 3, "explosion_large": 3,
 	"explosion_boss": 5, "explosion_boss_rupture":4, "explosion_missile":3, "nova": 4}
 const ROCK_CUES = ["rock_small", "rock_medium", "rock_large", "hit_rock", "hit_hull"]
-const WEAPONS = ["pulse", "laser", "plasma", "magma", "microwave", "side_pulse", "side_laser", "side_plasma", "hybrid", "missile"]
+const WEAPONS = ["pulse", "laser", "plasma", "magma", "microwave", "side_pulse", "side_laser", "side_plasma", "hybrid", "missile", "signature_return", "signature_hunter", "signature_crossfire"]
+# Main signature emitters need a foreground cue independent of quiet auxiliaries.
+const SIGNATURE_SOUNDS = {
+	"signature_return":{"source":"side_plasma","db":-9.0},
+	"signature_hunter":{"source":"hybrid","db":-12.0},
+	"signature_crossfire":{"source":"pulse","db":-15.0}
+}
 const SHOT_PITCH = [1.0, .973, 1.026, .988, 1.014]
 const SHOT_GAIN = [0.0, -.65, -.30, -.82, -.18]
 var sfx_limiter: AudioEffectHardLimiter
@@ -75,6 +81,10 @@ func _ready() -> void:
 	for cue in ["missile", "explosion_missile", "explosion_boss_rupture"]:
 		variants[cue]=[]
 		for index in [1,2]: variants[cue].append(load("res://assets/audio/%s_%d.wav" % ["missile_launch" if cue=="missile" else cue,index]))
+	for cue in SIGNATURE_SOUNDS:
+		var source=SIGNATURE_SOUNDS[cue].source
+		if variants.has(source): variants[cue]=variants[source]
+		else: sounds[cue]=sounds[source]
 	set_track("menu")
 
 # Play the complete encoded song from beginning to end, with a single music voice.
@@ -134,6 +144,7 @@ func effect(name: String) -> void:
 	elif name == "missile": db = -10.5
 	elif name == "explosion_missile": db = -9.0
 	elif name == "explosion_boss_rupture": db = -9.5
+	if SIGNATURE_SOUNDS.has(name): db = SIGNATURE_SOUNDS[name].db
 	if blast: db += BLAST_GAIN_DB
 	voice.volume_db = db + (SHOT_GAIN[index % SHOT_GAIN.size()] if weapon else 0.0)
 	voice.play()
