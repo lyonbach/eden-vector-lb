@@ -1,0 +1,1797 @@
+{
+  "version": 2,
+  "generator": "Built-in image_gen; 212 individually generated images. JPEG/WebP compression only.",
+  "bosses": [
+    {
+      "identity": 0,
+      "galaxy": 1,
+      "captain": "VARKON",
+      "faction": "IRON COVENANT",
+      "palette": "amber and weathered copper",
+      "portrait": {
+        "file": "bosses/portraits/captain_001_v2.jpg",
+        "sha256": "f4c6c7eef442258fd1cbdcb4a8991f7db0bd037714774255e72a3a30b5c505d4",
+        "bytes": 120265
+      },
+      "ship": {
+        "file": "bosses/ships/boss_001_v2.webp",
+        "sha256": "1acd4674d249a576908c0eda206557df6f41a3948b0e135e3daeb758c8ee784a",
+        "bytes": 100886
+      }
+    },
+    {
+      "identity": 1,
+      "galaxy": 2,
+      "captain": "ORVEX",
+      "faction": "FROST CHOIR",
+      "palette": "icy cyan and oxidised silver",
+      "portrait": {
+        "file": "bosses/portraits/captain_002_v2.jpg",
+        "sha256": "e9c7ffe624622cad4a5dbb8a446214676c485e51c7d6b4fbfc6a402fbb295a22",
+        "bytes": 117413
+      },
+      "ship": {
+        "file": "bosses/ships/boss_002_v2.webp",
+        "sha256": "a47cca44753b4311438ed9ce175bc6f0d3e0aaaffc1dd1c7a417e763bb2d3933",
+        "bytes": 127040
+      }
+    },
+    {
+      "identity": 2,
+      "galaxy": 3,
+      "captain": "SARETH",
+      "faction": "OBSIDIAN ORACLES",
+      "palette": "muted amethyst and dark titanium",
+      "portrait": {
+        "file": "bosses/portraits/captain_003_v2.jpg",
+        "sha256": "20e930f3bf6553efadde718e2345f2c60898e964ce9b213340d410281aeaf33f",
+        "bytes": 99589
+      },
+      "ship": {
+        "file": "bosses/ships/boss_003_v2.webp",
+        "sha256": "91bbe2df1d573aa9ac2d1ee0c9749a85a1a7e8e1e8385d532878fba6a680d5b7",
+        "bytes": 112932
+      }
+    },
+    {
+      "identity": 3,
+      "galaxy": 4,
+      "captain": "KORDA",
+      "faction": "EMBER BROOD",
+      "palette": "burnished orange and dark iron",
+      "portrait": {
+        "file": "bosses/portraits/captain_004_v2.jpg",
+        "sha256": "be3ce699d96022d9eb8d514044ff64975bb45198ebf85ce30623679b019cbd7c",
+        "bytes": 104291
+      },
+      "ship": {
+        "file": "bosses/ships/boss_004_v2.webp",
+        "sha256": "a9f61c1b343775f0fdd83d7f95f8c2c6368f6114ad5b12895ad9f92f2e516446",
+        "bytes": 127596
+      }
+    },
+    {
+      "identity": 4,
+      "galaxy": 5,
+      "captain": "NYRAX",
+      "faction": "VERDANT HUNTERS",
+      "palette": "jade green and pale bone",
+      "portrait": {
+        "file": "bosses/portraits/captain_005_v2.jpg",
+        "sha256": "bd359c8f52381ca8bb9e786aef41d3d48e0b19e80fa7b55b2aee12f4be34a75e",
+        "bytes": 109839
+      },
+      "ship": {
+        "file": "bosses/ships/boss_005_v2.webp",
+        "sha256": "46c893875120b2580b4c8390f85bc0e39a403d37e829c8ea69909f2aefa19c43",
+        "bytes": 72272
+      }
+    },
+    {
+      "identity": 5,
+      "galaxy": 6,
+      "captain": "THALEN",
+      "faction": "CRIMSON LEGION",
+      "palette": "desaturated crimson and gunmetal",
+      "portrait": {
+        "file": "bosses/portraits/captain_006_v2.jpg",
+        "sha256": "451a5ecf301fb1dd333765119d4d4f247e6ceffeaa52704a359661a05ecff45a",
+        "bytes": 95652
+      },
+      "ship": {
+        "file": "bosses/ships/boss_006_v2.webp",
+        "sha256": "ac74533f6c0cdc889b9857a156a5657d82b00cafd1cecc18a85f56fbda038771",
+        "bytes": 109382
+      }
+    },
+    {
+      "identity": 6,
+      "galaxy": 7,
+      "captain": "ZORVA",
+      "faction": "SOLAR SENTINELS",
+      "palette": "pale gold and warm ivory",
+      "portrait": {
+        "file": "bosses/portraits/captain_007_v2.jpg",
+        "sha256": "f9909d318f75bbb651109cf8c3f3f8c27bacd532c9e756ff66c8c38dff83b369",
+        "bytes": 103634
+      },
+      "ship": {
+        "file": "bosses/ships/boss_007_v2.webp",
+        "sha256": "38ac20a3b9fedc15b3e4375761f0ac666faed5efe1c481f95addff5f84c7e205",
+        "bytes": 107212
+      }
+    },
+    {
+      "identity": 7,
+      "galaxy": 8,
+      "captain": "VEYRA",
+      "faction": "TIDAL EXILES",
+      "palette": "sea teal and aged platinum",
+      "portrait": {
+        "file": "bosses/portraits/captain_008_v2.jpg",
+        "sha256": "381869d73bc7ce7fe4e2f706e56be963430f3c73db811b2e3dcf704a6299b0c2",
+        "bytes": 112319
+      },
+      "ship": {
+        "file": "bosses/ships/boss_008_v2.webp",
+        "sha256": "5ce294dab68cdc4fa64c66ee872f4e205d07ff1511719e340af453a0a20524f3",
+        "bytes": 114250
+      }
+    },
+    {
+      "identity": 8,
+      "galaxy": 9,
+      "captain": "ARKHEL",
+      "faction": "STARBREAKERS",
+      "palette": "electric blue and blackened cobalt",
+      "portrait": {
+        "file": "bosses/portraits/captain_009_v2.jpg",
+        "sha256": "46163bf3d90697d8541896ad8774682d378eb4fccf753bf95c75982080f8be92",
+        "bytes": 108973
+      },
+      "ship": {
+        "file": "bosses/ships/boss_009_v2.webp",
+        "sha256": "e2d5aa1f7bc19992b74c7567402257b9d4b11e332537769f3871757661cdc9d6",
+        "bytes": 121156
+      }
+    },
+    {
+      "identity": 9,
+      "galaxy": 10,
+      "captain": "MORVEN",
+      "faction": "VOID REGENTS",
+      "palette": "cold pearl and restrained violet",
+      "portrait": {
+        "file": "bosses/portraits/captain_010_v2.jpg",
+        "sha256": "8e64b48cc7eac0c71b8971f6cae4fbbfd5d2d4978ff0e39a67560ac9d6bfe91a",
+        "bytes": 88192
+      },
+      "ship": {
+        "file": "bosses/ships/boss_010_v2.webp",
+        "sha256": "1970ca0bc1c133eae155d260273767d0bdccafc290182108d5f4eedc151fbdf0",
+        "bytes": 92632
+      }
+    },
+    {
+      "identity": 10,
+      "galaxy": 11,
+      "captain": "DRAKIS",
+      "faction": "IRON COVENANT",
+      "palette": "amber and weathered copper",
+      "portrait": {
+        "file": "bosses/portraits/captain_011_v2.jpg",
+        "sha256": "22324d486ab8ef9664af07e18ec0396cbe43462f34842025f6022996bcf49d40",
+        "bytes": 112303
+      },
+      "ship": {
+        "file": "bosses/ships/boss_011_v2.webp",
+        "sha256": "304c15896190f612b54d55fac445ea955cfd875a8984756559c11962dd604cb9",
+        "bytes": 85534
+      }
+    },
+    {
+      "identity": 11,
+      "galaxy": 12,
+      "captain": "ISEL",
+      "faction": "FROST CHOIR",
+      "palette": "icy cyan and oxidised silver",
+      "portrait": {
+        "file": "bosses/portraits/captain_012_v2.jpg",
+        "sha256": "317147bc7881585ae0906d99520ae21b7b6a3bb8cc5d3766117e3592c04d7945",
+        "bytes": 110006
+      },
+      "ship": {
+        "file": "bosses/ships/boss_012_v2.webp",
+        "sha256": "382e90f5dffb3d0588206e7116c036511b66ef61b6cf1438e372c82a191eaa6c",
+        "bytes": 103244
+      }
+    },
+    {
+      "identity": 12,
+      "galaxy": 13,
+      "captain": "KHEZRA",
+      "faction": "OBSIDIAN ORACLES",
+      "palette": "muted amethyst and dark titanium",
+      "portrait": {
+        "file": "bosses/portraits/captain_013_v2.jpg",
+        "sha256": "1971eba4b6e5186b7c81b25112a084709ba1a4eb4df4ba69741bd3c2e7d36a8a",
+        "bytes": 90042
+      },
+      "ship": {
+        "file": "bosses/ships/boss_013_v2.webp",
+        "sha256": "f98e9934e0a73bb00725d2670cbdb5a0ab5d178839975f62fcbd257dd00d6dab",
+        "bytes": 105898
+      }
+    },
+    {
+      "identity": 13,
+      "galaxy": 14,
+      "captain": "NAEV",
+      "faction": "EMBER BROOD",
+      "palette": "burnished orange and dark iron",
+      "portrait": {
+        "file": "bosses/portraits/captain_014_v2.jpg",
+        "sha256": "c2bf11d373d49e6ec34576bcda49cc301e404125bd523b7ec4a1ac17a0f12844",
+        "bytes": 99490
+      },
+      "ship": {
+        "file": "bosses/ships/boss_014_v2.webp",
+        "sha256": "d00663d729878c2663bc7d3269b27b66bf283f5705a1d7146622eb7b9294a044",
+        "bytes": 100990
+      }
+    },
+    {
+      "identity": 14,
+      "galaxy": 15,
+      "captain": "RHYX",
+      "faction": "VERDANT HUNTERS",
+      "palette": "jade green and pale bone",
+      "portrait": {
+        "file": "bosses/portraits/captain_015_v2.jpg",
+        "sha256": "09134d07e5686d9b91de400a6429984dfddf02b0c83159803e320768765dfb28",
+        "bytes": 98051
+      },
+      "ship": {
+        "file": "bosses/ships/boss_015_v2.webp",
+        "sha256": "4a2d594a6094fe0ff903855cd52be366c9e76925d5ce5a2a16abc5f0f1b12d63",
+        "bytes": 86258
+      }
+    },
+    {
+      "identity": 15,
+      "galaxy": 16,
+      "captain": "VOLGRAN",
+      "faction": "CRIMSON LEGION",
+      "palette": "desaturated crimson and gunmetal",
+      "portrait": {
+        "file": "bosses/portraits/captain_016_v2.jpg",
+        "sha256": "6f35535f79186b45b84697783e3d34352d846ce952757c9e7dea89a632422fbb",
+        "bytes": 89345
+      },
+      "ship": {
+        "file": "bosses/ships/boss_016_v2.webp",
+        "sha256": "4b380357fb711722e1381cac82caf5f453fd02388f232e38bda2606a89045863",
+        "bytes": 78658
+      }
+    },
+    {
+      "identity": 16,
+      "galaxy": 17,
+      "captain": "ELVORA",
+      "faction": "SOLAR SENTINELS",
+      "palette": "pale gold and warm ivory",
+      "portrait": {
+        "file": "bosses/portraits/captain_017_v2.jpg",
+        "sha256": "95d27dd4f9620e5b9043326e29eec8752d88c03d17aa50a0d8486d7bc1b31ab6",
+        "bytes": 100915
+      },
+      "ship": {
+        "file": "bosses/ships/boss_017_v2.webp",
+        "sha256": "b51b565e410e82f5768c3d74bd0dd62970bb80a921f6be9853473737aafab4b7",
+        "bytes": 98548
+      }
+    },
+    {
+      "identity": 17,
+      "galaxy": 18,
+      "captain": "SORN",
+      "faction": "TIDAL EXILES",
+      "palette": "sea teal and aged platinum",
+      "portrait": {
+        "file": "bosses/portraits/captain_018_v2.jpg",
+        "sha256": "2d67ec081091c07dc7097f95b86ebacc6311fc4312092c049cf3419432ad88f4",
+        "bytes": 90107
+      },
+      "ship": {
+        "file": "bosses/ships/boss_018_v2.webp",
+        "sha256": "a707067c0465d9e9b9b8efcbf63505b8e47b9d2c4c3ab799bd822f44a8d75aa6",
+        "bytes": 97262
+      }
+    },
+    {
+      "identity": 18,
+      "galaxy": 19,
+      "captain": "MAZREK",
+      "faction": "STARBREAKERS",
+      "palette": "electric blue and blackened cobalt",
+      "portrait": {
+        "file": "bosses/portraits/captain_019_v2.jpg",
+        "sha256": "4c259d618f7b53f2dab9c582f61548f54dcbd06c6452dbb5eda4ee65e36e6d54",
+        "bytes": 100695
+      },
+      "ship": {
+        "file": "bosses/ships/boss_019_v2.webp",
+        "sha256": "cd6638c4c789dd2ae7660a6c36192a80866de84e2f285783a273e75df4b2ee50",
+        "bytes": 112706
+      }
+    },
+    {
+      "identity": 19,
+      "galaxy": 20,
+      "captain": "ILYTH",
+      "faction": "VOID REGENTS",
+      "palette": "cold pearl and restrained violet",
+      "portrait": {
+        "file": "bosses/portraits/captain_020_v2.jpg",
+        "sha256": "29b073bd1b0782f8dc3b8033e8a3f3534b336a7dec20540053236db25f281226",
+        "bytes": 86209
+      },
+      "ship": {
+        "file": "bosses/ships/boss_020_v2.webp",
+        "sha256": "79a2ab47afdd94a0a8038c52fc3fe023044d197e57666326bf59b72285a568f8",
+        "bytes": 80310
+      }
+    },
+    {
+      "identity": 20,
+      "galaxy": 21,
+      "captain": "TARVOS",
+      "faction": "IRON COVENANT",
+      "palette": "amber and weathered copper",
+      "portrait": {
+        "file": "bosses/portraits/captain_021_v2.jpg",
+        "sha256": "47319931f99b75b7f9e61aab7ea5980ab8c4554ab053d42ed36b66ecb3a1efb3",
+        "bytes": 143450
+      },
+      "ship": {
+        "file": "bosses/ships/boss_021_v2.webp",
+        "sha256": "15b718294d2ef26f4964f5480baf39b83018ac4526da1d5e000a1728bc53368c",
+        "bytes": 111660
+      }
+    },
+    {
+      "identity": 21,
+      "galaxy": 22,
+      "captain": "VEKH",
+      "faction": "FROST CHOIR",
+      "palette": "icy cyan and oxidised silver",
+      "portrait": {
+        "file": "bosses/portraits/captain_022_v2.jpg",
+        "sha256": "4c5a640255971330633c38cf546bb17bdbcacd90a248c989c608db57bbe4dca2",
+        "bytes": 129906
+      },
+      "ship": {
+        "file": "bosses/ships/boss_022_v2.webp",
+        "sha256": "f2f1479df2e42a5d0c8d790f4e4c76be81afbc8b59018f526c655ba0c2e568b6",
+        "bytes": 111756
+      }
+    },
+    {
+      "identity": 22,
+      "galaxy": 23,
+      "captain": "ASHARA",
+      "faction": "OBSIDIAN ORACLES",
+      "palette": "muted amethyst and dark titanium",
+      "portrait": {
+        "file": "bosses/portraits/captain_023_v2.jpg",
+        "sha256": "f4238990a3ae9b07600c694f1b2d245a978468273b60200e3b9d15bedb0f61a2",
+        "bytes": 102953
+      },
+      "ship": {
+        "file": "bosses/ships/boss_023_v2.webp",
+        "sha256": "91f2ad4eada2c33a1a6e4a492b689ff6ef32e9e27b202b0fd7efe22a0ba7489e",
+        "bytes": 121948
+      }
+    },
+    {
+      "identity": 23,
+      "galaxy": 24,
+      "captain": "KORVIN",
+      "faction": "EMBER BROOD",
+      "palette": "burnished orange and dark iron",
+      "portrait": {
+        "file": "bosses/portraits/captain_024_v2.jpg",
+        "sha256": "fafee448367789d57690ec76189af914d4f6d8349adb0554f664cc2db24d4135",
+        "bytes": 136716
+      },
+      "ship": {
+        "file": "bosses/ships/boss_024_v2.webp",
+        "sha256": "1d37c88afe8feebda1a9736a93b9edd596d6e83c56fb93e4a078da71e299fa7f",
+        "bytes": 140932
+      }
+    },
+    {
+      "identity": 24,
+      "galaxy": 25,
+      "captain": "VELDRIS",
+      "faction": "VERDANT HUNTERS",
+      "palette": "jade green and pale bone",
+      "portrait": {
+        "file": "bosses/portraits/captain_025_v2.jpg",
+        "sha256": "5d18378ea10623479698b3a31e25cd4162c0ec4295f3ab69e394dd59d46f43df",
+        "bytes": 120333
+      },
+      "ship": {
+        "file": "bosses/ships/boss_025_v2.webp",
+        "sha256": "2723815f4017174e5b31927ff14e14c10c7111c3150261e79df65845c1207754",
+        "bytes": 80858
+      }
+    },
+    {
+      "identity": 25,
+      "galaxy": 26,
+      "captain": "ORENA",
+      "faction": "CRIMSON LEGION",
+      "palette": "desaturated crimson and gunmetal",
+      "portrait": {
+        "file": "bosses/portraits/captain_026_v2.jpg",
+        "sha256": "a5c2c5fe32027a29875022fcd02104518f416b09adb50b035c64ea4e7671888d",
+        "bytes": 106844
+      },
+      "ship": {
+        "file": "bosses/ships/boss_026_v2.webp",
+        "sha256": "fafd8d0916bb7e8d4efde73feb774dbff802015c4e10c3228d366dd8d6a374e3",
+        "bytes": 103340
+      }
+    },
+    {
+      "identity": 26,
+      "galaxy": 27,
+      "captain": "ZHAAL",
+      "faction": "SOLAR SENTINELS",
+      "palette": "pale gold and warm ivory",
+      "portrait": {
+        "file": "bosses/portraits/captain_027_v2.jpg",
+        "sha256": "8122f96b3a32d5603203ac7053befbced35953fa253e0e6af8706beb865b5e58",
+        "bytes": 119591
+      },
+      "ship": {
+        "file": "bosses/ships/boss_027_v2.webp",
+        "sha256": "6789a3f6545cf49c8b866a60f9d08fbd5df25d34bc1c0871ea357a1164718cca",
+        "bytes": 120072
+      }
+    },
+    {
+      "identity": 27,
+      "galaxy": 28,
+      "captain": "NEMRA",
+      "faction": "TIDAL EXILES",
+      "palette": "sea teal and aged platinum",
+      "portrait": {
+        "file": "bosses/portraits/captain_028_v2.jpg",
+        "sha256": "a3ed322c17805302d8b0e180eb746b103b3711724f2659c351818f08ce86d55d",
+        "bytes": 119358
+      },
+      "ship": {
+        "file": "bosses/ships/boss_028_v2.webp",
+        "sha256": "e488eaedd28601a3374fef6e1bc4a1188cb8133762dc3d0e84d730f5b897763b",
+        "bytes": 106864
+      }
+    },
+    {
+      "identity": 28,
+      "galaxy": 29,
+      "captain": "KRYSS",
+      "faction": "STARBREAKERS",
+      "palette": "electric blue and blackened cobalt",
+      "portrait": {
+        "file": "bosses/portraits/captain_029_v2.jpg",
+        "sha256": "31eaccef345b4f84f334234e6ea56c6e870551de26581a2002ff25237a548d78",
+        "bytes": 125207
+      },
+      "ship": {
+        "file": "bosses/ships/boss_029_v2.webp",
+        "sha256": "453e3b625b10a766047ac112094abc9e528d14832819ed0d8c1b031dae366bff",
+        "bytes": 122192
+      }
+    },
+    {
+      "identity": 29,
+      "galaxy": 30,
+      "captain": "SAEL",
+      "faction": "VOID REGENTS",
+      "palette": "cold pearl and restrained violet",
+      "portrait": {
+        "file": "bosses/portraits/captain_030_v2.jpg",
+        "sha256": "0bb2a9f7aa66bcc4a2b3c0b75280265c4681a721d23b84015129b5c1553b1001",
+        "bytes": 95600
+      },
+      "ship": {
+        "file": "bosses/ships/boss_030_v2.webp",
+        "sha256": "58ce44c54465e5402d523f4c7d023ae3c4d62c69e4dc0e63b3cc1d8123ca4260",
+        "bytes": 101376
+      }
+    },
+    {
+      "identity": 30,
+      "galaxy": 31,
+      "captain": "VAROSH",
+      "faction": "IRON COVENANT",
+      "palette": "amber and weathered copper",
+      "portrait": {
+        "file": "bosses/portraits/captain_031_v2.jpg",
+        "sha256": "9ab00399642003a0c40c5e4cafff887154779b692744f45ded78d6d0193f422e",
+        "bytes": 130418
+      },
+      "ship": {
+        "file": "bosses/ships/boss_031_v2.webp",
+        "sha256": "b95fb4e033e12b4030835cc0c6ffde196e4ebe697343fd63154f970c7f2ca135",
+        "bytes": 98202
+      }
+    },
+    {
+      "identity": 31,
+      "galaxy": 32,
+      "captain": "YLENA",
+      "faction": "FROST CHOIR",
+      "palette": "icy cyan and oxidised silver",
+      "portrait": {
+        "file": "bosses/portraits/captain_032_v2.jpg",
+        "sha256": "1307f65e1922ae66934a3cdc2eef3bfba0c27cc09689b00b97138ea0418132f2",
+        "bytes": 123104
+      },
+      "ship": {
+        "file": "bosses/ships/boss_032_v2.webp",
+        "sha256": "2a8d04ef387fd9ce9a143bbe71cd5b776e45c43236b72809226b6b9a413c3d49",
+        "bytes": 97650
+      }
+    },
+    {
+      "identity": 32,
+      "galaxy": 33,
+      "captain": "RHEKAR",
+      "faction": "OBSIDIAN ORACLES",
+      "palette": "muted amethyst and dark titanium",
+      "portrait": {
+        "file": "bosses/portraits/captain_033_v2.jpg",
+        "sha256": "2a1e7625bdcf292b07c5e0628c3bce048d89c5654d1c5d9c1402fbcba194c640",
+        "bytes": 95763
+      },
+      "ship": {
+        "file": "bosses/ships/boss_033_v2.webp",
+        "sha256": "8e16d5c0f991104c55f37eeadee893bc132a2b8d1f33942a3e8ef2e1fdfec985",
+        "bytes": 104338
+      }
+    },
+    {
+      "identity": 33,
+      "galaxy": 34,
+      "captain": "AXIRA",
+      "faction": "EMBER BROOD",
+      "palette": "burnished orange and dark iron",
+      "portrait": {
+        "file": "bosses/portraits/captain_034_v2.jpg",
+        "sha256": "5226c78737b29ac5e116f76fe277810935313cd85dff532c07a2ba25cd066549",
+        "bytes": 114802
+      },
+      "ship": {
+        "file": "bosses/ships/boss_034_v2.webp",
+        "sha256": "768b07df19a1a72cb69c72f2d5764b55fa9bf25d504e27219a0e779a9ae454cd",
+        "bytes": 111396
+      }
+    },
+    {
+      "identity": 34,
+      "galaxy": 35,
+      "captain": "MORDAL",
+      "faction": "VERDANT HUNTERS",
+      "palette": "jade green and pale bone",
+      "portrait": {
+        "file": "bosses/portraits/captain_035_v2.jpg",
+        "sha256": "ed97c1b615f079fec80d843d5448f1a457ff440b02561b0d7b4abd6ab5224bd9",
+        "bytes": 121467
+      },
+      "ship": {
+        "file": "bosses/ships/boss_035_v2.webp",
+        "sha256": "453a1b51c29753d4344be6debba1c44e6a36f4fea4cad9475bdfd030c40806e3",
+        "bytes": 63048
+      }
+    },
+    {
+      "identity": 35,
+      "galaxy": 36,
+      "captain": "KESH",
+      "faction": "CRIMSON LEGION",
+      "palette": "desaturated crimson and gunmetal",
+      "portrait": {
+        "file": "bosses/portraits/captain_036_v2.jpg",
+        "sha256": "b87ec9b57be9583b3e9e6161bb26c2dfac72ecc5bb10b9ddb227efd5ee73f23f",
+        "bytes": 96616
+      },
+      "ship": {
+        "file": "bosses/ships/boss_036_v2.webp",
+        "sha256": "90b6943e5d7f1b533d46e510a0ed36100692cfc7b50b723112bf74aeffdbb726",
+        "bytes": 86712
+      }
+    },
+    {
+      "identity": 36,
+      "galaxy": 37,
+      "captain": "SEVRA",
+      "faction": "SOLAR SENTINELS",
+      "palette": "pale gold and warm ivory",
+      "portrait": {
+        "file": "bosses/portraits/captain_037_v2.jpg",
+        "sha256": "1d394b49363c02bd4169dd820389991e62c7c92b2bbcf035bc5390edfe3dc5fe",
+        "bytes": 113582
+      },
+      "ship": {
+        "file": "bosses/ships/boss_037_v2.webp",
+        "sha256": "7e7e941eb483979af20bcc8dccf59773c3c52a46e23709aa3b9cc692b960f345",
+        "bytes": 115672
+      }
+    },
+    {
+      "identity": 37,
+      "galaxy": 38,
+      "captain": "TYRAN",
+      "faction": "TIDAL EXILES",
+      "palette": "sea teal and aged platinum",
+      "portrait": {
+        "file": "bosses/portraits/captain_038_v2.jpg",
+        "sha256": "6c7862b1822c1820702db83657709dec8cce5be7140bd393d4ebd1842b3a53c1",
+        "bytes": 116573
+      },
+      "ship": {
+        "file": "bosses/ships/boss_038_v2.webp",
+        "sha256": "4676642c870a9084ac7e589e06108352eb09e478c2a0a367e2228a31d0e239cc",
+        "bytes": 108578
+      }
+    },
+    {
+      "identity": 38,
+      "galaxy": 39,
+      "captain": "NORVAK",
+      "faction": "STARBREAKERS",
+      "palette": "electric blue and blackened cobalt",
+      "portrait": {
+        "file": "bosses/portraits/captain_039_v2.jpg",
+        "sha256": "a2d82c5a478499a610991dbe3f94b8d90c7dcd59e35e428ea8e0ce0a72d56b00",
+        "bytes": 116916
+      },
+      "ship": {
+        "file": "bosses/ships/boss_039_v2.webp",
+        "sha256": "390fb3a677f2d82a6a075889194be94d93fcab35f18dae2071d6ea0012cdaef9",
+        "bytes": 105658
+      }
+    },
+    {
+      "identity": 39,
+      "galaxy": 40,
+      "captain": "AZIEL",
+      "faction": "VOID REGENTS",
+      "palette": "cold pearl and restrained violet",
+      "portrait": {
+        "file": "bosses/portraits/captain_040_v2.jpg",
+        "sha256": "298af0ebf3bddf879f46acd95d3dd3a81f3f557d60d926d9e18446c147d89387",
+        "bytes": 91633
+      },
+      "ship": {
+        "file": "bosses/ships/boss_040_v2.webp",
+        "sha256": "3d4d4a97ffd591839cc464f2e5e98934fa4e5567d3a75c9efc23c689e8411c1a",
+        "bytes": 70302
+      }
+    },
+    {
+      "identity": 40,
+      "galaxy": 41,
+      "captain": "GHOR",
+      "faction": "IRON COVENANT",
+      "palette": "amber and weathered copper",
+      "portrait": {
+        "file": "bosses/portraits/captain_041_v2.jpg",
+        "sha256": "d04f502c89de503670a6e8d5baf90b19059e34dac18c2f5f7407f9bc85605d07",
+        "bytes": 130741
+      },
+      "ship": {
+        "file": "bosses/ships/boss_041_v2.webp",
+        "sha256": "9d1c1b71f66faf5a8a7b39c1c594214ea6858e747e656452a6f1a54f6880cb7e",
+        "bytes": 113696
+      }
+    },
+    {
+      "identity": 41,
+      "galaxy": 42,
+      "captain": "EMBRIS",
+      "faction": "FROST CHOIR",
+      "palette": "icy cyan and oxidised silver",
+      "portrait": {
+        "file": "bosses/portraits/captain_042_v2.jpg",
+        "sha256": "0e292f7ec37c42a3b2839ee7a168a66d4db297ef92d66e255b88f5cfb29e12f5",
+        "bytes": 125329
+      },
+      "ship": {
+        "file": "bosses/ships/boss_042_v2.webp",
+        "sha256": "34f411ef50f102f1264fef1c532364169cfa9a182e2fb3fd59bd40d28ba98227",
+        "bytes": 122228
+      }
+    },
+    {
+      "identity": 42,
+      "galaxy": 43,
+      "captain": "XALEN",
+      "faction": "OBSIDIAN ORACLES",
+      "palette": "muted amethyst and dark titanium",
+      "portrait": {
+        "file": "bosses/portraits/captain_043_v2.jpg",
+        "sha256": "b41d56ffc3fbc47b3f10cfcde0c5ae6ccb4db8b693170309c39775f60bf73d5f",
+        "bytes": 113196
+      },
+      "ship": {
+        "file": "bosses/ships/boss_043_v2.webp",
+        "sha256": "82d0ef8ee957808dd2fb3381e9e7b6f186304703aa9e502546ab0bd176d9a62c",
+        "bytes": 111286
+      }
+    },
+    {
+      "identity": 43,
+      "galaxy": 44,
+      "captain": "RAZHA",
+      "faction": "EMBER BROOD",
+      "palette": "burnished orange and dark iron",
+      "portrait": {
+        "file": "bosses/portraits/captain_044_v2.jpg",
+        "sha256": "14b777d2ed57584d0bc73dc1eee6c1f4ee30870a0c64b03202a9c345c3f1c072",
+        "bytes": 124274
+      },
+      "ship": {
+        "file": "bosses/ships/boss_044_v2.webp",
+        "sha256": "14aec535a03537418ca0cc0c2074c00d9e3b3c072287ca4ef0f68330a381c70b",
+        "bytes": 126352
+      }
+    },
+    {
+      "identity": 44,
+      "galaxy": 45,
+      "captain": "ILVEX",
+      "faction": "VERDANT HUNTERS",
+      "palette": "jade green and pale bone",
+      "portrait": {
+        "file": "bosses/portraits/captain_045_v2.jpg",
+        "sha256": "4b26e96bebfed8db4e325c22f93e54bcae8a53278e5b490d36f486f0d5782cfd",
+        "bytes": 115421
+      },
+      "ship": {
+        "file": "bosses/ships/boss_045_v2.webp",
+        "sha256": "446d0f6c51f431b0f3513045c820c2ce39913b0810b869557a53430598628f73",
+        "bytes": 89386
+      }
+    },
+    {
+      "identity": 45,
+      "galaxy": 46,
+      "captain": "KAER",
+      "faction": "CRIMSON LEGION",
+      "palette": "desaturated crimson and gunmetal",
+      "portrait": {
+        "file": "bosses/portraits/captain_046_v2.jpg",
+        "sha256": "e129d3adf90db52daccdb2efc4d8c64a8205393e6d96296ef893b814e6f7a7a6",
+        "bytes": 100370
+      },
+      "ship": {
+        "file": "bosses/ships/boss_046_v2.webp",
+        "sha256": "08688378f46a9c2080655df85a4a26263cbd510fe41cc59a63cf89d366c09ad9",
+        "bytes": 103846
+      }
+    },
+    {
+      "identity": 46,
+      "galaxy": 47,
+      "captain": "SORAYA",
+      "faction": "SOLAR SENTINELS",
+      "palette": "pale gold and warm ivory",
+      "portrait": {
+        "file": "bosses/portraits/captain_047_v2.jpg",
+        "sha256": "10d6990ed19f50b3a2444e43dbed34e84a2508a363dfc0da83bbdca09cccaeac",
+        "bytes": 117357
+      },
+      "ship": {
+        "file": "bosses/ships/boss_047_v2.webp",
+        "sha256": "e0e53ee026e503da35675cd8dd679ec726dfb1e190a0fd408e6658ff85e38b14",
+        "bytes": 127998
+      }
+    },
+    {
+      "identity": 47,
+      "galaxy": 48,
+      "captain": "DRELL",
+      "faction": "TIDAL EXILES",
+      "palette": "sea teal and aged platinum",
+      "portrait": {
+        "file": "bosses/portraits/captain_048_v2.jpg",
+        "sha256": "6bf4712a295869f640b8993552d3ce8daea0afdfeb63226f7137b7db54e04c08",
+        "bytes": 111565
+      },
+      "ship": {
+        "file": "bosses/ships/boss_048_v2.webp",
+        "sha256": "cb285d74567fd57b25ba056edd83523e74b591354879b6fe70c7e80997164241",
+        "bytes": 128768
+      }
+    },
+    {
+      "identity": 48,
+      "galaxy": 49,
+      "captain": "ITHRA",
+      "faction": "STARBREAKERS",
+      "palette": "electric blue and blackened cobalt",
+      "portrait": {
+        "file": "bosses/portraits/captain_049_v2.jpg",
+        "sha256": "7a6910cb9ef02cb21f35eacee800b667d73e805df92bd696d9100c467031d97f",
+        "bytes": 113187
+      },
+      "ship": {
+        "file": "bosses/ships/boss_049_v2.webp",
+        "sha256": "e1b24ec921085ffd7ecd5f7b30abd8ea27c0d026a55233567febd75dc88732ea",
+        "bytes": 121060
+      }
+    },
+    {
+      "identity": 49,
+      "galaxy": 50,
+      "captain": "VESK",
+      "faction": "VOID REGENTS",
+      "palette": "cold pearl and restrained violet",
+      "portrait": {
+        "file": "bosses/portraits/captain_050_v2.jpg",
+        "sha256": "c1a60ae3415939d3adfd29c8643c9d06bbecacd2eae17fd7f150c10972f10c57",
+        "bytes": 99189
+      },
+      "ship": {
+        "file": "bosses/ships/boss_050_v2.webp",
+        "sha256": "1f2216b48a58ce0b57fa54d33f771054c7811bf1dda7fe5afa1037678a527cdb",
+        "bytes": 94030
+      }
+    },
+    {
+      "identity": 50,
+      "galaxy": 51,
+      "captain": "NAZIR",
+      "faction": "IRON COVENANT",
+      "palette": "amber and weathered copper",
+      "portrait": {
+        "file": "bosses/portraits/captain_051_v2.jpg",
+        "sha256": "00ef1129eeff61a85d145ef8368e18fec7f1f7d4192c5fd763b16fd6a33142db",
+        "bytes": 103148
+      },
+      "ship": {
+        "file": "bosses/ships/boss_051_v2.webp",
+        "sha256": "d09634b9fea78bbfeee37a37ce598ec28e7f56f7ad050fd48a8a46587c799968",
+        "bytes": 105552
+      }
+    },
+    {
+      "identity": 51,
+      "galaxy": 52,
+      "captain": "OZHEK",
+      "faction": "FROST CHOIR",
+      "palette": "icy cyan and oxidised silver",
+      "portrait": {
+        "file": "bosses/portraits/captain_052_v2.jpg",
+        "sha256": "fb9d4a55d8ede820981bfe68795cb3dba827295f823a36a5a920096e34313376",
+        "bytes": 112309
+      },
+      "ship": {
+        "file": "bosses/ships/boss_052_v2.webp",
+        "sha256": "56f54be3db20ab693225c7cc7e6aa62af1612e822ee0eeea9f91106af1363b9b",
+        "bytes": 100550
+      }
+    },
+    {
+      "identity": 52,
+      "galaxy": 53,
+      "captain": "MYRRA",
+      "faction": "OBSIDIAN ORACLES",
+      "palette": "muted amethyst and dark titanium",
+      "portrait": {
+        "file": "bosses/portraits/captain_053_v2.jpg",
+        "sha256": "70710e590e43464c9a8b3d07863d26e677649fdcbc3f87b61baabcc43c4ceae2",
+        "bytes": 85250
+      },
+      "ship": {
+        "file": "bosses/ships/boss_053_v2.webp",
+        "sha256": "f35e1a460820b435b51beb9eb65675f30fa5c5ed5087c59a1c3133ad69b6ea99",
+        "bytes": 108352
+      }
+    },
+    {
+      "identity": 53,
+      "galaxy": 54,
+      "captain": "TALGOR",
+      "faction": "EMBER BROOD",
+      "palette": "burnished orange and dark iron",
+      "portrait": {
+        "file": "bosses/portraits/captain_054_v2.jpg",
+        "sha256": "e87a92ebbe15de343cb4a4b38911360c10db4370d4b9a7a1334c55e0e6b7203f",
+        "bytes": 106849
+      },
+      "ship": {
+        "file": "bosses/ships/boss_054_v2.webp",
+        "sha256": "40d3b85b8fe326fed2dbb0fda3d10cbe6de451fe10f2a503ad82993d2024250f",
+        "bytes": 108554
+      }
+    },
+    {
+      "identity": 54,
+      "galaxy": 55,
+      "captain": "ESKARA",
+      "faction": "VERDANT HUNTERS",
+      "palette": "jade green and pale bone",
+      "portrait": {
+        "file": "bosses/portraits/captain_055_v2.jpg",
+        "sha256": "538edec401f38bba532fb5315fb0f1b854dfb9c723ed1b49213fefd421e8d7c1",
+        "bytes": 97293
+      },
+      "ship": {
+        "file": "bosses/ships/boss_055_v2.webp",
+        "sha256": "55c42875d22e9779faa919b2b1c14131a648aeb63cf6cd97c58f462eaf22759c",
+        "bytes": 83002
+      }
+    },
+    {
+      "identity": 55,
+      "galaxy": 56,
+      "captain": "VENDEL",
+      "faction": "CRIMSON LEGION",
+      "palette": "desaturated crimson and gunmetal",
+      "portrait": {
+        "file": "bosses/portraits/captain_056_v2.jpg",
+        "sha256": "f466bdcc25cf404bb6fd9d1d1b7cfa75fa40277b838f918f0107ad6161bd42fd",
+        "bytes": 70980
+      },
+      "ship": {
+        "file": "bosses/ships/boss_056_v2.webp",
+        "sha256": "18491602f832ba4e5e1a431dd286960106a992f44c74b455ece83279de82db20",
+        "bytes": 108136
+      }
+    },
+    {
+      "identity": 56,
+      "galaxy": 57,
+      "captain": "KHOZ",
+      "faction": "SOLAR SENTINELS",
+      "palette": "pale gold and warm ivory",
+      "portrait": {
+        "file": "bosses/portraits/captain_057_v2.jpg",
+        "sha256": "3a3059b05532d594f10e0dd88384716b2da203245794d9b989097a1f564889a7",
+        "bytes": 97391
+      },
+      "ship": {
+        "file": "bosses/ships/boss_057_v2.webp",
+        "sha256": "958ac1fcd5a275b38d99da56809c86e819fffa4ff309c833b7b088cb694548d2",
+        "bytes": 112708
+      }
+    },
+    {
+      "identity": 57,
+      "galaxy": 58,
+      "captain": "ALYRA",
+      "faction": "TIDAL EXILES",
+      "palette": "sea teal and aged platinum",
+      "portrait": {
+        "file": "bosses/portraits/captain_058_v2.jpg",
+        "sha256": "983cbe298b6b70dc5650eec4690bfe200999656b697d7f29dd5a711218f75810",
+        "bytes": 95245
+      },
+      "ship": {
+        "file": "bosses/ships/boss_058_v2.webp",
+        "sha256": "4e9485aa8abb97fa635683ee7da92877df8959cc7ce6e3595cb6176c6d43eb33",
+        "bytes": 122118
+      }
+    },
+    {
+      "identity": 58,
+      "galaxy": 59,
+      "captain": "SKARTH",
+      "faction": "STARBREAKERS",
+      "palette": "electric blue and blackened cobalt",
+      "portrait": {
+        "file": "bosses/portraits/captain_059_v2.jpg",
+        "sha256": "839170f105df1b3aebe7769b193c262af56fe1fc9ed5566093542b74d41d812e",
+        "bytes": 123151
+      },
+      "ship": {
+        "file": "bosses/ships/boss_059_v2.webp",
+        "sha256": "59de69382c1704a206c0a9d99c6961490691ce7cd35cc63bbe84040f70a1c38c",
+        "bytes": 123282
+      }
+    },
+    {
+      "identity": 59,
+      "galaxy": 60,
+      "captain": "REYTH",
+      "faction": "VOID REGENTS",
+      "palette": "cold pearl and restrained violet",
+      "portrait": {
+        "file": "bosses/portraits/captain_060_v2.jpg",
+        "sha256": "bd001da1999dbfc3ab063aff2a09051e0f055cadaae58af6fe4e44b5d60ce235",
+        "bytes": 87251
+      },
+      "ship": {
+        "file": "bosses/ships/boss_060_v2.webp",
+        "sha256": "ccb12e6bf9a10d371ca4728609075d9125198fbb7f18a365b22f1a31687e9700",
+        "bytes": 85452
+      }
+    },
+    {
+      "identity": 60,
+      "galaxy": 61,
+      "captain": "URDAN",
+      "faction": "IRON COVENANT",
+      "palette": "amber and weathered copper",
+      "portrait": {
+        "file": "bosses/portraits/captain_061_v2.jpg",
+        "sha256": "2fc90aa862a4b32cfcffe5ac861181dd98db37540492c13e749e83b6950903ab",
+        "bytes": 125146
+      },
+      "ship": {
+        "file": "bosses/ships/boss_061_v2.webp",
+        "sha256": "26849f0e1646518ec2041cb18da61000333ccc9e143f95b32160d721f4f54dcd",
+        "bytes": 104862
+      }
+    },
+    {
+      "identity": 61,
+      "galaxy": 62,
+      "captain": "IXORA",
+      "faction": "FROST CHOIR",
+      "palette": "icy cyan and oxidised silver",
+      "portrait": {
+        "file": "bosses/portraits/captain_062_v2.jpg",
+        "sha256": "36f0e6752f5aaa53db30a362e7058d58d7c17fc1c647b9628fdf7ccc2bd04e94",
+        "bytes": 109234
+      },
+      "ship": {
+        "file": "bosses/ships/boss_062_v2.webp",
+        "sha256": "72b5c94481257b12738b76c609bfa661b221ba3cba453c48be47c5229252e7fa",
+        "bytes": 114342
+      }
+    },
+    {
+      "identity": 62,
+      "galaxy": 63,
+      "captain": "VHAL",
+      "faction": "OBSIDIAN ORACLES",
+      "palette": "muted amethyst and dark titanium",
+      "portrait": {
+        "file": "bosses/portraits/captain_063_v2.jpg",
+        "sha256": "1f4f99f476b52c308594752d5c3b54235e3df3f4a07c5485873da66c367e1259",
+        "bytes": 100725
+      },
+      "ship": {
+        "file": "bosses/ships/boss_063_v2.webp",
+        "sha256": "f646235fbf722e932adb1f1f557fd3828e15e7c944bc0b6d97c41a1c69b5f41b",
+        "bytes": 131314
+      }
+    },
+    {
+      "identity": 63,
+      "galaxy": 64,
+      "captain": "NERATH",
+      "faction": "EMBER BROOD",
+      "palette": "burnished orange and dark iron",
+      "portrait": {
+        "file": "bosses/portraits/captain_064_v2.jpg",
+        "sha256": "fac7447cc0bec9be0be0449a4a6835cdba6b3e4c62dc7f6f770e8f0da202f9fe",
+        "bytes": 125378
+      },
+      "ship": {
+        "file": "bosses/ships/boss_064_v2.webp",
+        "sha256": "457713bdef3e7a03d210f5e55c4c238eb09b1a3780467c74a4ccb48b91899c40",
+        "bytes": 126786
+      }
+    },
+    {
+      "identity": 64,
+      "galaxy": 65,
+      "captain": "KOZRA",
+      "faction": "VERDANT HUNTERS",
+      "palette": "jade green and pale bone",
+      "portrait": {
+        "file": "bosses/portraits/captain_065_v2.jpg",
+        "sha256": "ad71efbfeecb7bb23219de0c99aa4314087a0133c10003ce3057abe44bdb8973",
+        "bytes": 113935
+      },
+      "ship": {
+        "file": "bosses/ships/boss_065_v2.webp",
+        "sha256": "9261ef9a8ec33ad15598a8432a4dc2ab12152c7448eea175941b023f49f88faa",
+        "bytes": 83800
+      }
+    },
+    {
+      "identity": 65,
+      "galaxy": 66,
+      "captain": "EIRIS",
+      "faction": "CRIMSON LEGION",
+      "palette": "desaturated crimson and gunmetal",
+      "portrait": {
+        "file": "bosses/portraits/captain_066_v2.jpg",
+        "sha256": "5ec8f108652c1d0d167ebac3e774e59540ca6b11f4da3c292497bc0954105208",
+        "bytes": 96369
+      },
+      "ship": {
+        "file": "bosses/ships/boss_066_v2.webp",
+        "sha256": "fa2f58a4974eeb0bffbd6acb2f8ce5aa3168b0022b544b1300cf7ed72377eca2",
+        "bytes": 90244
+      }
+    },
+    {
+      "identity": 66,
+      "galaxy": 67,
+      "captain": "ZURAK",
+      "faction": "SOLAR SENTINELS",
+      "palette": "pale gold and warm ivory",
+      "portrait": {
+        "file": "bosses/portraits/captain_067_v2.jpg",
+        "sha256": "73306e6655b36b4efd3a16354a9bce306c19217cbed65f3ad05dbc15723ef317",
+        "bytes": 112380
+      },
+      "ship": {
+        "file": "bosses/ships/boss_067_v2.webp",
+        "sha256": "7b56b9a2d798c8790faf5f5e18895be0184158b81ca94c4b31d0b5ba3cfbe3ec",
+        "bytes": 62948
+      }
+    },
+    {
+      "identity": 67,
+      "galaxy": 68,
+      "captain": "OMRETH",
+      "faction": "TIDAL EXILES",
+      "palette": "sea teal and aged platinum",
+      "portrait": {
+        "file": "bosses/portraits/captain_068_v2.jpg",
+        "sha256": "03befe3edb2afdeeb1fafcd44b375b330b8410972e462cfdbfd6a3aa665f7382",
+        "bytes": 113589
+      },
+      "ship": {
+        "file": "bosses/ships/boss_068_v2.webp",
+        "sha256": "d3b0ff75d5017f74e52accaebab5ed8d24726182da5d5f1512c1250cb4166902",
+        "bytes": 106316
+      }
+    },
+    {
+      "identity": 68,
+      "galaxy": 69,
+      "captain": "VAEL",
+      "faction": "STARBREAKERS",
+      "palette": "electric blue and blackened cobalt",
+      "portrait": {
+        "file": "bosses/portraits/captain_069_v2.jpg",
+        "sha256": "2a2fc7fb98d3d4abb3bb4d42d10014b79603dab2310c3034423497cd579f6ff1",
+        "bytes": 118476
+      },
+      "ship": {
+        "file": "bosses/ships/boss_069_v2.webp",
+        "sha256": "1798324cdf2475a9fdb50a6e99aae3601750a1739e5085e623691ef7e1da683e",
+        "bytes": 112134
+      }
+    },
+    {
+      "identity": 69,
+      "galaxy": 70,
+      "captain": "SHENRA",
+      "faction": "VOID REGENTS",
+      "palette": "cold pearl and restrained violet",
+      "portrait": {
+        "file": "bosses/portraits/captain_070_v2.jpg",
+        "sha256": "e38c37876da4c654a3559b260bf628c94e081b17239551952aa1d8ff9a0d738f",
+        "bytes": 89544
+      },
+      "ship": {
+        "file": "bosses/ships/boss_070_v2.webp",
+        "sha256": "126767c4ed9b286462b499eaa4a5ae1df58db5588608a88e7241ee7b2d5e7705",
+        "bytes": 97108
+      }
+    },
+    {
+      "identity": 70,
+      "galaxy": 71,
+      "captain": "KADREK",
+      "faction": "IRON COVENANT",
+      "palette": "amber and weathered copper",
+      "portrait": {
+        "file": "bosses/portraits/captain_071_v2.jpg",
+        "sha256": "a166e34681a970e1967119b7ddb99417728a053fcf15f97aad1bc1c86436ab4a",
+        "bytes": 114987
+      },
+      "ship": {
+        "file": "bosses/ships/boss_071_v2.webp",
+        "sha256": "40d3346b98d745f46b66068f1b3e7a0df153387b38510b2fb434747dfae34ee8",
+        "bytes": 90318
+      }
+    },
+    {
+      "identity": 71,
+      "galaxy": 72,
+      "captain": "YTHRA",
+      "faction": "FROST CHOIR",
+      "palette": "icy cyan and oxidised silver",
+      "portrait": {
+        "file": "bosses/portraits/captain_072_v2.jpg",
+        "sha256": "b12854db5b8e1d78b2140da464a5258295d7f00894850a7889b3edf19efb037e",
+        "bytes": 120770
+      },
+      "ship": {
+        "file": "bosses/ships/boss_072_v2.webp",
+        "sha256": "fb607cd460fd7b5951f8c91fea3410a0ee93d9086d7d39fbbb7e6bf8ddc72b83",
+        "bytes": 112312
+      }
+    },
+    {
+      "identity": 72,
+      "galaxy": 73,
+      "captain": "MAEVOR",
+      "faction": "OBSIDIAN ORACLES",
+      "palette": "muted amethyst and dark titanium",
+      "portrait": {
+        "file": "bosses/portraits/captain_073_v2.jpg",
+        "sha256": "5cef43356a74b1e11ae4d3f65c3d2520dffb72fdb3ec600d485e3fd4389092aa",
+        "bytes": 103170
+      },
+      "ship": {
+        "file": "bosses/ships/boss_073_v2.webp",
+        "sha256": "eb23b8dacf6589e2655d22ab240821f45fffb246abb445f6c21c8be3f4675c82",
+        "bytes": 109242
+      }
+    },
+    {
+      "identity": 73,
+      "galaxy": 74,
+      "captain": "XENYA",
+      "faction": "EMBER BROOD",
+      "palette": "burnished orange and dark iron",
+      "portrait": {
+        "file": "bosses/portraits/captain_074_v2.jpg",
+        "sha256": "a322fc038aed197a8600e8a22735e4c3fa484d809e9a5bd3d7d11f3de4b17f32",
+        "bytes": 123729
+      },
+      "ship": {
+        "file": "bosses/ships/boss_074_v2.webp",
+        "sha256": "60fd9ba058cf9784865cb091f43c1052013df63af9767853d826830bba30dbc0",
+        "bytes": 116242
+      }
+    },
+    {
+      "identity": 74,
+      "galaxy": 75,
+      "captain": "TORVAL",
+      "faction": "VERDANT HUNTERS",
+      "palette": "jade green and pale bone",
+      "portrait": {
+        "file": "bosses/portraits/captain_075_v2.jpg",
+        "sha256": "a17e442add335adcc2b17391f3c39bdcec536c915f27c9da93035d8634c62c93",
+        "bytes": 119095
+      },
+      "ship": {
+        "file": "bosses/ships/boss_075_v2.webp",
+        "sha256": "cb43e8fe8365c331bb8e57110df165f9ab457187551db13ee7c760839326f89e",
+        "bytes": 78820
+      }
+    },
+    {
+      "identity": 75,
+      "galaxy": 76,
+      "captain": "OSKARIS",
+      "faction": "CRIMSON LEGION",
+      "palette": "desaturated crimson and gunmetal",
+      "portrait": {
+        "file": "bosses/portraits/captain_076_v2.jpg",
+        "sha256": "444c334fe7305ba3b6bd557fbab4f78e8929ffc9e95eb9536def336938001ddb",
+        "bytes": 96775
+      },
+      "ship": {
+        "file": "bosses/ships/boss_076_v2.webp",
+        "sha256": "aba4c3bccc257213a4fa9a6c12ccd6e1e00015c0274f645fea9c21bbea66f4e8",
+        "bytes": 84004
+      }
+    },
+    {
+      "identity": 76,
+      "galaxy": 77,
+      "captain": "ZHYRA",
+      "faction": "SOLAR SENTINELS",
+      "palette": "pale gold and warm ivory",
+      "portrait": {
+        "file": "bosses/portraits/captain_077_v2.jpg",
+        "sha256": "18286ed8772380a6e3dffa8aac168fb1ac31744105ae7be2d3c253c2a06b6be3",
+        "bytes": 116369
+      },
+      "ship": {
+        "file": "bosses/ships/boss_077_v2.webp",
+        "sha256": "67fb7d58b6f51fb49dcb2dcdf9a7963c5898c3d5cdabb632c134dbba8888f60e",
+        "bytes": 101026
+      }
+    },
+    {
+      "identity": 77,
+      "galaxy": 78,
+      "captain": "ELDRAN",
+      "faction": "TIDAL EXILES",
+      "palette": "sea teal and aged platinum",
+      "portrait": {
+        "file": "bosses/portraits/captain_078_v2.jpg",
+        "sha256": "e1ce017a73969bef8a3a9e1af770b24f1b4a8a1a28cb8a4314f6ad4a9af825dd",
+        "bytes": 115107
+      },
+      "ship": {
+        "file": "bosses/ships/boss_078_v2.webp",
+        "sha256": "589c681e788006bc3a7d0d55103ca07c026a953df7dca67bd6c7ca625f4498b5",
+        "bytes": 118412
+      }
+    },
+    {
+      "identity": 78,
+      "galaxy": 79,
+      "captain": "KAELIS",
+      "faction": "STARBREAKERS",
+      "palette": "electric blue and blackened cobalt",
+      "portrait": {
+        "file": "bosses/portraits/captain_079_v2.jpg",
+        "sha256": "25c37ecf39074a956b282b676e4bd63dec735e05c2ade9a45de62d73f9b49d47",
+        "bytes": 133119
+      },
+      "ship": {
+        "file": "bosses/ships/boss_079_v2.webp",
+        "sha256": "879a65b5201143ea67b0cd6d21305774c56f2cea8c574b706885f69c9f0e4be8",
+        "bytes": 111560
+      }
+    },
+    {
+      "identity": 79,
+      "galaxy": 80,
+      "captain": "MORXA",
+      "faction": "VOID REGENTS",
+      "palette": "cold pearl and restrained violet",
+      "portrait": {
+        "file": "bosses/portraits/captain_080_v2.jpg",
+        "sha256": "936ee0e75be7e09f1be3634d0a3ffa7f714c211900ffbcb6515a8a2c485d6c1f",
+        "bytes": 98209
+      },
+      "ship": {
+        "file": "bosses/ships/boss_080_v2.webp",
+        "sha256": "6d0de5a8fc46c1223d72e4323a88a58c6451efdf4172051c724fd583cffffadb",
+        "bytes": 89804
+      }
+    },
+    {
+      "identity": 80,
+      "galaxy": 81,
+      "captain": "VEZHRAN",
+      "faction": "IRON COVENANT",
+      "palette": "amber and weathered copper",
+      "portrait": {
+        "file": "bosses/portraits/captain_081_v2.jpg",
+        "sha256": "f38a7c199572ebc11b7f9c7a4470e0349cacf1b19816d8101eb01b5ee9f3cf90",
+        "bytes": 111049
+      },
+      "ship": {
+        "file": "bosses/ships/boss_081_v2.webp",
+        "sha256": "d9d09b4848267afaa6e26de9b1da4e68271d983cbd4c5dbe0fa405a89972c030",
+        "bytes": 55076
+      }
+    },
+    {
+      "identity": 81,
+      "galaxy": 82,
+      "captain": "IOLEN",
+      "faction": "FROST CHOIR",
+      "palette": "icy cyan and oxidised silver",
+      "portrait": {
+        "file": "bosses/portraits/captain_082_v2.jpg",
+        "sha256": "17b25c92f45806546f36f370a96b9bd491de986d6a3eee08d63c2c47b655cecb",
+        "bytes": 111201
+      },
+      "ship": {
+        "file": "bosses/ships/boss_082_v2.webp",
+        "sha256": "0b56c896aada315b9964f5ca2f99536414278192cafb5a182cd83aaea17a14a5",
+        "bytes": 100372
+      }
+    },
+    {
+      "identity": 82,
+      "galaxy": 83,
+      "captain": "KRAEV",
+      "faction": "OBSIDIAN ORACLES",
+      "palette": "muted amethyst and dark titanium",
+      "portrait": {
+        "file": "bosses/portraits/captain_083_v2.jpg",
+        "sha256": "2c65ae64303afa481229183ee71cd0528317efdb7ade96e45209bfd13a2fbdca",
+        "bytes": 99688
+      },
+      "ship": {
+        "file": "bosses/ships/boss_083_v2.webp",
+        "sha256": "5bf1fc255002a28b004334d8fd1b1430c266b3dd99fe84a02e31ed1a3dc7e59d",
+        "bytes": 100566
+      }
+    },
+    {
+      "identity": 83,
+      "galaxy": 84,
+      "captain": "SERAYA",
+      "faction": "EMBER BROOD",
+      "palette": "burnished orange and dark iron",
+      "portrait": {
+        "file": "bosses/portraits/captain_084_v2.jpg",
+        "sha256": "a1fbb67d5a1a506ae359a79fde17c10d18f933d5c753645e3f3cffcb668ef6dd",
+        "bytes": 105141
+      },
+      "ship": {
+        "file": "bosses/ships/boss_084_v2.webp",
+        "sha256": "200cb0d6579a972b62e6c039e3a64af482b325120cee0a3df2fcb552756ed573",
+        "bytes": 113428
+      }
+    },
+    {
+      "identity": 84,
+      "galaxy": 85,
+      "captain": "THORIX",
+      "faction": "VERDANT HUNTERS",
+      "palette": "jade green and pale bone",
+      "portrait": {
+        "file": "bosses/portraits/captain_085_v2.jpg",
+        "sha256": "57d33cec1630130fe01edb672e2f95868b8ffd1e922b557f222db4a74b2e6470",
+        "bytes": 93351
+      },
+      "ship": {
+        "file": "bosses/ships/boss_085_v2.webp",
+        "sha256": "5298501492223d3f8b6e6fd24695bc4dc62d9fa51edab068839abe043de44b0b",
+        "bytes": 80860
+      }
+    },
+    {
+      "identity": 85,
+      "galaxy": 86,
+      "captain": "UVERA",
+      "faction": "CRIMSON LEGION",
+      "palette": "desaturated crimson and gunmetal",
+      "portrait": {
+        "file": "bosses/portraits/captain_086_v2.jpg",
+        "sha256": "1a0e1ac407c48e1f8c4a08571e402289fc95fc0e4a9aa830ba3976dfd9c9e746",
+        "bytes": 87694
+      },
+      "ship": {
+        "file": "bosses/ships/boss_086_v2.webp",
+        "sha256": "190ebfdfa2977534840915e59ac3dc6b28ef3d17683d5c5b07825005e30fc5cd",
+        "bytes": 84152
+      }
+    },
+    {
+      "identity": 86,
+      "galaxy": 87,
+      "captain": "MYZEK",
+      "faction": "SOLAR SENTINELS",
+      "palette": "pale gold and warm ivory",
+      "portrait": {
+        "file": "bosses/portraits/captain_087_v2.jpg",
+        "sha256": "131dfa581b44fc71d6a3605a163cecffed5e76747d8a85d22aed409393eb49f7",
+        "bytes": 105370
+      },
+      "ship": {
+        "file": "bosses/ships/boss_087_v2.webp",
+        "sha256": "12c3aa6a8c09f9bbcf08bf77e207311857d54c230f52299a1a6aa59b7f76bae3",
+        "bytes": 63720
+      }
+    },
+    {
+      "identity": 87,
+      "galaxy": 88,
+      "captain": "AETHRA",
+      "faction": "TIDAL EXILES",
+      "palette": "sea teal and aged platinum",
+      "portrait": {
+        "file": "bosses/portraits/captain_088_v2.jpg",
+        "sha256": "d4f6d0ae4934a7a02b063b044217eed0b4ab2495fbb2349b3ecef12cc44121ca",
+        "bytes": 99795
+      },
+      "ship": {
+        "file": "bosses/ships/boss_088_v2.webp",
+        "sha256": "cba9086927a6dcdc7298bbc066121e3c238ebdae980d25b8b5e44cdd123b1c9f",
+        "bytes": 102072
+      }
+    },
+    {
+      "identity": 88,
+      "galaxy": 89,
+      "captain": "KORZEL",
+      "faction": "STARBREAKERS",
+      "palette": "electric blue and blackened cobalt",
+      "portrait": {
+        "file": "bosses/portraits/captain_089_v2.jpg",
+        "sha256": "38747342f142bcaf5a7a6c0bcbec1aa6f0ff5076ea528832ba753ed111552ad4",
+        "bytes": 113674
+      },
+      "ship": {
+        "file": "bosses/ships/boss_089_v2.webp",
+        "sha256": "53d1bdc9e88b3217cc35dcd1ad46c50c052a86238477d57522e10099aa45b917",
+        "bytes": 116010
+      }
+    },
+    {
+      "identity": 89,
+      "galaxy": 90,
+      "captain": "NARETH",
+      "faction": "VOID REGENTS",
+      "palette": "cold pearl and restrained violet",
+      "portrait": {
+        "file": "bosses/portraits/captain_090_v2.jpg",
+        "sha256": "3cab42fd2774503b48914bfbcc49103bfe84b62529a8243666b2885537f567e5",
+        "bytes": 89551
+      },
+      "ship": {
+        "file": "bosses/ships/boss_090_v2.webp",
+        "sha256": "c3204956bcb13e708570e52724dcf196ecdaf1dc78d728761e2b0e0358470d46",
+        "bytes": 103406
+      }
+    },
+    {
+      "identity": 90,
+      "galaxy": 91,
+      "captain": "ZAREK",
+      "faction": "IRON COVENANT",
+      "palette": "amber and weathered copper",
+      "portrait": {
+        "file": "bosses/portraits/captain_091_v2.jpg",
+        "sha256": "9dc98b8defcfc13167ec55cd3dbd632ceaf2334abd67d332022da525875a0df8",
+        "bytes": 137904
+      },
+      "ship": {
+        "file": "bosses/ships/boss_091_v2.webp",
+        "sha256": "8a504f5b234bb65621f746c722f82c92620d3d5099c996a207d14c1c7fcf5a41",
+        "bytes": 119002
+      }
+    },
+    {
+      "identity": 91,
+      "galaxy": 92,
+      "captain": "VEYLIN",
+      "faction": "FROST CHOIR",
+      "palette": "icy cyan and oxidised silver",
+      "portrait": {
+        "file": "bosses/portraits/captain_092_v2.jpg",
+        "sha256": "d363a321936f350cd030e0089eead9c7cdb79cf0000bc109310059eec414daa0",
+        "bytes": 116614
+      },
+      "ship": {
+        "file": "bosses/ships/boss_092_v2.webp",
+        "sha256": "08c816611117df787c0b9168bd9532f04e18e481303ddc1f6f8578e696e7bc94",
+        "bytes": 121442
+      }
+    },
+    {
+      "identity": 92,
+      "galaxy": 93,
+      "captain": "GHAROS",
+      "faction": "OBSIDIAN ORACLES",
+      "palette": "muted amethyst and dark titanium",
+      "portrait": {
+        "file": "bosses/portraits/captain_093_v2.jpg",
+        "sha256": "5ed277e459f37984d56beadcd39732b62ae050b21aae46144a82bc9d75a7940b",
+        "bytes": 102383
+      },
+      "ship": {
+        "file": "bosses/ships/boss_093_v2.webp",
+        "sha256": "f4985961c9fecd0a2162905b92795470f9549b7ccefd4ae29e55d6553e3df284",
+        "bytes": 116142
+      }
+    },
+    {
+      "identity": 93,
+      "galaxy": 94,
+      "captain": "ISSARA",
+      "faction": "EMBER BROOD",
+      "palette": "burnished orange and dark iron",
+      "portrait": {
+        "file": "bosses/portraits/captain_094_v2.jpg",
+        "sha256": "c7b314e713fb388f200352b56068734a4e3b0233c0c21efd971b2c1bd3f0a3fb",
+        "bytes": 126247
+      },
+      "ship": {
+        "file": "bosses/ships/boss_094_v2.webp",
+        "sha256": "327949d7eee929a98b8e227cace38f6e5a37a996f47fa826638e3b15e795c023",
+        "bytes": 130662
+      }
+    },
+    {
+      "identity": 94,
+      "galaxy": 95,
+      "captain": "OZRYN",
+      "faction": "VERDANT HUNTERS",
+      "palette": "jade green and pale bone",
+      "portrait": {
+        "file": "bosses/portraits/captain_095_v2.jpg",
+        "sha256": "91746fe5d351ef98e70f98abe27b90daf78a6f66c68b1370934f37b698e13d98",
+        "bytes": 119321
+      },
+      "ship": {
+        "file": "bosses/ships/boss_095_v2.webp",
+        "sha256": "58626acbdc926c1fa5d4fae0438b4f3bd1b25b02cbde73a9d690dad9c07f4cf4",
+        "bytes": 73396
+      }
+    },
+    {
+      "identity": 95,
+      "galaxy": 96,
+      "captain": "TELVAK",
+      "faction": "CRIMSON LEGION",
+      "palette": "desaturated crimson and gunmetal",
+      "portrait": {
+        "file": "bosses/portraits/captain_096_v2.jpg",
+        "sha256": "cdc5e4edf532956a1a50ca08974a8f662590cd44dcada66965c1ae3fc766b53b",
+        "bytes": 93441
+      },
+      "ship": {
+        "file": "bosses/ships/boss_096_v2.webp",
+        "sha256": "729e58705f4665eb9903d114a024897c0a94a2452d7b7e400eeb0ba8dca082c8",
+        "bytes": 107316
+      }
+    },
+    {
+      "identity": 96,
+      "galaxy": 97,
+      "captain": "NAERIS",
+      "faction": "SOLAR SENTINELS",
+      "palette": "pale gold and warm ivory",
+      "portrait": {
+        "file": "bosses/portraits/captain_097_v2.jpg",
+        "sha256": "bd248eedf9975df4017c7a3261108b6ab11e6a2cc51a3b856b0f6b648bcb5ef0",
+        "bytes": 127528
+      },
+      "ship": {
+        "file": "bosses/ships/boss_097_v2.webp",
+        "sha256": "e33ad5ab4709a1c728dd86d75f0adcffc6c8aae815836733c09a6e224607bae9",
+        "bytes": 108734
+      }
+    },
+    {
+      "identity": 97,
+      "galaxy": 98,
+      "captain": "XORATH",
+      "faction": "TIDAL EXILES",
+      "palette": "sea teal and aged platinum",
+      "portrait": {
+        "file": "bosses/portraits/captain_098_v2.jpg",
+        "sha256": "6508efb7ca3e6ab61675ea3749bc4346b6f6ac1f3612d500a4d584d4ab625b59",
+        "bytes": 117288
+      },
+      "ship": {
+        "file": "bosses/ships/boss_098_v2.webp",
+        "sha256": "e89e78af8d59dc21d5fc1ccff41e2ca0481f054f0654c68b30a47f44a29ab007",
+        "bytes": 118048
+      }
+    },
+    {
+      "identity": 98,
+      "galaxy": 99,
+      "captain": "ARKYRA",
+      "faction": "STARBREAKERS",
+      "palette": "electric blue and blackened cobalt",
+      "portrait": {
+        "file": "bosses/portraits/captain_099_v2.jpg",
+        "sha256": "b0d470741309709c5c61c7265ba5441237203c78ca93c64eab0752d9408de22e",
+        "bytes": 129954
+      },
+      "ship": {
+        "file": "bosses/ships/boss_099_v2.webp",
+        "sha256": "ac147bcf5ca4cc86befed3ecf2229736c710e6a8ab313d498c56f377eba94f34",
+        "bytes": 125226
+      }
+    },
+    {
+      "identity": 99,
+      "galaxy": 100,
+      "captain": "VORAKH",
+      "faction": "VOID REGENTS",
+      "palette": "cold pearl and restrained violet",
+      "portrait": {
+        "file": "bosses/portraits/captain_100_v2.jpg",
+        "sha256": "fc7ae83bf7b0cb1de64f231bf649ef02e0f0d5f9f18062c51fb113bbd4d10d55",
+        "bytes": 96540
+      },
+      "ship": {
+        "file": "bosses/ships/boss_100_v2.webp",
+        "sha256": "81998b637c853eabb7965e2e99089bacc1e834052e5210dbdcfa08c6d56ccf70",
+        "bytes": 91164
+      }
+    }
+  ],
+  "creatures": [
+    {
+      "habitat": "surface",
+      "biome": "obsidian",
+      "file": "enemies/biomes/surface_obsidian_v2.webp",
+      "sha256": "febda4ad6ffe390d6e9efc671998ecf93fe4c0a425b62e8353a3bdc7b4f9878f",
+      "bytes": 40364
+    },
+    {
+      "habitat": "surface",
+      "biome": "glacier",
+      "file": "enemies/biomes/surface_glacier_v2.webp",
+      "sha256": "e4cbd75a43b055e9d339c362ee709d9f0a8525cc0ce55c3f256465ec2df8ee59",
+      "bytes": 53614
+    },
+    {
+      "habitat": "surface",
+      "biome": "mycelium",
+      "file": "enemies/biomes/surface_mycelium_v2.webp",
+      "sha256": "a80269628c26e76298853aa54d639ba980a666937721c4e94c2c4a1c7e9f9e82",
+      "bytes": 44588
+    },
+    {
+      "habitat": "surface",
+      "biome": "dunes",
+      "file": "enemies/biomes/surface_dunes_v2.webp",
+      "sha256": "f9edce562d59c501314af1cba68d1254706b61a8539311ade2b6a723ab4a0ab5",
+      "bytes": 46488
+    },
+    {
+      "habitat": "surface",
+      "biome": "leviathan",
+      "file": "enemies/biomes/surface_leviathan_v2.webp",
+      "sha256": "459ff7640010a973b56443b27160ae9d7940223e99e27a795b3ac23eb4b8eeb9",
+      "bytes": 38826
+    },
+    {
+      "habitat": "surface",
+      "biome": "tidal",
+      "file": "enemies/biomes/surface_tidal_v2.webp",
+      "sha256": "9586ae5a0ff08951f187d3a72ac1481d0db1f4fcfb06256c2c4ead4b6bfe8db0",
+      "bytes": 32128
+    },
+    {
+      "habitat": "cave",
+      "biome": "crystal",
+      "file": "enemies/biomes/cave_crystal_v2.webp",
+      "sha256": "9fc41ca8449cb7e7f8dec89ba7e979bb4c49fbda0632fd04cdc74f13c3a7f9b9",
+      "bytes": 50856
+    },
+    {
+      "habitat": "cave",
+      "biome": "magma",
+      "file": "enemies/biomes/cave_magma_v2.webp",
+      "sha256": "9d65bf79c802aa74c15de62bbf6d1c9ed6fc2390703251fdc4ce5b4f70781a20",
+      "bytes": 32072
+    },
+    {
+      "habitat": "cave",
+      "biome": "ice",
+      "file": "enemies/biomes/cave_ice_v2.webp",
+      "sha256": "bfe4a65adfa3810a6075836cfc961fbea07e66809c1dde135267b08cdd6d1449",
+      "bytes": 42136
+    },
+    {
+      "habitat": "cave",
+      "biome": "roots",
+      "file": "enemies/biomes/cave_roots_v2.webp",
+      "sha256": "fb3939fb976e62113913574e681dc880a1f9c00e668b0da49fd08bbc6c20de3c",
+      "bytes": 43890
+    },
+    {
+      "habitat": "cave",
+      "biome": "archive",
+      "file": "enemies/biomes/cave_archive_v2.webp",
+      "sha256": "a595eca29e287999a8612aa3121f25b13b8140012896c1f43c99e1deba293125",
+      "bytes": 49226
+    },
+    {
+      "habitat": "cave",
+      "biome": "magnetic",
+      "file": "enemies/biomes/cave_magnetic_v2.webp",
+      "sha256": "ad08fec68d42f07b3d2de4f4f6607fd86c2e16d1498ba58e1ee655d1ca243868",
+      "bytes": 38462
+    }
+  ],
+  "prompt_files": [
+    "bosses/portrait_briefs_v2.json",
+    "bosses/ship_briefs_v2.json",
+    "enemies/biomes/creature_briefs_v2.json"
+  ]
+}

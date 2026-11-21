@@ -98,6 +98,8 @@ static func spawn(world) -> void:
 			if type in ["surface","cave"]:
 				var p=ExpeditionBiomes.for_world(world)
 				e.species=p.index;e.species_color=p.accent;e.species_seed=p.seed
+				e.species_habitat=p.kind;e.species_cave=p.cave
+				e.species_light=p.light
 				e.motion=["glide","dive","swarm","hop","orbit","skitter"][p.index]
 				adjust_enemy(world,e)
 			e.hp*=challenge.health;e.max_hp=e.hp

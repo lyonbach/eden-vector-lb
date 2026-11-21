@@ -280,7 +280,7 @@ func _draw() -> void:
 		else: draw_rect(Rect2(particle.p, Vector2.ONE * particle.size), Color(particle.color, opacity))
 	ExpeditionArt.objectives(self)
 	for floater in world.floaters:
-		draw_string(font, floater.p, floater.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(floater.color, minf(1, floater.life * 2)))
+		draw_string(font, floater.p, Loc.t(floater.text), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(floater.color, minf(1, floater.life * 2)))
 	if world.shock >= 0:
 		draw_arc(world.shock_origin, maxf(1, world.shock * 1450), 0, TAU, 180, Color(0.6, 1, 0.84, maxf(0, 1 - world.shock / 1.4)), 4, true)
 	draw_set_transform(Vector2.ZERO)
@@ -498,19 +498,25 @@ func boss(entity: Dictionary) -> void:
 	var accent: Color = entity.get("color", Color("ee9d69"))
 	var type = int(entity.get("archetype", 0)) % 10
 	var identity=int(entity.get("identity",world.run.galaxy if world!=null and world.run!=null else 0))
+	var hull_art = BossRoster.ship_art(identity)
+	var detailed = hull_art != null and hull_art.resource_path.ends_with("_v2.webp")
 	var rotation = sin(entity.age * 0.7) * 0.10 if type in [1, 2] else 0.0
 	draw_set_transform(entity.p, rotation)
-	glow(Vector2.ZERO, 220, accent, 0.20)
-	for side in [-1, 1]:
-		glow(Vector2(145, side * 65), 65, accent, 0.45)
-		poly([Vector2(143, side * 65 - 8), Vector2(209 + sin(clock * 22) * 10, side * 65), Vector2(143, side * 65 + 8)], Color(accent, 0.6))
-	draw_texture_rect(BossRoster.ship_art(identity), Rect2(-180, -130, 360, 260), false, Color.WHITE.lerp(Color("ffe6bb"), entity.hit * 3))
-	if CosmicRegions.dyson(identity):DysonArt.boss(self,entity)
+	glow(Vector2.ZERO, 190, accent, 0.12)
+	if not detailed:
+		for side in [-1, 1]:
+			glow(Vector2(145, side * 65), 49, accent, 0.35)
+			poly([Vector2(143, side * 65 - 8), Vector2(209 + sin(clock * 22) * 10, side * 65), Vector2(143, side * 65 + 8)], Color(accent, 0.6))
+	draw_texture_rect(hull_art, Rect2(-180, -130, 360, 260), false, Color.WHITE.lerp(Color("ffe6bb"), entity.hit * 3))
+	if CosmicRegions.dyson(identity) and not detailed:DysonArt.boss(self,entity)
 	if int(entity.get("rank",0))>=3 and not entity.get("retreating",false):
 		var armored=BossArsenal.armor(entity)<1
 		for i in 3:
 			var angle=PI*.65+i*.3
-			draw_arc(Vector2.ZERO,118,angle,angle+.24,14,Color("8cb9ed") if armored else Color("ffd28c55"),5 if armored else 2,true)
+			var shield_shape = Vector2(168, 58) if detailed else Vector2.ONE * 118
+			var shield_points = PackedVector2Array()
+			for step in 14: shield_points.append(Vector2.from_angle(angle + .24 * step / 13.0) * shield_shape)
+			draw_polyline(shield_points,Color("8cb9ed") if armored else Color("ffd28c55"),5 if armored else 2,true)
 	var health = clampf(float(entity.get("hp",0))/maxf(1,float(entity.get("max_hp",1))),0,1)
 	if entity.hit > 0: glow(Vector2.ZERO,135,Color("ffe6b0"),entity.hit*2.0)
 	if health < 0.72 or entity.get("retreating",false):
@@ -520,7 +526,7 @@ func boss(entity: Dictionary) -> void:
 			glow(crack+Vector2(16,10),28,Color("ff753a"),0.35+sin(clock*11+i)*0.12)
 			for puff in 3: glow(crack+Vector2(25+puff*15,-puff*12),18+puff*6,Color("44515a"),.35)
 	# Additional gun pods appear as the same captain returns in later stages.
-	for i in mini(4, int(entity.get("rank", 0)) / 2):
+	for i in (0 if detailed else mini(4, int(entity.get("rank", 0)) / 2)):
 		for sign_value in [-1, 1]:
 			var at = Vector2(20 + i * 25, sign_value * (43 + i * 8))
 			draw_rect(Rect2(at - Vector2(14, 5), Vector2(28, 10)), Color("1a2632"))
@@ -553,14 +559,14 @@ func draw_mission() -> void:
 		poly([Vector2(-62, -22), Vector2(19, -30), Vector2(54, 0), Vector2(19, 30), Vector2(-62, 22)], Color("4c6576"), color, 2)
 		for i in 4: draw_rect(Rect2(-49 + i * 17, -16, 12, 32), Color("95aaa1"))
 		draw_rect(Rect2(-58, 41, 116, 5), Color("172d36")); draw_rect(Rect2(-58, 41, 116 * maxf(0, m.hp / 180), 5), color)
-	draw_string(font, Vector2(-65, -45), "KURTARMA KAPSÜLÜ" if m.type == "rescue" else "RÖLE / YAKININDA KAL" if m.type == "relay" else "ATLAS KONVOYU", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, color)
+	draw_string(font, Vector2(-65, -45), Loc.t("KURTARMA KAPSÜLÜ" if m.type == "rescue" else "RÖLE / YAKININDA KAL" if m.type == "relay" else "ATLAS KONVOYU"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, color)
 	draw_set_transform(Vector2.ZERO)
 
 func creature(entity: Dictionary) -> void:
 	if entity.has("species"):
 		ExpeditionCreatures.draw(self,entity);return
 	if entity.get("formation",-1) == 0 and not entity.get("flock_broken",false):
-		draw_arc(entity.p,47,0,TAU,32,Color("dcb1ff77"),1.5,true); draw_string(font,entity.p+Vector2(-20,-51),"ÖNCÜ",HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("dfbeff"))
+		draw_arc(entity.p,47,0,TAU,32,Color("dcb1ff77"),1.5,true); draw_string(font,entity.p+Vector2(-20,-51),Loc.t("ÖNCÜ"),HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("dfbeff"))
 	var manta = entity.kind == "manta"
 	var accent = Color("d595ff") if manta else Color("efae75")
 	draw_set_transform(entity.p)

@@ -15,6 +15,7 @@ const NAMES = [
 ]
 const PRIMARY_NAMES = ["KIZIL YELPAZE", "PULSAR TARAMASI", "YÖRÜNGE HALKASI", "ÇİFT MAKAS", "İYON MIZRAKLARI", "AVCI TORPİDOLARI", "GEÇİT MAYINLARI", "SARMAL AKINTI", "KORONA KÜRELERİ", "RAY YAYLIMI"]
 const SYSTEM_NAMES = ["STANDART", "IŞIN DESTEĞİ", "GÜDÜM", "SPİRAL", "AYRIŞMA", "FRENLEME", "ŞOK", "ÇAPRAZ", "YANKI", "REZONANS"]
+const Appearance = preload("res://scripts/boss_appearance.gd")
 static var ship_cache: Dictionary = {}
 static var portrait_cache: Dictionary = {}
 
@@ -25,14 +26,19 @@ static func loadout(galaxy: int) -> Dictionary:
 static func ship_art(identity: int) -> Texture2D:
 	if not ship_cache.has(identity):
 		if ship_cache.size()>=6: ship_cache.erase(ship_cache.keys()[0])
-		ship_cache[identity]=load("res://assets/bosses/ships/boss_%03d.svg" % (identity+1))
+		var detailed = "res://assets/bosses/ships/boss_%03d_v2.webp" % (identity + 1)
+		ship_cache[identity]=load(detailed if ResourceLoader.exists(detailed) else "res://assets/bosses/ships/boss_%03d.svg" % (identity+1))
 	return ship_cache[identity]
 
 static func portrait(identity: int) -> Texture2D:
 	if not portrait_cache.has(identity):
 		if portrait_cache.size()>=6: portrait_cache.erase(portrait_cache.keys()[0])
-		portrait_cache[identity]=load("res://assets/bosses/portraits/captain_%03d.svg" % (identity+1))
+		var detailed = "res://assets/bosses/portraits/captain_%03d_v2.jpg" % (identity + 1)
+		portrait_cache[identity]=load(detailed if ResourceLoader.exists(detailed) else "res://assets/bosses/portraits/captain_%03d.svg" % (identity+1))
 	return portrait_cache[identity]
+
+static func accent(identity: int) -> Color:
+	return Appearance.accent(identity)
 
 static func clear_cache() -> void:
 	ship_cache.clear(); portrait_cache.clear()

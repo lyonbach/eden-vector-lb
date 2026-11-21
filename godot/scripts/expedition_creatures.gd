@@ -1,7 +1,33 @@
 class_name ExpeditionCreatures
 extends RefCounted
 
+static var art_cache: Dictionary = {}
+
+static func clear_cache() -> void:
+	art_cache.clear()
+
+static func habitat_art(cave: bool, biome: String) -> Texture2D:
+	var key = ("cave_" if cave else "surface_") + biome
+	if not art_cache.has(key):
+		var path = "res://assets/enemies/biomes/" + key + "_v2.webp"
+		if not ResourceLoader.exists(path): return null
+		if art_cache.size() >= 4: art_cache.erase(art_cache.keys()[0])
+		art_cache[key] = load(path)
+	return art_cache[key]
+
 static func draw(a,e: Dictionary) -> void:
+	var profile: Dictionary = ExpeditionBiomes.for_world(a.world)
+	var cave = bool(e.get("species_cave", profile.cave))
+	var biome = str(e.get("species_habitat", profile.kind))
+	var art = habitat_art(cave, biome)
+	if art != null:
+		var breath = 1.0 + sin(e.age * 2.8 + e.phase) * .018
+		a.draw_set_transform(e.p, sin(e.age * 1.7 + e.phase) * .055, Vector2(breath, 2.0 - breath))
+		var ambient: Color = e.get("species_light", profile.light)
+		var tint = Color.WHITE.lerp(ambient, .07).lerp(Color("ffe4ba"), clampf(float(e.hit) * 3, 0, .45))
+		a.draw_texture_rect(art, Rect2(-50, -37.5, 100, 75), false, tint)
+		a.draw_set_transform(Vector2.ZERO)
+		return
 	var variant=posmod(int(e.get("species_seed",0)),3)
 	a.draw_set_transform(e.p,sin(e.age*2)*.12,Vector2(1+variant*.09,1-variant*.045))
 	var c:Color=e.species_color

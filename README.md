@@ -2,6 +2,8 @@
 
 Godot 4.7.2 / GDScript. Mobil yatay arcade uzay keşfi:100 galaksi ×10 stage, madencilik, gemiye özel silahlar, ücretli geliştirme/tamir, bosslar ve isteğe bağlı yüzey/mağara/kurtarma görevleri.
 
+**1.8.3 görsel ve arayüz rötuşları:** 100 ayrı alien boss portresi, karakterlere uygun 100 ayrıntılı savaş gemisi ve 12 ortama özel keşif canlısı. Boss/bakım metinleri altı dilde senkronize; yeni görev ve araştırmalar okunana kadar ilgili sekmelerde hafif bir ışık işareti gösterilir. [1.8.3 değişiklik ve test notları](godot/REVISION_1_8_3_TR.md).
+
 **1.8.2 oynanış rötuşları:** keşiflerde maden düşüşü görev boyunca rastgele dağıtılır. Meteor kuşakları daha dar, daha fazla yön değiştiren geçişler ve değişken dalga aralıklarıyla manevra gerektirir. [1.8.2 değişiklik notları](godot/REVISION_1_8_2_TR.md).
 
 Unknown Planet gezegen yüzeyi görevlerinde, Particles mağara keşiflerinde, Unknown Planet – Boss Fight ara boss dövüşlerinde rotasyona katılır. Üç yeni parça OGG biçiminde toplam 4,8 MB tutar. [1.8.1 müzik güncellemesi](godot/REVISION_1_8_1_TR.md).

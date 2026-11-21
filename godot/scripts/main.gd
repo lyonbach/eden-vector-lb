@@ -627,7 +627,7 @@ func request_quit() -> void:
 	get_tree().quit()
 
 func _exit_tree() -> void:
-	Catalog.ship_cache.clear();BossRoster.clear_cache()
+	Catalog.ship_cache.clear();BossRoster.clear_cache();ExpeditionCreatures.clear_cache()
 
 func finish_story() -> void:
 	transition_to(complete_story)

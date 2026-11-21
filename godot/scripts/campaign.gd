@@ -43,7 +43,7 @@ static func stage_name(stage: int) -> String:
 static func boss(galaxy: int) -> Dictionary:
 	var index = clampi(galaxy, 0, GALAXIES - 1)
 	return {"name": "%s · %s" % [BossRoster.NAMES[index], TITLES[(index % 10 + index / 10) % 10]], "short_name": BossRoster.NAMES[index],
-		"archetype": index % 10, "weapon": BossRoster.loadout(index), "color": Color.from_hsv(fposmod(.05+index*.071,1),.5,.92), "identity": index,
+		"archetype": index % 10, "weapon": BossRoster.loadout(index), "color": BossRoster.accent(index), "identity": index,
 		"threats": THREATS, "escapes": ESCAPES}
 
 static func route(galaxy: int, stage: int, leg: int) -> Dictionary:
