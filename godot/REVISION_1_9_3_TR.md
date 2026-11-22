@@ -12,6 +12,6 @@ Yeni görsel dosyası eklenmedi. Aynı altı arazi dokusu kullanılır; mağaral
 - Derinlik/ses, uçuş katmanları ve keşif arayüzü regresyonlarında 5.923 başarılı, 0 başarısız kontrol.
 - Gerçek Android/iPhone paketlerinde ayrı ayrı 871 başarılı, 0 başarısız içerik kontrolü.
 - Android 1.9.3/versionCode38 APK hazır; v2/v3 imzaları doğrulandı. Fiziksel Android testi yapılmadı.
-- iPhone 1.9.3/build38 derlendi. Telefon kurulumu bağlantı sağlandıktan sonra kayıt yedeği korunarak yapılır.
+- iPhone 1.9.3/build38 derlendi, imzası ve paket eşliği doğrulandı; telefona kuruldu ve açıldı. Kurulumdan sonra, ilk açılıştan önce 16 profil/kayıt dosyasının tamamı yedekle SHA-256 düzeyinde aynı bulundu.
 
 Normal ve F6 oyun aynı görsel ayarları kullanır. Mac normal başlatıcısı `play-godot.command`, ayrı kayıtlı test başlatıcısı `GalaxyMiner-F6-Test.command`. Önceki 1.9.2 dalı `codex/economy-transitions-1-9-2` ve paketleri korunur. Yeni dal `codex/surface-framing-1-9-3`.
