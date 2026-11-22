@@ -1,0 +1,72 @@
+{
+  "version": "1.9.2",
+  "method": "built-in image_gen",
+  "assets": [
+    {
+      "id": "obsidian",
+      "kind": "terrain_alpha",
+      "file": "surfaces/obsidian_mid_v1.webp",
+      "width": 2304,
+      "height": 768,
+      "transparent": true,
+      "prompt": "Use case: photorealistic-natural. Asset type: wide transparent MID-DISTANCE TERRAIN LAYER for a 2D cinematic side-scrolling spaceship game. Generate ONE extremely wide 3:1 horizontal landscape strip, not a full scene. Photorealistic alien geology and natural texture, restrained game-ready contrast. A continuous varied LOW mountain/landscape silhouette spans the entire LEFT-to-RIGHT image width and continues through the BOTTOM edge. The UPPER 35 percent of the image must be completely TRANSPARENT empty alpha; above the irregular skyline there is only true transparency. The solid landscape occupies the lower 60 percent, with a naturally uneven skyline, not a rectangular card. All landforms themselves fully opaque with clean antialiased contours; atmospheric distance is conveyed by colour, never translucent rocks. Soft diffuse ambient lighting without strong directional shadows, so the strip can mirror safely. Keep very left and right edges unobtrusive plain low slopes, no conspicuous landmark at an edge. Full-width terrain, no empty padding on left/right/bottom. No planet, no moon, no star, no sun, no sky, no clouds, no backdrop, no horizon colour fill above the mountains, no border, no text, no vehicles, no creatures, no floating detached objects. The sky/planet will be rendered on a completely separate layer behind this asset. Biome: Distant black volcanic ridges, eroded dark garnet basalt, small dull orange lava seams, dusty red atmospheric colour. Broad low mountains and varied shallow valleys, no foreground wall.",
+      "sha256": "3cdde1d242a3a1342812e0d67103954d480493e2422775600774b63ed5f99c86",
+      "bytes": 406266
+    },
+    {
+      "id": "glacier",
+      "kind": "terrain_alpha",
+      "file": "surfaces/glacier_mid_v1.webp",
+      "width": 2304,
+      "height": 768,
+      "transparent": true,
+      "prompt": "Use case: photorealistic-natural. Asset type: wide transparent MID-DISTANCE TERRAIN LAYER for a 2D cinematic side-scrolling spaceship game. Generate ONE extremely wide 3:1 horizontal landscape strip, not a full scene. Photorealistic alien geology and natural texture, restrained game-ready contrast. A continuous varied LOW mountain/landscape silhouette spans the entire LEFT-to-RIGHT image width and continues through the BOTTOM edge. The UPPER 35 percent of the image must be completely TRANSPARENT empty alpha; above the irregular skyline there is only true transparency. The solid landscape occupies the lower 60 percent, with a naturally uneven skyline, not a rectangular card. All landforms themselves fully opaque with clean antialiased contours; atmospheric distance is conveyed by colour, never translucent rocks. Soft diffuse ambient lighting without strong directional shadows, so the strip can mirror safely. Keep very left and right edges unobtrusive plain low slopes, no conspicuous landmark at an edge. Full-width terrain, no empty padding on left/right/bottom. No planet, no moon, no star, no sun, no sky, no clouds, no backdrop, no horizon colour fill above the mountains, no border, no text, no vehicles, no creatures, no floating detached objects. The sky/planet will be rendered on a completely separate layer behind this asset. Biome: Distant pale blue ice ridges, natural glacial arches, blue-grey frozen stone, soft cold cyan mist colour baked into opaque ice. Wide low glacial range and varied gentle basins.",
+      "sha256": "b6c3c86d153877b649daa4fea3a310cb547aea40eee56fa6ef9b1c908351434e",
+      "bytes": 513070
+    },
+    {
+      "id": "mycelium",
+      "kind": "terrain_alpha",
+      "file": "surfaces/mycelium_mid_v1.webp",
+      "width": 2304,
+      "height": 768,
+      "transparent": true,
+      "prompt": "Use case: photorealistic-natural. Asset type: wide transparent MID-DISTANCE TERRAIN LAYER for a 2D cinematic side-scrolling spaceship game. Generate ONE extremely wide 3:1 horizontal landscape strip, not a full scene. Photorealistic alien geology and natural texture, restrained game-ready contrast. A continuous varied LOW mountain/landscape silhouette spans the entire LEFT-to-RIGHT image width and continues through the BOTTOM edge. The UPPER 35 percent of the image must be completely TRANSPARENT empty alpha; above the irregular skyline there is only true transparency. The solid landscape occupies the lower 60 percent, with a naturally uneven skyline, not a rectangular card. All landforms themselves fully opaque with clean antialiased contours; atmospheric distance is conveyed by colour, never translucent rocks. Soft diffuse ambient lighting without strong directional shadows, so the strip can mirror safely. Keep very left and right edges unobtrusive plain low slopes, no conspicuous landmark at an edge. Full-width terrain, no empty padding on left/right/bottom. No planet, no moon, no star, no sun, no sky, no clouds, no backdrop, no horizon colour fill above the mountains, no border, no text, no vehicles, no creatures, no floating detached objects. The sky/planet will be rendered on a completely separate layer behind this asset. Biome: An alien distant forest ridge with violet and muted sage giant mushroom canopies, mossy organic hills and sparse low fungal spires. Cinematic natural vegetation and green-violet atmospheric depth, no creatures.",
+      "sha256": "63a2dd88fdc27e4c2b3257a258296f2bd78fde345b62376a2514fcabdd200e21",
+      "bytes": 549734
+    },
+    {
+      "id": "dunes",
+      "kind": "terrain_alpha",
+      "file": "surfaces/dunes_mid_v1.webp",
+      "width": 2304,
+      "height": 768,
+      "transparent": true,
+      "prompt": "Use case: photorealistic-natural. Asset type: wide transparent MID-DISTANCE TERRAIN LAYER for a 2D cinematic side-scrolling spaceship game. Generate ONE extremely wide 3:1 horizontal landscape strip, not a full scene. Photorealistic alien geology and natural texture, restrained game-ready contrast. A continuous varied LOW mountain/landscape silhouette spans the entire LEFT-to-RIGHT image width and continues through the BOTTOM edge. The UPPER 35 percent of the image must be completely TRANSPARENT empty alpha; above the irregular skyline there is only true transparency. The solid landscape occupies the lower 60 percent, with a naturally uneven skyline, not a rectangular card. All landforms themselves fully opaque with clean antialiased contours; atmospheric distance is conveyed by colour, never translucent rocks. Soft diffuse ambient lighting without strong directional shadows, so the strip can mirror safely. Keep very left and right edges unobtrusive plain low slopes, no conspicuous landmark at an edge. Full-width terrain, no empty padding on left/right/bottom. No planet, no moon, no star, no sun, no sky, no clouds, no backdrop, no horizon colour fill above the mountains, no border, no text, no vehicles, no creatures, no floating detached objects. The sky/planet will be rendered on a completely separate layer behind this asset. Biome: Distant ochre desert dunes and eroded rose-tan rock ridges, a few small natural sandstone arches, wide low desert horizon and softly lit empty basins, peach dusty atmospheric colour.",
+      "sha256": "d3ee26df29973a5e4eee8f84b4d9c5942660057652929f3410cc355a88122fab",
+      "bytes": 426224
+    },
+    {
+      "id": "leviathan",
+      "kind": "terrain_alpha",
+      "file": "surfaces/leviathan_mid_v1.webp",
+      "width": 2304,
+      "height": 768,
+      "transparent": true,
+      "prompt": "Use case: photorealistic-natural. Asset type: wide transparent MID-DISTANCE TERRAIN LAYER for a 2D cinematic side-scrolling spaceship game. Generate ONE extremely wide 3:1 horizontal landscape strip, not a full scene. Photorealistic alien geology and natural texture, restrained game-ready contrast. A continuous varied LOW mountain/landscape silhouette spans the entire LEFT-to-RIGHT image width and continues through the BOTTOM edge. The UPPER 35 percent of the image must be completely TRANSPARENT empty alpha; above the irregular skyline there is only true transparency. The solid landscape occupies the lower 60 percent, with a naturally uneven skyline, not a rectangular card. All landforms themselves fully opaque with clean antialiased contours; atmospheric distance is conveyed by colour, never translucent rocks. Soft diffuse ambient lighting without strong directional shadows, so the strip can mirror safely. Keep very left and right edges unobtrusive plain low slopes, no conspicuous landmark at an edge. Full-width terrain, no empty padding on left/right/bottom. No planet, no moon, no star, no sun, no sky, no clouds, no backdrop, no horizon colour fill above the mountains, no border, no text, no vehicles, no creatures, no floating detached objects. The sky/planet will be rendered on a completely separate layer behind this asset. Biome: Distant blue-grey barren ridges with sparse ancient ivory fossil ribs partially embedded in the landscape, cold teal slate geology and layered long rolling foothills. Fossils small and geological, not ships.",
+      "sha256": "161bdcb0dac77cf23b2ae6ee18b366264811e652de41c91ad307edc786a34cf0",
+      "bytes": 408932
+    },
+    {
+      "id": "tidal",
+      "kind": "terrain_alpha",
+      "file": "surfaces/tidal_mid_v1.webp",
+      "width": 2304,
+      "height": 768,
+      "transparent": true,
+      "prompt": "Use case: photorealistic-natural. Asset type: wide transparent MID-DISTANCE TERRAIN LAYER for a 2D cinematic side-scrolling spaceship game. Generate ONE extremely wide 3:1 horizontal landscape strip, not a full scene. Photorealistic alien geology and natural texture, restrained game-ready contrast. A continuous varied LOW mountain/landscape silhouette spans the entire LEFT-to-RIGHT image width and continues through the BOTTOM edge. The UPPER 35 percent of the image must be completely TRANSPARENT empty alpha; above the irregular skyline there is only true transparency. The solid landscape occupies the lower 60 percent, with a naturally uneven skyline, not a rectangular card. All landforms themselves fully opaque with clean antialiased contours; atmospheric distance is conveyed by colour, never translucent rocks. Soft diffuse ambient lighting without strong directional shadows, so the strip can mirror safely. Keep very left and right edges unobtrusive plain low slopes, no conspicuous landmark at an edge. Full-width terrain, no empty padding on left/right/bottom. No planet, no moon, no star, no sun, no sky, no clouds, no backdrop, no horizon colour fill above the mountains, no border, no text, no vehicles, no creatures, no floating detached objects. The sky/planet will be rendered on a completely separate layer behind this asset. Biome: Distant lavender coastal rock ridges, low wet grey-pink stone plateaus and subtle narrow reflective tidal flats, muted lilac haze colour, long varied low horizon with open basins.",
+      "sha256": "e66627b8ec7d9523301871f32041f617f58b51d4fe1c164d12823366dad3d9f6",
+      "bytes": 384106
+    }
+  ]
+}

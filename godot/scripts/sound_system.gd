@@ -80,7 +80,7 @@ func _ready() -> void:
 			variants[key].append(load("res://assets/audio/rock_sfx/%s_%d.wav" % [key, index]))
 	for cue in ["missile", "explosion_missile", "explosion_boss_rupture"]:
 		variants[cue]=[]
-		for index in [1,2]: variants[cue].append(load("res://assets/audio/%s_%d.wav" % ["missile_departure191" if cue=="missile" else cue,index]))
+		for index in [1,2]: variants[cue].append(load("res://assets/audio/%s_%d.wav" % ["missile_ignition192" if cue=="missile" else cue,index]))
 	for cue in SIGNATURE_SOUNDS:
 		var source=SIGNATURE_SOUNDS[cue].source
 		if variants.has(source): variants[cue]=variants[source]

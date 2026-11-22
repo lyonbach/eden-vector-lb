@@ -1,0 +1,1014 @@
+{
+  "dt": 0.05,
+  "method": "48 actual engine encounters:24 field controller routes and24 offense-only boss battles using paid campaign snapshots. No F6 skipping or artificial weapon levels.",
+  "rows": [
+    {
+      "alive": false,
+      "build": [
+        "kestrel",
+        "pulse",
+        false
+      ],
+      "damage_received": 129.723271811008,
+      "galaxy": 1.0,
+      "hull_fraction": 0.0,
+      "kills": 12,
+      "minerals_collected": 4,
+      "note": "Rule-based .15s dodge/collection controller; no invulnerability or free repairs; normal damage and real pickups.",
+      "ore_delta": {
+        "cobalt": 0,
+        "crystal": 2,
+        "ferrite": -18,
+        "iridium": 0
+      },
+      "seconds": 35.2000000000001,
+      "ship": "kestrel",
+      "type": "actual_field"
+    },
+    {
+      "build": [
+        "kestrel",
+        "pulse",
+        false
+      ],
+      "damage": 1967.0,
+      "damage_per_second": 80.1221995926673,
+      "defeated": true,
+      "galaxy": 1.0,
+      "hp": 1967.0,
+      "note": "Actual boss motion, attacks, helpers and projectiles; player invulnerable ONLY to isolate offensive throughput. Not a survival test.",
+      "power": 9,
+      "remaining_fraction": 0.0,
+      "seconds": 24.5500000000002,
+      "ship": "kestrel",
+      "speed": 8,
+      "type": "actual_boss_offense"
+    },
+    {
+      "alive": true,
+      "build": [
+        "kestrel",
+        "pulse",
+        false
+      ],
+      "damage_received": 135.88,
+      "galaxy": 10.0,
+      "hull_fraction": 0.27284741414388,
+      "kills": 21,
+      "minerals_collected": 32,
+      "note": "Rule-based .15s dodge/collection controller; no invulnerability or free repairs; normal damage and real pickups.",
+      "ore_delta": {
+        "cobalt": 0,
+        "crystal": 6,
+        "ferrite": 3,
+        "iridium": 0
+      },
+      "seconds": 50.4999999999993,
+      "ship": "kestrel",
+      "type": "actual_field"
+    },
+    {
+      "build": [
+        "kestrel",
+        "pulse",
+        false
+      ],
+      "damage": 8441.02545813286,
+      "damage_per_second": 320.951538332045,
+      "defeated": true,
+      "galaxy": 10.0,
+      "hp": 8441.02545813286,
+      "note": "Actual boss motion, attacks, helpers and projectiles; player invulnerable ONLY to isolate offensive throughput. Not a survival test.",
+      "power": 29,
+      "remaining_fraction": 0.0,
+      "seconds": 26.3000000000002,
+      "ship": "kestrel",
+      "speed": 24,
+      "type": "actual_boss_offense"
+    },
+    {
+      "alive": true,
+      "build": [
+        "kestrel",
+        "pulse",
+        false
+      ],
+      "damage_received": 201.73,
+      "galaxy": 50.0,
+      "hull_fraction": 0.500444255251543,
+      "kills": 15,
+      "minerals_collected": 80,
+      "note": "Rule-based .15s dodge/collection controller; no invulnerability or free repairs; normal damage and real pickups.",
+      "ore_delta": {
+        "cobalt": 0,
+        "crystal": 40,
+        "ferrite": 28,
+        "iridium": 12
+      },
+      "seconds": 53.4999999999991,
+      "ship": "kestrel",
+      "type": "actual_field"
+    },
+    {
+      "build": [
+        "kestrel",
+        "pulse",
+        false
+      ],
+      "damage": 69435.5557135659,
+      "damage_per_second": 1417.05215741973,
+      "defeated": true,
+      "galaxy": 50.0,
+      "hp": 69435.5557135659,
+      "note": "Actual boss motion, attacks, helpers and projectiles; player invulnerable ONLY to isolate offensive throughput. Not a survival test.",
+      "power": 69,
+      "remaining_fraction": 0.0,
+      "seconds": 48.9999999999994,
+      "ship": "kestrel",
+      "speed": 57,
+      "type": "actual_boss_offense"
+    },
+    {
+      "alive": false,
+      "build": [
+        "kestrel",
+        "pulse",
+        false
+      ],
+      "damage_received": 584.646260762215,
+      "galaxy": 100.0,
+      "hull_fraction": 0.0,
+      "kills": 12,
+      "minerals_collected": 154,
+      "note": "Rule-based .15s dodge/collection controller; no invulnerability or free repairs; normal damage and real pickups.",
+      "ore_delta": {
+        "cobalt": 0,
+        "crystal": 110,
+        "ferrite": 21,
+        "iridium": 0
+      },
+      "seconds": 42.3499999999997,
+      "ship": "kestrel",
+      "type": "actual_field"
+    },
+    {
+      "build": [
+        "kestrel",
+        "pulse",
+        false
+      ],
+      "damage": 247555.9086,
+      "damage_per_second": 3770.84400000009,
+      "defeated": true,
+      "galaxy": 100.0,
+      "hp": 247555.9086,
+      "note": "Actual boss motion, attacks, helpers and projectiles; player invulnerable ONLY to isolate offensive throughput. Not a survival test.",
+      "power": 111,
+      "remaining_fraction": 0.0,
+      "seconds": 65.6499999999984,
+      "ship": "kestrel",
+      "speed": 100,
+      "type": "actual_boss_offense"
+    },
+    {
+      "alive": false,
+      "build": [
+        "aegis",
+        "laser",
+        false
+      ],
+      "damage_received": 204.33159301877,
+      "galaxy": 1.0,
+      "hull_fraction": 0.0,
+      "kills": 11,
+      "minerals_collected": 4,
+      "note": "Rule-based .15s dodge/collection controller; no invulnerability or free repairs; normal damage and real pickups.",
+      "ore_delta": {
+        "cobalt": 0,
+        "crystal": -2,
+        "ferrite": -17,
+        "iridium": 0
+      },
+      "seconds": 31.4500000000003,
+      "ship": "aegis",
+      "type": "actual_field"
+    },
+    {
+      "build": [
+        "aegis",
+        "laser",
+        false
+      ],
+      "damage": 1967.0,
+      "damage_per_second": 79.797160243407,
+      "defeated": true,
+      "galaxy": 1.0,
+      "hp": 1967.0,
+      "note": "Actual boss motion, attacks, helpers and projectiles; player invulnerable ONLY to isolate offensive throughput. Not a survival test.",
+      "power": 8,
+      "remaining_fraction": 0.0,
+      "seconds": 24.6500000000002,
+      "ship": "aegis",
+      "speed": 7,
+      "type": "actual_boss_offense"
+    },
+    {
+      "alive": true,
+      "build": [
+        "aegis",
+        "laser",
+        false
+      ],
+      "damage_received": 104.335,
+      "galaxy": 10.0,
+      "hull_fraction": 0.715106757550498,
+      "kills": 12,
+      "minerals_collected": 18,
+      "note": "Rule-based .15s dodge/collection controller; no invulnerability or free repairs; normal damage and real pickups.",
+      "ore_delta": {
+        "cobalt": 0,
+        "crystal": 0,
+        "ferrite": 16,
+        "iridium": 2
+      },
+      "seconds": 52.5999999999991,
+      "ship": "aegis",
+      "type": "actual_field"
+    },
+    {
+      "build": [
+        "aegis",
+        "laser",
+        false
+      ],
+      "damage": 8441.02545813286,
+      "damage_per_second": 260.92814399174,
+      "defeated": true,
+      "galaxy": 10.0,
+      "hp": 8441.02545813286,
+      "note": "Actual boss motion, attacks, helpers and projectiles; player invulnerable ONLY to isolate offensive throughput. Not a survival test.",
+      "power": 21,
+      "remaining_fraction": 0.0,
+      "seconds": 32.3500000000003,
+      "ship": "aegis",
+      "speed": 20,
+      "type": "actual_boss_offense"
+    },
+    {
+      "alive": true,
+      "build": [
+        "aegis",
+        "laser",
+        false
+      ],
+      "damage_received": 200.905,
+      "galaxy": 50.0,
+      "hull_fraction": 0.672001703456199,
+      "kills": 12,
+      "minerals_collected": 60,
+      "note": "Rule-based .15s dodge/collection controller; no invulnerability or free repairs; normal damage and real pickups.",
+      "ore_delta": {
+        "cobalt": 0,
+        "crystal": 8,
+        "ferrite": 40,
+        "iridium": 12
+      },
+      "seconds": 53.4999999999991,
+      "ship": "aegis",
+      "type": "actual_field"
+    },
+    {
+      "build": [
+        "aegis",
+        "laser",
+        false
+      ],
+      "damage": 69435.5557135659,
+      "damage_per_second": 1395.68956208175,
+      "defeated": true,
+      "galaxy": 50.0,
+      "hp": 69435.5557135659,
+      "note": "Actual boss motion, attacks, helpers and projectiles; player invulnerable ONLY to isolate offensive throughput. Not a survival test.",
+      "power": 64,
+      "remaining_fraction": 0.0,
+      "seconds": 49.7499999999993,
+      "ship": "aegis",
+      "speed": 57,
+      "type": "actual_boss_offense"
+    },
+    {
+      "alive": true,
+      "build": [
+        "aegis",
+        "laser",
+        false
+      ],
+      "damage_received": 524.565,
+      "galaxy": 100.0,
+      "hull_fraction": 0.454538407505739,
+      "kills": 13,
+      "minerals_collected": 252,
+      "note": "Rule-based .15s dodge/collection controller; no invulnerability or free repairs; normal damage and real pickups.",
+      "ore_delta": {
+        "cobalt": 0,
+        "crystal": 84,
+        "ferrite": 126,
+        "iridium": 42
+      },
+      "seconds": 57.9499999999988,
+      "ship": "aegis",
+      "type": "actual_field"
+    },
+    {
+      "build": [
+        "aegis",
+        "laser",
+        false
+      ],
+      "damage": 247555.9086,
+      "damage_per_second": 3587.76679130444,
+      "defeated": true,
+      "galaxy": 100.0,
+      "hp": 247555.9086,
+      "note": "Actual boss motion, attacks, helpers and projectiles; player invulnerable ONLY to isolate offensive throughput. Not a survival test.",
+      "power": 90,
+      "remaining_fraction": 0.0,
+      "seconds": 68.9999999999982,
+      "ship": "aegis",
+      "speed": 95,
+      "type": "actual_boss_offense"
+    },
+    {
+      "alive": false,
+      "build": [
+        "ravager",
+        "plasma",
+        false
+      ],
+      "damage_received": 102.176467773318,
+      "galaxy": 1.0,
+      "hull_fraction": 0.0,
+      "kills": 18,
+      "minerals_collected": 4,
+      "note": "Rule-based .15s dodge/collection controller; no invulnerability or free repairs; normal damage and real pickups.",
+      "ore_delta": {
+        "cobalt": 0,
+        "crystal": 0,
+        "ferrite": -15,
+        "iridium": 0
+      },
+      "seconds": 27.3000000000003,
+      "ship": "ravager",
+      "type": "actual_field"
+    },
+    {
+      "build": [
+        "ravager",
+        "plasma",
+        false
+      ],
+      "damage": 1967.0,
+      "damage_per_second": 109.582172701949,
+      "defeated": true,
+      "galaxy": 1.0,
+      "hp": 1967.0,
+      "note": "Actual boss motion, attacks, helpers and projectiles; player invulnerable ONLY to isolate offensive throughput. Not a survival test.",
+      "power": 10,
+      "remaining_fraction": 0.0,
+      "seconds": 17.9500000000001,
+      "ship": "ravager",
+      "speed": 7,
+      "type": "actual_boss_offense"
+    },
+    {
+      "alive": true,
+      "build": [
+        "ravager",
+        "plasma",
+        false
+      ],
+      "damage_received": 90.285,
+      "galaxy": 10.0,
+      "hull_fraction": 0.553023036796469,
+      "kills": 30,
+      "minerals_collected": 56,
+      "note": "Rule-based .15s dodge/collection controller; no invulnerability or free repairs; normal damage and real pickups.",
+      "ore_delta": {
+        "cobalt": 0,
+        "crystal": 18,
+        "ferrite": 11,
+        "iridium": 4
+      },
+      "seconds": 52.6999999999991,
+      "ship": "ravager",
+      "type": "actual_field"
+    },
+    {
+      "build": [
+        "ravager",
+        "plasma",
+        false
+      ],
+      "damage": 8441.02545813286,
+      "damage_per_second": 400.998834115572,
+      "defeated": true,
+      "galaxy": 10.0,
+      "hp": 8441.02545813286,
+      "note": "Actual boss motion, attacks, helpers and projectiles; player invulnerable ONLY to isolate offensive throughput. Not a survival test.",
+      "power": 29,
+      "remaining_fraction": 0.0,
+      "seconds": 21.0500000000002,
+      "ship": "ravager",
+      "speed": 24,
+      "type": "actual_boss_offense"
+    },
+    {
+      "alive": false,
+      "build": [
+        "ravager",
+        "plasma",
+        false
+      ],
+      "damage_received": 328.700589972734,
+      "galaxy": 50.0,
+      "hull_fraction": 0.0,
+      "kills": 16,
+      "minerals_collected": 52,
+      "note": "Rule-based .15s dodge/collection controller; no invulnerability or free repairs; normal damage and real pickups.",
+      "ore_delta": {
+        "cobalt": 0,
+        "crystal": 30,
+        "ferrite": -17,
+        "iridium": 16
+      },
+      "seconds": 40.3999999999998,
+      "ship": "ravager",
+      "type": "actual_field"
+    },
+    {
+      "build": [
+        "ravager",
+        "plasma",
+        false
+      ],
+      "damage": 69435.5557135659,
+      "damage_per_second": 1624.22352546354,
+      "defeated": true,
+      "galaxy": 50.0,
+      "hp": 69435.5557135659,
+      "note": "Actual boss motion, attacks, helpers and projectiles; player invulnerable ONLY to isolate offensive throughput. Not a survival test.",
+      "power": 69,
+      "remaining_fraction": 0.0,
+      "seconds": 42.7499999999997,
+      "ship": "ravager",
+      "speed": 57,
+      "type": "actual_boss_offense"
+    },
+    {
+      "alive": true,
+      "build": [
+        "ravager",
+        "plasma",
+        false
+      ],
+      "damage_received": 120.76,
+      "galaxy": 100.0,
+      "hull_fraction": 0.839065719315985,
+      "kills": 40,
+      "minerals_collected": 756,
+      "note": "Rule-based .15s dodge/collection controller; no invulnerability or free repairs; normal damage and real pickups.",
+      "ore_delta": {
+        "cobalt": 0,
+        "crystal": 140,
+        "ferrite": 574,
+        "iridium": 42
+      },
+      "seconds": 53.4999999999991,
+      "ship": "ravager",
+      "type": "actual_field"
+    },
+    {
+      "build": [
+        "ravager",
+        "plasma",
+        false
+      ],
+      "damage": 247555.9086,
+      "damage_per_second": 4468.51820577626,
+      "defeated": true,
+      "galaxy": 100.0,
+      "hp": 247555.9086,
+      "note": "Actual boss motion, attacks, helpers and projectiles; player invulnerable ONLY to isolate offensive throughput. Not a survival test.",
+      "power": 113,
+      "remaining_fraction": 0.0,
+      "seconds": 55.399999999999,
+      "ship": "ravager",
+      "speed": 99,
+      "type": "actual_boss_offense"
+    },
+    {
+      "alive": false,
+      "build": [
+        "ravager",
+        "magma",
+        false
+      ],
+      "damage_received": 112.794763866067,
+      "galaxy": 1.0,
+      "hull_fraction": 0.0,
+      "kills": 18,
+      "minerals_collected": 6,
+      "note": "Rule-based .15s dodge/collection controller; no invulnerability or free repairs; normal damage and real pickups.",
+      "ore_delta": {
+        "cobalt": 0,
+        "crystal": -2,
+        "ferrite": -12,
+        "iridium": 1
+      },
+      "seconds": 31.3000000000003,
+      "ship": "ravager",
+      "type": "actual_field"
+    },
+    {
+      "build": [
+        "ravager",
+        "magma",
+        false
+      ],
+      "damage": 1967.0,
+      "damage_per_second": 96.8965517241372,
+      "defeated": true,
+      "galaxy": 1.0,
+      "hp": 1967.0,
+      "note": "Actual boss motion, attacks, helpers and projectiles; player invulnerable ONLY to isolate offensive throughput. Not a survival test.",
+      "power": 9,
+      "remaining_fraction": 0.0,
+      "seconds": 20.3000000000002,
+      "ship": "ravager",
+      "speed": 6,
+      "type": "actual_boss_offense"
+    },
+    {
+      "alive": true,
+      "build": [
+        "ravager",
+        "magma",
+        false
+      ],
+      "damage_received": 18.025,
+      "galaxy": 10.0,
+      "hull_fraction": 0.845582932233814,
+      "kills": 37,
+      "minerals_collected": 58,
+      "note": "Rule-based .15s dodge/collection controller; no invulnerability or free repairs; normal damage and real pickups.",
+      "ore_delta": {
+        "cobalt": 0,
+        "crystal": 12,
+        "ferrite": 42,
+        "iridium": 4
+      },
+      "seconds": 50.1999999999993,
+      "ship": "ravager",
+      "type": "actual_field"
+    },
+    {
+      "build": [
+        "ravager",
+        "magma",
+        false
+      ],
+      "damage": 8441.02545813286,
+      "damage_per_second": 414.792405805052,
+      "defeated": true,
+      "galaxy": 10.0,
+      "hp": 8441.02545813286,
+      "note": "Actual boss motion, attacks, helpers and projectiles; player invulnerable ONLY to isolate offensive throughput. Not a survival test.",
+      "power": 29,
+      "remaining_fraction": 0.0,
+      "seconds": 20.3500000000002,
+      "ship": "ravager",
+      "speed": 24,
+      "type": "actual_boss_offense"
+    },
+    {
+      "alive": true,
+      "build": [
+        "ravager",
+        "magma",
+        false
+      ],
+      "damage_received": 251.85,
+      "galaxy": 50.0,
+      "hull_fraction": 0.269718697140183,
+      "kills": 20,
+      "minerals_collected": 84,
+      "note": "Rule-based .15s dodge/collection controller; no invulnerability or free repairs; normal damage and real pickups.",
+      "ore_delta": {
+        "cobalt": 0,
+        "crystal": 38,
+        "ferrite": -1,
+        "iridium": 24
+      },
+      "seconds": 49.0499999999994,
+      "ship": "ravager",
+      "type": "actual_field"
+    },
+    {
+      "build": [
+        "ravager",
+        "magma",
+        false
+      ],
+      "damage": 69435.5557135659,
+      "damage_per_second": 1846.69031153101,
+      "defeated": true,
+      "galaxy": 50.0,
+      "hp": 69435.5557135659,
+      "note": "Actual boss motion, attacks, helpers and projectiles; player invulnerable ONLY to isolate offensive throughput. Not a survival test.",
+      "power": 69,
+      "remaining_fraction": 0.0,
+      "seconds": 37.6,
+      "ship": "ravager",
+      "speed": 57,
+      "type": "actual_boss_offense"
+    },
+    {
+      "alive": false,
+      "build": [
+        "ravager",
+        "magma",
+        false
+      ],
+      "damage_received": 572.053357544541,
+      "galaxy": 100.0,
+      "hull_fraction": 0.0,
+      "kills": 28,
+      "minerals_collected": 420,
+      "note": "Rule-based .15s dodge/collection controller; no invulnerability or free repairs; normal damage and real pickups.",
+      "ore_delta": {
+        "cobalt": 0,
+        "crystal": 180,
+        "ferrite": 189,
+        "iridium": 28
+      },
+      "seconds": 50.5999999999993,
+      "ship": "ravager",
+      "type": "actual_field"
+    },
+    {
+      "build": [
+        "ravager",
+        "magma",
+        false
+      ],
+      "damage": 247555.9086,
+      "damage_per_second": 4588.61739759044,
+      "defeated": true,
+      "galaxy": 100.0,
+      "hp": 247555.9086,
+      "note": "Actual boss motion, attacks, helpers and projectiles; player invulnerable ONLY to isolate offensive throughput. Not a survival test.",
+      "power": 96,
+      "remaining_fraction": 0.0,
+      "seconds": 53.9499999999991,
+      "ship": "ravager",
+      "speed": 99,
+      "type": "actual_boss_offense"
+    },
+    {
+      "alive": false,
+      "build": [
+        "kestrel",
+        "microwave",
+        false
+      ],
+      "damage_received": 133.233395674825,
+      "galaxy": 1.0,
+      "hull_fraction": 0.0,
+      "kills": 11,
+      "minerals_collected": 8,
+      "note": "Rule-based .15s dodge/collection controller; no invulnerability or free repairs; normal damage and real pickups.",
+      "ore_delta": {
+        "cobalt": 0,
+        "crystal": 2,
+        "ferrite": -19,
+        "iridium": 4
+      },
+      "seconds": 29.3500000000003,
+      "ship": "kestrel",
+      "type": "actual_field"
+    },
+    {
+      "build": [
+        "kestrel",
+        "microwave",
+        false
+      ],
+      "damage": 1967.0,
+      "damage_per_second": 49.5465994962218,
+      "defeated": true,
+      "galaxy": 1.0,
+      "hp": 1967.0,
+      "note": "Actual boss motion, attacks, helpers and projectiles; player invulnerable ONLY to isolate offensive throughput. Not a survival test.",
+      "power": 6,
+      "remaining_fraction": 0.0,
+      "seconds": 39.6999999999999,
+      "ship": "kestrel",
+      "speed": 5,
+      "type": "actual_boss_offense"
+    },
+    {
+      "alive": true,
+      "build": [
+        "kestrel",
+        "microwave",
+        false
+      ],
+      "damage_received": 98.13584,
+      "galaxy": 10.0,
+      "hull_fraction": 0.446734597436013,
+      "kills": 13,
+      "minerals_collected": 30,
+      "note": "Rule-based .15s dodge/collection controller; no invulnerability or free repairs; normal damage and real pickups.",
+      "ore_delta": {
+        "cobalt": 0,
+        "crystal": 8,
+        "ferrite": 16,
+        "iridium": 6
+      },
+      "seconds": 53.3499999999991,
+      "ship": "kestrel",
+      "type": "actual_field"
+    },
+    {
+      "build": [
+        "kestrel",
+        "microwave",
+        false
+      ],
+      "damage": 8441.02545813286,
+      "damage_per_second": 213.967692221366,
+      "defeated": true,
+      "galaxy": 10.0,
+      "hp": 8441.02545813286,
+      "note": "Actual boss motion, attacks, helpers and projectiles; player invulnerable ONLY to isolate offensive throughput. Not a survival test.",
+      "power": 24,
+      "remaining_fraction": 0.0,
+      "seconds": 39.4499999999999,
+      "ship": "kestrel",
+      "speed": 24,
+      "type": "actual_boss_offense"
+    },
+    {
+      "alive": true,
+      "build": [
+        "kestrel",
+        "microwave",
+        false
+      ],
+      "damage_received": 25.84848,
+      "galaxy": 50.0,
+      "hull_fraction": 0.844674810767174,
+      "kills": 16,
+      "minerals_collected": 88,
+      "note": "Rule-based .15s dodge/collection controller; no invulnerability or free repairs; normal damage and real pickups.",
+      "ore_delta": {
+        "cobalt": 0,
+        "crystal": 24,
+        "ferrite": 52,
+        "iridium": 12
+      },
+      "seconds": 48.9999999999994,
+      "ship": "kestrel",
+      "type": "actual_field"
+    },
+    {
+      "build": [
+        "kestrel",
+        "microwave",
+        false
+      ],
+      "damage": 69435.5557135659,
+      "damage_per_second": 1019.61168448704,
+      "defeated": true,
+      "galaxy": 50.0,
+      "hp": 69435.5557135659,
+      "note": "Actual boss motion, attacks, helpers and projectiles; player invulnerable ONLY to isolate offensive throughput. Not a survival test.",
+      "power": 68,
+      "remaining_fraction": 0.0,
+      "seconds": 68.0999999999983,
+      "ship": "kestrel",
+      "speed": 57,
+      "type": "actual_boss_offense"
+    },
+    {
+      "alive": true,
+      "build": [
+        "kestrel",
+        "microwave",
+        false
+      ],
+      "damage_received": 301.51072,
+      "galaxy": 100.0,
+      "hull_fraction": 0.581990602080472,
+      "kills": 17,
+      "minerals_collected": 252,
+      "note": "Rule-based .15s dodge/collection controller; no invulnerability or free repairs; normal damage and real pickups.",
+      "ore_delta": {
+        "cobalt": 0,
+        "crystal": 98,
+        "ferrite": 126,
+        "iridium": 28
+      },
+      "seconds": 53.4999999999991,
+      "ship": "kestrel",
+      "type": "actual_field"
+    },
+    {
+      "build": [
+        "kestrel",
+        "microwave",
+        false
+      ],
+      "damage": 247555.9086,
+      "damage_per_second": 2463.24287164188,
+      "defeated": true,
+      "galaxy": 100.0,
+      "hp": 247555.9086,
+      "note": "Actual boss motion, attacks, helpers and projectiles; player invulnerable ONLY to isolate offensive throughput. Not a survival test.",
+      "power": 94,
+      "remaining_fraction": 0.0,
+      "seconds": 100.499999999996,
+      "ship": "kestrel",
+      "speed": 99,
+      "type": "actual_boss_offense"
+    },
+    {
+      "alive": false,
+      "build": [
+        "kestrel",
+        "pulse",
+        true
+      ],
+      "damage_received": 119.248996758461,
+      "galaxy": 1.0,
+      "hull_fraction": 0.0,
+      "kills": 9,
+      "minerals_collected": 9,
+      "note": "Rule-based .15s dodge/collection controller; no invulnerability or free repairs; normal damage and real pickups.",
+      "ore_delta": {
+        "cobalt": 0,
+        "crystal": 0,
+        "ferrite": -11,
+        "iridium": 0
+      },
+      "seconds": 29.4500000000003,
+      "ship": "kestrel",
+      "type": "actual_field"
+    },
+    {
+      "build": [
+        "kestrel",
+        "pulse",
+        true
+      ],
+      "damage": 1967.0,
+      "damage_per_second": 72.3161764705876,
+      "defeated": true,
+      "galaxy": 1.0,
+      "hp": 1967.0,
+      "note": "Actual boss motion, attacks, helpers and projectiles; player invulnerable ONLY to isolate offensive throughput. Not a survival test.",
+      "power": 10,
+      "remaining_fraction": 0.0,
+      "seconds": 27.2000000000003,
+      "ship": "kestrel",
+      "speed": 8,
+      "type": "actual_boss_offense"
+    },
+    {
+      "alive": true,
+      "build": [
+        "kestrel",
+        "pulse",
+        true
+      ],
+      "damage_received": 20.8775,
+      "galaxy": 10.0,
+      "hull_fraction": 0.863772362470629,
+      "kills": 94,
+      "minerals_collected": 244,
+      "note": "Rule-based .15s dodge/collection controller; no invulnerability or free repairs; normal damage and real pickups.",
+      "ore_delta": {
+        "cobalt": 6,
+        "crystal": 56,
+        "ferrite": 164,
+        "iridium": 18
+      },
+      "seconds": 46.9999999999995,
+      "ship": "relic_009",
+      "type": "actual_field"
+    },
+    {
+      "build": [
+        "kestrel",
+        "pulse",
+        true
+      ],
+      "damage": 8441.02545813286,
+      "damage_per_second": 427.393694082674,
+      "defeated": true,
+      "galaxy": 10.0,
+      "hp": 8441.02545813286,
+      "note": "Actual boss motion, attacks, helpers and projectiles; player invulnerable ONLY to isolate offensive throughput. Not a survival test.",
+      "power": 28,
+      "remaining_fraction": 0.0,
+      "seconds": 19.7500000000001,
+      "ship": "relic_009",
+      "speed": 24,
+      "type": "actual_boss_offense"
+    },
+    {
+      "alive": true,
+      "build": [
+        "kestrel",
+        "pulse",
+        true
+      ],
+      "damage_received": 105.11,
+      "galaxy": 50.0,
+      "hull_fraction": 0.830074564906267,
+      "kills": 82,
+      "minerals_collected": 308,
+      "note": "Rule-based .15s dodge/collection controller; no invulnerability or free repairs; normal damage and real pickups.",
+      "ore_delta": {
+        "cobalt": 24,
+        "crystal": 72,
+        "ferrite": 176,
+        "iridium": 36
+      },
+      "seconds": 49.8999999999993,
+      "ship": "relic_049",
+      "type": "actual_field"
+    },
+    {
+      "build": [
+        "kestrel",
+        "pulse",
+        true
+      ],
+      "damage": 69435.5557135659,
+      "damage_per_second": 1718.70187409817,
+      "defeated": true,
+      "galaxy": 50.0,
+      "hp": 69435.5557135659,
+      "note": "Actual boss motion, attacks, helpers and projectiles; player invulnerable ONLY to isolate offensive throughput. Not a survival test.",
+      "power": 69,
+      "remaining_fraction": 0.0,
+      "seconds": 40.3999999999998,
+      "ship": "relic_049",
+      "speed": 57,
+      "type": "actual_boss_offense"
+    },
+    {
+      "alive": true,
+      "build": [
+        "kestrel",
+        "pulse",
+        true
+      ],
+      "damage_received": 174.705,
+      "galaxy": 100.0,
+      "hull_fraction": 0.773094097515168,
+      "kills": 97,
+      "minerals_collected": 1876,
+      "note": "Rule-based .15s dodge/collection controller; no invulnerability or free repairs; normal damage and real pickups.",
+      "ore_delta": {
+        "cobalt": 70,
+        "crystal": 546,
+        "ferrite": 1260,
+        "iridium": 0
+      },
+      "seconds": 50.7999999999993,
+      "ship": "relic_099",
+      "type": "actual_field"
+    },
+    {
+      "build": [
+        "kestrel",
+        "pulse",
+        true
+      ],
+      "damage": 247555.9086,
+      "damage_per_second": 4996.08291826445,
+      "defeated": true,
+      "galaxy": 100.0,
+      "hp": 247555.9086,
+      "note": "Actual boss motion, attacks, helpers and projectiles; player invulnerable ONLY to isolate offensive throughput. Not a survival test.",
+      "power": 106,
+      "remaining_fraction": 0.0,
+      "seconds": 49.5499999999993,
+      "ship": "relic_099",
+      "speed": 100,
+      "type": "actual_boss_offense"
+    }
+  ]
+}

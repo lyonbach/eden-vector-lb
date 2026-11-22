@@ -21,6 +21,7 @@ const CAVE_CEILING_MATERIAL := Rect2(.04, .01, .92, .29)
 static var last_atlas := -1
 static var texture: Texture2D
 const SURFACE_NAMES = ["obsidian", "glacier", "mycelium", "dunes", "leviathan", "tidal"]
+static var mid_terrain: Texture2D
 static var surface_index := -1
 static var surface_scenes: Array[Texture2D] = []
 
@@ -30,11 +31,12 @@ static func prepare(profile: Dictionary) -> void:
 		texture = load(ATLASES[slot.x])
 		last_atlas = slot.x
 	if profile.cave:
-		surface_scenes.clear(); surface_index = -1
+		surface_scenes.clear(); mid_terrain=null; surface_index = -1
 	elif surface_index != profile.index or surface_scenes.size() != 2:
 		surface_scenes.clear()
 		for variant in 2:
 			surface_scenes.append(load("res://assets/revision190/surfaces/%s_%d_v2.jpg" % [SURFACE_NAMES[profile.index], variant]))
+		mid_terrain=load("res://assets/revision192/surfaces/%s_mid_v1.webp"%SURFACE_NAMES[profile.index])
 		surface_index = profile.index
 
 static func surface_scene(profile: Dictionary, section: int, legacy_region: Rect2) -> Dictionary:
@@ -67,11 +69,44 @@ static func texture_region(atlas_region: Rect2, window: Rect2) -> Rect2:
 	return Rect2(atlas_region.position + window.position * atlas_region.size, window.size * atlas_region.size)
 
 static func draw_panorama(painter, size: Vector2, region: Rect2, profile: Dictionary, travel: float) -> void:
+	if not profile.cave:
+		draw_surface_depth(painter,size,region,profile,travel)
+		return
 	var scroll_rate = .46 if profile.cave else .40
 	var backdrop_travel = travel * scroll_rate if painter.parallax_enabled else travel
 	var origin = backdrop_travel + float(posmod(profile.seed, 420)) + 260.0
 	for strip in scroll_strips(size.x, origin, SECTION_LENGTH, SEAM_HALF_WIDTH):
 		draw_panorama_strip(painter, size.y, region, profile, strip)
+
+# A planet and its sky are one stable distant view for the whole mission.
+# Only opaque cutout terrain moves in front: no full-photo dissolves or sky swaps.
+static func surface_backdrop(profile: Dictionary, region: Rect2) -> Dictionary:
+	var source=surface_scene(profile,0,region)
+	return {"texture":source.texture,"region":source.region}
+
+static func terrain_tiles(width: float,origin: float,tile_width: float) -> Array[Dictionary]:
+	var tiles:Array[Dictionary]=[]
+	var first=floori(origin/tile_width)-1
+	var last=ceili((origin+width)/tile_width)+1
+	for index in range(first,last+1):
+		tiles.append({"x":index*tile_width-origin,"mirror":posmod(index,2)==1})
+	return tiles
+
+static func draw_surface_depth(painter,size: Vector2,region: Rect2,profile: Dictionary,travel: float) -> void:
+	var source=surface_backdrop(profile,region)
+	var progress=clampf(travel/20000.0,0,1)
+	var window=Rect2(.035+progress*.035,.015,.90,.97)
+	var sky_uv=texture_region(source.region,window)
+	var sky_texture:Texture2D=source.texture
+	painter.draw_texture_rect_region(sky_texture,Rect2(Vector2.ZERO,size),Rect2(sky_uv.position*sky_texture.get_size(),sky_uv.size*sky_texture.get_size()),Color(.76,.76,.76))
+	var width=maxf(size.x*1.95,size.y*3.15)
+	var height=width/3.0
+	var depth_offset:Vector2=painter.depth.offset(1) if painter.parallax_enabled else Vector2.ZERO
+	var origin=travel*(.29 if painter.parallax_enabled else 1.0)+float(posmod(profile.seed,1901))-depth_offset.x
+	for tile in terrain_tiles(size.x,origin,width):
+		painter.draw_set_transform(Vector2(tile.x+(width if tile.mirror else 0.0),size.y*.43-height*.50+depth_offset.y*.35),0,Vector2(-1 if tile.mirror else 1,1))
+		painter.draw_texture_rect(mid_terrain,Rect2(0,0,width,height),false,Color(.82,.82,.82,1.0))
+	painter.draw_set_transform(Vector2.ZERO)
 
 static func scroll_strips(width: float, origin: float, length: float, blend: float) -> Array[Dictionary]:
 	var strips: Array[Dictionary] = []
@@ -93,10 +128,10 @@ static func section_anchor(seed: int, section: int) -> float:
 	return inset if posmod(section, 2) == 0 else 1.0 - inset
 
 static func draw_panorama_strip(painter, height: float, region: Rect2, profile: Dictionary, strip: Dictionary) -> void:
-	var source = {"texture":texture,"region":region,"mirror":false} if profile.cave else surface_scene(profile, strip.section, region)
+	var source = {"texture":texture,"region":region,"mirror":false}
 	var source_region: Rect2 = source.region
-	var left_u = section_anchor(profile.seed, strip.section) if profile.cave else .08
-	var right_u = section_anchor(profile.seed, strip.section + 1) if profile.cave else .92
+	var left_u = section_anchor(profile.seed, strip.section)
+	var right_u = section_anchor(profile.seed, strip.section + 1)
 	if source.mirror:
 		left_u = 1.0-left_u; right_u = 1.0-right_u
 	var columns = 8 if strip.blend > 0 else 1
