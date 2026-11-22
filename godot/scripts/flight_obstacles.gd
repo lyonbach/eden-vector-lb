@@ -26,7 +26,7 @@ func refresh(world,dt:float=0.0)->void:
  if not ExpeditionLog.active(world.run) or world.run.exploration.activity.type not in ["surface","cave"]:return
  var profile=ExpeditionBiomes.for_world(world);var rect=ViewportLayout.flight_rect(world.get_viewport())
  var travel=ExpeditionFlight.terrain_travel(world,profile);var legacy=not world.run.exploration.activity.has("min_duration")
- terrain_motion=Vector2(-(150.0 if legacy else float(profile.speed))*dt,0)
+ terrain_motion=Vector2(-(150.0 if legacy else float(profile.speed))*dt,0) if world.salvage_left<0 else Vector2.ZERO
  terrain_step=world.bounds().x/ceili(world.bounds().x/STEP)
  terrain_left=-ceili(240/terrain_step)*terrain_step
  for i in range(ceili((world.bounds().x-terrain_left+240)/terrain_step)+1):

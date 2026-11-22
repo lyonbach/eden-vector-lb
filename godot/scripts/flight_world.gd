@@ -67,6 +67,7 @@ var drone_timer: float = 22.0
 var pickup_sound_timer: float = 0.0
 var boss_spawned: bool = false
 var defeated_boss: Dictionary = {}
+var salvage_left:float=-1.0
 var cleanup_announced: bool = false
 var rng = RandomNumberGenerator.new()
 var fx = RandomNumberGenerator.new()
@@ -111,7 +112,7 @@ func reset_field() -> void:
 	spawn_timer = 1.0
 	drone_timer = 3.0 if Difficulty.rank(run)>0 else 22.0 if run.galaxy == 0 and run.stage == 0 and run.route == 0 else 7.0
 	shield_delay = 0.0
-	boss_spawned = false; defeated_boss.clear(); cleanup_announced = false
+	boss_spawned = false; defeated_boss.clear(); cleanup_announced = false; salvage_left=-1.0
 	shock = -1.0; flash = 0.0; shake = 0.0
 	damage_pulse = 0.0
 	setup_mission()
@@ -342,7 +343,7 @@ func hurt(amount: float) -> void:
 		defeat.emit()
 
 func nova() -> void:
-	if not active or run.in_belt or run.novas <= 0:
+	if not active or run.in_belt or run.novas <= 0 or salvage_left>=0:
 		return
 	run.novas -= 1; shock = 0.0; shock_origin = player; shake = 11.0; flash = 0.2
 	tactile.emit("nova")
@@ -488,7 +489,9 @@ func tick(dt: float) -> void:
 	if not active:return
 	var area = bounds()
 	obstacle_fx_cooldown=maxf(0,obstacle_fx_cooldown-dt)
-	run.time += dt; run.route_time += dt
+	run.time += dt
+	if salvage_left<0:run.route_time+=dt
+	else:salvage_left=maxf(0,salvage_left-dt)
 	announce_cleanup()
 	var previous_player = player
 	tick_mission(dt); tick_player_mines(dt); tick_status(dt)
@@ -656,7 +659,9 @@ func tick(dt: float) -> void:
 			return
 	for ore in minerals:
 		if ore.dead:continue
-		ore.age += dt; ore.spin += dt * 0.5
+		if salvage_left<0:ore.age+=dt
+		ore.spin += dt*.5
+		if salvage_left>=0 and player.distance_to(ore.p)>=run.magnet_radius():ore.v=Vector2(ore.v).move_toward(Vector2.ZERO,dt*300)
 		var distance = player.distance_to(ore.p)
 		var clear_pull=distance<run.magnet_radius() and obstacles.trace(ore.p,player,2).is_empty()
 		if distance < run.magnet_radius() and clear_pull:
@@ -705,7 +710,7 @@ func obstacle_impact(at:Vector2)->void:
 	burst(at,Color("ffc18b"),4,90);sound.emit("hit_rock")
 
 func snapshot() -> Dictionary:
-	return {"motherlode_spawned":motherlode_spawned,"support_timer":support_timer,"lattice_cooldown":lattice_cooldown,"player": player, "velocity": velocity, "hazards": hazards.duplicate(true), "hazard_timer": hazard_timer, "special_delay": special_delay, "repair_cooldown": repair_cooldown, "belt_gap": belt_gap, "bank": bank, "invulnerable": invulnerable, "shield_delay": shield_delay,
+	return {"salvage_left":salvage_left,"motherlode_spawned":motherlode_spawned,"support_timer":support_timer,"lattice_cooldown":lattice_cooldown,"player": player, "velocity": velocity, "hazards": hazards.duplicate(true), "hazard_timer": hazard_timer, "special_delay": special_delay, "repair_cooldown": repair_cooldown, "belt_gap": belt_gap, "bank": bank, "invulnerable": invulnerable, "shield_delay": shield_delay,
 		"entities": entities.duplicate(true), "shots": shots.duplicate(true), "enemy_shots": enemy_shots.duplicate(true),
 		"minerals": minerals.duplicate(true), "missiles": missiles.duplicate(true), "next_id": next_id,
 		"fire_timer": fire_timer, "missile_timer": missile_timer, "side_timer": side_timer, "spawn_timer": spawn_timer, "drone_timer": drone_timer,
@@ -713,6 +718,7 @@ func snapshot() -> Dictionary:
 
 func restore(state: RunState, data: Dictionary) -> void:
 	run = state
+	salvage_left=float(data.get("salvage_left",-1.0))
 	support_timer=float(data.get("support_timer",0));lattice_cooldown=float(data.get("lattice_cooldown",0))
 	defeated_boss = data.get("defeated_boss", {}).duplicate(true); cleanup_announced = bool(data.get("cleanup_announced", false))
 	status_effects = valid_list(data.get("status_effects", [])); signature_hits = int(data.get("signature_hits", 0)); gate_timer = float(data.get("gate_timer", 13))
@@ -942,7 +948,7 @@ func tick_gates(dt: float, prior_player: Vector2 = Vector2.INF) -> void:
 	hazards = hazards.filter(func(h): return h.life>0 and not Passage.fully_left(h,bounds()) if h.get("kind")=="gate" else h.life>0 and h.p.x>-150)
 
 # A route deadline closes the incoming wave; surviving threats must leave or be defeated.
-# Friendly shots, loot and rescue/escort actors never block the transition.
+# Threat cleanup is followed by a bounded, optional collection window.
 func clearing_field() -> bool:
 	return run != null and (not defeated_boss.is_empty() or (not boss_spawned and (run.route_time >= run.route_spec().duration or ExpeditionChallenge.complete(self))))
 
@@ -951,7 +957,7 @@ func field_clear() -> bool:
 
 func weapons_can_fire() -> bool:
 	if run==null or run.in_belt:return false
-	if not escape_actor.is_empty():return false
+	if salvage_left>=0 or not escape_actor.is_empty():return false
 	if not defeated_boss.is_empty():return entities.any(func(e):return not e.dead)
 	return not (boss_spawned and run.stage_resolved)
 
@@ -963,9 +969,24 @@ func announce_cleanup() -> void:
 	cleanup_announced = true
 	notice.emit("SON ASTEROİDLERDEN KAÇIN · YENİ GELİŞ DURDU" if run.in_belt else "SON DALGA · YENİ GELİŞ DURDU / EKRANI TEMİZLE")
 
+func visible_salvage()->Array:
+	var screen=Rect2(Vector2.ZERO,bounds())
+	return minerals.filter(func(m):return not m.dead and m.age<16 and screen.has_point(m.p))
+
+func finish_salvage()->void:
+	if salvage_left<=0:return
+	salvage_left=0;finish_transition_if_clear()
+
 func finish_transition_if_clear() -> void:
 	if not active or not clearing_field() or not field_clear(): return
 	if BossCollapse.active(self): return
+	var remaining=visible_salvage()
+	if salvage_left<0 and not remaining.is_empty() and not run.in_belt:
+		var distance=0.0
+		for ore in remaining:distance=maxf(distance,player.distance_to(ore.p));ore.v*=.15
+		salvage_left=clampf(distance/maxf(160,run.maneuver_speed())+2,4,10)
+		calm_ordnance();notice.emit("ALAN GÜVENDE · MADENLERİ TOPLA");return
+	if salvage_left>0 and not remaining.is_empty():return
 	if not defeated_boss.is_empty():
 		var actor = defeated_boss.duplicate(true); defeated_boss.clear()
 		var spec = Campaign.boss(run.galaxy)
@@ -975,7 +996,7 @@ func finish_transition_if_clear() -> void:
 		else: comms.emit(spec.name, "Bu... mümkün değil. Koridor... artık sizin...")
 		active = false; cancel_drag(); victory.emit()
 	elif run.route == Campaign.LEGS - 1 and not run.in_belt and not ExpeditionLog.active(run):
-		spawn_boss()
+		salvage_left=-1;spawn_boss()
 	else:
 		active = false; cancel_drag(); route_finished.emit()
 

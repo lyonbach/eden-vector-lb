@@ -871,5 +871,9 @@
   "KAYA GEÇİDİ · AÇIK KORİDORU İZLE": "PASSAGGIO ROCCIOSO · SEGUI IL CORRIDOIO APERTO",
   "DEV ASTEROİDLER · ARADAN GEÇ": "ASTEROIDI GIGANTI · PASSA IN MEZZO",
   "Birbirine yakın geçen iki dev asteroidin arasından geç. Dev kütleler yok edilemez; açık aralıkta manevra yap.": "Passa tra due asteroidi giganti molto vicini. Non puoi distruggere queste enormi masse: manovra nel varco aperto.",
-  "ARŞİV İZİ · %s": "TRACCIA D'ARCHIVIO · %s"
+  "ARŞİV İZİ · %s": "TRACCIA D'ARCHIVIO · %s",
+  "ALAN GÜVENDE · MADENLERİ TOPLA": "AREA SICURA · RACCOGLI I MINERALI",
+  "GANİMET TOPLA · %d sn": "RACCOGLI RISORSE · %ds",
+  "DEVAM →": "CONTINUA →",
+  "Güç: hasar ve yayılım.\nHız: daha sık atış.\nKademeleri tek tek geliştir.": "Potenza: danni e dispersione.\nCadenza: colpi più frequenti.\nMigliora un livello alla volta."
 }

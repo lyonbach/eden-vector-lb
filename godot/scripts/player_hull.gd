@@ -4,13 +4,15 @@ extends RefCounted
 # Offline alpha contours in the same world units as the .43-scale player artwork.
 # No texture reads, bitmap work or per-pixel testing occurs in gameplay.
 const DATA = preload("res://data/player_hulls191.tres")
+const DODGE_SCALE=0.97
 static var shapes: Dictionary = DATA.get_meta("hulls")
 
 static func shape(id: String) -> Dictionary:
 	return shapes.get(id,shapes.kestrel)
 
 static func collides(id: String, relative_from: Vector2, relative_to: Vector2, radius: float, bank: float = 0.0) -> bool:
-	return profile_collides(shape(id),relative_from,relative_to,radius,bank)
+	var hull=shape(id)
+	return profile_collides(hull,relative_from/DODGE_SCALE,relative_to/DODGE_SCALE,radius/DODGE_SCALE,bank) and profile_collides(hull,relative_from,relative_to,radius,bank)
 
 static func profile_collides(hull: Dictionary, relative_from: Vector2, relative_to: Vector2, radius: float, bank: float = 0.0) -> bool:
 	if Geometry2D.get_closest_point_to_segment(Vector2.ZERO,relative_from,relative_to).length_squared()>pow(hull.radius+radius,2):return false
@@ -38,7 +40,7 @@ static func in_hole(hull: Dictionary,point: Vector2) -> bool:
 static func vertical_span(id: String, bank: float = 0.0) -> Vector2:
 	var result=Vector2(INF,-INF)
 	for point in shape(id).support:
-		var y=Vector2(point).rotated(bank).y
+		var y=(Vector2(point)*DODGE_SCALE).rotated(bank).y
 		result.x=minf(result.x,y);result.y=maxf(result.y,y)
 	return result
 
@@ -50,9 +52,14 @@ static func polygon_collision(id: String, rock: PackedVector2Array, previous: Ve
 	for polygon in hull.polygons:
 		var points=PackedVector2Array()
 		for p in polygon:
-			var local=Vector2(p).rotated(bank)
+			var local=(Vector2(p)*DODGE_SCALE).rotated(bank)
 			points.append(local+previous);points.append(local+player)
 		# The giant rock cannot fit between hull prongs. Sweeping each connected
 		# component prevents a fast movement from tunnelling through its face.
-		if not Geometry2D.intersect_polygons(Geometry2D.convex_hull(points),rock).is_empty():return true
+		if not Geometry2D.intersect_polygons(Geometry2D.convex_hull(points),rock).is_empty():
+			var original=PackedVector2Array()
+			for p in polygon:
+				var local=Vector2(p).rotated(bank)
+				original.append(local+previous);original.append(local+player)
+			if not Geometry2D.intersect_polygons(Geometry2D.convex_hull(original),rock).is_empty():return true
 	return false

@@ -301,6 +301,7 @@ func build_hud(s: Vector2) -> void:
 	widgets.missile_hud = text(hud, "", Rect2(s.x - 555, s.y - 111, 205, 88), 12, MUTED)
 	widgets.repair_button = button(hud, "", Rect2(s.x - 330, s.y - 103, 130, 80), "repair_kit")
 	widgets.nova_button = button(hud, "", Rect2(s.x - 185, s.y - 103, 130, 80), "nova")
+	widgets.salvage_finish=button(hud,"DEVAM →",Rect2(s.x*.40,s.y-145,170,48),"finish_salvage");widgets.salvage_finish.hide()
 
 func build_phone_hud(s: Vector2) -> void:
 	var hud = screen("hud")
@@ -330,6 +331,7 @@ func build_phone_hud(s: Vector2) -> void:
 	widgets.progress = meter(hud, Rect2(18, s.y - 72, 165, 3), MINT)
 	widgets.repair_button = button(hud, "", Rect2(s.x - 224, s.y - 80, 96, 68), "repair_kit")
 	widgets.nova_button = button(hud, "", Rect2(s.x - 114, s.y - 80, 96, 68), "nova")
+	widgets.salvage_finish=button(hud,"DEVAM →",Rect2(s.x-190,s.y-139,172,48),"finish_salvage");widgets.salvage_finish.hide()
 
 func build_hangar(s: Vector2) -> void:
 	var overlay = screen("hangar", true)
@@ -365,7 +367,8 @@ func build_hangar(s: Vector2) -> void:
 		widgets["card_title_%d" % i] = text(card, "", Rect2(inset, 23 if phone else 48, inner, 26 if phone else 36), 21 if phone else 27, TEXT, true)
 		var detail = story_text(card,Rect2(inset,50 if phone else 98,inner,36 if phone else 67),14 if phone else 16)
 		detail.add_theme_color_override("default_color",MUTED);widgets["card_detail_%d" % i]=detail
-		widgets[commands[i]] = button(card, "", Rect2(inset, card_size.y - 126, inner, 56), commands[i])
+		if i==9:detail.size.y=maxf(detail.size.y,card_size.y-detail.position.y-80)
+		if i!=9:widgets[commands[i]] = button(card, "", Rect2(inset, card_size.y - 126, inner, 56), commands[i])
 		var secondary = Rect2(inset, card_size.y - 64, inner, 56)
 		if i in [0, 4, 8]:
 			var icon = WeaponIcon.new(); icon.position = Vector2(card_size.x - 74, 12); icon.size = Vector2(54, 34); icon.mouse_filter = Control.MOUSE_FILTER_IGNORE; card.add_child(icon); widgets["weapon_icon_%d" % i] = icon
@@ -666,8 +669,13 @@ func update_hud(run: RunState, world: FlightWorld) -> void:
 		if BossCollapse.active(world) and world.field_clear():
 			widgets.objective.text=MissionAftermath.t("collapse")
 			widgets.progress_label.text="%d%%"%clampi(roundi(world.defeated_boss.collapse_age/BossCollapse.DURATION*100),0,100)
+	widgets.salvage_finish.visible=world.salvage_left>0 and phase=="flight"
+	widgets.progress_label.add_theme_font_size_override("font_size",(14 if phone else 12) if world.salvage_left>0 else (11 if phone else 10))
+	if world.salvage_left>0:
+		widgets.objective.text="ALAN GÜVENDE · MADENLERİ TOPLA"
+		widgets.progress_label.text="GANİMET TOPLA · %d sn"%ceili(world.salvage_left)
 	widgets.repair_button.text = "TAMİR %d KİT\n%s" % [run.kits, Catalog.cost_text(run.field_repair_cost())]; widgets.repair_button.disabled = run.in_belt or world.repair_cooldown > 0 or run.kits == 0 or run.hull >= run.max_hull() or not run.affordable(run.field_repair_cost())
-	widgets.nova_button.text = ("✧ NOVA\n%d HAK" if phone else "✧ NOVA  %d\nN / BOŞLUK") % run.novas; widgets.nova_button.disabled = run.novas == 0 or run.in_belt
+	widgets.nova_button.text = ("✧ NOVA\n%d HAK" if phone else "✧ NOVA  %d\nN / BOŞLUK") % run.novas; widgets.nova_button.disabled = run.novas == 0 or run.in_belt or world.salvage_left>=0
 	var side = "%s %s" % [run.side_weapon().title, Catalog.ROMAN[run.side_level]] if run.side_level > 0 else "YAN SİLAH / BOŞ"
 	var missile = "GÜDÜMLÜ FÜZE %s" % Catalog.ROMAN[run.missile_level] if run.missile_level > 0 else "FÜZE YUVASI / BOŞ"
 	widgets.missile_hud.text = side + "\n" + missile + "\nMAGNET %s / %dm" % [Catalog.ROMAN[run.magnet_level] if run.magnet_level > 0 else "BAZ", int(run.magnet_radius())]
@@ -703,9 +711,7 @@ func update_hangar(run: RunState) -> void:
 	if not run.speed_lock().is_empty(): widgets.upgrade_speed.text = run.speed_lock()
 	widgets.card_title_9.text = "GÜÇ + HIZ"
 	widgets.card_detail_9.text = "Güç: hasar ve yayılım. Hız: atış aralığı. İleri kademeler kobalt ister."
-	widgets.calibrate_weapon.text = "TOPLU KALİBRASYON / G%d · H%d" % [maxi(run.level,Armory.unlocked_tier(run.total_progress())),maxi(run.speed_level,Armory.unlocked_tier(run.total_progress(),true))]
-	widgets.calibrate_weapon.disabled = (not run.upgrade_lock().is_empty() and not run.speed_lock().is_empty()) or not run.affordable(run.calibration_cost())
-	widgets.card_detail_9.text = "120 güç / 100 hız, son galaksiye dek.\nToplu ücret: " + Catalog.cost_text(run.calibration_cost())
+	widgets.card_detail_9.text = "Güç: hasar ve yayılım.\nHız: daha sık atış.\nKademeleri tek tek geliştir."
 	for index in [0, 8]: widgets["weapon_icon_%d" % index].configure(run.weapon_id,run.ship().generation)
 	widgets.weapon_icon_4.weapon_id = run.side_id; widgets.weapon_icon_4.queue_redraw()
 	widgets.card_title_1.text = "KALKAN %d/%d · %d" % [mini(run.shield_level,run.doctrine().shield),run.doctrine().shield,ceili(run.max_shield())]

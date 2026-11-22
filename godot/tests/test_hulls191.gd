@@ -34,11 +34,11 @@ func tests():
     var at=Vector2i(x,y);var p=local(Vector2(at),Vector2(image.get_size()))
     if confident(image,at,true):
      inner+=1
-     if not Hull.collides(id,p,p,0):misses+=1
+     if not Hull.profile_collides(shape,p,p,0):misses+=1
      elif absf(p.y)>absf(best.y):best=p
     elif confident(image,at,false):
      empty+=1
-     if Hull.collides(id,p,p,0):phantom+=1
+     if Hull.profile_collides(shape,p,p,0):phantom+=1
   total_inner+=inner;missed_inner+=misses;empty_points+=empty;phantom_hits+=phantom
   check(inner>20 and float(misses)/maxi(1,inner)<.025,"Raster oracle: solid interior remains hittable "+id)
   check(float(phantom)/maxi(1,empty)<.008,"Raster oracle: empty space remains safe "+id)
@@ -108,9 +108,9 @@ func tests():
    state=RunState.create(id);state.galaxy=biome;state.exploration.activity={"type":"surface","key":"shape","seed":17813,"biome":biome,"duration":124.0,"min_duration":90.0};w.begin(state);quiet(w);ExpeditionFlight.setup(w);w.player.y=w.bounds().y-50;ExpeditionFlight.after_move(w)
    var clear=true
    for p in Hull.shape(id).support:
-    var point=w.player+Vector2(p).rotated(w.bank)
+    var point=w.player+(Vector2(p)*Hull.DODGE_SCALE).rotated(w.bank)
     if point.y>ExpeditionFlight.surface_floor(w,point.x)+.05:clear=false
-   check(clear,"Terrain response keeps every visible hull point above the floor "+id+str(biome))
+   check(clear,"Terrain response keeps every collision hull point above the floor "+id+str(biome))
  for kind in ["drone","interceptor","carrier","scavenger","bulwark","sniper"]:
   for solar in [false,true]:check(Art.enemy(kind,solar).resource_path.ends_with("_v4.webp"),"Updated alien art is used by actual encounters")
  for variant in [1,2]:

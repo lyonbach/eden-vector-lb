@@ -88,6 +88,7 @@ func advance_once():
 	if main.phase=="paused":main.resume_game()
 	if main.phase!="flight":return
 	var s=main.run
+	if main.world.salvage_left>0:main.world.finish_salvage();return
 	# F6 may be pressed during the real breakup or cleanup. That boss has
 	# already been defeated; never create or charge for another encounter.
 	if not main.world.defeated_boss.is_empty():
@@ -95,7 +96,7 @@ func advance_once():
 		for entity in main.world.entities:entity.dead=true
 		main.world.enemy_shots.clear();main.world.hazards.clear()
 		if BossCollapse.active(main.world):BossCollapse.tick(main.world,BossCollapse.DURATION)
-		main.world.finish_transition_if_clear();main.save_game(true)
+		main.world.salvage_left=0;main.world.finish_transition_if_clear();main.save_game(true)
 		return
 	var estimate=model.estimate(main.world)
 	if estimate.blocked:
@@ -117,15 +118,15 @@ func advance_once():
 	if ExpeditionLog.active(s):
 		mission.done=estimate.success and not mission.get("failed",false)
 		mission.failed=not mission.done
-		main.world.entities.clear();s.route_time=s.route_spec().duration;main.world.finish_transition_if_clear()
+		main.world.entities.clear();s.route_time=s.route_spec().duration;main.world.salvage_left=0;main.world.finish_transition_if_clear()
 	elif s.in_belt:
-		main.world.entities.clear();s.route_time=s.route_spec().duration;main.world.finish_transition_if_clear()
+		main.world.entities.clear();s.route_time=s.route_spec().duration;main.world.salvage_left=0;main.world.finish_transition_if_clear()
 	elif s.route==3:
 		if main.world.get_boss().is_empty():main.world.spawn_boss()
 		main.world.destroy(main.world.get_boss(),false)
 		if BossCollapse.active(main.world):BossCollapse.tick(main.world,BossCollapse.DURATION)
 	else:
-		s.route_time=s.route_spec().duration;main.world.finish_transition_if_clear()
+		s.route_time=s.route_spec().duration;main.world.salvage_left=0;main.world.finish_transition_if_clear()
 	main.save_game(true);main.ui.update_hud(main.run,main.world)
 	main.ui.toast("ORTALAMA + "+Catalog.cost_text(gain)+" · GÖVDE −%d"%ceili(float(estimate.wear)*Difficulty.rules(s.difficulty_id).damage))
 

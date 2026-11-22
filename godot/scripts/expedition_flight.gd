@@ -78,15 +78,20 @@ static func after_move(world) -> void:
 	var rect=ViewportLayout.flight_rect(world.get_viewport())
 	var travel=terrain_travel(world,profile)
 	var legacy=not world.run.exploration.activity.has("min_duration")
-	var low=-INF
-	var high=INF
-	for point in Hull.shape(world.run.ship_id).support:
-		var offset=Vector2(point).rotated(world.bank)
-		var distance=world.player.x+offset.x+travel
-		if type=="cave":
-			var gap=corridor_at(profile,rect,distance,legacy)
-			low=maxf(low,gap.x-offset.y);high=minf(high,gap.y-offset.y)
-		else:high=minf(high,floor_at(profile,rect,distance,legacy)-offset.y)
+	var low=INF
+	var high=-INF
+	# Keep every previously safe position while adding only the tiny rim grace.
+	for scale in [1.0,Hull.DODGE_SCALE]:
+		var lower=-INF
+		var upper=INF
+		for point in Hull.shape(world.run.ship_id).support:
+			var offset=(Vector2(point)*scale).rotated(world.bank)
+			var distance=world.player.x+offset.x+travel
+			if type=="cave":
+				var gap=corridor_at(profile,rect,distance,legacy)
+				lower=maxf(lower,gap.x-offset.y);upper=minf(upper,gap.y-offset.y)
+			else:upper=minf(upper,floor_at(profile,rect,distance,legacy)-offset.y)
+		low=minf(low,lower);high=maxf(high,upper)
 	if world.player.y<low or world.player.y>high:
 		world.hurt((20 if type=="cave" else 18)*Campaign.damage_scale(world.run.galaxy,world.run.stage))
 		world.player.y=clampf(world.player.y,low+1.0,high-1.0) if high>low+2.0 else (low+high)*.5

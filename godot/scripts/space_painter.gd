@@ -617,32 +617,7 @@ func creature(entity: Dictionary) -> void:
 		ExpeditionCreatures.draw(self,entity);return
 	if entity.get("formation",-1) == 0 and not entity.get("flock_broken",false):
 		draw_arc(entity.p,47,0,TAU,32,Color("dcb1ff77"),1.5,true); draw_string(font,entity.p+Vector2(-20,-51),Loc.t("ÖNCÜ"),HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("dfbeff"))
-	var manta = entity.kind == "manta"
-	var accent = Color("d595ff") if manta else Color("efae75")
-	draw_set_transform(entity.p)
-	glow(Vector2.ZERO, 70, accent, 0.25)
-	if manta:
-		var flap = sin(entity.age * 4) * 8
-		for side in [-1, 1]:
-			poly([Vector2(-28, 0), Vector2(-7, side * (42 + flap)), Vector2(16, side * 30), Vector2(35, side * 12), Vector2(16, 0)], Color("302445"), accent.darkened(0.2))
-			for n in 4:
-				var wing = Vector2(-4 + n * 7, side * (32 - n * 5 + flap * 0.5))
-				draw_line(Vector2(-18, side * 2), wing, Color(accent, 0.55), 1.2, true)
-				draw_circle(wing, 1.8, accent.lightened(0.4))
-			for n in 3:
-				draw_line(Vector2(15, side * 4), Vector2(38 + n * 9, side * (5 + n * 3) + sin(entity.age * 8 + n) * 5), accent.darkened(0.3), 2.5 - n * 0.6, true)
-		poly([Vector2(-29, 0), Vector2(-12, -10), Vector2(21, 0), Vector2(-12, 10)], Color("6e567e"), accent)
-	else:
-		for i in 6:
-			var at = Vector2(-25 + i * 11, sin(entity.age * 5 + i * 0.6) * i * 1.4)
-			var radius = 13.0 - i * 1.4
-			draw_circle(at, radius, accent.darkened(0.62)); draw_arc(at, radius, 1.2, 4.8, 20, accent.darkened(0.2), 2, true)
-			for side in [-1, 1]:
-				draw_polyline(PackedVector2Array([at + Vector2(0, side * radius), at + Vector2(-7, side * (radius + 7)), at + Vector2(-2, side * (radius + 12))]), Color("9d7262"), 1.5, true)
-		draw_arc(Vector2(-30, 0), 12, 1.5, 4.8, 24, accent.lightened(0.4), 4, true)
-	for side in [-1, 1]:
-		draw_circle(Vector2(-20, side * 4), 2.5, Color("f0eaff"))
-	draw_set_transform(Vector2.ZERO)
+	VoidCreatures.draw(self,entity)
 
 func draw_signature_mark(shot: Dictionary) -> void:
 	var p: Vector2 = shot.p; var direction: Vector2 = shot.v.normalized(); var side = direction.orthogonal()

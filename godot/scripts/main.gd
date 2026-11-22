@@ -325,7 +325,6 @@ func purchase(command: String) -> void:
 		"upgrade_weapon": success = run.upgrade_weapon(); message = "ANA SİLAH GELİŞTİRİLDİ"
 		"upgrade_speed": success = run.upgrade_speed(); message = "ATIŞ HIZI GELİŞTİRİLDİ"
 		"upgrade_engine": success = run.upgrade_engine(); message = "MANEVRA MOTORU GELİŞTİRİLDİ"
-		"calibrate_weapon": success = run.calibrate_weapon(); message = "SİLAH GÜNCEL ARAŞTIRMAYA KALİBRE EDİLDİ"
 		"upgrade_signature": success = run.upgrade_signature(); message = "ÖZEL ÇEKİRDEK GELİŞTİRİLDİ"
 		"weapon_mod": success = run.toggle_mod(); message = "SİLAH MODÜLÜ GÜNCELLENDİ"
 		"recharge": success = run.recharge(); message = "KALKAN KRİSTALLE DOLDURULDU"
@@ -463,9 +462,10 @@ func _on_action(command: String, argument: String) -> void:
 			if phase != "hangar": return
 			if ExpeditionLog.needs_choice(run):ui.show_discovery(run);return
 			set_phase("flight"); save_game(); show_route_banner()
+		"finish_salvage": world.finish_salvage();save_game()
 		"repair_kit": world.repair_kit(); save_game()
 		"nova": world.nova(); save_game()
-		"upgrade_weapon", "upgrade_speed", "upgrade_engine", "weapon_mod", "upgrade_signature", "calibrate_weapon", "recharge", "upgrade_shield", "repair_hull", "buy_kit", "switch_weapon", "upgrade_missile", "upgrade_side", "switch_side", "upgrade_magnet", "upgrade_reactor", "upgrade_refit": purchase(command)
+		"upgrade_weapon", "upgrade_speed", "upgrade_engine", "weapon_mod", "upgrade_signature", "recharge", "upgrade_shield", "repair_hull", "buy_kit", "switch_weapon", "upgrade_missile", "upgrade_side", "switch_side", "upgrade_magnet", "upgrade_reactor", "upgrade_refit": purchase(command)
 		"hangar_tab": ui.select_hangar_tab(argument)
 		"retry", "result_continue":
 			if phase == "stage_clear": next_stage()

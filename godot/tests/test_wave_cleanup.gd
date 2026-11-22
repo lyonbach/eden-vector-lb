@@ -6,6 +6,8 @@ func check(ok: bool, title: String) -> void:
 	else: failed+=1; push_error("FAIL "+title)
 func _initialize() -> void: call_deferred("tests")
 func quiet(w) -> void:
+	# This suite isolates hostile cleanup; bounded salvage is tested in test_salvage195.
+	w.salvage_left=0
 	w.entities.clear(); w.enemy_shots.clear(); w.hazards.clear(); w.shots.clear(); w.missiles.clear(); w.minerals.clear()
 	w.fire_timer=1000; w.spawn_timer=1000; w.drone_timer=1000; w.hazard_timer=1000; w.gate_timer=1000; w.invulnerable=1000
 func rock(w, at: Vector2, radius: float=30) -> Dictionary:
@@ -49,6 +51,7 @@ func tests() -> void:
 		if not e.dead: w.destroy(e,false)
 	w.tick(.001); check(main.phase=="flight" and not main.run.stage_resolved,"Clearing the guard still waits for its last projectile")
 	w.enemy_shots.clear(); w.tick(.001)
+	if w.salvage_left>0:w.finish_salvage()
 	check(main.phase=="boss_exit" and main.run.stage_resolved and not w.escape_actor.is_empty(),"Clearing the final boss projectile begins the real escape and stage reward")
 	var stages=main.run.cleared_stages; var cargo=main.run.cargo.duplicate()
 	w.finish_transition_if_clear(); check(main.run.cleared_stages==stages and main.run.cargo==cargo,"Repeated cleanup checks cannot duplicate the stage reward")

@@ -1,0 +1,23 @@
+{
+  "method": "built-in image_gen",
+  "assets": [
+    {
+      "id": "manta",
+      "prompt": "Use case: game-asset. Asset type: transparent cutout sprite for Galaxy Miner, a cinematic realistic 2D horizontal space shooter. Orthographic TOP-DOWN view, head and jaws aimed to the LEFT, tail toward RIGHT. One full-body creature centered, generous clean transparent margin, complete silhouette visible. Detailed physically shaded 3D creature render with fine chitin, organic surface, subtle bioluminescence, realistic restrained contrast. Three-quarter lighting from upper left with fill, visible on dark space. Purely biological extraterrestrial organism, not any spacecraft or machine. No mechanical panels, cockpit, exhaust, lettering, stars, background, detached parts, floor shadow, or large aura. Actual transparent alpha background. Landscape 3:2 canvas. Subject: predatory void ray, dark charcoal violet armored central body, short alien mandibles at left, two curved wide membranous lateral fins spanning up and down, strong bony struts and ribbed folds, restrained cyan-violet luminous veins, tapered organic tendrils at right. Alien and formidable, not cute and not cartoon. Broad balanced diamond/winged silhouette, all wings visible. Strong readable silhouette at small gameplay size.",
+      "file": "creatures/manta_v1.webp",
+      "width": 768,
+      "height": 512,
+      "sha256": "8ca66c7bcd4f3d50faca4fecbc36a346d6c30a6f212a837044aa5a887d91c525",
+      "bytes": 378656
+    },
+    {
+      "id": "leech",
+      "prompt": "Use case: game-asset. Asset type: transparent cutout sprite for Galaxy Miner, a cinematic realistic 2D horizontal space shooter. Orthographic TOP-DOWN view, head and jaws aimed to the LEFT, tail toward RIGHT. One full-body creature centered, generous clean transparent margin, complete silhouette visible. Detailed physically shaded 3D creature render with fine chitin, organic surface, subtle bioluminescence, realistic restrained contrast. Three-quarter lighting from upper left with fill, visible on dark space. Purely biological extraterrestrial organism, not any spacecraft or machine. No mechanical panels, cockpit, exhaust, lettering, stars, background, detached parts, floor shadow, or large aura. Actual transparent alpha background. Landscape 3:2 canvas. Subject: predatory asteroid leech, warm rusty bronze and deep brown layered segmented carapace around a supple long body, pale bony mandibles surrounding a circular feeding mouth at left, six pairs of small grasping organic limbs, three small amber bioluminescent sacs along its back, narrowing segmented tail at right. Subtle curved body without curling around itself, readable compact elongated silhouette. Alien and formidable, not cute and not cartoon.",
+      "file": "creatures/leech_v1.webp",
+      "width": 768,
+      "height": 512,
+      "sha256": "d12ddfb4771316285f23d6df341f430e81a3bce7a267756fe040131a18e3db33",
+      "bytes": 373056
+    }
+  ]
+}

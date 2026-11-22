@@ -1,41 +1,43 @@
-# Galaxy Miner 1.9.4 — F6 hızlı ilerleme testi
+# Galaxy Miner 1.9.5 — F6 hızlı ilerleme testi
 
-Mac’te **GalaxyMiner-F6-Test.command** dosyasına çift tıkla. Windows’ta **GalaxyMiner-F6-Test.bat** dosyasını aç. Pencere başlığı **Galaxy Miner 1.9.4 — Akış Testi / F6** olur.
+GitHub’da `codex/salvage-aliens-1-9-5` dalını seçip **Code → Download ZIP** ile bütün projeyi indir, ZIP’i aç. Depo özel olduğundan erişimi olan GitHub hesabınla giriş yap. Godot 4.7.2 kurulu olmalı.
 
-- **F6 / GEÇ:** kalan uçuşu tahmini ortalama maden ve gerçek ücretli tamir gerektiren aşınmayla tamamlar. Hangarda geliştirmeleri kendin satın alırsın. F6 kullanmadan normal oynayabilirsin.
-- **F2:** yardım, yeni test seferi ve kayıt seçeneklerini açar. Mac işlev tuşu parlaklık değiştiriyorsa Fn+F6 kullan veya GEÇ düğmesine bas.
-- **KEŞİF SİNYALİ:** ikinci hangarda yüzey, mağara veya kurtarma seçimi çıkınca KEŞFİ OYNA ile gerçek görev açıklamasına gir. F6 seçim ekranını atlamaz. ANA ROTADA KAL dersen aynı durakta KEŞİF menüsünden tekrar seçebilirsin.
-- Galaksi sonundaki gemi seçimini oyuncu yapar. Yetersiz donanımla 180 saniyeyi aşan boss tahmininde otomatik zafer verilmez; gerçek savaşı oynayabilir veya kaydından farklı donanımla devam edebilirsin.
-- Keşiflerde F6 hesabı görev süresine bağlı yeni maden düşüş olasılığını kullanır. Meteor kuşağının manevra zorluğunu görmek için kuşağı normal uçarak oyna.
+- Mac: kökteki **GalaxyMiner-F6-Test.command** dosyasına çift tıkla. Godot.app Applications, Desktop veya Downloads klasöründe olabilir.
+- Windows: **GalaxyMiner-F6-Test.bat** dosyasını aç. Godot çalıştırıcısını proje köküne **Godot.exe** adıyla koy veya PATH üzerinde `godot` olarak bulundur.
+- Diğer sistemler: proje kökünden `godot --path godot --script res://tools/flow_test_session.gd`.
 
-Ölümsüzlük, bedava mineral, otomatik yükseltme veya ikinci bir test konsolu yoktur. Bu, refleksleri ölçen bir otopilot değildir. Tahmin varsayımları ve sınırları [1.5 notlarında](godot/REVISION_1_5_TR.md).
+Pencere başlığında **Galaxy Miner 1.9.5 — Akış Testi / F6** görünmeli. İlk kullanımda gerekirse Godot editöründe `godot/project.godot` projesini içe aktar.
 
-Ekonomiyi sıfırdan değerlendirmek için mevcut seferini bir kayıt yuvasına kaydet, sonra F2 üzerinden yeni sefer aç. Mevcut test kayıt alanı `user://galaxy_miner_flow13_test` olarak korunur; normal oyun kayıtlarından ayrıdır. **play-godot.command** normal oyunu açar. Test araçları mobil pakete dahil edilmez.
+## Kontroller
 
-## Arkadaşın kendi bilgisayarında
+**F6 / GEÇ:** kalan uçuşu tahmini ortalama maden ve ücretli tamir gerektiren aşınmayla tamamlar. Hangarda yükseltmeleri kendin satın alırsın. Mac işlev tuşu parlaklığı değiştiriyorsa Fn+F6 veya ekrandaki GEÇ düğmesini kullan.
 
-GitHub’da `codex/solid-obstacles-1-9-4` dalını seçip **Code → Download ZIP** ile bütün projeyi indir ve ZIP’i aç. Depo özel olduğu için GitHub’a erişimi olan hesabınla giriş yap. Lyonbach’ın depoda yazma yetkisi mevcut.
+**F2:** yardım, yeni test seferi ve test kaydı seçeneklerini açar. Paneli OYUNA DÖN / F2 ile kapat. F6 kullanmadan normal oynayabilirsin. Bu bir refleks otopilotu değildir; ölümsüzlük, bedava mineral veya otomatik yükseltme sağlamaz.
 
-Godot 4.7.2 kurulu olmalı. Mac’te Godot.app uygulamasını Applications, Desktop veya Downloads klasörüne koy ve **GalaxyMiner-F6-Test.command** dosyasını aç. Windows’ta resmi Godot çalıştırıcısını proje köküne **Godot.exe** adıyla koyup **GalaxyMiner-F6-Test.bat** dosyasını aç. Windows’ta Godot PATH üzerinde `godot` adıyla varsa ayrıca dosya kopyalamak gerekmez.
+İkinci hangarda **KEŞİF SİNYALİ** çıkınca KEŞFİ OYNA ile yüzey/mağara/kurtarma görevine gir. F6 seçim ekranını atlamaz. ANA ROTADA KAL dersen aynı durakta KEŞİF menüsünden tekrar seçebilirsin. Gerçek manevra zorluğunu görmek için bu görevleri ve meteor kuşağını normal uçarak oyna.
 
-Diğer sistemlerde proje kökünden: `godot --path godot --script res://tools/flow_test_session.gd`. İlk kullanımda editörde `godot/project.godot` projesini içe aktar.
+Galaksi sonundaki gemi seçimini oyuncu yapar. Donanım yetersiz olduğu için boss süresi tahmini 180 saniyeyi aşıyorsa otomatik zafer verilmez; gerçek savaşı oynayabilir veya önceki kaydından farklı donanımla devam edebilirsin.
 
-Pencere başlığında **Akış Testi / F6** yazmalıdır. Açılan yardım panelini **OYUNA DÖN / F2** düğmesiyle kapat. **YENİ SEFER** üzerinden gemini seçip teste başla. Test panelindeki yeni sefer ve kayıt seçenekleri ayrı test kaydını kullanır. Gezegen/mağaralarda F6 seçersen görev özetlenir; manevra zorluğunu görmek için normal oyna.
+## 1.9.5’te neyi denemeli?
 
-Açılış sinematiği test modunda da yeni seferin başında oynar. Menüdeki **HİKÂYE** seçeneğiyle mevcut seferi değiştirmeden tekrar izleyebilirsin. **F6** veya ekrandaki **ATLA** düğmesi videoyu geçer. **F2** yardım panelini açınca video duraklar, paneli kapatınca devam eder.
+Son tehdit temizlenince görünür mineral kalmışsa 4–10 saniyelik toplama aralığı açılır. Süre mesafe ve gemi hızına bağlıdır. Mineraller bu sırada kaybolmaz; hepsi toplanınca geçilir. **DEVAM** erken bitirir. Bu aralıkta F6’ya basmak kalan mineralleri otomatik kazandırmadan geçişi tamamlar.
 
-## Yeni zorlukları deneme
+Dev asteroid geçitleri **1, 7, 13…97. galaksilerin** enkaz bölgelerinde tekrarlanır. İlk galakside 3. stage’den itibaren başlar. Kayalar, gerçek zemin ve mağara tavanı atışları durdurur. Düşmanlar ve mineraller açık koridorda kalır; mıknatıs kayadan geçerek çekmez.
 
-Yeni seferde zorluk satırının sağındaki oka basarak ikinci sayfaya geç. **Extreme, Insane, Hell, Impossible**, bu ayrı F6 penceresinde kampanyayı bitirmeden seçilebilir. Böyle başlatılan sefer deneme olarak işaretlenir; gerçek bitirme, puan ve başarım kazandırmaz. Normal oyunda bu dört seçenek, ilgili oyuncu 100 galaksiyi gerçekten tamamladığında açılır. Seçilen zorluk sefer sırasında değiştirilemez.
+Yeni ayrıntılı **manta/leech** canlıları özellikle **3, 9, 15… galaksilerin** canlı bulutsu bölgelerinde görülür; diğer bölgelerin düşman havuzunda da bulunabilir. Gezegen/mağara canlıları kendi ortam görsellerini kullanır.
 
-Özellikle en üst modlarda uygun gemi ve ücretli geliştirmeler gerekir. F6 bir boss beceri testi değildir; savaşları ve meteor kuşaklarını normal oynayarak değerlendir. [1.8.5 ölçümleri ve model sınırları](godot/REVISION_1_8_5_TR.md).
+Toplu kalibrasyon düğmesi kaldırıldı; güç ve atış hızı ayrı geliştirilir. ATIŞ sayfasındaki kılavuz iki geliştirmeyi açıklar. Oyuncu gemisine %3 kenar toleransı eklendi; çizim değişmedi, gerçek gövde isabetleri hâlâ hasar verir.
 
-Oyuncu profillerini denemek için Mac’te **play-godot.command** dosyasını aç. Windows’ta Godot editöründe **godot/project.godot** projesini açıp **F5** ile çalıştır.
+## Kayıtlar ve normal oyun
 
-## 1.9.4 kontrol noktaları
+F6 kayıt alanı `user://galaxy_miner_flow13_test` olarak korunur ve normal oyun kayıtlarından ayrıdır. Ekonomiyi sıfırdan denemek için önce mevcut test seferini bir yuvaya kaydet, sonra F2 üzerinden yeni sefer aç.
 
-Güdümlü füze takıp gerçek uçuşta kısa ateşleme sesini dinle; eski uzun hava tıslaması olmamalı. Yüzey keşfini F6 kullanmadan oyna: gökyüzü/gezegen sabit uzak katmanda kalır, dağlar önünde ayrı kayar. Mağara hareketi ve çarpışılabilir zemin korunur. F6 tahmini bir hızlandırıcıdır; gerçek maden toplama ve hayatta kalma ölçümü için normal uçuş gerekir. [144 senaryolu ekonomi incelemesi](godot/ECONOMY_1_9_2_TR.md) F6’dan bağımsızdır.
+Mac’te **play-godot.command** normal oyunu açar. Windows’ta Godot editöründe **godot/project.godot** projesini açıp **F5** ile çalıştır. Profilleri gerçek oyunda bu başlatıcılarla dene. Normal ve F6 aynı oyun düzeltmelerini kullanır; F6 araçları mobil pakete dahil edilmez.
 
-## 1.9.4 engel kontrolleri
+Açılış sinematiği test modunda yeni sefer başında da oynar. HİKÂYE menüsünden tekrar izleyebilirsin. F6/ATLA videoyu geçer; F2 paneli videoyu duraklatır.
 
-Dev asteroid çiftlerinin açıklığından ateş edebilirsin; kayanın kendisine isabet eden ana/yan atışlar, delici lazerler ve güdümlü füzeler kayada durur. Düşman atışlarında da aynı kural geçerlidir. Mineraller ile düşmanlar açık koridora yönelir; mıknatıs kayanın içinden mineral çekmez. Yüzeyin çarpışılan zemini ve mağaranın zemini/tavanı da aynı fizik kuralını kullanır. Bunu görmek için ilgili uçuşu F6 ile atlamadan oyna. Telefon yazılarını bilgisayarda taklit etmek için normal başlatıcıya `-- --phone-preview` parametresi verilebilir.
+## Kilitli ileri zorluklar
+
+Yeni seferde zorluk satırının sağındaki okla ikinci sayfaya geç. F6 penceresinde **Extreme, Insane, Hell, Impossible** kampanyayı bitirmeden seçilebilir. Bu seferler deneme olarak işaretlenir; gerçek bitirme, puan ve başarım kazandırmaz. Normal oyunda dört mod, ilgili profil 100 galaksiyi gerçekten tamamlayınca açılır. Seçilen zorluk sefer sırasında değiştirilemez.
+
+[Test ve sürüm notları](godot/REVISION_1_9_5_TR.md). Önceki 1.9.4 dalı `codex/solid-obstacles-1-9-4` geri dönüş için korunur.

@@ -871,5 +871,9 @@
   "KAYA GEÇİDİ · AÇIK KORİDORU İZLE": "FELSPASSAGE · FOLGE DEM OFFENEN KORRIDOR",
   "DEV ASTEROİDLER · ARADAN GEÇ": "RIESENASTEROIDEN · FLIEGE DAZWISCHEN",
   "Birbirine yakın geçen iki dev asteroidin arasından geç. Dev kütleler yok edilemez; açık aralıkta manevra yap.": "Fliege zwischen zwei dicht vorbeiziehenden Riesenasteroiden hindurch. Diese riesigen Körper sind unzerstörbar; manövriere durch die offene Lücke.",
-  "ARŞİV İZİ · %s": "ARCHIVSPUR · %s"
+  "ARŞİV İZİ · %s": "ARCHIVSPUR · %s",
+  "ALAN GÜVENDE · MADENLERİ TOPLA": "BEREICH SICHER · MINERALIEN SAMMELN",
+  "GANİMET TOPLA · %d sn": "RESSOURCEN SAMMELN · %ds",
+  "DEVAM →": "WEITER →",
+  "Güç: hasar ve yayılım.\nHız: daha sık atış.\nKademeleri tek tek geliştir.": "Stärke: Schaden und Streuung.\nFeuerrate: häufigere Schüsse.\nVerbessere eine Stufe nach der anderen."
 }

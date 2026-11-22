@@ -871,5 +871,9 @@
   "KAYA GEÇİDİ · AÇIK KORİDORU İZLE": "ROCK PASSAGE · FOLLOW THE OPEN CORRIDOR",
   "DEV ASTEROİDLER · ARADAN GEÇ": "GIANT ASTEROIDS · FLY BETWEEN THEM",
   "Birbirine yakın geçen iki dev asteroidin arasından geç. Dev kütleler yok edilemez; açık aralıkta manevra yap.": "Fly between two giant asteroids passing close together. These huge bodies cannot be destroyed; maneuver through the open gap.",
-  "ARŞİV İZİ · %s": "ARCHIVE TRACE · %s"
+  "ARŞİV İZİ · %s": "ARCHIVE TRACE · %s",
+  "ALAN GÜVENDE · MADENLERİ TOPLA": "AREA CLEAR · COLLECT MINERALS",
+  "GANİMET TOPLA · %d sn": "COLLECT SALVAGE · %ds",
+  "DEVAM →": "CONTINUE →",
+  "Güç: hasar ve yayılım.\nHız: daha sık atış.\nKademeleri tek tek geliştir.": "Power: damage and spread.\nRate: more frequent shots.\nUpgrade one tier at a time."
 }

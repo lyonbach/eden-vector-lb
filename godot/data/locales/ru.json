@@ -871,5 +871,9 @@
   "KAYA GEÇİDİ · AÇIK KORİDORU İZLE": "КАМЕННЫЙ ПРОХОД · ДЕРЖИСЬ ОТКРЫТОГО КОРИДОРА",
   "DEV ASTEROİDLER · ARADAN GEÇ": "ГИГАНТСКИЕ АСТЕРОИДЫ · ПРОЛЕТИ МЕЖДУ НИМИ",
   "Birbirine yakın geçen iki dev asteroidin arasından geç. Dev kütleler yok edilemez; açık aralıkta manevra yap.": "Пролети между двумя гигантскими астероидами, проходящими близко друг к другу. Эти огромные тела нельзя уничтожить — маневрируй в просвете.",
-  "ARŞİV İZİ · %s": "СЛЕД АРХИВА · %s"
+  "ARŞİV İZİ · %s": "СЛЕД АРХИВА · %s",
+  "ALAN GÜVENDE · MADENLERİ TOPLA": "ЗОНА ЧИСТА · СОБИРАЙ МИНЕРАЛЫ",
+  "GANİMET TOPLA · %d sn": "СБОР РЕСУРСОВ · %dс",
+  "DEVAM →": "ДАЛЕЕ →",
+  "Güç: hasar ve yayılım.\nHız: daha sık atış.\nKademeleri tek tek geliştir.": "Мощность: урон и разброс.\nТемп: более частые выстрелы.\nУлучшай по одному уровню."
 }

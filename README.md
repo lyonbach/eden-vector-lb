@@ -2,6 +2,8 @@
 
 Godot 4.7.2 / GDScript. Mobil yatay arcade uzay keşfi:100 galaksi ×10 stage, madencilik, gemiye özel silahlar, ücretli geliştirme/tamir, bosslar ve isteğe bağlı yüzey/mağara/kurtarma görevleri.
 
+**1.9.5 ganimet toplama ve canlılar:** Son tehdit temizlenince görünür mineraller için 4–10 saniyelik, erken bitirilebilir toplama aralığı açılır. İki uzay canlısı ayrıntılı biyolojik görsellerle yenilendi; gemi isabetlerinde %3 kenar toleransı var. Toplu kalibrasyon düğmesi kaldırıldı; güç/hız tek tek geliştirilir. Dev asteroid geçitleri 1, 7, 13…97. galaksilerde sürer. [1.9.5 değişiklik ve kontroller](godot/REVISION_1_9_5_TR.md).
+
 **1.9.4 okunabilirlik ve fiziksel engeller:** Telefon uçuşunda mineral simgeleri/kazanımları, enkaz uyarıları ve tanınan asteroid adları büyütüldü. Dev kaya koridorları, keşif zemini ve mağara tavanı mermileri/füzeleri durdurur; düşmanlar ile mineraller artık katı alanın içinde kaybolmaz. [1.9.4 değişiklik ve kontroller](godot/REVISION_1_9_4_TR.md).
 
 **1.9.3 arazi rötuşu:** Yeni arazi bandı küçültülüp aşağı alındı; ana gezegen manzarası daha açık. Biyom ve seçilen manzaraya göre önceden hesaplanan renk dengesi, soğuk/sıcak katman farklarını yumuşatır. [1.9.3 değişiklik ve kontroller](godot/REVISION_1_9_3_TR.md).
