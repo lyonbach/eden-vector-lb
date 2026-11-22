@@ -870,5 +870,6 @@
   "Dev kaya sütunlarının açık aralığından geç. Kayalar yok edilemez; dar geçitte manevra yap.": "Vola nel varco tra enormi colonne di roccia. Sono indistruttibili: manovra nel passaggio stretto.",
   "KAYA GEÇİDİ · AÇIK KORİDORU İZLE": "PASSAGGIO ROCCIOSO · SEGUI IL CORRIDOIO APERTO",
   "DEV ASTEROİDLER · ARADAN GEÇ": "ASTEROIDI GIGANTI · PASSA IN MEZZO",
-  "Birbirine yakın geçen iki dev asteroidin arasından geç. Dev kütleler yok edilemez; açık aralıkta manevra yap.": "Passa tra due asteroidi giganti molto vicini. Non puoi distruggere queste enormi masse: manovra nel varco aperto."
+  "Birbirine yakın geçen iki dev asteroidin arasından geç. Dev kütleler yok edilemez; açık aralıkta manevra yap.": "Passa tra due asteroidi giganti molto vicini. Non puoi distruggere queste enormi masse: manovra nel varco aperto.",
+  "ARŞİV İZİ · %s": "TRACCIA D'ARCHIVIO · %s"
 }

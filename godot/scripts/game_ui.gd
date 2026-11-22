@@ -756,6 +756,7 @@ func show_result(won: bool, run: RunState) -> void:
 	widgets.result_retry.text = "YENİ SEFER     →" if won else "YEDEK GEMİ AL · 1 KREDİ     →"
 
 func toast(message: String) -> void:
+	widgets.toast_text.add_theme_font_size_override("font_size",16 if not phone or phase!="hangar" else 14)
 	widgets.toast_text.text = message; toast_left = 2.4
 	widgets.toast.position.y = (3 if phone else 54) if phase == "hangar" else (202 if phone else 278) if comms_left > 0 else (195 if phone else 239) if banner_left > 0 else 122 if phone else 142
 	widgets.toast_text.size.y = 24 if phase == "hangar" else 44

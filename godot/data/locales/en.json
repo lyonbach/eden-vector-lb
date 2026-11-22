@@ -870,5 +870,6 @@
   "Dev kaya sütunlarının açık aralığından geç. Kayalar yok edilemez; dar geçitte manevra yap.": "Fly through the open gap between huge rock columns. They cannot be destroyed; maneuver through the narrow passage.",
   "KAYA GEÇİDİ · AÇIK KORİDORU İZLE": "ROCK PASSAGE · FOLLOW THE OPEN CORRIDOR",
   "DEV ASTEROİDLER · ARADAN GEÇ": "GIANT ASTEROIDS · FLY BETWEEN THEM",
-  "Birbirine yakın geçen iki dev asteroidin arasından geç. Dev kütleler yok edilemez; açık aralıkta manevra yap.": "Fly between two giant asteroids passing close together. These huge bodies cannot be destroyed; maneuver through the open gap."
+  "Birbirine yakın geçen iki dev asteroidin arasından geç. Dev kütleler yok edilemez; açık aralıkta manevra yap.": "Fly between two giant asteroids passing close together. These huge bodies cannot be destroyed; maneuver through the open gap.",
+  "ARŞİV İZİ · %s": "ARCHIVE TRACE · %s"
 }

@@ -75,7 +75,7 @@ static func steer(world, shot: Dictionary, dt: float) -> void:
 
 static func impact(world, shot: Dictionary, entity: Dictionary) -> void:
 	var strength = (1 + (int(shot.sig_tier) - 1) * .15) * (1.2 if world.run.mod_active() else 1.0)
-	var others = world.entities.filter(func(e): return not e.dead and e.id != entity.id and not shot.hits.has(e.id) and e.p.distance_to(entity.p) < 155)
+	var others = world.entities.filter(func(e): return not e.dead and e.id != entity.id and not shot.hits.has(e.id) and e.p.distance_to(entity.p) < 155 and world.obstacles.trace(entity.p,e.p).is_empty())
 	var damage: float = shot.damage
 	match int(shot.trait):
 		0, 3:

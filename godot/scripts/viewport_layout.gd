@@ -25,3 +25,8 @@ static func flight_rect(viewport: Viewport) -> Rect2:
 	var top = 205.0 if phone_mode() else 145.0
 	var bottom = 170.0 if phone_mode() else 135.0
 	return Rect2(safe.position + Vector2(95, top), safe.size - Vector2(270, top + bottom))
+
+# World labels are drawn outside the scaled UI tree. On a landscape phone the
+# 900-unit canvas shrinks to roughly390points, so they need their own text scale.
+static func flight_label_size(desktop_size:int)->int:
+	return roundi(desktop_size*2.1) if phone_mode() else desktop_size

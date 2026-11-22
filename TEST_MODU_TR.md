@@ -1,6 +1,6 @@
-# Galaxy Miner 1.9.3 — F6 hızlı ilerleme testi
+# Galaxy Miner 1.9.4 — F6 hızlı ilerleme testi
 
-Mac’te **GalaxyMiner-F6-Test.command** dosyasına çift tıkla. Windows’ta **GalaxyMiner-F6-Test.bat** dosyasını aç. Pencere başlığı **Galaxy Miner 1.9.3 — Akış Testi / F6** olur.
+Mac’te **GalaxyMiner-F6-Test.command** dosyasına çift tıkla. Windows’ta **GalaxyMiner-F6-Test.bat** dosyasını aç. Pencere başlığı **Galaxy Miner 1.9.4 — Akış Testi / F6** olur.
 
 - **F6 / GEÇ:** kalan uçuşu tahmini ortalama maden ve gerçek ücretli tamir gerektiren aşınmayla tamamlar. Hangarda geliştirmeleri kendin satın alırsın. F6 kullanmadan normal oynayabilirsin.
 - **F2:** yardım, yeni test seferi ve kayıt seçeneklerini açar. Mac işlev tuşu parlaklık değiştiriyorsa Fn+F6 kullan veya GEÇ düğmesine bas.
@@ -14,7 +14,7 @@ Ekonomiyi sıfırdan değerlendirmek için mevcut seferini bir kayıt yuvasına 
 
 ## Arkadaşın kendi bilgisayarında
 
-GitHub’da `codex/surface-framing-1-9-3` dalını seçip **Code → Download ZIP** ile bütün projeyi indir ve ZIP’i aç. Depo özel olduğu için GitHub’a erişimi olan hesabınla giriş yap. Lyonbach’ın depoda yazma yetkisi mevcut.
+GitHub’da `codex/solid-obstacles-1-9-4` dalını seçip **Code → Download ZIP** ile bütün projeyi indir ve ZIP’i aç. Depo özel olduğu için GitHub’a erişimi olan hesabınla giriş yap. Lyonbach’ın depoda yazma yetkisi mevcut.
 
 Godot 4.7.2 kurulu olmalı. Mac’te Godot.app uygulamasını Applications, Desktop veya Downloads klasörüne koy ve **GalaxyMiner-F6-Test.command** dosyasını aç. Windows’ta resmi Godot çalıştırıcısını proje köküne **Godot.exe** adıyla koyup **GalaxyMiner-F6-Test.bat** dosyasını aç. Windows’ta Godot PATH üzerinde `godot` adıyla varsa ayrıca dosya kopyalamak gerekmez.
 
@@ -32,6 +32,10 @@ Yeni seferde zorluk satırının sağındaki oka basarak ikinci sayfaya geç. **
 
 Oyuncu profillerini denemek için Mac’te **play-godot.command** dosyasını aç. Windows’ta Godot editöründe **godot/project.godot** projesini açıp **F5** ile çalıştır.
 
-## 1.9.3 kontrol noktaları
+## 1.9.4 kontrol noktaları
 
 Güdümlü füze takıp gerçek uçuşta kısa ateşleme sesini dinle; eski uzun hava tıslaması olmamalı. Yüzey keşfini F6 kullanmadan oyna: gökyüzü/gezegen sabit uzak katmanda kalır, dağlar önünde ayrı kayar. Mağara hareketi ve çarpışılabilir zemin korunur. F6 tahmini bir hızlandırıcıdır; gerçek maden toplama ve hayatta kalma ölçümü için normal uçuş gerekir. [144 senaryolu ekonomi incelemesi](godot/ECONOMY_1_9_2_TR.md) F6’dan bağımsızdır.
+
+## 1.9.4 engel kontrolleri
+
+Dev asteroid çiftlerinin açıklığından ateş edebilirsin; kayanın kendisine isabet eden ana/yan atışlar, delici lazerler ve güdümlü füzeler kayada durur. Düşman atışlarında da aynı kural geçerlidir. Mineraller ile düşmanlar açık koridora yönelir; mıknatıs kayanın içinden mineral çekmez. Yüzeyin çarpışılan zemini ve mağaranın zemini/tavanı da aynı fizik kuralını kullanır. Bunu görmek için ilgili uçuşu F6 ile atlamadan oyna. Telefon yazılarını bilgisayarda taklit etmek için normal başlatıcıya `-- --phone-preview` parametresi verilebilir.

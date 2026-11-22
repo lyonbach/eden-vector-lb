@@ -2,6 +2,8 @@
 
 Godot 4.7.2 / GDScript. Mobil yatay arcade uzay keşfi:100 galaksi ×10 stage, madencilik, gemiye özel silahlar, ücretli geliştirme/tamir, bosslar ve isteğe bağlı yüzey/mağara/kurtarma görevleri.
 
+**1.9.4 okunabilirlik ve fiziksel engeller:** Telefon uçuşunda mineral simgeleri/kazanımları, enkaz uyarıları ve tanınan asteroid adları büyütüldü. Dev kaya koridorları, keşif zemini ve mağara tavanı mermileri/füzeleri durdurur; düşmanlar ile mineraller artık katı alanın içinde kaybolmaz. [1.9.4 değişiklik ve kontroller](godot/REVISION_1_9_4_TR.md).
+
 **1.9.3 arazi rötuşu:** Yeni arazi bandı küçültülüp aşağı alındı; ana gezegen manzarası daha açık. Biyom ve seçilen manzaraya göre önceden hesaplanan renk dengesi, soğuk/sıcak katman farklarını yumuşatır. [1.9.3 değişiklik ve kontroller](godot/REVISION_1_9_3_TR.md).
 
 **1.9.2 yüzey derinliği ve füze sesi:** Altı gezegen türünde sabit uzak gökyüzü ile ayrı kayan arazi katmanı kullanılır; gezegen/dağların birbirinin önüne geçtiği tam fotoğraf geçişleri kaldırıldı. Güdümlü füzenin uzun hava tıslaması kısa ateşleme darbesiyle değişti. 144 sentetik ekonomi senaryosu ve 48 gerçek motor karşılaşması incelendi; maliyet/gelir ve güç kuralları korundu. [1.9.2 değişiklik ve test notları](godot/REVISION_1_9_2_TR.md), [ekonomi yöntemi ve sınırlar](godot/ECONOMY_1_9_2_TR.md).

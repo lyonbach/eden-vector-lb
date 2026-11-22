@@ -6,6 +6,7 @@ const Hull = preload("res://scripts/player_hull.gd")
 const Encounters = preload("res://scripts/encounter_visuals.gd")
 const Passage = preload("res://scripts/rock_passage.gd")
 const Fittings = preload("res://scripts/ship_fittings.gd")
+const Obstacles=preload("res://scripts/flight_obstacles.gd")
 const TouchDrive=preload("res://scripts/touch_steering.gd")
 
 signal route_finished
@@ -20,6 +21,8 @@ const DAMAGE_PULSE_DURATION := 0.36
 const TARGET_HIT_DURATION := 0.15
 const ROCK_HEAT_DURATION := 0.48
 
+var obstacles=Obstacles.new()
+var obstacle_fx_cooldown=0.0
 var run: RunState
 var active: bool = false
 var player: Vector2 = Vector2(285, 450)
@@ -112,6 +115,8 @@ func reset_field() -> void:
 	shock = -1.0; flash = 0.0; shake = 0.0
 	damage_pulse = 0.0
 	setup_mission()
+	obstacles.refresh(self)
+	obstacle_fx_cooldown=0
 
 func cancel_drag() -> void:
 	dragging = false
@@ -482,6 +487,7 @@ func tick(dt: float) -> void:
 	BossCollapse.tick(self,dt)
 	if not active:return
 	var area = bounds()
+	obstacle_fx_cooldown=maxf(0,obstacle_fx_cooldown-dt)
 	run.time += dt; run.route_time += dt
 	announce_cleanup()
 	var previous_player = player
@@ -522,6 +528,7 @@ func tick(dt: float) -> void:
 		fire_side_weapons(); side_timer = run.side_weapon().intervals[run.side_level - 1]
 	spawn_timer -= dt; drone_timer -= dt; special_delay -= dt; hazard_timer -= dt; repair_cooldown = maxf(0, repair_cooldown - dt)
 	tick_hazards(dt,previous_player); tick_gates(dt,previous_player)
+	obstacles.refresh(self,dt)
 	if not active: return
 	if clearing_field():
 		pass
@@ -564,8 +571,14 @@ func tick(dt: float) -> void:
 					entity.base_y = move_toward(entity.base_y, player.y, 70 * dt)
 					entity.p.x -= 45 * dt
 			ExpeditionFlight.adjust_enemy(self,entity)
-			if entity.cooldown <= 0 and entity.p.x > player.x + 75 and entity.p.x < area.x:
-				enemy_attack(entity)
+		var body_radius=float(entity.r)
+		if AlienHull.supports(entity):
+			var key=Encounters.enemy_key(entity.kind,entity.get("technology","")=="solar")
+			body_radius=maxf(body_radius,float(AlienHull.shapes[key].radius)*Encounters.draw_scale(entity))
+		var safe=obstacles.fit(entity.p,body_radius)
+		if entity.kind!="asteroid" and entity.has("base_y"):entity.base_y+=safe.y-entity.p.y
+		entity.p=safe
+		if entity.kind!="asteroid" and entity.cooldown<=0 and entity.p.x>player.x+75 and entity.p.x<area.x:enemy_attack(entity)
 		if entity.kind=="asteroid" and ExpeditionFlight.friendly_hit(self,previous_entity,entity.p,22,float(entity.r)):
 			entity.dead=true;rock_blast(entity, .7)
 		if Hull.collides(run.ship_id, previous_entity-previous_player, entity.p-player, entity.r*(.95 if entity.kind=="asteroid" else .84), bank):
@@ -585,8 +598,11 @@ func tick(dt: float) -> void:
 		shot.previous = shot.p; shot.previous_travel = shot.travel
 		if shot.has("form"): SignatureArsenal.steer(self, shot, dt)
 		shot.p += shot.v * dt; shot.travel += shot.v.length() * dt; shot.life -= dt
-		if not ExpeditionFlight.inside(self,shot.p):shot.dead=true;continue
 		if shot.kind == "microwave": shot.width = (18.0 + minf(80 if run.level >= 50 else 65, shot.travel * 0.065)) * (0.6 if run.mod_active() else 1.0)
+		var obstacle=obstacles.trace(shot.previous,shot.p,float(shot.width))
+		if not obstacle.is_empty():
+			shot.p=obstacle.point;shot.travel=shot.previous_travel+shot.previous.distance_to(shot.p)
+			if obstacle.t<=0:shot.dead=true;obstacle_impact(shot.p);continue
 		var tail = shot.previous
 		if shot.kind == "laser":
 			tail -= shot.v.normalized() * minf(shot.length, shot.previous_travel)
@@ -604,12 +620,15 @@ func tick(dt: float) -> void:
 			if shot.get("source") == "signature": SignatureArsenal.impact(self, shot, entity)
 			if shot.kind == "magma":
 				for neighbor in entities.duplicate():
-					if not neighbor.dead and neighbor.id != entity.id and neighbor.p.distance_to(entity.p) < (95 if run.level >= 50 else 70): hit(neighbor, shot.damage * (.25 if run.level >= 110 else .2), "magma")
+					if not neighbor.dead and neighbor.id != entity.id and neighbor.p.distance_to(entity.p) < (95 if run.level >= 50 else 70) and obstacles.trace(entity.p,neighbor.p).is_empty(): hit(neighbor, shot.damage * (.25 if run.level >= 110 else .2), "magma")
 			if not active:
 				return
 			if shot.remaining <= 0:
 				shot.dead = true; break
+		if not obstacle.is_empty():
+			shot.dead=true;obstacle_impact(shot.p)
 	for missile in missiles:
+		if missile.dead:continue
 		missile.life -= dt
 		var target: Dictionary = {}
 		for entity in entities:
@@ -624,20 +643,33 @@ func tick(dt: float) -> void:
 		if missile.trail.size() > 14: missile.trail.pop_back()
 		var previous = missile.p
 		missile.p += Vector2.from_angle(missile.angle) * (570 + run.missile_level * 35) * dt
+		var obstacle=obstacles.trace(previous,missile.p,8)
+		if not obstacle.is_empty():missile.p=obstacle.point
 		if not target.is_empty() and (AlienHull.collides(target,previous,missile.p,8) if AlienHull.supports(target) else Geometry2D.get_closest_point_to_segment(target.p,previous,missile.p).distance_to(target.p)<target.r+8):
 			var ion = run.exploration.active_gear=="ion" and ExpeditionLog.gear_tier(run)>0
 			hit(target, run.missile_stats().damage * run.damage_power() * (.80+ExpeditionLog.gear_tier(run)*.005 if ion else 1), "missile", previous, missile.p); missile.dead = true
 			if ion:target.slow=.6+ExpeditionLog.gear_tier(run)*.05
 			explosion(missile.p, 38, false, "missile");sound.emit("explosion_missile")
+		if not obstacle.is_empty() and not missile.dead:
+			missile.dead=true;explosion(missile.p,30,false,"missile");sound.emit("explosion_missile")
 		if not active:
 			return
 	for ore in minerals:
+		if ore.dead:continue
 		ore.age += dt; ore.spin += dt * 0.5
 		var distance = player.distance_to(ore.p)
-		if distance < run.magnet_radius():
+		var clear_pull=distance<run.magnet_radius() and obstacles.trace(ore.p,player,2).is_empty()
+		if distance < run.magnet_radius() and clear_pull:
 			ore.v += (player - ore.p).normalized() * dt * 1450
-		ore.p += ore.v * dt; ore.v.y *= maxf(0.0, 1.0 - dt * 0.5)
-		if distance < 31:
+		var wanted:Vector2=ore.p+ore.v*dt
+		var obstruction=obstacles.trace(ore.p,wanted,18)
+		if not obstruction.is_empty():
+			wanted=obstruction.point
+			if not obstruction.normal.is_zero_approx():ore.v=Vector2(ore.v).slide(obstruction.normal)
+		var safe=obstacles.fit(wanted,20)
+		if not is_equal_approx(safe.y,wanted.y):ore.v.y*= -.15
+		ore.p=safe;ore.v.y*=maxf(0.0,1.0-dt*.5)
+		if player.distance_to(ore.p)<31 and clear_pull:
 			run.collect(ore.type, ore.value); ore.dead = true
 			floaters.append({"p": ore.p, "text": "+%d %s" % [ore.value, Catalog.MINERALS[ore.type].symbol], "color": Catalog.MINERALS[ore.type].color, "life": 0.8})
 			burst(ore.p, Catalog.MINERALS[ore.type].color, 4, 50)
@@ -650,7 +682,8 @@ func tick(dt: float) -> void:
 		if shot.dead:continue
 		var previous: Vector2 = shot.p
 		shot.p += shot.v * dt * Difficulty.rules(run.difficulty_id).projectile; shot.life -= dt
-		if not ExpeditionFlight.inside(self,shot.p):shot.dead=true;continue
+		var obstacle=obstacles.trace(previous,shot.p,float(shot.r))
+		if not obstacle.is_empty():shot.p=obstacle.point
 		if ExpeditionFlight.friendly_hit(self,previous,shot.p,float(shot.get("damage",14))):shot.dead=true
 		if mission.get("type") == "escort" and not mission.get("done", false) and Geometry2D.get_closest_point_to_segment(mission.p, previous, shot.p).distance_to(mission.p) < 38:
 			mission.hp -= shot.get("damage", 14); shot.dead = true
@@ -658,12 +691,18 @@ func tick(dt: float) -> void:
 			hurt(shot.get("damage", 14.0)); shot.dead = true
 		if not active:
 			return
+		if not obstacle.is_empty():shot.dead=true;obstacle_impact(shot.p)
 	entities = entities.filter(func(e): return not e.dead and e.p.x > -150 and e.p.y > -150 and e.p.y < area.y + 150)
 	shots = shots.filter(func(s): return not s.dead and s.life > 0 and s.p.x - s.length < area.x + 50 and s.p.y > -400 and s.p.y < area.y + 400)
 	enemy_shots = enemy_shots.filter(func(s): return not s.dead and s.life > 0 and s.p.x > -50 and s.p.x < area.x + 100 and s.p.y > -50 and s.p.y < area.y + 50)
 	minerals = minerals.filter(func(m): return not m.dead and m.age < 16 and m.p.x > -70)
 	missiles = missiles.filter(func(m): return not m.dead and m.life > 0)
 	finish_transition_if_clear()
+
+func obstacle_impact(at:Vector2)->void:
+	if obstacle_fx_cooldown>0:return
+	obstacle_fx_cooldown=.07
+	burst(at,Color("ffc18b"),4,90);sound.emit("hit_rock")
 
 func snapshot() -> Dictionary:
 	return {"motherlode_spawned":motherlode_spawned,"support_timer":support_timer,"lattice_cooldown":lattice_cooldown,"player": player, "velocity": velocity, "hazards": hazards.duplicate(true), "hazard_timer": hazard_timer, "special_delay": special_delay, "repair_cooldown": repair_cooldown, "belt_gap": belt_gap, "bank": bank, "invulnerable": invulnerable, "shield_delay": shield_delay,
@@ -694,6 +733,7 @@ func restore(state: RunState, data: Dictionary) -> void:
 	escape_actor = data.get("escape_actor", {}).duplicate(true)
 	particles.clear(); floaters.clear(); explosions.clear(); cancel_drag(); active = false; shock = -1; flash = 0; shake = 0
 	damage_pulse = 0.0
+	obstacles.refresh(self);obstacle_fx_cooldown=0
 
 func valid_list(value) -> Array:
 	if not value is Array:
@@ -829,7 +869,7 @@ func mission_label() -> String:
 func apply_mod_hit(shot: Dictionary, entity: Dictionary) -> void:
 	if shot.get("source","")=="support":return
 	if not run.mod_active() or shot.get("source", "") != "": return
-	var candidates = entities.filter(func(e): return not e.dead and e.id != entity.id and not shot.hits.has(e.id) and e.p.distance_to(entity.p) < (260 if run.level >= 50 else 180))
+	var candidates = entities.filter(func(e): return not e.dead and e.id != entity.id and not shot.hits.has(e.id) and e.p.distance_to(entity.p) < (260 if run.level >= 50 else 180) and obstacles.trace(entity.p,e.p).is_empty())
 	if shot.kind == "pulse" and not candidates.is_empty() and shots.size() < 200:
 		var ricochet = shot.duplicate(true); ricochet.p = entity.p; ricochet.previous = entity.p
 		ricochet.v = (candidates[0].p - entity.p).normalized() * 1150; ricochet.damage *= (0.55 if run.level >= 80 else 0.45); ricochet.remaining = 1; ricochet.source = "ricochet"
@@ -848,7 +888,7 @@ func tick_player_mines(dt: float) -> void:
 		mine.life -= dt; mine.arm -= dt
 		if mine.arm > 0: continue
 		for e in entities.duplicate():
-			if can_target(e, bounds()) and e.p.distance_to(mine.p) < 64:
+			if can_target(e, bounds()) and e.p.distance_to(mine.p) < 64 and obstacles.trace(mine.p,e.p).is_empty():
 				hit(e, mine.damage, "magma"); mine.life = 0; explosion(mine.p, 40); break
 	player_mines = player_mines.filter(func(m): return m.life > 0)
 

@@ -72,6 +72,15 @@ func _process(dt: float) -> void:
 		position = Vector2(sin(clock * 57), cos(clock * 71) * .65) * minf(world.shake, 7.0)
 	queue_redraw()
 
+func flight_label(at:Vector2,text:String,base_size:int,color:Color)->void:
+	var size=ViewportLayout.flight_label_size(base_size)
+	var safe=ViewportLayout.safe_rect(get_viewport()).grow(-12)
+	var width=font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x
+	at.x=clampf(at.x,safe.position.x,maxf(safe.position.x,safe.end.x-width))
+	at.y=clampf(at.y,safe.position.y+size,safe.end.y-5)
+	draw_string_outline(font,at,text,HORIZONTAL_ALIGNMENT_LEFT,-1,size,4 if ViewportLayout.phone_mode() else 2,Color("06111de6"))
+	draw_string(font,at,text,HORIZONTAL_ALIGNMENT_LEFT,-1,size,color)
+
 func glow(at: Vector2, radius: float, color: Color, opacity: float = 1.0) -> void:
 	draw_texture_rect(light, Rect2(at - Vector2.ONE * radius, Vector2.ONE * radius * 2), false, Color(color, color.a * opacity))
 
@@ -198,7 +207,7 @@ func _draw() -> void:
 		var color = Color("a4cbff") if pulsar else Color("ff967d")
 		if hazard.warning > 0:
 			draw_line(Vector2(0, hazard.p.y), Vector2(size.x, hazard.p.y), Color(color, 0.25 + sin(clock * 20) * 0.12), 2, true)
-			draw_string(font, Vector2(size.x * 0.52, hazard.p.y - 12), Loc.t("PULSAR ATIMI · HATTAN ÇIK" if pulsar else "HIZLI ENKAZ → KAÇIN"), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, color)
+			flight_label(Vector2(size.x*.52,hazard.p.y-12),Loc.t("PULSAR ATIMI · HATTAN ÇIK" if pulsar else "HIZLI ENKAZ → KAÇIN"),14,color)
 		elif pulsar:
 			draw_line(Vector2(0, hazard.p.y), Vector2(size.x, hazard.p.y), Color(color, 0.18), hazard.r * 4, true)
 			draw_line(Vector2(0, hazard.p.y), Vector2(size.x, hazard.p.y), Color(color, 0.8), hazard.r * 2, true)
@@ -288,7 +297,7 @@ func _draw() -> void:
 		else: draw_rect(Rect2(particle.p, Vector2.ONE * particle.size), Color(particle.color, opacity))
 	ExpeditionArt.objectives(self)
 	for floater in world.floaters:
-		draw_string(font, floater.p, Loc.t(floater.text), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(floater.color, minf(1, floater.life * 2)))
+		flight_label(floater.p,Loc.t(floater.text),15,Color(floater.color,minf(1,floater.life*2)))
 	if world.shock >= 0:
 		draw_arc(world.shock_origin, maxf(1, world.shock * 1450), 0, TAU, 180, Color(0.6, 1, 0.84, maxf(0, 1 - world.shock / 1.4)), 4, true)
 	draw_set_transform(Vector2.ZERO)
@@ -435,14 +444,14 @@ func asteroid(entity: Dictionary) -> void:
 	if special >= 0:
 		glow(entity.p, r * 1.5, color, 0.16)
 		draw_arc(entity.p, r * 1.18, clock * 0.6, clock * 0.6 + PI * 1.3, 40, Color(color, 0.65), 1.5, true)
-		draw_string(font, entity.p + Vector2(-r, -r - 18), AsteroidCatalog.SPECIAL[special].name, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, color)
+		flight_label(entity.p+Vector2(-r,-r-18),AsteroidCatalog.SPECIAL[special].name,13,color)
 
 func draw_mineral_tractor() -> void:
 	var radius = world.run.magnet_radius()
 	var links := 0
 	for ore in world.minerals:
 		var distance = world.player.distance_to(ore.p)
-		if ore.dead or distance <= 31 or distance >= radius: continue
+		if ore.dead or distance <= 31 or distance >= radius or not world.obstacles.trace(ore.p,world.player,2).is_empty(): continue
 		var tint: Color = Catalog.MINERALS[ore.type].color
 		var strength = .50 + .50 * (1.0 - distance / radius)
 		var direction = (ore.p - world.player).normalized()
@@ -461,8 +470,10 @@ func mineral(ore: Dictionary) -> void:
 	var p: Vector2 = ore.p + Vector2(0, sin(ore.age * 2.4 + ore.spin) * 2)
 	var r = 12.0 + mini(ore.value, 3) * 2
 	draw_set_transform(p)
-	glow(Vector2.ZERO, r * 2.1, c, 0.27)
-	for i in 3:
+	# Dense lanes keep every crystal and readable label, with fewer halo strokes.
+	var crowded=world.minerals.size()>72
+	glow(Vector2.ZERO, r * (1.6 if crowded else 2.1), c, .18 if crowded else .27)
+	for i in (1 if crowded else 3):
 		var angle = ore.age * 0.45 + i * TAU / 3
 		draw_arc(Vector2.ZERO, r + 7, angle, angle + 0.9, 12, Color(c, 0.55), 1, true)
 	if ore.type == "ferrite":
@@ -483,8 +494,11 @@ func mineral(ore: Dictionary) -> void:
 		for i in 6: points.append(Vector2.from_angle(-PI / 2 + i * TAU / 6) * r)
 		poly(points, c, Color("ece3ff"))
 		poly([Vector2(0, -0.57) * r, Vector2(0.48, 0) * r, Vector2(0, 0.57) * r, Vector2(-0.48, 0) * r], c.darkened(0.5), c.lightened(0.3))
-	draw_rect(Rect2(-14, r + 9, 28, 16), Color("06131be8"))
-	draw_string(font, Vector2(-9, r + 22), Catalog.MINERALS[ore.type].symbol, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, c)
+	var label_size=ViewportLayout.flight_label_size(12)
+	var label=Catalog.MINERALS[ore.type].symbol
+	var width=font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,label_size).x
+	draw_rect(Rect2(-width*.5-6,r+9,width+12,label_size+7),Color("06131be8"))
+	draw_string(font,Vector2(-width*.5,r+label_size+10),label,HORIZONTAL_ALIGNMENT_LEFT,-1,label_size,c)
 	draw_set_transform(Vector2.ZERO)
 
 func drone(entity: Dictionary) -> void:
