@@ -1,6 +1,6 @@
-# Galaxy Miner 1.9.1 — F6 hızlı ilerleme testi
+# Galaxy Miner 1.9.2 — F6 hızlı ilerleme testi
 
-Mac’te **GalaxyMiner-F6-Test.command** dosyasına çift tıkla. Windows’ta **GalaxyMiner-F6-Test.bat** dosyasını aç. Pencere başlığı **Galaxy Miner 1.9.1 — Akış Testi / F6** olur.
+Mac’te **GalaxyMiner-F6-Test.command** dosyasına çift tıkla. Windows’ta **GalaxyMiner-F6-Test.bat** dosyasını aç. Pencere başlığı **Galaxy Miner 1.9.2 — Akış Testi / F6** olur.
 
 - **F6 / GEÇ:** kalan uçuşu tahmini ortalama maden ve gerçek ücretli tamir gerektiren aşınmayla tamamlar. Hangarda geliştirmeleri kendin satın alırsın. F6 kullanmadan normal oynayabilirsin.
 - **F2:** yardım, yeni test seferi ve kayıt seçeneklerini açar. Mac işlev tuşu parlaklık değiştiriyorsa Fn+F6 kullan veya GEÇ düğmesine bas.
@@ -14,7 +14,7 @@ Ekonomiyi sıfırdan değerlendirmek için mevcut seferini bir kayıt yuvasına 
 
 ## Arkadaşın kendi bilgisayarında
 
-GitHub’da `codex/audio-layout-1-8-6` dalını seçip **Code → Download ZIP** ile bütün projeyi indir ve ZIP’i aç. Depo özel olduğu için GitHub’a erişimi olan hesabınla giriş yap. Lyonbach’ın depoda yazma yetkisi mevcut.
+GitHub’da `codex/economy-transitions-1-9-2` dalını seçip **Code → Download ZIP** ile bütün projeyi indir ve ZIP’i aç. Depo özel olduğu için GitHub’a erişimi olan hesabınla giriş yap. Lyonbach’ın depoda yazma yetkisi mevcut.
 
 Godot 4.7.2 kurulu olmalı. Mac’te Godot.app uygulamasını Applications, Desktop veya Downloads klasörüne koy ve **GalaxyMiner-F6-Test.command** dosyasını aç. Windows’ta resmi Godot çalıştırıcısını proje köküne **Godot.exe** adıyla koyup **GalaxyMiner-F6-Test.bat** dosyasını aç. Windows’ta Godot PATH üzerinde `godot` adıyla varsa ayrıca dosya kopyalamak gerekmez.
 
@@ -31,3 +31,7 @@ Yeni seferde zorluk satırının sağındaki oka basarak ikinci sayfaya geç. **
 Özellikle en üst modlarda uygun gemi ve ücretli geliştirmeler gerekir. F6 bir boss beceri testi değildir; savaşları ve meteor kuşaklarını normal oynayarak değerlendir. [1.8.5 ölçümleri ve model sınırları](godot/REVISION_1_8_5_TR.md).
 
 Oyuncu profillerini denemek için Mac’te **play-godot.command** dosyasını aç. Windows’ta Godot editöründe **godot/project.godot** projesini açıp **F5** ile çalıştır.
+
+## 1.9.2 kontrol noktaları
+
+Güdümlü füze takıp gerçek uçuşta kısa ateşleme sesini dinle; eski uzun hava tıslaması olmamalı. Yüzey keşfini F6 kullanmadan oyna: gökyüzü/gezegen sabit uzak katmanda kalır, dağlar önünde ayrı kayar. Mağara hareketi ve çarpışılabilir zemin korunur. F6 tahmini bir hızlandırıcıdır; gerçek maden toplama ve hayatta kalma ölçümü için normal uçuş gerekir. [144 senaryolu ekonomi incelemesi](godot/ECONOMY_1_9_2_TR.md) F6’dan bağımsızdır.
