@@ -19,7 +19,7 @@ func verify():
  view=LayerView.new();view.world=world;root.add_child(view);await process_frame
  for biome in 6:
   var state=RunState.create();state.galaxy=biome;state.exploration.activity={"key":"depth","type":"surface","seed":17813+biome*73,"biome":biome,"duration":124.0,"min_duration":90.0}
-  world.begin(state);var p=ExpeditionBiomes.for_world(world);ExpeditionArt.prepare(p);var size=world.bounds();var width=maxf(size.x*1.95,size.y*3.15)
+  world.begin(state);var p=ExpeditionBiomes.for_world(world);ExpeditionArt.prepare(p);var size=world.bounds();var width=ExpeditionArt.surface_terrain_size(size).x
   var travel=(width-size.x*.5-float(posmod(p.seed,1901)))/.29
   var time=travel/p.speed
   var before=await frame(time-.05,"res://../artifacts/revision192/seam-%d-before.png"%biome)

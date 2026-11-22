@@ -21,7 +21,9 @@ const CAVE_CEILING_MATERIAL := Rect2(.04, .01, .92, .29)
 static var last_atlas := -1
 static var texture: Texture2D
 const SURFACE_NAMES = ["obsidian", "glacier", "mycelium", "dunes", "leviathan", "tidal"]
+const TERRAIN_BALANCE = [Color(1,.87,.72),Color.WHITE,Color(.94,1,.92),Color(1,.82,.56),Color(.90,1,.97),Color(.86,.93,1)]
 static var mid_terrain: Texture2D
+static var surface_tints: Array[Color] = []
 static var surface_index := -1
 static var surface_scenes: Array[Texture2D] = []
 
@@ -31,13 +33,45 @@ static func prepare(profile: Dictionary) -> void:
 		texture = load(ATLASES[slot.x])
 		last_atlas = slot.x
 	if profile.cave:
-		surface_scenes.clear(); mid_terrain=null; surface_index = -1
+		surface_scenes.clear(); surface_tints.clear(); mid_terrain=null; surface_index = -1
 	elif surface_index != profile.index or surface_scenes.size() != 2:
 		surface_scenes.clear()
 		for variant in 2:
 			surface_scenes.append(load("res://assets/revision190/surfaces/%s_%d_v2.jpg" % [SURFACE_NAMES[profile.index], variant]))
 		mid_terrain=load("res://assets/revision192/surfaces/%s_mid_v1.webp"%SURFACE_NAMES[profile.index])
+		prepare_surface_tints(slot, profile.index)
 		surface_index = profile.index
+
+# Sample only at mission preparation; drawing never reads pixels or loads an image.
+static func sample_land_color(image: Image, region: Rect2) -> Color:
+	if image.is_compressed(): image.decompress()
+	var total=Vector3.ZERO
+	var count=0
+	for y in 12:
+		for x in 24:
+			var uv=region.position+Vector2((x+.5)/24.0,(y+.5)/12.0)*region.size
+			var pixel=image.get_pixel(clampi(int(uv.x*image.get_width()),0,image.get_width()-1),clampi(int(uv.y*image.get_height()),0,image.get_height()-1))
+			if pixel.a<.95: continue
+			total+=Vector3(pixel.r,pixel.g,pixel.b);count+=1
+	var mean=total/maxi(1,count)
+	return Color(mean.x,mean.y,mean.z)
+
+static func prepare_surface_tints(slot: Vector2i, index: int) -> void:
+	surface_tints.clear()
+	var inset=2.0/texture.get_height()
+	var region=Rect2(0,slot.y/3.0+inset,1,1.0/3.0-inset*2)
+	var atlas_image=texture.get_image()
+	var ground=sample_land_color(atlas_image,texture_region(region,SURFACE_MATERIALS[index]))
+	var terrain=sample_land_color(mid_terrain.get_image(),Rect2(0,.46,1,.36))
+	for variant in 3:
+		var backdrop=surface_scenes[variant].get_image() if variant<2 else atlas_image
+		var backdrop_region=Rect2(0,0,1,1) if variant<2 else region
+		var horizon=sample_land_color(backdrop,texture_region(backdrop_region,Rect2(.08,.50,.84,.30)))
+		var target=horizon.lerp(ground,.28)*.76
+		var balance=Color(clampf(target.r/maxf(.04,terrain.r),.48,1.08),clampf(target.g/maxf(.04,terrain.g),.48,1.08),clampf(target.b/maxf(.04,terrain.b),.48,1.08))
+		var tint=Color(.82,.82,.82).lerp(balance,.75)*TERRAIN_BALANCE[index]
+		tint.a=1.0
+		surface_tints.append(tint)
 
 static func surface_scene(profile: Dictionary, section: int, legacy_region: Rect2) -> Dictionary:
 	var variant = posmod(section + posmod(profile.seed, 3), 3)
@@ -82,7 +116,12 @@ static func draw_panorama(painter, size: Vector2, region: Rect2, profile: Dictio
 # Only opaque cutout terrain moves in front: no full-photo dissolves or sky swaps.
 static func surface_backdrop(profile: Dictionary, region: Rect2) -> Dictionary:
 	var source=surface_scene(profile,0,region)
-	return {"texture":source.texture,"region":source.region}
+	return {"texture":source.texture,"region":source.region,"tint":surface_tints[posmod(profile.seed,3)]}
+
+static func surface_terrain_size(size: Vector2) -> Vector2:
+	# Height-based framing keeps the new foothills low on wide phone screens too.
+	var height=size.y*.76
+	return Vector2(height*3.0,height)
 
 static func terrain_tiles(width: float,origin: float,tile_width: float) -> Array[Dictionary]:
 	var tiles:Array[Dictionary]=[]
@@ -99,13 +138,15 @@ static func draw_surface_depth(painter,size: Vector2,region: Rect2,profile: Dict
 	var sky_uv=texture_region(source.region,window)
 	var sky_texture:Texture2D=source.texture
 	painter.draw_texture_rect_region(sky_texture,Rect2(Vector2.ZERO,size),Rect2(sky_uv.position*sky_texture.get_size(),sky_uv.size*sky_texture.get_size()),Color(.76,.76,.76))
-	var width=maxf(size.x*1.95,size.y*3.15)
-	var height=width/3.0
+	var terrain_size=surface_terrain_size(size)
+	var width=terrain_size.x
+	var height=terrain_size.y
 	var depth_offset:Vector2=painter.depth.offset(1) if painter.parallax_enabled else Vector2.ZERO
 	var origin=travel*(.29 if painter.parallax_enabled else 1.0)+float(posmod(profile.seed,1901))-depth_offset.x
 	for tile in terrain_tiles(size.x,origin,width):
-		painter.draw_set_transform(Vector2(tile.x+(width if tile.mirror else 0.0),size.y*.43-height*.50+depth_offset.y*.35),0,Vector2(-1 if tile.mirror else 1,1))
-		painter.draw_texture_rect(mid_terrain,Rect2(0,0,width,height),false,Color(.82,.82,.82,1.0))
+		if tile.x+width<=0 or tile.x>=size.x: continue
+		painter.draw_set_transform(Vector2(tile.x+(width if tile.mirror else 0.0),size.y*1.06-height+depth_offset.y*.35),0,Vector2(-1 if tile.mirror else 1,1))
+		painter.draw_texture_rect(mid_terrain,Rect2(0,0,width,height),false,source.tint)
 	painter.draw_set_transform(Vector2.ZERO)
 
 static func scroll_strips(width: float, origin: float, length: float, blend: float) -> Array[Dictionary]:
