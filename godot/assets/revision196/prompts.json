@@ -1,0 +1,47 @@
+{
+  "method": "built-in image_gen",
+  "assets": [
+    {
+      "id": "jelly",
+      "file": "creatures/jelly_v1.webp",
+      "prompt": "Game sprite for Galaxy Miner realistic cinematic horizontal space shooter. True transparent background alpha. One full-body biological alien, orthographic dorsal upper-side view, head LEFT, tail RIGHT. Crisp silhouette, fully in frame, thin transparent margin. Mature natural history creature design with realistic organic material. Readable at 50 px. No background, vignette, text, mech, spaceship or cast shadow. A bioluminescent deep-space siphonophore: a distinct rounded semi-translucent emerald bell at left with glowing pale mint neural stripes and clusters of trailing translucent ribbons at right. Dark green membranes with visible rim light, luxurious and eerie.",
+      "bytes": 281248,
+      "sha256": "4f55e9eb1acce59ccf3b6b82dbb2e09e25e6f1d566a5c467b2c1c5b116efde19"
+    },
+    {
+      "id": "bloom",
+      "file": "creatures/bloom_v1.webp",
+      "prompt": "Game sprite for Galaxy Miner realistic cinematic horizontal space shooter. True transparent background alpha. One full-body biological alien, orthographic dorsal upper-side view, head LEFT, tail RIGHT. Crisp silhouette, fully in frame, thin transparent margin. Mature natural history creature design with realistic organic material. Readable at 50 px. No background, vignette, text, mech, spaceship or cast shadow. An oval living alien seed pod with a prominent split layered maroon flower-like mouth at left, ribbed warm-amber enamel plates, six asymmetrical thornlike petal fins and a short feathered tail. Dark reds, orange sacs, soot. Shape distinct from ray or eel.",
+      "bytes": 225156,
+      "sha256": "33761762766fc988a133645e04cc8b5da08e8fa9a7a294c32389376501072135"
+    },
+    {
+      "id": "eel",
+      "file": "creatures/eel_v1.webp",
+      "prompt": "Game sprite for Galaxy Miner realistic cinematic horizontal space shooter. True transparent background alpha. One full-body biological alien, orthographic dorsal upper-side view, head LEFT, tail RIGHT. Crisp silhouette, fully in frame, thin transparent margin. Mature natural history creature design with realistic organic material. Readable at 50 px. No background, vignette, text, mech, spaceship or cast shadow. A long slender S-shaped flying alien eel with compact narrow dark blue iridescent skull facing left, dorsal finlets and flexible turquoise electrical organ ridges, thin tapered tail facing right. No lightning outside the body. Sharp pearly bluish rim light, translucent deep navy scales.",
+      "bytes": 172922,
+      "sha256": "11f92dcf0b62a622b5c16aaedd4aa2f207c3be4b7a61703234aa248935ac69a9"
+    },
+    {
+      "id": "urchin",
+      "file": "creatures/urchin_v1.webp",
+      "prompt": "Game sprite for Galaxy Miner realistic cinematic horizontal space shooter. True transparent background alpha. One full-body biological alien, orthographic dorsal upper-side view, head LEFT, tail RIGHT. Crisp silhouette, fully in frame, thin transparent margin. Mature natural history creature design with realistic organic material. Readable at 50 px. No background, vignette, text, mech, spaceship or cast shadow. A round armored extraterrestrial urchin organism with radial pale blue crystal quills attached to its charcoal indigo living carapace. Distinct circular silhouette with a small facial pore toward the left. The repeated sharp spines are biological silica, no floating shards. Cyan microglow, dark slate details.",
+      "bytes": 289476,
+      "sha256": "75172ddf14c7d3ea0dfbc9915e7ef40c5d84743111ba96159459a0ec3d4ebf43"
+    },
+    {
+      "id": "ice_moon",
+      "file": "orbit/ice_moon_v1.webp",
+      "prompt": "Actual transparent alpha isolated realistic planetary moon sprite for a side-scrolling space game. Entire circular globe in frame centered on square transparent canvas, fills ~80 percent of frame. Cratered pale blue gray icy exomoon with very fine silicate fractures, mostly illuminated from the upper left with soft shading, gentle blue rim, crisp globe edge. Authentic telescope quality, no text no stars no background no streaks no halo.",
+      "bytes": 245242,
+      "sha256": "d6122aedb848bab2f61bb311db52a1bfaaff6a097229a97f956fb55c55e4f96a"
+    },
+    {
+      "id": "amber_giant",
+      "file": "orbit/amber_giant_v1.webp",
+      "prompt": "Actual transparent alpha isolated realistic planetary sprite for a side-scrolling space game. Entire circular globe centered, fills 80 percent square frame. Honey amber and umber gas giant with layered cloud belts, subtle giant storm and soft terminator under light from upper left. No rings or detached objects. Authentic telescope quality. Crisp edge, no stars, no background, no writing, no vignette, no large halo.",
+      "bytes": 252148,
+      "sha256": "8cf22c9b93fe5b8bbce66a87770d611df01b0f063b6832fd11335639665ec5e1"
+    }
+  ]
+}

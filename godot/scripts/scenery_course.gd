@@ -8,5 +8,5 @@ static func sample(galaxy: int, stage: int, route: int, fraction: float) -> Dict
 	var dyson = CosmicRegions.dyson(galaxy)
 	if dyson: image = 3
 	return {"progress":progress,"image":image,"landmark":"dyson" if dyson else "wreck" if image == 0 else "baked",
-		"tint":Color.from_hsv(hue,0.13 if galaxy==0 else 0.27,1.0),
-		"kind":galaxy%6,"zoom":1.18+progress*0.20+smoothstep(.85,.98,progress)*.045,"pan":Vector2(0.11-progress*0.22,sin(galaxy*.7)*.025)}
+		"tint":Color.from_hsv(fposmod(hue + progress * .14, 1.0), lerpf(.20, .36, progress), 1.0),
+		"kind":galaxy%6,"zoom":1.24+progress*0.29+smoothstep(.85,.98,progress)*.045,"pan":Vector2(0.11-progress*0.22,lerpf(-.020,.020,progress)+sin(galaxy*.7)*.005)}

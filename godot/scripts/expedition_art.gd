@@ -8,6 +8,7 @@ const ATLASES = [
 const CAVE_STRIP = [0, 1, 3, 4, 2, 5]
 const SECTION_LENGTH := 1540.0
 const SEAM_HALF_WIDTH := 106.0
+const SURFACE_MID_SPEED := .53
 const TERRAIN_SPACING := 12.0
 const TERRAIN_REPEAT := 920.0
 const TERRAIN_BLEND := 90.0
@@ -97,6 +98,8 @@ static func background(painter) -> void:
 	var inset = 2.0 / texture.get_height()
 	var atlas_region = Rect2(0, slot.y / 3.0 + inset, 1.0, 1.0 / 3.0 - inset * 2.0)
 	draw_panorama(painter, size, atlas_region, profile, travel)
+	if not profile.cave:
+		draw_air_drift(painter, size, profile, travel)
 	draw_terrain(painter, size, atlas_region, profile, travel)
 
 static func texture_region(atlas_region: Rect2, window: Rect2) -> Rect2:
@@ -131,10 +134,18 @@ static func terrain_tiles(width: float,origin: float,tile_width: float) -> Array
 		tiles.append({"x":index*tile_width-origin,"mirror":posmod(index,2)==1})
 	return tiles
 
+static func surface_window(travel: float, duration_distance: float, depth_x: float) -> Rect2:
+	# Keep the complete composition legible, but travel far enough to reveal new detail.
+	var fraction := clampf(travel / maxf(1.0, duration_distance), 0.0, 1.0)
+	var left := clampf(.018 + fraction * .171 + depth_x * .00055, .008, .212)
+	return Rect2(left, .012, .78, .976)
+
 static func draw_surface_depth(painter,size: Vector2,region: Rect2,profile: Dictionary,travel: float) -> void:
 	var source=surface_backdrop(profile,region)
-	var progress=clampf(travel/20000.0,0,1)
-	var window=Rect2(.035+progress*.035,.015,.90,.97)
+	var world = painter.world
+	var activity: Dictionary = world.run.exploration.activity
+	var distance := float(activity.get("duration", 124.0)) * (float(profile.speed) if activity.has("min_duration") else 150.0)
+	var window := surface_window(travel, distance, painter.depth.offset(0).x if painter.parallax_enabled else 0.0)
 	var sky_uv=texture_region(source.region,window)
 	var sky_texture:Texture2D=source.texture
 	painter.draw_texture_rect_region(sky_texture,Rect2(Vector2.ZERO,size),Rect2(sky_uv.position*sky_texture.get_size(),sky_uv.size*sky_texture.get_size()),Color(.76,.76,.76))
@@ -142,12 +153,27 @@ static func draw_surface_depth(painter,size: Vector2,region: Rect2,profile: Dict
 	var width=terrain_size.x
 	var height=terrain_size.y
 	var depth_offset:Vector2=painter.depth.offset(1) if painter.parallax_enabled else Vector2.ZERO
-	var origin=travel*(.29 if painter.parallax_enabled else 1.0)+float(posmod(profile.seed,1901))-depth_offset.x
+	var origin=travel*(SURFACE_MID_SPEED if painter.parallax_enabled else 1.0)+float(posmod(profile.seed,1901))-depth_offset.x
 	for tile in terrain_tiles(size.x,origin,width):
 		if tile.x+width<=0 or tile.x>=size.x: continue
 		painter.draw_set_transform(Vector2(tile.x+(width if tile.mirror else 0.0),size.y*1.06-height+depth_offset.y*.35),0,Vector2(-1 if tile.mirror else 1,1))
 		painter.draw_texture_rect(mid_terrain,Rect2(0,0,width,height),false,source.tint)
 	painter.draw_set_transform(Vector2.ZERO)
+
+static func draw_air_drift(painter, size: Vector2, profile: Dictionary, travel: float) -> void:
+	# Route-bound wind stays behind the collision terrain and never resembles a pickup.
+	if not painter.parallax_enabled:
+		return
+	var margin := 68.0
+	var span := size.x + margin * 2.0
+	var color := Color(profile.light, .24)
+	for i in 18:
+		var speed := .70 + float(i % 4) * .12
+		var x := fposmod(i * 143.7 + profile.phase * 81.0 - travel * speed + painter.depth.offset(2).x, span) - margin
+		var y := size.y * (.18 + float(posmod(i * 11, 19)) * .033)
+		y += sin(travel*.004 + i*2.2) * 9.0
+		var length := 8.0 + float(i % 5) * 3.0
+		painter.draw_line(Vector2(x,y), Vector2(x+length,y-1.8), color, 1.4, true)
 
 static func scroll_strips(width: float, origin: float, length: float, blend: float) -> Array[Dictionary]:
 	var strips: Array[Dictionary] = []

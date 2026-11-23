@@ -56,6 +56,8 @@ func tests():
 	world.enemy_shots.clear();world.hazards.clear();world.finish_transition_if_clear()
 	check(not world.escape_actor.is_empty() and world.escape_actor.retreating and world.explosions.is_empty(),"Early boss escapes intact after the final guard clears")
 	state.stage=9;world.begin(state);world.entities.clear();world.spawn_boss();world.explosions.clear();world.hit(world.get_boss(),1000000000)
+	check(BossCollapse.active(world) and world.explosions.is_empty(), "The tenth encounter begins the visible hull breakdown")
+	BossCollapse.tick(world, BossCollapse.DURATION)
 	check(world.explosions.any(func(e):return e.heavy and e.r==190) and world.escape_actor.is_empty(),"Only the tenth encounter completely explodes the boss hull")
 	state=RunState.create();world.begin(state);world.entities.clear();world.particles.clear();world.spawn_asteroid(800,{"r":61,"y":400});var before_rng=world.rng.state
 	world.rock_debris(Vector2(800,400),61,"carbon")

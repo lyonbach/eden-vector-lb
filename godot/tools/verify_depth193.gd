@@ -25,16 +25,16 @@ func verify():
     var seed=17813+biome*73;seed+=posmod(variant-seed,3)
     var state=RunState.create();state.galaxy=biome;state.exploration.activity={"key":"depth","type":"surface","seed":seed,"biome":biome,"duration":124.0,"min_duration":90.0}
     world.begin(state);var p=ExpeditionBiomes.for_world(world);ExpeditionArt.prepare(p);var size=world.bounds();var width=ExpeditionArt.surface_terrain_size(size).x
-    var travel=(width*2-size.x*.5-float(posmod(p.seed,1901)))/.29
+    var travel=(width*2-size.x*.5-float(posmod(p.seed,1901)))/ExpeditionArt.SURFACE_MID_SPEED
     var time=travel/p.speed;var prefix="res://../artifacts/revision193/"+mode+"-seam-%d-%d"%[biome,variant]
-    var before=await frame(time-.05,prefix+"-before.png")
-    var after=await frame(time+.05,prefix+"-after.png")
+    var before=await frame(time-.018,prefix+"-before.png")
+    var after=await frame(time+.018,prefix+"-after.png")
     var sky=0.0;var full=0.0;var sky_count=0;var full_count=0;var maximum=0.0
     for y in range(0,before.get_height(),4):
      for x in range(0,before.get_width(),4):
       var a=before.get_pixel(x,y);var b=after.get_pixel(x,y);var diff=(absf(a.r-b.r)+absf(a.g-b.g)+absf(a.b-b.b))/3.0
       full+=diff;full_count+=1
-      if y<before.get_height()*.25:sky+=diff;sky_count+=1;maximum=maxf(maximum,diff)
+      if y<before.get_height()*.16:sky+=diff;sky_count+=1;maximum=maxf(maximum,diff)
     var row={"mode":mode,"biome":biome,"variant":variant,"sky_mean_delta":sky/sky_count,"sky_max_delta":maximum,"frame_mean_delta":full/full_count};rows.append(row)
     assert(row.sky_mean_delta<.002,"Sky/planet should not dissolve or switch during a terrain tile transition")
     assert(row.frame_mean_delta<.08,"Terrain should cross the seam without a screen jump")

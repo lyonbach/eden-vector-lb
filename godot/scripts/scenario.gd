@@ -31,7 +31,10 @@ static func enemy_pool(galaxy: int, stage: int) -> Array:
 	if stage >= 3 or galaxy > 0: pool.append("scavenger")
 	if stage >= 4 or galaxy > 0: pool.append("bulwark")
 	if stage >= 5 or galaxy > 0: pool.append("sniper")
-	if galaxy > 0 or stage >= 7: pool.append("manta"); pool.append("leech")
+	if galaxy > 0:
+		pool.append_array(CreatureEcology.population(galaxy))
+	elif stage >= 7:
+		pool.append_array(["manta", "leech"])
 	return pool
 
 static func mod_cost(id: String) -> Dictionary:

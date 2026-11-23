@@ -202,7 +202,9 @@ func spawn_drone(forced: String = "") -> void:
 		"r": 39.0 if kind == "carrier" else 28.0, "hp": health, "max_hp": health, "age": 0.0, "phase": rng.randf() * TAU,
 		"cooldown": 3.0 if kind == "sniper" else 2.4, "hit": 0.0, "dead": false, "stolen": {}})
 	Encounters.normalize_size(entities[-1])
-	if CosmicRegions.dyson(run.galaxy) and not ExpeditionLog.active(run):
+	if CreatureEcology.is_creature(kind):
+		entities[-1].cooldown += float(entities[-1].phase) / TAU * .8
+	if CosmicRegions.dyson(run.galaxy) and not ExpeditionLog.active(run) and not CreatureEcology.is_creature(kind):
 		entities[-1].technology="solar";entities[-1].hp*=1.12;entities[-1].max_hp=entities[-1].hp
 	next_id += 1
 
@@ -241,6 +243,10 @@ func destroy(entity: Dictionary, split: bool = true) -> void:
 	if entity.dead:
 		return
 	entity.dead = true
+	if CreatureEcology.is_creature(entity.kind):
+		for shot in enemy_shots:
+			if shot.get("owner", -1) == entity.id and shot.get("delay", 0) > 0:
+				shot.dead = true
 	if entity.get("formation",-1) == 0:
 		for follower in entities:
 			if follower.get("flock",-1) == entity.get("flock",-2): follower.flock_broken = true
@@ -299,7 +305,7 @@ func can_target(entity: Dictionary, area: Vector2) -> bool:
 func hit(entity: Dictionary, amount: float, source: String = "", shot_from: Vector2 = Vector2.INF, shot_to: Vector2 = Vector2.INF) -> void:
 	if amount <= 0 or entity.dead or (not source.is_empty() and not can_target(entity, bounds())):
 		return
-	if Scenario.region(run.galaxy) == "swarm" and entity.kind in ["manta", "leech"] and not entity.get("flock_broken",false) and entities.any(func(e): return not e.dead and e.id != entity.id and e.get("flock", -1) == entity.get("flock", -2) and e.p.distance_to(entity.p) < 120): amount *= .75
+	if Scenario.region(run.galaxy) == "swarm" and CreatureEcology.is_creature(entity.kind) and not entity.get("flock_broken",false) and entities.any(func(e): return not e.dead and e.id != entity.id and e.get("flock", -1) == entity.get("flock", -2) and e.p.distance_to(entity.p) < 120): amount *= .75
 	if entity.kind == "bulwark" and sin(entity.get("age", 0.0) * 1.4) > 0 and source not in ["laser", "microwave"]: amount *= 0.4
 	if entity.kind=="boss":amount*=BossArsenal.armor(entity)
 	entity.hp -= amount
@@ -458,13 +464,16 @@ func tick_effects(dt: float) -> void:
 	damage_pulse = maxf(0.0, damage_pulse - dt)
 
 func enemy_attack(entity: Dictionary) -> void:
+	if CreatureEcology.is_creature(entity.kind):
+		CreatureEcology.attack(self, entity)
+		return
 	var aim = (player - entity.p).angle()
 	if ExpeditionLog.active(run) and run.exploration.activity.type in ["probe","rescue"] and rng.randf()<.45:aim=(mission.p-entity.p).angle()
 	var angles: Array[float] = []
 	var speed = 275.0
 	if mission.get("type") == "escort" and not mission.get("done", false) and rng.randf() < 0.35: aim = (mission.p - entity.p).angle()
 	if entity.kind != "boss":
-		var count = 3 if entity.kind in ["carrier", "manta"] else 1
+		var count = 3 if entity.kind == "carrier" else 1
 		for i in count: angles.append(aim + (i - (count - 1) * 0.5) * 0.13)
 		entity.cooldown = 3.0 if entity.kind == "sniper" else 2.5
 		if entity.get("technology","")=="solar":
@@ -569,6 +578,10 @@ func tick(dt: float) -> void:
 			else:
 				entity.p = Vector2(entity.p.x - (85 if entity.kind == "carrier" else 180 if entity.kind == "interceptor" else 120) * entity_dt, entity.base_y + sin(entity.age * 1.6 + entity.phase) * (75 if entity.kind == "interceptor" else 45))
 				if entity.kind == "scavenger": scavenge(entity, entity_dt)
+				if CreatureEcology.is_creature(entity.kind) and not entity.has("species"):
+					var swim := sin(float(entity.age) * 3.1 + float(entity.phase))
+					entity.p.y += swim * 11.0
+					entity.p.x -= maxf(0.0, swim) * 31.0 * entity_dt
 				if entity.has("flock"): move_flock(entity)
 				if entity.kind == "leech":
 					entity.base_y = move_toward(entity.base_y, player.y, 70 * dt)
@@ -683,7 +696,10 @@ func tick(dt: float) -> void:
 	for shot in enemy_shots.duplicate():
 		if shot.dead:continue
 		if shot.get("delay",0)>0:shot.delay-=dt;continue
-		if shot.has("age"):BossArsenal.update(self,shot,dt)
+		if shot.has("organic"):
+			CreatureEcology.steer(shot, dt)
+		elif shot.has("age"):
+			BossArsenal.update(self, shot, dt)
 		if shot.dead:continue
 		var previous: Vector2 = shot.p
 		shot.p += shot.v * dt * Difficulty.rules(run.difficulty_id).projectile; shot.life -= dt
@@ -914,10 +930,15 @@ func spawn_enemy_wave() -> void:
 		return
 	var region = Scenario.region(run.galaxy)
 	if region == "swarm" and entities.size() < 25:
-		var flock = next_id
+		var flock := next_id
+		var population := CreatureEcology.population(run.galaxy)
 		for i in 4:
-			spawn_drone("manta" if i < 3 else "leech")
-			var e = entities[-1]; e.flock = flock; e.formation = i; e.p = Vector2(bounds().x + 80 + i * 35, bounds().y * .5 + (i - 1) * 55); e.base_y = e.p.y
+			spawn_drone(population[i % population.size()])
+			var e: Dictionary = entities[-1]
+			e.flock = flock
+			e.formation = i
+			e.p = Vector2(bounds().x + 80 + i * 35, bounds().y * .5 + (i - 1) * 55)
+			e.base_y = e.p.y
 	elif region == "cartel":
 		spawn_drone("scavenger")
 		if entities.size() < 30: spawn_drone("interceptor")

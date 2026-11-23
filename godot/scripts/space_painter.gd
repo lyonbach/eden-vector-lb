@@ -171,7 +171,7 @@ func _draw() -> void:
 		if entity.dead: continue
 		if entity.kind == "asteroid": asteroid(entity)
 		elif entity.kind == "boss": boss(entity)
-		elif entity.kind in ["manta", "leech"]: creature(entity)
+		elif CreatureEcology.is_creature(entity.kind): creature(entity)
 		else: drone(entity)
 	if not world.defeated_boss.is_empty() and (world.defeated_boss.get("retreating",false) or world.defeated_boss.get("breaking",false)):boss(world.defeated_boss)
 	if not world.escape_actor.is_empty():
@@ -244,6 +244,9 @@ func _draw() -> void:
 		draw_line(tail, shot.p, Color("f2fff4"), 1.2, true)
 	for shot in world.enemy_shots:
 		if shot.dead:continue
+		if shot.has("organic"):
+			CreatureEcology.draw_shot(self, shot)
+			continue
 		var c:Color=shot.get("color",Color("ff657c"))
 		draw_set_transform(shot.p,shot.v.angle())
 		if shot.get("delay",0)>0:
@@ -381,7 +384,7 @@ func draw_space(size: Vector2) -> void:
 	var art_scale = maxf(size.x / source.size.x, size.y / source.size.y) * course.zoom
 	var art_size = source.size * art_scale
 	var overscan = (art_size-size)*.5
-	var drift = Vector2(course.pan.x/.11*overscan.x*.75,course.pan.y/.025*overscan.y*.35) + Vector2(sin(travel * 0.012) * 12, sin(travel * 0.007) * 6) + depth.offset(0)
+	var drift = Vector2(course.pan.x/.11*overscan.x*.75,course.pan.y/.025*overscan.y*.35) + Vector2(sin(travel * 0.009) * 20, sin(travel * 0.007) * 7) + depth.offset(0)
 	drift = drift.clamp(-overscan+Vector2.ONE,overscan-Vector2.ONE)
 	var art_tint = Color("9abfe0") if region == 4 else Color("635c91") if region == 5 else Color.WHITE
 	draw_texture_rect_region(background, Rect2((size - art_size) * 0.5 + drift, art_size), source, art_tint * course.tint)
@@ -390,6 +393,8 @@ func draw_space(size: Vector2) -> void:
 	if course.landmark == "dyson": DysonArt.background(self, size, galaxy, course.progress)
 	var elapsed = world.run.route_time if world != null and world.run != null else 0.0
 	if orbital: draw_orbital_layers(size, course, elapsed)
+	if parallax_enabled and mode in ["flight", "boss_exit", "paused"]:
+		OrbitScenery.draw(self, size, galaxy, course.progress, elapsed, tint, course.landmark)
 	if parallax_enabled and mode in ["flight", "boss_exit", "paused"]: draw_edge_debris(size, elapsed, galaxy)
 	var speed = 0.0008 if mode == "menu" else 0.040 if world != null and world.run != null and world.run.in_belt else 0.016
 	# Far image, middle gas filaments, and near stardust react at separate depths.

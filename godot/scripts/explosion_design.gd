@@ -7,7 +7,7 @@ const COLORS={"rock":"d4ae85","ice":"9deaff","metal":"ffcb7c","crystal":"ceacff"
 static func for_entity(entity: Dictionary) -> String:
 	if entity.kind=="boss":return "boss"
 	if entity.kind=="asteroid":return {"ice":"ice","metal":"metal","shard":"ice","diamond":"crystal"}.get(entity.get("rock_type","carbon"),"rock")
-	if entity.kind in ["manta","leech"]:return "organic"
+	if CreatureEcology.is_creature(entity.kind):return "organic"
 	return "capital" if entity.kind=="carrier" else "fighter"
 
 static func create(world,at: Vector2,radius: float,heavy: bool,style: String) -> void:

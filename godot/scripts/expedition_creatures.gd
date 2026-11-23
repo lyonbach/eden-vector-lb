@@ -21,12 +21,10 @@ static func draw(a,e: Dictionary) -> void:
 	var biome = str(e.get("species_habitat", profile.kind))
 	var art = habitat_art(cave, biome)
 	if art != null:
-		var breath = 1.0 + sin(e.age * 2.8 + e.phase) * .018
-		a.draw_set_transform(e.p, sin(e.age * 1.7 + e.phase) * .055, Vector2(breath, 2.0 - breath))
 		var ambient: Color = e.get("species_light", profile.light)
-		var tint = Color.WHITE.lerp(ambient, .07).lerp(Color("ffe4ba"), clampf(float(e.hit) * 3, 0, .45))
-		a.draw_texture_rect(art, Rect2(-50, -37.5, 100, 75), false, tint)
-		a.draw_set_transform(Vector2.ZERO)
+		var tint := Color.WHITE.lerp(ambient, .07).lerp(Color("ffe4ba"), clampf(float(e.hit) * 3, 0, .45))
+		var styles := ["crawler", "ray", "bell", "crawler", "urchin", "eel"]
+		CreatureMotion.draw(a, e, art, styles[int(e.species)], Vector2(100, 75), tint)
 		return
 	var variant=posmod(int(e.get("species_seed",0)),3)
 	a.draw_set_transform(e.p,sin(e.age*2)*.12,Vector2(1+variant*.09,1-variant*.045))

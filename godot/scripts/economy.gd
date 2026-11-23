@@ -40,7 +40,7 @@ static func mean_enemy(state,kind:String="") -> Dictionary:
 	if not kind.is_empty():return enemy_recipe(state,kind)
 	var pool=Scenario.enemy_pool(state.galaxy,state.stage)
 	if CosmicRegions.dyson(state.galaxy):pool=CosmicRegions.wave(state)
-	elif Scenario.region(state.galaxy)=="swarm":pool=["manta","leech"]
+	elif Scenario.region(state.galaxy)=="swarm":pool=CreatureEcology.population(state.galaxy)
 	elif Scenario.region(state.galaxy)=="cartel":pool=["scavenger","interceptor"]
 	var chance=0.0
 	for id in pool:chance+=float(enemy_recipe(state,id).iridium_chance)/pool.size()
