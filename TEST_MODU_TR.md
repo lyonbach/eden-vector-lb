@@ -1,12 +1,12 @@
-# Galaxy Miner 1.9.6 — F6 hızlı ilerleme testi
+# Galaxy Miner 1.9.7 — F6 hızlı ilerleme testi
 
-GitHub’da `codex/living-worlds-1-9-6` dalını seçip **Code → Download ZIP** ile bütün projeyi indir, ZIP’i aç. Depo özel olduğundan erişimi olan GitHub hesabınla giriş yap. Godot 4.7.2 kurulu olmalı.
+GitHub’da `codex/space-flybys-1-9-7` dalını seçip **Code → Download ZIP** ile bütün projeyi indir, ZIP’i aç. Depo özel olduğundan erişimi olan GitHub hesabınla giriş yap. Godot 4.7.2 kurulu olmalı.
 
 - Mac: kökteki **GalaxyMiner-F6-Test.command** dosyasına çift tıkla. Godot.app Applications, Desktop veya Downloads klasöründe olabilir.
 - Windows: **GalaxyMiner-F6-Test.bat** dosyasını aç. Godot çalıştırıcısını proje köküne **Godot.exe** adıyla koy veya PATH üzerinde `godot` olarak bulundur.
 - Diğer sistemler: proje kökünden `godot --path godot --script res://tools/flow_test_session.gd`.
 
-Pencere başlığında **Galaxy Miner 1.9.6 — Akış Testi / F6** görünmeli. İlk kullanımda gerekirse Godot editöründe `godot/project.godot` projesini içe aktar.
+Pencere başlığında **Galaxy Miner 1.9.7 — Akış Testi / F6** görünmeli. İlk kullanımda gerekirse Godot editöründe `godot/project.godot` projesini içe aktar.
 
 ## Kontroller
 
@@ -43,3 +43,5 @@ Yeni seferde zorluk satırının sağındaki okla ikinci sayfaya geç. F6 pencer
 [Test ve sürüm notları](godot/REVISION_1_9_5_TR.md). Önceki 1.9.4 dalı `codex/solid-obstacles-1-9-4` geri dönüş için korunur.
 
 1.9.6 canlılarını görmek için canlı bulutsu bölgesinde (3, 9, 15… galaksiler) bir uçuşu normal oyna. Yüzey keşfinin başı ile sonu arasında ufuk, arazi ve rüzgâr ayrı hızlarda kayar. F6 bu süreyi atlar.
+
+1.9.7 yakın uzay katmanını görmek için bir uçuşu atlamadan oyna. Gemiye yakın toz, küçük yıldızlar ve siluetler kenarlarda daha hızlı kayar. Katmanı Ayarlar’daki parallax seçeneğiyle açıp kapatabilirsin.

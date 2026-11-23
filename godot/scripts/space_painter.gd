@@ -18,6 +18,8 @@ const Encounters = preload("res://scripts/encounter_visuals.gd")
 const Fittings = preload("res://scripts/ship_fittings.gd")
 const ENEMY_VISUAL_SCALE := 1.16
 const ROCK_IMPACT_SCALE := 1.55
+const FLYBY_DUST_COUNT := 25
+const FLYBY_DUST := Color("bec9d4")
 const ROCK_ATLAS = preload("res://assets/asteroids/rock-atlas-v2.png")
 # Frame each complete silhouette, including the two that cross the atlas grid.
 const ROCK_REGIONS = [
@@ -109,6 +111,47 @@ func draw_travel_motes(size: Vector2, elapsed: float) -> void:
 		var length = 8.0 + posmod(i * 7, 13)
 		var alpha = .16 + (i % 4) * .045
 		draw_line(at, at+Vector2(length,0), Color("a5b7c4", alpha), 1.0 + (i % 3) * .35, true)
+
+func draw_flybys(size: Vector2, travel: float, galaxy: int, in_belt: bool) -> void:
+	var rate := 1.18 if in_belt else 1.0
+	var tails := PackedVector2Array()
+	var cores := PackedVector2Array()
+	var tail_colors := PackedColorArray()
+	var core_colors := PackedColorArray()
+	for i in FLYBY_DUST_COUNT:
+		var side := -1.0 if i % 2 == 0 else 1.0
+		var seed := i + galaxy * FLYBY_DUST_COUNT
+		var lane := .13 + float(posmod(seed * 13, 47)) * .0045
+		var anchor := Vector2(fposmod(seed * .618033989, 1.0), .5 + side * lane)
+		var speed := size.y * (.49 + float(posmod(seed * 7, 19)) * .020) * rate
+		var at := depth.flyby_position(anchor, size, travel, speed)
+		var is_edge := lane > .24
+		var length := 13.0 + float(posmod(seed * 23, 25)) + (6.0 if is_edge else 0.0)
+		var tail := at + Vector2(length, -side * 1.6)
+		var core := at.lerp(tail, .27)
+		tails.append(core)
+		tails.append(tail)
+		cores.append(at)
+		cores.append(core)
+		tail_colors.append(Color(FLYBY_DUST, .23 if is_edge else .11))
+		core_colors.append(Color(FLYBY_DUST, .53 if is_edge else .24))
+	draw_multiline_colors(tails, tail_colors, 1.7, true)
+	draw_multiline_colors(cores, core_colors, 2.6, true)
+
+	# Infrequent silhouettes stay near the edges and behind all playable objects.
+	for i in 3:
+		var side := -1.0 if i % 2 == 0 else 1.0
+		var anchor := Vector2(fposmod(.27 + i * .31 + galaxy * .087, 1.0), .5 + side * .37)
+		var speed := size.y * (.56 + i * .025) * rate
+		var at := depth.flyby_position(anchor, size, travel, speed)
+		if at.x < -34.0 or at.x > size.x + 34.0:
+			continue
+		var width := clampf(size.y * (.022 + i * .004), 12.0, 43.0)
+		draw_set_transform(at, sin(travel * .65 + i) * .65)
+		var rect := Rect2(-width * .5, -width * .35, width, width * .7)
+		var cell: Rect2 = ROCK_REGIONS[(i * 3 + galaxy) % ROCK_REGIONS.size()]
+		draw_texture_rect_region(ROCK_ATLAS, rect, cell, Color(.50, .56, .62, .32))
+	draw_set_transform(Vector2.ZERO)
 
 func draw_orbital_layers(size: Vector2, course: Dictionary, elapsed: float) -> void:
 	# The planet is distant and large. The small station is closer and moves faster.
@@ -405,6 +448,8 @@ func draw_space(size: Vector2) -> void:
 		var at = depth.position_at(Vector2(star.x, star.y), layer, size, travel, speed)
 		var length = star.z * ([1.2, 2.6, 5.0][layer] if mode == "flight" else 1.0)
 		draw_rect(Rect2(at, Vector2(length, maxf(0.7, star.z))), Color(0.65, 0.83, 0.87, star.w * [0.45, 0.72, 1.0][layer]))
+	if parallax_enabled and mode in ["flight", "boss_exit", "paused"] and world != null and world.run != null:
+		draw_flybys(size, travel, galaxy, world.run.in_belt)
 	if mode == "menu":
 		draw_texture_rect(shade, Rect2(Vector2.ZERO, Vector2(size.x * 0.72, size.y)), false)
 		var phone = ViewportLayout.phone_mode()
