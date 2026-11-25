@@ -1,0 +1,47 @@
+{
+  "method": "built-in image_gen",
+  "assets": [
+    {
+      "id": "obsidian",
+      "file": "terrain/obsidian.webp",
+      "prompt": "Game environment texture, square material scan orthographic. High-quality close-up of dark volcanic obsidian and granular basalt, faint charcoal warm brown cast, sparse cooled rust-colored traces, black and brown gray. Tightly cropped flat continuous surface, no perspective, orthographic at straight down to texture or into a straight rock outcrop. Even diffuse lighting, exposed fine realistic natural detail at many small scales; no center of interest or lighting gradients. No outline, no sky, no horizon, no landscape, no visible individual scenery, no shadows, no text. Material fills all four edges. Moderately subdued values suitable for the foreground of Galaxy Miner. Color and contrast should remain consistent across the image.",
+      "bytes": 120608,
+      "sha256": "7b8d44d26ee1f5efb23dbc450baad4462137ae83f738725553659912f32c5de7"
+    },
+    {
+      "id": "glacier",
+      "file": "terrain/glacier.webp",
+      "prompt": "Game environment texture, square material scan orthographic. High-quality close-up of blue-gray rough compact glacial ice, packed frost grains and flecks of slate stone, fractured strata, low-chroma cold. Tightly cropped flat continuous surface, no perspective, orthographic at straight down to texture or into a straight rock outcrop. Even diffuse lighting, exposed fine realistic natural detail at many small scales; no center of interest or lighting gradients. No outline, no sky, no horizon, no landscape, no visible individual scenery, no shadows, no text. Material fills all four edges. Moderately subdued values suitable for the foreground of Galaxy Miner. Color and contrast should remain consistent across the image.",
+      "bytes": 116582,
+      "sha256": "37db10dca9a42e6631a6a20294682472f9845947ce4b84c8f76c5b4020f1c881"
+    },
+    {
+      "id": "mycelium",
+      "file": "terrain/mycelium.webp",
+      "prompt": "Game environment texture, square material scan orthographic. High-quality close-up of dark earthy forest rock covered with fine desaturated olive moss and patches of fine plum mycelium, no mushrooms or large objects. Tightly cropped flat continuous surface, no perspective, orthographic at straight down to texture or into a straight rock outcrop. Even diffuse lighting, exposed fine realistic natural detail at many small scales; no center of interest or lighting gradients. No outline, no sky, no horizon, no landscape, no visible individual scenery, no shadows, no text. Material fills all four edges. Moderately subdued values suitable for the foreground of Galaxy Miner. Color and contrast should remain consistent across the image.",
+      "bytes": 126550,
+      "sha256": "46c07b71f6a89db1f2fc18606fb6199d25ba828255b861de6ff8f4c7102ee37c"
+    },
+    {
+      "id": "dunes",
+      "file": "terrain/dunes.webp",
+      "prompt": "Game environment texture, square material scan orthographic. High-quality close-up of weathered warm rust-orange sandstone and densely compacted orange sand, layered fine grit and sediment lines. Tightly cropped flat continuous surface, no perspective, orthographic at straight down to texture or into a straight rock outcrop. Even diffuse lighting, exposed fine realistic natural detail at many small scales; no center of interest or lighting gradients. No outline, no sky, no horizon, no landscape, no visible individual scenery, no shadows, no text. Material fills all four edges. Moderately subdued values suitable for the foreground of Galaxy Miner. Color and contrast should remain consistent across the image.",
+      "bytes": 127420,
+      "sha256": "7139fb4c5d125f7190860a5552a7127bc708077efd97872fb63c559d98451323"
+    },
+    {
+      "id": "leviathan",
+      "file": "terrain/leviathan.webp",
+      "prompt": "Game environment texture, square material scan orthographic. High-quality close-up of cool dark slate and blue-green eroded stone, fine sediment strata, sparse minor chalky fossil traces integrated into the material. Tightly cropped flat continuous surface, no perspective, orthographic at straight down to texture or into a straight rock outcrop. Even diffuse lighting, exposed fine realistic natural detail at many small scales; no center of interest or lighting gradients. No outline, no sky, no horizon, no landscape, no visible individual scenery, no shadows, no text. Material fills all four edges. Moderately subdued values suitable for the foreground of Galaxy Miner. Color and contrast should remain consistent across the image.",
+      "bytes": 109092,
+      "sha256": "8fe7794b2f345c81b0127140f7f60d581a5d7b79b0f48a6e06d9538da0f65f82"
+    },
+    {
+      "id": "tidal",
+      "file": "terrain/tidal.webp",
+      "prompt": "Game environment texture, square material scan orthographic. High-quality close-up of wet coastal basalt and slate with muted dead-violet and navy cast, grainy textured mineral strata, minor traces of fine pale salt. Tightly cropped flat continuous surface, no perspective, orthographic at straight down to texture or into a straight rock outcrop. Even diffuse lighting, exposed fine realistic natural detail at many small scales; no center of interest or lighting gradients. No outline, no sky, no horizon, no landscape, no visible individual scenery, no shadows, no text. Material fills all four edges. Moderately subdued values suitable for the foreground of Galaxy Miner. Color and contrast should remain consistent across the image.",
+      "bytes": 114506,
+      "sha256": "3790f15f5b15311d821bbc7bb803105fc58229b1de91c55aea13420bb7d34846"
+    }
+  ]
+}

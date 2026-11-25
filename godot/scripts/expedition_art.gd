@@ -24,6 +24,7 @@ static var texture: Texture2D
 const SURFACE_NAMES = ["obsidian", "glacier", "mycelium", "dunes", "leviathan", "tidal"]
 const TERRAIN_BALANCE = [Color(1,.87,.72),Color.WHITE,Color(.94,1,.92),Color(1,.82,.56),Color(.90,1,.97),Color(.86,.93,1)]
 static var mid_terrain: Texture2D
+static var surface_ground: Texture2D
 static var surface_tints: Array[Color] = []
 static var surface_index := -1
 static var surface_scenes: Array[Texture2D] = []
@@ -34,12 +35,13 @@ static func prepare(profile: Dictionary) -> void:
 		texture = load(ATLASES[slot.x])
 		last_atlas = slot.x
 	if profile.cave:
-		surface_scenes.clear(); surface_tints.clear(); mid_terrain=null; surface_index = -1
+		surface_scenes.clear(); surface_tints.clear(); mid_terrain=null; surface_ground=null; surface_index = -1
 	elif surface_index != profile.index or surface_scenes.size() != 2:
 		surface_scenes.clear()
 		for variant in 2:
 			surface_scenes.append(load("res://assets/revision190/surfaces/%s_%d_v2.jpg" % [SURFACE_NAMES[profile.index], variant]))
 		mid_terrain=load("res://assets/revision192/surfaces/%s_mid_v1.webp"%SURFACE_NAMES[profile.index])
+		surface_ground=load("res://assets/revision198/terrain/%s.webp"%SURFACE_NAMES[profile.index])
 		prepare_surface_tints(slot, profile.index)
 		surface_index = profile.index
 
@@ -98,7 +100,9 @@ static func background(painter) -> void:
 	var inset = 2.0 / texture.get_height()
 	var atlas_region = Rect2(0, slot.y / 3.0 + inset, 1.0, 1.0 / 3.0 - inset * 2.0)
 	draw_panorama(painter, size, atlas_region, profile, travel)
-	if not profile.cave:
+	if profile.cave:
+		draw_lamp_haze(painter, world.player)
+	else:
 		draw_air_drift(painter, size, profile, travel)
 	draw_terrain(painter, size, atlas_region, profile, travel)
 
@@ -195,16 +199,11 @@ static func section_anchor(seed: int, section: int) -> float:
 	return inset if posmod(section, 2) == 0 else 1.0 - inset
 
 static func draw_panorama_strip(painter, height: float, region: Rect2, profile: Dictionary, strip: Dictionary) -> void:
-	var source = {"texture":texture,"region":region,"mirror":false}
-	var source_region: Rect2 = source.region
 	var left_u = section_anchor(profile.seed, strip.section)
 	var right_u = section_anchor(profile.seed, strip.section + 1)
-	if source.mirror:
-		left_u = 1.0-left_u; right_u = 1.0-right_u
-	var columns = 8 if strip.blend > 0 else 1
-	var positions = [0.0, .23, .77, 1.0] if profile.cave else [0.0, 1.0]
-	var image_rows = [0.0, .08, .92, 1.0] if profile.cave else positions
-	var light = .59 if profile.cave else .76
+	var columns = maxi(1, ceili((strip.span.y-strip.span.x)/48.0))
+	var rows := 13
+	var pilot: Vector2 = painter.world.player
 	var points = PackedVector2Array()
 	var uvs = PackedVector2Array()
 	var colors = PackedColorArray()
@@ -213,11 +212,43 @@ static func draw_panorama_strip(painter, height: float, region: Rect2, profile: 
 		var local_x = x - float(strip.start)
 		var u = lerpf(left_u, right_u, local_x / SECTION_LENGTH)
 		var alpha = smoothstep(-strip.blend, strip.blend, local_x) if strip.blend > 0 else 1.0
-		for row in positions.size():
-			points.append(Vector2(x, height * positions[row]))
-			uvs.append(source_region.position + Vector2(u, image_rows[row]) * source_region.size)
-			colors.append(Color(light, light, light, alpha))
-	draw_textured_strip(painter, points, uvs, colors, positions.size(), source.texture)
+		for row in rows:
+			var v := float(row)/(rows-1)
+			var image_v := v * .08/.23 if v < .23 else 1.0-(1.0-v)*.08/.23 if v > .77 else .08+(v-.23)*.84/.54
+			var point := Vector2(x, height*v)
+			points.append(point)
+			uvs.append(region.position + Vector2(u, image_v) * region.size)
+			colors.append(cave_tint(point, pilot, .29, .64, alpha))
+	draw_textured_strip(painter, points, uvs, colors, rows, texture)
+
+static func cave_light(point: Vector2, pilot: Vector2) -> float:
+	var offset := point - pilot
+	var near := 1.0 - smoothstep(38.0, 125.0, offset.length())
+	var spread := 37.0 + maxf(0.0, offset.x) * .34
+	var cone := (1.0 - smoothstep(spread * .40, spread, absf(offset.y)))
+	var reach := smoothstep(-12.0, 43.0, offset.x) * (1.0 - smoothstep(185.0, 495.0, offset.x))
+	return maxf(near * .76, cone * reach)
+
+static func cave_tint(point: Vector2, pilot: Vector2, ambient: float, gain: float, alpha: float) -> Color:
+	var lamp := cave_light(point, pilot) * gain
+	return Color(ambient*.80 + lamp, ambient*.92 + lamp*.96, ambient + lamp*.80, alpha)
+
+static func draw_lamp_haze(painter, pilot: Vector2) -> void:
+	# A broad, feathered pool of light makes the narrow pitch-dark route readable.
+	var sections := [Vector3(28, 12, .06), Vector3(95, 37, .12), Vector3(245, 91, .09), Vector3(455, 145, 0)]
+	var points := PackedVector2Array()
+	var colors := PackedColorArray()
+	for section in sections:
+		for height in [-1.0, -.44, 0.0, .44, 1.0]:
+			points.append(pilot + Vector2(section.x, section.y * height))
+			colors.append(Color(.84, .88, .73, section.z * (1.0-absf(height))))
+	draw_textured_strip(painter, points, PackedVector2Array(), colors, 5, null)
+
+static func draw_headlamps(painter, pilot: Vector2, bank: float) -> void:
+	for y in [-9.0, 9.0]:
+		var lamp := pilot + Vector2(32.0, y).rotated(bank)
+		painter.glow(lamp, 15, Color("ffe8ae"), .84)
+		painter.draw_circle(lamp, 2.3, Color("fff2d5"), true, -1, true)
 
 static func draw_terrain(painter, size: Vector2, atlas_region: Rect2, profile: Dictionary, travel: float) -> void:
 	var world = painter.world
@@ -239,19 +270,21 @@ static func draw_terrain(painter, size: Vector2, atlas_region: Rect2, profile: D
 	var mid = rect.get_center().y
 	if profile.cave:
 		var ceiling_material = texture_region(atlas_region, CAVE_CEILING_MATERIAL)
-		draw_terrain_face(painter, ceiling_edge, ceiling_material, -2.0, mid, phase + 443.0, profile, atlas_region)
-	var floor_material = texture_region(atlas_region, CAVE_FLOOR_MATERIAL if profile.cave else SURFACE_MATERIALS[profile.index])
+		draw_terrain_face(painter, ceiling_edge, ceiling_material, -2.0, mid, phase + 443.0, true)
+	var floor_material = texture_region(atlas_region, CAVE_FLOOR_MATERIAL) if profile.cave else Rect2(0,0,1,1)
 	var floor_anchor = mid if profile.cave else rect.position.y + rect.size.y * .51
-	draw_terrain_face(painter, floor_edge, floor_material, size.y + 2.0, floor_anchor, phase, profile, atlas_region)
+	draw_terrain_face(painter, floor_edge, floor_material, size.y + 2.0, floor_anchor, phase, profile.cave)
 
 static func draw_terrain_face(painter, edge: PackedVector2Array, material: Rect2,
-		outer_y: float, inner_y: float, travel: float, profile: Dictionary, atlas_region: Rect2) -> void:
-	for strip in scroll_strips(edge[-1].x, travel, TERRAIN_REPEAT, TERRAIN_BLEND):
-		draw_terrain_strip(painter, edge, material, outer_y, inner_y, strip, profile, atlas_region)
+		outer_y: float, inner_y: float, travel: float, cave: bool) -> void:
+	var repeat := TERRAIN_REPEAT if cave else 610.0
+	for strip in scroll_strips(edge[-1].x, travel, repeat, TERRAIN_BLEND):
+		draw_terrain_strip(painter, edge, material, outer_y, inner_y, strip, cave, repeat)
 
 static func draw_terrain_strip(painter, edge: PackedVector2Array, material: Rect2,
-		outer_y: float, inner_y: float, strip: Dictionary, profile: Dictionary, atlas_region: Rect2) -> void:
-	var source = {"texture":texture,"mirror":not profile.cave and posmod(strip.section,2)==1}
+		outer_y: float, inner_y: float, strip: Dictionary, cave: bool, repeat: float) -> void:
+	var mirror := not cave and posmod(strip.section,2)==1
+	var pilot: Vector2 = painter.world.player
 	var into_rock = signf(outer_y - inner_y)
 	var points = PackedVector2Array()
 	var uvs = PackedVector2Array()
@@ -270,20 +303,25 @@ static func draw_terrain_strip(painter, edge: PackedVector2Array, material: Rect
 		var b = edge[segment + 1]
 		var y = lerpf(a.y, b.y, (x - a.x) / (b.x - a.x))
 		var slope = (b.y - a.y) / (b.x - a.x)
-		var light = clampf(.96 + into_rock * slope * .12, .78, 1.0)
+		var light = clampf(.97 + into_rock * slope * .19, .76, 1.07)
 		var bevel = minf(24.0, absf(outer_y - y) * .23)
 		var local_x = x - float(strip.start)
-		var u = .085 + .83 * local_x / TERRAIN_REPEAT
-		if source.mirror: u = 1.0-u
+		var u = clampf(.14 + .72 * local_x / repeat, .005, .995)
+		if mirror: u = 1.0-u
 		var alpha = smoothstep(-strip.blend, strip.blend, local_x) if strip.blend > 0 else 1.0
-		var rows = [y - into_rock * 1.4, y, y + into_rock * bevel, outer_y]
-		for row in 4:
+		var rows = [y - into_rock * 2.0, y, y + into_rock * bevel, lerpf(y,outer_y,.58), outer_y]
+		for row in rows.size():
 			var v = clampf(inverse_lerp(v_min, v_max, rows[row]), 0.0, 1.0)
-			var shade = light if row < 2 else light * .83 if row == 2 else .66
-			points.append(Vector2(x, rows[row]))
+			if not cave: v = .18 + v*.63
+			var shade: float = [1.0, 1.0, .89, .75, .61][row] * light
+			var point := Vector2(x, rows[row])
+			var opacity: float = 0.0 if row == 0 else alpha
+			points.append(point)
 			uvs.append(material.position + Vector2(u, v) * material.size)
-			colors.append(Color(shade, shade, shade, 0.0 if row == 0 else alpha))
-	draw_textured_strip(painter, points, uvs, colors, 4, source.texture)
+			var surface_tone := Color(.82,.86,.92) if surface_index == 3 else Color.WHITE
+			var tint := Color(surface_tone.r*shade,surface_tone.g*shade,surface_tone.b*shade,opacity)
+			colors.append(cave_tint(point, pilot, shade*.43, shade*.63, opacity) if cave else tint)
+	draw_textured_strip(painter, points, uvs, colors, 5, texture if cave else surface_ground)
 
 static func draw_textured_strip(painter, points: PackedVector2Array, uvs: PackedVector2Array,
 		colors: PackedColorArray, rows: int, source_texture: Texture2D) -> void:
@@ -303,7 +341,7 @@ static func draw_textured_strip(painter, points: PackedVector2Array, uvs: Packed
 			indices[triangle + 5] = a + 1
 			triangle += 6
 	RenderingServer.canvas_item_add_triangle_array(painter.get_canvas_item(), indices, points, colors, uvs,
-		PackedInt32Array(), PackedFloat32Array(), source_texture.get_rid())
+		PackedInt32Array(), PackedFloat32Array(), source_texture.get_rid() if source_texture != null else RID())
 
 static func objectives(a) -> void:
 	var w=a.world

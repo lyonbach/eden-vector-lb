@@ -10,6 +10,14 @@ const BADGES = [
 	["galaxy_75", "SON FİLO", "75 galaksi tamamla."],
 	["clean_stage", "İZ BIRAKMADAN", "Bir stage'i kalkan dahil hiç hasar almadan tamamla."],
 	["precision_7_2", "KUSURSUZ GEÇİŞ", "Galaksi 7, stage 2'yi hiç hasar almadan tamamla."],
+	["hard_10", "ZOR ROTA", "Zor modda 10 galaksi tamamla."],
+	["extreme_15", "YILDIZ GEZGİNİ", "Ekstrem modda 15 galaksi tamamla."],
+	["hell_25", "ATEŞ HATTI", "Cehennem modunda 25 galaksi tamamla."],
+	["impossible_5", "BEŞİNCİ EŞİK", "İmkânsız modda 5 galaksi tamamla."],
+	["hard_clean_stage", "USTA MANEVRA", "Zor veya üstünde bir bölümü hasarsız tamamla."],
+	["impossible_clean_stage", "KUSURSUZ PİLOT", "İmkânsız modda bir bölümü hasarsız tamamla."],
+	["clean_galaxy", "TERTEMİZ ROTA", "Bir galaksinin 10 bölümünü hasarsız tamamla."],
+	["hard_clean_galaxy", "HASARSIZ EFSANE", "Zor veya üstünde bir galaksiyi hasarsız tamamla."],
 	["scout_engine", "RÜZGÂRIN ÖNÜNDE", "Bir İzci gemisinin motorunu 10. kademeye getir."],
 	["guardian_shield", "SARSILMAZ", "Bir Muhafız gemisinde 15 kalkan araştırmasına ulaş."],
 	["assault_50", "ATEŞ USTASI", "Bir Taarruz gemisinde ana silah gücünü 50'ye getir."],
@@ -27,6 +35,22 @@ const BADGES = [
 	["win_hell", "CEHENNEMDEN DÖNÜŞ", "100 galaksiyi Cehennem zorlukta bitir."],
 	["win_impossible", "İMKÂNSIZIN ÖTESİ", "100 galaksiyi İmkânsız zorlukta bitir."]
 ]
+
+const MILESTONES = {
+	"hard_10": ["veteran", 10],
+	"extreme_15": ["extreme", 15],
+	"hell_25": ["hell", 25],
+	"impossible_5": ["impossible", 5],
+}
+
+static func icon_category(id: String) -> String:
+	if id.contains("clean") or id == "precision_7_2":
+		return "precision"
+	if id.begins_with("win_") or MILESTONES.has(id):
+		return "challenge"
+	if id in ["scout_engine", "guardian_shield", "assault_50", "max_weapon", "miner", "rescue", "aid"]:
+		return "service"
+	return "flight"
 
 static func seed_profile(profile: Dictionary, mode: String) -> Dictionary:
 	var record = profile.get("difficulty_records", {}).get(mode, {})
@@ -49,9 +73,25 @@ static func observe(profile: Dictionary, run: RunState, stage_won: bool = false)
 	if run.campaign_complete: record.completed = true
 	records[run.difficulty_id]=record; profile.difficulty_records=records
 	var earned: Array[String] = []
+	for id in MILESTONES:
+		var target: Array = MILESTONES[id]
+		if int(records.get(target[0], {}).get("stages", 0)) >= int(target[1]) * Campaign.STAGES:
+			earned.append(id)
 	if stage_won:
 		earned.append("first_stage")
-		if run.stage_damage == 0: earned.append("clean_stage")
+		var hard_or_higher := Difficulty.ORDER.find(run.difficulty_id) >= Difficulty.ORDER.find("veteran")
+		if run.stage_damage == 0:
+			earned.append("clean_stage")
+			if hard_or_higher:
+				earned.append("hard_clean_stage")
+			if run.difficulty_id == "impossible":
+				earned.append("impossible_clean_stage")
+		if run.galaxy_clean_through == run.stage:
+			run.galaxy_clean_through = run.stage + 1 if run.stage_damage == 0 else -1
+		if run.stage == Campaign.STAGES - 1 and run.galaxy_clean_through == Campaign.STAGES:
+			earned.append("clean_galaxy")
+			if hard_or_higher:
+				earned.append("hard_clean_galaxy")
 		if run.galaxy == 6 and run.stage == 1 and run.stage_damage == 0: earned.append("precision_7_2")
 		if run.stage == 9:
 			for pair in [[1,"first_galaxy"],[7,"galaxy_7"],[25,"galaxy_25"],[50,"galaxy_50"],[75,"galaxy_75"]]:

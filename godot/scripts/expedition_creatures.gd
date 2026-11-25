@@ -24,7 +24,18 @@ static func draw(a,e: Dictionary) -> void:
 		var ambient: Color = e.get("species_light", profile.light)
 		var tint := Color.WHITE.lerp(ambient, .07).lerp(Color("ffe4ba"), clampf(float(e.hit) * 3, 0, .45))
 		var styles := ["crawler", "ray", "bell", "crawler", "urchin", "eel"]
+		if cave:
+			var power := .65 + ExpeditionArt.cave_light(e.p, a.world.player) * .35
+			tint *= Color(power, power, power)
+			a.glow(e.p, 52, Color(e.species_color).lightened(.2), .32)
 		CreatureMotion.draw(a, e, art, styles[int(e.species)], Vector2(100, 75), tint)
+		if cave:
+			var color := Color(e.species_color).lightened(.38)
+			for i in 3:
+				var pulse := .65 + sin(float(e.age)*3.2 - i*.85) * .30
+				var light: Vector2 = e.p + Vector2(-15 + i*13, sin(float(e.age)*3+i*.64)*5 + (i%2)*7-3)
+				a.glow(light, 13, color, pulse)
+				a.draw_circle(light, 1.8, Color(color.lightened(.45), pulse), true, -1, true)
 		return
 	var variant=posmod(int(e.get("species_seed",0)),3)
 	a.draw_set_transform(e.p,sin(e.age*2)*.12,Vector2(1+variant*.09,1-variant*.045))

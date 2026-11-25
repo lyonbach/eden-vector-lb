@@ -83,7 +83,7 @@ func tests() -> void:
 	tap(main.ui.widgets.language_en)
 	check(Loc.locale == "en" and main.ui.screens.settings.visible and main.run.run_id == active_id, "Changing language in pause keeps the same campaign and settings open")
 	main.ui.rebuild()
-	check(main.ui.screens.settings.visible and main.ui.widgets.haptics.text.ends_with("OFF") and main.ui.widgets.parallax.text.ends_with("OFF") and main.ui.widgets.sound.text == "SOUND OFF", "Resizing preserves the translated preference state")
+	check(main.ui.screens.settings.visible and main.ui.widgets.haptics.text.ends_with("OFF") and main.ui.widgets.parallax.text.ends_with("OFF") and main.ui.widgets.sound.text == "SOUND EFFECTS: OFF", "Resizing preserves the translated preference state")
 	tap(main.ui.widgets.settings_close)
 	check(not main.ui.screens.settings.visible and main.phase == "paused", "The close button returns to pause")
 	var feedback = HapticFeedback.new(); root.add_child(feedback); feedback.set_process(false)

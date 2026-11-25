@@ -258,7 +258,8 @@ func destroy(entity: Dictionary, split: bool = true) -> void:
 		defeated_boss = entity.duplicate(true)
 		if run.stage < Campaign.STAGES - 1:
 			defeated_boss.retreating=true
-			burst(entity.p+Vector2(-65,12),Color("b5d9ec"),22,170);sound.emit("impact");sound.emit("warning")
+			BossDamage.shed(self, defeated_boss, entity.max_hp)
+			sound.emit("impact");sound.emit("warning")
 		else:
 			BossCollapse.begin(self,entity)
 		for shot in enemy_shots:
@@ -308,7 +309,10 @@ func hit(entity: Dictionary, amount: float, source: String = "", shot_from: Vect
 	if Scenario.region(run.galaxy) == "swarm" and CreatureEcology.is_creature(entity.kind) and not entity.get("flock_broken",false) and entities.any(func(e): return not e.dead and e.id != entity.id and e.get("flock", -1) == entity.get("flock", -2) and e.p.distance_to(entity.p) < 120): amount *= .75
 	if entity.kind == "bulwark" and sin(entity.get("age", 0.0) * 1.4) > 0 and source not in ["laser", "microwave"]: amount *= 0.4
 	if entity.kind=="boss":amount*=BossArsenal.armor(entity)
+	var previous_hp: float = entity.hp
 	entity.hp -= amount
+	if entity.kind == "boss" and entity.hp > 0.0:
+		BossDamage.shed(self, entity, previous_hp)
 	if entity.hp <= 0:
 		destroy(entity)
 	else:
@@ -446,7 +450,7 @@ func _process(dt: float) -> void:
 
 func tick_effects(dt: float) -> void:
 	for particle in particles:
-		if particle.get("rock_chip",false):particle.angle+=particle.spin*dt
+		if particle.has("spin") and particle.has("angle"):particle.angle+=particle.spin*dt
 		particle.p += particle.v * dt; particle.v *= exp(-dt * 1.8); particle.life -= dt
 	particles = particles.filter(func(p): return p.life > 0)
 	for blast in explosions: blast.age += dt

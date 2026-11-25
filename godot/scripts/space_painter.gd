@@ -6,6 +6,7 @@ var mode: String = "menu"
 var selected_ship: String = "kestrel"
 var clock: float = 0.0
 var parallax_enabled: bool = true
+var shake_enabled := true
 var depth = ParallaxField.new()
 var stars: Array = []
 var light: GradientTexture2D
@@ -70,8 +71,8 @@ func _process(dt: float) -> void:
 		player_thrust = lerpf(player_thrust, target, 1.0 - exp(-dt * 9.0))
 		depth.follow(world.player if world != null and world.run != null and mode in ["flight", "boss_exit"] else size * 0.5, size, dt)
 	position = Vector2.ZERO
-	if world != null and mode in ["flight", "boss_exit", "defeat", "game_over"]:
-		position = Vector2(sin(clock * 57), cos(clock * 71) * .65) * minf(world.shake, 7.0)
+	if shake_enabled and world != null and mode in ["flight", "boss_exit", "defeat", "game_over"]:
+		position = Vector2(sin(clock * 57), cos(clock * 71) * .65) * minf(world.shake * .62, 3.5)
 	queue_redraw()
 
 func flight_label(at:Vector2,text:String,base_size:int,color:Color)->void:
@@ -234,7 +235,7 @@ func _draw() -> void:
 			draw_polyline(PackedVector2Array(missile.trail), Color("8bd9dca0"), 3.2, true)
 			draw_polyline(PackedVector2Array(missile.trail), Color("e0fcffb0"), 1.1, true)
 		draw_set_transform(missile.p, missile.angle)
-		glow(Vector2(-8, 0), 20, Color("7ef4cc"), 0.5)
+		glow(Vector2(-8, 0), 25, Color("7ef4cc"), 0.59)
 		poly([Vector2(12, 0), Vector2(-8, -4), Vector2(-5, 0), Vector2(-8, 4)], Color("e0eee3"))
 		draw_set_transform(Vector2.ZERO)
 	draw_mission()
@@ -268,21 +269,27 @@ func _draw() -> void:
 		var tail = shot.p - shot.v.normalized() * length
 		var color = shot.get("color", Color("b5f5ff") if shot.kind == "laser" else Color("8df8d4"))
 		if shot.kind == "microwave":
-			for ripple in 3: draw_arc(shot.p - shot.v.normalized() * ripple * 16, shot.width, -0.9, 0.9, 16, Color("f5d36cbb"), 2, true)
+			for ripple in 3:
+				var center: Vector2 = shot.p - shot.v.normalized() * ripple * 16
+				draw_arc(center, shot.width, -0.9, 0.9, 16, Color("f5d36c2c"), 5, true)
+				draw_arc(center, shot.width, -0.9, 0.9, 16, Color("f5d36cbb"), 2, true)
 			continue
 		if shot.kind == "magma":
-			glow(shot.p, shot.width * 3, Color("ff803d"), 0.9)
+			glow(shot.p, shot.width * 3.3, Color("ff803d"), 0.92)
 			draw_circle(shot.p, shot.width, Color("fb6a3d")); draw_circle(shot.p + Vector2(2, -2), shot.width * 0.55, Color("ffe9a3"))
 			draw_line(tail, shot.p, Color("ff7c3d66"), shot.width * 0.7, true)
 			continue
 		if shot.kind == "plasma":
-			glow(shot.p, shot.width * 3.5, color if shot.get("source") == "signature" else Color("bd9aff"), 0.85)
+			glow(shot.p, shot.width * 3.8, color if shot.get("source") == "signature" else Color("bd9aff"), 0.90)
 			draw_line(tail, shot.p, Color(color,.55) if shot.get("source") == "signature" else Color("9b6aff88"), shot.width * 1.6, true)
 			draw_circle(shot.p, shot.width * 0.7, Color("f2d9ff"))
 			continue
 		if shot.kind == "laser":
-			draw_line(tail, shot.p, Color(color, 0.10), shot.width * 5, true)
-			draw_line(tail, shot.p, Color(color, 0.25), shot.width * 2.2, true)
+			draw_line(tail, shot.p, Color(color, 0.14), shot.width * 5, true)
+			draw_line(tail, shot.p, Color(color, 0.30), shot.width * 2.2, true)
+		else:
+			glow(shot.p, clampf(shot.width*2.5, 10, 24), color, .53)
+			draw_line(tail, shot.p, Color(color,.12), shot.width+4.5, true)
 		draw_line(tail, shot.p, color, shot.width, true)
 		draw_line(tail, shot.p, Color("f2fff4"), 1.2, true)
 	for shot in world.enemy_shots:
@@ -295,7 +302,7 @@ func _draw() -> void:
 		if shot.get("delay",0)>0:
 			draw_arc(Vector2.ZERO,13,clock*5,clock*5+4.5,18,Color(c,.65),2,true)
 			draw_set_transform(Vector2.ZERO);continue
-		draw_line(Vector2(-30,0),Vector2.ZERO,Color(c,.22),4,true);glow(Vector2.ZERO,19,c,.4)
+		draw_line(Vector2(-30,0),Vector2.ZERO,Color(c,.27),4,true);glow(Vector2.ZERO,23,c,.51)
 		match shot.get("look","bolt"):
 			"orb":draw_circle(Vector2.ZERO,shot.r,c);draw_arc(Vector2.ZERO,shot.r+5,0,TAU,18,Color(c,.5),1.2,true)
 			"mine":
@@ -311,6 +318,8 @@ func _draw() -> void:
 	if mode not in ["defeat", "game_over"]:
 		ship(world.run.ship_id, world.player, 0.43, world.bank, 0.5 if world.invulnerable > 0 and sin(clock * 32) > 0 else 1.0, player_thrust)
 		draw_set_transform(Vector2.ZERO)
+		if local_scene and world.run.exploration.activity.type == "cave":
+			ExpeditionArt.draw_headlamps(self, world.player, world.bank)
 		for ore in world.minerals.slice(0, 24):
 			var distance = world.player.distance_to(ore.p)
 			if distance < 150:
@@ -328,7 +337,9 @@ func _draw() -> void:
 			draw_arc(world.player, 65, -1.3, 1.3, 40, Color("79edcb88"), 2, true)
 	for particle in world.particles:
 		var opacity = clampf(particle.life / particle.get("total", 1.0), 0, 1)
-		if particle.get("rock_chip",false):
+		if particle.get("boss_plate",false):
+			BossDamage.draw_plate(self, particle, opacity)
+		elif particle.get("rock_chip",false):
 			var p:Vector2=particle.p;var axis=Vector2.from_angle(particle.angle)*particle.size
 			poly([p+axis,p-axis*.7+axis.orthogonal()*.6,p-axis*.7-axis.orthogonal()*.5],Color(particle.color,opacity))
 		elif particle.get("rock_dust",false):draw_circle(particle.p,particle.size*(1.1-opacity*.3),Color(particle.color,opacity*.12))
@@ -348,7 +359,7 @@ func _draw() -> void:
 		draw_arc(world.shock_origin, maxf(1, world.shock * 1450), 0, TAU, 180, Color(0.6, 1, 0.84, maxf(0, 1 - world.shock / 1.4)), 4, true)
 	draw_set_transform(Vector2.ZERO)
 	for entity in world.entities:
-		if not entity.dead and entity.hit > 0 and entity.has("impact_normal"):
+		if not entity.dead and entity.kind != "boss" and entity.hit > 0 and entity.has("impact_normal"):
 			draw_target_impact(entity)
 	if mode == "flight" and world.dragging:
 		var knob = world.drag_start + (world.drag_current - world.drag_start).limit_length(55)
@@ -582,18 +593,17 @@ func draw_rock_passage(hazard: Dictionary, size: Vector2) -> void:
 func boss(entity: Dictionary) -> void:
 	if BossCollapse.opacity(entity)<=0:return
 	var accent: Color = entity.get("color", Color("ee9d69"))
-	var type = int(entity.get("archetype", 0)) % 10
 	var identity=int(entity.get("identity",world.run.galaxy if world!=null and world.run!=null else 0))
 	var hull_art = BossRoster.ship_art(identity)
 	var detailed = hull_art != null and hull_art.resource_path.ends_with("_v2.webp")
-	var rotation = sin(entity.age * 0.7) * 0.10 if type in [1, 2] else 0.0
+	var rotation = BossDamage.rotation(entity)
 	draw_set_transform(entity.p, rotation)
 	glow(Vector2.ZERO, 190, accent, 0.12)
 	if not detailed:
 		for side in [-1, 1]:
 			glow(Vector2(145, side * 65), 49, accent, 0.35)
 			poly([Vector2(143, side * 65 - 8), Vector2(209 + sin(clock * 22) * 10, side * 65), Vector2(143, side * 65 + 8)], Color(accent, 0.6))
-	var hull_tint = Color.WHITE.lerp(Color("ffe6bb"), entity.hit * 3)
+	var hull_tint = Color.WHITE
 	if entity.get("breaking",false): hull_tint=hull_tint.lerp(Color("6a5450"),clampf(entity.get("collapse_age",0)/2.8,0,.65))
 	hull_tint.a=BossCollapse.opacity(entity)
 	draw_texture_rect(hull_art, Rect2(-180, -130, 360, 260), false, hull_tint)
@@ -606,25 +616,13 @@ func boss(entity: Dictionary) -> void:
 			var shield_points = PackedVector2Array()
 			for step in 14: shield_points.append(Vector2.from_angle(angle + .24 * step / 13.0) * shield_shape)
 			draw_polyline(shield_points,Color("8cb9ed") if armored else Color("ffd28c55"),5 if armored else 2,true)
-	var health = clampf(float(entity.get("hp",0))/maxf(1,float(entity.get("max_hp",1))),0,1)
-	if entity.hit > 0: glow(Vector2.ZERO,135,Color("ffe6b0"),entity.hit*2.0)
-	if health < 0.72 or entity.get("retreating",false):
-		for i in (3 if health < 0.35 else 1):
-			var crack = Vector2(-60+i*42,-25+i*20)
-			draw_polyline(PackedVector2Array([crack,crack+Vector2(18,20),crack+Vector2(25,5),crack+Vector2(44,28)]),Color("ffb55b"),2.5,true)
-			glow(crack+Vector2(16,10),28,Color("ff753a"),0.35+sin(clock*11+i)*0.12)
-			for puff in 3: glow(crack+Vector2(25+puff*15,-puff*12),18+puff*6,Color("44515a"),.35)
+	BossDamage.draw(self, entity, identity)
 	# Additional gun pods appear as the same captain returns in later stages.
 	for i in (0 if detailed else mini(4, int(entity.get("rank", 0)) / 2)):
 		for sign_value in [-1, 1]:
 			var at = Vector2(20 + i * 25, sign_value * (43 + i * 8))
 			draw_rect(Rect2(at - Vector2(14, 5), Vector2(28, 10)), Color("1a2632"))
 			draw_line(at - Vector2(18, 0), at + Vector2(2, 0), accent, 3, true)
-	if entity.get("retreating",false):
-		for n in 4:
-			var at=Vector2(55+n*18,sin(clock*3+n)*18+30)
-			glow(at,24+n*3,Color("405269"),.30)
-		draw_polyline(PackedVector2Array([Vector2(-75,-12),Vector2(-40,6),Vector2(-15,-5),Vector2(23,15)]),Color("b9e8ff"),1.8,true)
 	if entity.cooldown < 0.70 and not entity.get("retreating",false) and not entity.get("breaking",false):
 		glow(Vector2(-115, 0), 44, accent, 0.45 + sin(clock * 25) * 0.25)
 	draw_set_transform(Vector2.ZERO)

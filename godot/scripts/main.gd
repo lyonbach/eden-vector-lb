@@ -5,7 +5,8 @@ var painter: SpacePainter
 var ui: GameUI
 var audio: SoundSystem
 var haptics: HapticFeedback
-var preferences: Dictionary = {"music": true, "sound": true, "haptics": true, "parallax": true}
+var preferences: Dictionary = {"music": true, "sound": true, "haptics": true, "parallax": true, "shake": true, "music_volume": 1.0, "sound_volume": 1.0}
+var preference_save_timer: Timer
 var selected_difficulty: String = "standard"
 var postgame_preview:=false
 var run: RunState
@@ -46,8 +47,15 @@ func _ready() -> void:
 	if profiles_enabled: PlayerProfiles.cleanup()
 	profile = CampaignProfile.normalize({} if profiles_enabled else SaveStore.read("profile"))
 	var saved_preferences = SaveStore.read("preferences")
-	for key in ["sound", "haptics", "parallax"]: preferences[key] = bool(saved_preferences.get(key, true))
+	for key in ["sound", "haptics", "parallax", "shake"]: preferences[key] = bool(saved_preferences.get(key, true))
 	preferences.music = bool(saved_preferences.get("music", preferences.sound))
+	for key in ["music_volume", "sound_volume"]:
+		preferences[key] = clampf(float(saved_preferences.get(key, 1.0)), 0, 1)
+	preference_save_timer = Timer.new()
+	preference_save_timer.one_shot = true
+	preference_save_timer.wait_time = .30
+	preference_save_timer.timeout.connect(save_audio_preferences)
+	add_child(preference_save_timer)
 	if saved_preferences.has("difficulty"): preferences.difficulty = Difficulty.preference(saved_preferences)
 	preferences.difficulty_version=2
 	Loc.configure(str(saved_preferences.get("language","tr")))
@@ -57,10 +65,13 @@ func _ready() -> void:
 	world = FlightWorld.new(); add_child(world)
 	painter = SpacePainter.new(); painter.world = world; add_child(painter)
 	painter.parallax_enabled = preferences.parallax
+	painter.shake_enabled = preferences.shake
 	haptics = HapticFeedback.new(); haptics.enabled = preferences.haptics; add_child(haptics)
 	audio = SoundSystem.new()
 	audio.music_enabled = preferences.music
 	audio.effects_enabled = preferences.sound
+	audio.music_volume = preferences.music_volume
+	audio.effects_volume = preferences.sound_volume
 	add_child(audio)
 	ui = GameUI.new(); ui.profiles_enabled = profiles_enabled; add_child(ui)
 	ui.action.connect(_on_action)
@@ -353,7 +364,7 @@ func _on_action(command: String, argument: String) -> void:
 	if profiles_enabled and player_id.is_empty() and command not in [
 		"refresh", "profiles", "profile_create", "profile_select", "profile_delete_request",
 		"profile_delete_cancel", "profile_delete_confirm", "settings", "settings_close",
-		"language", "music", "sound", "haptics", "parallax"
+		"language", "music", "sound", "haptics", "parallax", "shake", "music_volume", "sound_volume"
 	]: return
 	match command:
 		"profiles":
@@ -508,7 +519,9 @@ func _on_action(command: String, argument: String) -> void:
 			if phase not in ["menu", "paused"]: return
 			ui.update_settings()
 			ui.show_settings()
-		"settings_close": ui.screens.settings.hide()
+		"settings_close":
+			save_audio_preferences()
+			ui.screens.settings.hide()
 		"language":
 			if phase not in ["menu", "paused"] or not Loc.LANGUAGES.has(argument): return
 			Loc.configure(argument);preferences.language=argument;SaveStore.write("preferences",preferences)
@@ -532,13 +545,21 @@ func _on_action(command: String, argument: String) -> void:
 		"records_close": ui.screens.records.hide()
 		"help": ui.screens.help.show();ui.localize_visible()
 		"close_help": ui.screens.help.hide()
-		"music", "sound", "haptics", "parallax":
+		"music_volume", "sound_volume":
+			preferences[command] = clampf(argument.to_float() / 100.0, 0, 1)
+			if command == "music_volume":
+				audio.music_volume = preferences.music_volume
+			else:
+				audio.effects_volume = preferences.sound_volume
+			preference_save_timer.start()
+		"music", "sound", "haptics", "parallax", "shake":
 			preferences[command] = not preferences[command]
 			match command:
 				"music": audio.music_enabled = preferences.music
 				"sound": audio.effects_enabled = preferences.sound
 				"haptics": haptics.enabled = preferences.haptics
 				"parallax": painter.parallax_enabled = preferences.parallax
+				"shake": painter.shake_enabled = preferences.shake
 			SaveStore.write("preferences", preferences)
 			ui.update_preferences(preferences)
 			ui.localize_visible()
@@ -617,6 +638,7 @@ func capture() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_instance_valid(world):
 		window_focused = false
+		if not preference_save_timer.is_stopped(): save_audio_preferences()
 		if not transition_busy: pause_game()
 		audio.suspend(true)
 		if is_instance_valid(ui): ui.opening.set_playback_paused(true)
@@ -628,7 +650,13 @@ func _notification(what: int) -> void:
 	elif what == NOTIFICATION_WM_CLOSE_REQUEST:
 		request_quit()
 
+func save_audio_preferences() -> void:
+	preference_save_timer.stop()
+	SaveStore.write("preferences", preferences)
+
 func request_quit() -> void:
+	if is_instance_valid(preference_save_timer) and not preference_save_timer.is_stopped():
+		save_audio_preferences()
 	if quitting: return
 	quitting = true
 	if is_instance_valid(world): save_game()

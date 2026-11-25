@@ -6613,5 +6613,138 @@
     "at": [
       "godot/scripts/game_ui.gd"
     ]
+  },
+  {
+    "id": 936,
+    "source": "SES DÜZEYİ",
+    "at": [
+      "godot/scripts/game_ui.gd"
+    ]
+  },
+  {
+    "id": 937,
+    "source": "SARSINTI: AÇIK",
+    "at": [
+      "godot/scripts/game_ui.gd"
+    ]
+  },
+  {
+    "id": 938,
+    "source": "SARSINTI: KAPALI",
+    "at": [
+      "godot/scripts/game_ui.gd"
+    ]
+  },
+  {
+    "id": 939,
+    "source": "ZOR ROTA",
+    "at": [
+      "godot/scripts/pilot_log.gd"
+    ]
+  },
+  {
+    "id": 940,
+    "source": "Zor modda 10 galaksi tamamla.",
+    "at": [
+      "godot/scripts/pilot_log.gd"
+    ]
+  },
+  {
+    "id": 941,
+    "source": "YILDIZ GEZGİNİ",
+    "at": [
+      "godot/scripts/pilot_log.gd"
+    ]
+  },
+  {
+    "id": 942,
+    "source": "Ekstrem modda 15 galaksi tamamla.",
+    "at": [
+      "godot/scripts/pilot_log.gd"
+    ]
+  },
+  {
+    "id": 943,
+    "source": "ATEŞ HATTI",
+    "at": [
+      "godot/scripts/pilot_log.gd"
+    ]
+  },
+  {
+    "id": 944,
+    "source": "Cehennem modunda 25 galaksi tamamla.",
+    "at": [
+      "godot/scripts/pilot_log.gd"
+    ]
+  },
+  {
+    "id": 945,
+    "source": "BEŞİNCİ EŞİK",
+    "at": [
+      "godot/scripts/pilot_log.gd"
+    ]
+  },
+  {
+    "id": 946,
+    "source": "İmkânsız modda 5 galaksi tamamla.",
+    "at": [
+      "godot/scripts/pilot_log.gd"
+    ]
+  },
+  {
+    "id": 947,
+    "source": "USTA MANEVRA",
+    "at": [
+      "godot/scripts/pilot_log.gd"
+    ]
+  },
+  {
+    "id": 948,
+    "source": "Zor veya üstünde bir bölümü hasarsız tamamla.",
+    "at": [
+      "godot/scripts/pilot_log.gd"
+    ]
+  },
+  {
+    "id": 949,
+    "source": "KUSURSUZ PİLOT",
+    "at": [
+      "godot/scripts/pilot_log.gd"
+    ]
+  },
+  {
+    "id": 950,
+    "source": "İmkânsız modda bir bölümü hasarsız tamamla.",
+    "at": [
+      "godot/scripts/pilot_log.gd"
+    ]
+  },
+  {
+    "id": 951,
+    "source": "TERTEMİZ ROTA",
+    "at": [
+      "godot/scripts/pilot_log.gd"
+    ]
+  },
+  {
+    "id": 952,
+    "source": "Bir galaksinin 10 bölümünü hasarsız tamamla.",
+    "at": [
+      "godot/scripts/pilot_log.gd"
+    ]
+  },
+  {
+    "id": 953,
+    "source": "HASARSIZ EFSANE",
+    "at": [
+      "godot/scripts/pilot_log.gd"
+    ]
+  },
+  {
+    "id": 954,
+    "source": "Zor veya üstünde bir galaksiyi hasarsız tamamla.",
+    "at": [
+      "godot/scripts/pilot_log.gd"
+    ]
   }
 ]

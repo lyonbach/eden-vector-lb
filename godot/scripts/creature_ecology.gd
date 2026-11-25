@@ -64,7 +64,7 @@ static func draw_shot(painter, shot: Dictionary) -> void:
 	var radius: float = shot.r
 	var time: float = shot.organic_age
 	painter.draw_set_transform(shot.p, shot.v.angle())
-	painter.glow(Vector2.ZERO, radius * 2.6, color, .42)
+	painter.glow(Vector2.ZERO, clampf(radius * 2.9, 17.0, 36.0), color, .53)
 	if shot.delay > 0:
 		painter.draw_arc(Vector2.ZERO, radius + 7.0 * shot.delay / .24, 0, TAU, 16, Color(color, .7), 2, true)
 	else:

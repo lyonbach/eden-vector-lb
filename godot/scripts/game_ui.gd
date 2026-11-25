@@ -84,7 +84,7 @@ func layout_opening() -> void:
 
 func show_opening(preferences: Dictionary, focused: bool) -> bool:
 	opening_skip.text = Loc.t("ATLA")
-	return opening.begin(Loc.locale, preferences.music, preferences.sound, not focused)
+	return opening.begin(Loc.locale, preferences.music, preferences.sound, not focused, preferences.get("music_volume", 1.0), preferences.get("sound_volume", 1.0))
 
 func style(bg: Color, border: Color = Color("94b8c028"), border_width: int = 1) -> StyleBoxFlat:
 	var box = StyleBoxFlat.new(); box.bg_color = bg; box.border_color = border
@@ -777,6 +777,11 @@ func update_preferences(options: Dictionary) -> void:
 	widgets.sound.text = "SES EFEKTLERİ: AÇIK" if options.sound else "SES EFEKTLERİ: KAPALI"
 	widgets.haptics.text = "TİTREŞİM: " + ("AÇIK" if options.haptics else "KAPALI")
 	widgets.parallax.text = "DERİNLİK: " + ("AÇIK" if options.parallax else "KAPALI")
+	widgets.shake.text = "SARSINTI: AÇIK" if options.get("shake", true) else "SARSINTI: KAPALI"
+	for key in ["music_volume", "sound_volume"]:
+		var level := roundi(float(options.get(key, 1.0)) * 100.0)
+		widgets[key].set_value_no_signal(level)
+		widgets[key + "_value"].text = "%d%%" % level
 
 func _process(dt: float) -> void:
 	toast_left -= dt; banner_left -= dt; comms_left -= dt
@@ -932,26 +937,68 @@ func starter_readout(spec: ShipSpec) -> String:
 	return "HIZ %d · KALKAN %d · ATEŞ ×%.2f" % [spec.speed,ceili(ShipDoctrine.shield_capacity(spec,0)),spec.weapon_power]
 
 func build_settings(s: Vector2) -> void:
-	var overlay = screen("settings", true)
-	var size = Vector2(minf(s.x - 24, 900), 354)
-	var p = box(overlay, Rect2((s - size) * .5, size))
-	text(p, "AYARLAR", Rect2(22, 15, size.x - 114, 42), 29, TEXT, true)
-	widgets.settings_close = close_button(p, "settings_close")
-	var left_width = (size.x - 64) * .60
-	var right_x = left_width + 42
-	var right_width = size.x - right_x - 22
-	text(p, "DİL / LANGUAGE", Rect2(22, 76, left_width, 22), 14, MINT, true)
-	text(p, ExpeditionText.t("settings_feedback"), Rect2(right_x, 76, right_width, 22), 14, MINT, true)
-	var i = 0
-	var language_width = (left_width - 8) * .5
+	var overlay := screen("settings", true)
+	var panel_size := Vector2(minf(s.x - 24, 900), 405)
+	var panel := box(overlay, Rect2((s - panel_size) * .5, panel_size))
+	text(panel, "AYARLAR", Rect2(22, 15, panel_size.x - 114, 42), 29, TEXT, true)
+	widgets.settings_close = close_button(panel, "settings_close")
+	var width := (panel_size.x - 64) * .5
+	var right_x := width + 42.0
+	text(panel, "DİL / LANGUAGE", Rect2(22, 76, width, 22), 14, MINT, true)
+	text(panel, "SES DÜZEYİ", Rect2(right_x, 76, width, 22), 14, MINT, true)
+	var i := 0
+	var language_width := (width - 8) * .5
 	for code in Loc.LANGUAGES:
-		var rect = Rect2(22 + (i % 2) * (language_width + 8), 102 + (i / 2) * 60, language_width, 56)
-		widgets["language_" + code] = button(p, Loc.LANGUAGES[code], rect, "language", code)
+		var rect := Rect2(22 + (i % 2) * (language_width + 8), 102 + (i / 2) * 60, language_width, 56)
+		widgets["language_" + code] = button(panel, Loc.LANGUAGES[code], rect, "language", code)
 		i += 1
-	var row = 0
-	for key in ["music", "sound", "haptics", "parallax"]:
-		widgets[key] = button(p, "", Rect2(right_x, 102 + row * 60, right_width, 56), key)
-		row += 1
+	add_volume_slider(panel, "music", Rect2(right_x, 102, width, 56))
+	add_volume_slider(panel, "sound", Rect2(right_x, 209, width, 56))
+	var toggle_width := (panel_size.x - 60.0) / 3.0
+	var toggles := ["haptics", "parallax", "shake"]
+	for index in toggles.size():
+		var key: String = toggles[index]
+		widgets[key] = button(panel, "", Rect2(22.0 + index * (toggle_width + 8.0), 326, toggle_width, 56), key)
+
+func add_volume_slider(panel: Control, key: String, rect: Rect2) -> void:
+	widgets[key] = button(panel, "", rect, key)
+	var value_label := text(panel, "100%", Rect2(rect.end.x - 57.0, rect.end.y + 5.0, 55, 34), 17, MINT, true)
+	value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	var slider := TouchVolumeSlider.new()
+	slider.position = Vector2(rect.position.x + 5.0, rect.end.y + 3.0)
+	slider.size = Vector2(rect.size.x - 73.0, 40.0)
+	slider.max_value = 100.0
+	slider.step = 1.0
+	slider.value = 100.0
+	var track := StyleBoxFlat.new()
+	track.bg_color = Color("324757")
+	track.set_corner_radius_all(4)
+	track.content_margin_top = 3.0
+	track.content_margin_bottom = 3.0
+	var fill := track.duplicate() as StyleBoxFlat
+	fill.bg_color = MINT
+	slider.add_theme_stylebox_override("slider", track)
+	slider.add_theme_stylebox_override("grabber_area", fill)
+	slider.add_theme_stylebox_override("grabber_area_highlight", fill)
+	var gradient := Gradient.new()
+	gradient.offsets = PackedFloat32Array([0, .68, .80, .96, 1])
+	gradient.colors = PackedColorArray([Color("eafff6"), Color("eafff6"), MINT, Color(MINT,.3), Color(MINT,0)])
+	var thumb := GradientTexture2D.new()
+	thumb.gradient = gradient
+	thumb.width = 23
+	thumb.height = 23
+	thumb.fill = GradientTexture2D.FILL_RADIAL
+	thumb.fill_from = Vector2(.5,.5)
+	thumb.fill_to = Vector2(1,.5)
+	slider.add_theme_icon_override("grabber", thumb)
+	slider.add_theme_icon_override("grabber_highlight", thumb)
+	panel.add_child(slider)
+	widgets[key + "_volume"] = slider
+	widgets[key + "_volume_value"] = value_label
+	slider.value_changed.connect(func(level: float):
+		value_label.text = "%d%%" % roundi(level)
+		action.emit(key + "_volume", str(roundi(level)))
+	)
 
 func show_settings() -> void:
 	root.move_child(screens.settings, root.get_child_count() - 1)
@@ -1002,9 +1049,26 @@ func build_records(s: Vector2) -> void:
 	widgets.records_summary=text(p,"",Rect2(20,72,size.x-40,82),14,TEXT);widgets.records_summary.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	var scroll=ScrollContainer.new();scroll.position=Vector2(20,163);scroll.size=Vector2(size.x-40,size.y-177);scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;p.add_child(scroll);TextDragScroll.attach(scroll)
 	var body=VBoxContainer.new();body.mouse_filter=Control.MOUSE_FILTER_IGNORE;body.size_flags_horizontal=Control.SIZE_EXPAND_FILL;body.add_theme_constant_override("separation",12);scroll.add_child(body)
-	widgets.badges={}
+	widgets.badges = {}
+	widgets.badge_icons = {}
 	for badge in PilotLog.BADGES:
-		var row=Label.new();row.mouse_filter=Control.MOUSE_FILTER_IGNORE;row.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;row.size_flags_horizontal=Control.SIZE_EXPAND_FILL;row.add_theme_font_size_override("font_size",17 if phone else 18);body.add_child(row);localized_nodes.append(row);widgets.badges[badge[0]]=row
+		var item := HBoxContainer.new()
+		item.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		item.add_theme_constant_override("separation", 10)
+		body.add_child(item)
+		var icon := PilotBadgeIcon.new()
+		icon.category = PilotLog.icon_category(badge[0])
+		icon.custom_minimum_size = Vector2(38, 40)
+		item.add_child(icon)
+		var row := Label.new()
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_theme_font_size_override("font_size", 17 if phone else 18)
+		item.add_child(row)
+		localized_nodes.append(row)
+		widgets.badges[badge[0]] = row
+		widgets.badge_icons[badge[0]] = icon
 
 func show_records(profile: Dictionary) -> void:
 	var replays: PackedStringArray=[]
@@ -1012,7 +1076,12 @@ func show_records(profile: Dictionary) -> void:
 	widgets.records_summary.text="TOPLAM PUAN %s · REKOR %s · BAŞARIM %d/%d\n%s" % [Catalog.amount_text(int(profile.get("total_score",0))),Catalog.amount_text(int(profile.get("best_score",0))),profile.get("achievements",{}).size(),PilotLog.BADGES.size()," / ".join(replays)]
 	for badge in PilotLog.BADGES:
 		var unlocked=profile.get("achievements",{}).has(badge[0])
-		var row: Label=widgets.badges[badge[0]];row.text=("✓ " if unlocked else "○ ")+badge[1]+"\n"+badge[2];row.add_theme_color_override("font_color",MINT if unlocked else MUTED)
+		var row: Label = widgets.badges[badge[0]]
+		row.text = badge[1] + "\n" + badge[2]
+		row.add_theme_color_override("font_color", MINT if unlocked else MUTED)
+		var icon: PilotBadgeIcon = widgets.badge_icons[badge[0]]
+		icon.earned = unlocked
+		icon.queue_redraw()
 	screens.records.show();localize_visible()
 
 func show_player_name(value: String) -> void:

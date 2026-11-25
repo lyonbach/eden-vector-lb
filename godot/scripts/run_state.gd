@@ -4,6 +4,7 @@ extends RefCounted
 var difficulty_id: String = "standard"
 var run_id: String = ""
 var stage_damage: int = 0
+var galaxy_clean_through := 0
 var practice: bool = false
 var exploration: Dictionary = ExpeditionLog.empty()
 var fleet_risk: bool = false
@@ -141,6 +142,7 @@ func advance_stage() -> bool:
 func advance_galaxy() -> bool:
 	if not stage_resolved or stage != Campaign.STAGES - 1 or galaxy >= Campaign.GALAXIES - 1 or campaign_complete: return false
 	stage_damage = 0
+	galaxy_clean_through = 0
 	galaxy += 1; stage = 0; route = 0; route_time = 0; stage_resolved = false; belt_completed = false
 	return true
 
@@ -353,7 +355,7 @@ func award_credit() -> bool:
 
 func serialize() -> Dictionary:
 	store_weapon()
-	return {"schema": 9, "exploration":exploration.duplicate(true),"fleet_risk":fleet_risk,"lost_ships":lost_ships.duplicate(),"difficulty_id":difficulty_id, "run_id":run_id, "stage_damage":stage_damage, "practice":practice, "engine_level": engine_level, "signature_bank": signature_bank.duplicate(), "story_state": story_state.duplicate(true), "credits": credits, "deaths": deaths, "mission_records": mission_records.duplicate(), "weapon_mods": weapon_mods.duplicate(), "mods_enabled": mods_enabled.duplicate(),
+	return {"schema": 9, "exploration":exploration.duplicate(true),"fleet_risk":fleet_risk,"lost_ships":lost_ships.duplicate(),"difficulty_id":difficulty_id, "run_id":run_id, "stage_damage":stage_damage, "galaxy_clean_through":galaxy_clean_through, "practice":practice, "engine_level": engine_level, "signature_bank": signature_bank.duplicate(), "story_state": story_state.duplicate(true), "credits": credits, "deaths": deaths, "mission_records": mission_records.duplicate(), "weapon_mods": weapon_mods.duplicate(), "mods_enabled": mods_enabled.duplicate(),
 		"speed_level": speed_level, "weapon_fault": weapon_fault, "damage_wear": damage_wear,
 		"weapon_bank": weapon_bank.duplicate(true), "side_bank": side_bank.duplicate(true), "in_belt": in_belt,
 		"belt_completed": belt_completed, "discoveries": discoveries.duplicate(),
@@ -376,6 +378,7 @@ static func restore(data: Dictionary) -> RunState:
 	state.lost_ships = data.get("lost_ships",[]).filter(func(id):return id is String and Catalog.valid_ship(id)) if data.get("lost_ships") is Array else []
 	state.run_id = str(data.get("run_id","legacy-campaign"))
 	state.stage_damage = maxi(-1,int(data.get("stage_damage",-1)))
+	state.galaxy_clean_through = clampi(int(data.get("galaxy_clean_through", 0 if int(data.get("stage", 0)) == 0 else -1)), -1, Campaign.STAGES)
 	state.practice = bool(data.get("practice",false))
 	state.credits = clampi(int(data.get("credits", 3)), 0, 99)
 	state.deaths = maxi(0, int(data.get("deaths", 0)))

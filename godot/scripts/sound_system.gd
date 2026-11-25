@@ -4,7 +4,7 @@ extends Node
 var music_enabled := true:
 	set(value):
 		music_enabled = value
-		for player in music_slots:player.stream_paused=paused or not value
+		update_music_pause()
 var effects_enabled := true:
 	set(value):
 		effects_enabled = value
@@ -15,6 +15,33 @@ var enabled: bool:
 	set(value):
 		music_enabled = value
 		effects_enabled = value
+var music_volume := 1.0:
+	set(value):
+		music_volume = clampf(value, 0.0, 1.0)
+		for player in music_slots:
+			player.volume_db = music_level_db()
+		update_music_pause()
+var effects_volume := 1.0:
+	set(value):
+		effects_volume = clampf(value, 0.0, 1.0)
+		update_effects_level()
+
+func music_level_db() -> float:
+	return MUSIC_DB + linear_to_db(maxf(music_volume, .0001))
+
+func update_music_pause() -> void:
+	for player in music_slots:
+		player.stream_paused = paused or not music_enabled or music_volume <= 0.0
+
+func update_effects_level() -> void:
+	if sfx_bus_name.is_empty():
+		return
+	var bus := AudioServer.get_bus_index(sfx_bus_name)
+	if bus < 0:
+		return
+	AudioServer.set_bus_mute(bus, effects_volume <= 0.0)
+	AudioServer.set_bus_volume_db(bus, linear_to_db(maxf(effects_volume, .0001)))
+
 var music: AudioStreamPlayer
 var music_slots:Array[AudioStreamPlayer]=[]
 var slot_names:Array[String]=[""]
@@ -51,7 +78,7 @@ func _ready() -> void:
 	if DisplayServer.get_name() == "headless":
 		return
 	for i in 1:
-		var player=AudioStreamPlayer.new();player.volume_db=MUSIC_DB;player.max_polyphony=1;add_child(player);music_slots.append(player)
+		var player=AudioStreamPlayer.new();player.volume_db=music_level_db();player.max_polyphony=1;add_child(player);music_slots.append(player)
 	music=music_slots[0]
 	music.finished.connect(repeat_music)
 	# Limit explosion/SFX peaks without processing the music signal.
@@ -60,6 +87,7 @@ func _ready() -> void:
 	AudioServer.set_bus_name(bus,sfx_bus_name);AudioServer.set_bus_send(bus,"Master")
 	sfx_limiter=AudioEffectHardLimiter.new();sfx_limiter.ceiling_db=-6.0;sfx_limiter.release=.12
 	AudioServer.add_bus_effect(bus,sfx_limiter)
+	update_effects_level()
 	for i in 18:
 		var voice = AudioStreamPlayer.new()
 		voice.volume_db = -12.0
@@ -99,15 +127,15 @@ func set_track(name:String) -> void:
 	var stream=load(MusicCatalog.path(name))
 	if stream==null:return
 	music.stream=stream;playing_track=name;slot_names[0]=name
-	music.pitch_scale=1.0;music.volume_db=MUSIC_DB
-	music.play();music.stream_paused=paused or not music_enabled
+	music.pitch_scale=1.0;music.volume_db=music_level_db()
+	music.play();update_music_pause()
 
 func repeat_music() -> void:
 	if music==null or music.stream==null or playing_track.is_empty():return
-	music.play();music.stream_paused=paused or not music_enabled
+	music.play();update_music_pause()
 
 func effect(name: String) -> void:
-	if not effects_enabled or paused or (not sounds.has(name) and not variants.has(name)) or voices.is_empty():
+	if not effects_enabled or effects_volume <= 0.0 or paused or (not sounds.has(name) and not variants.has(name)) or voices.is_empty():
 		return
 	var impact = name.begins_with("hit_")
 	var blast = name.begins_with("explosion") or name.begins_with("rock_") or name == "nova"
@@ -151,7 +179,7 @@ func effect(name: String) -> void:
 
 func suspend(value:bool) -> void:
 	paused=value
-	for player in music_slots:player.stream_paused=paused or not music_enabled
+	update_music_pause()
 	if value:
 		for voice in voices:voice.stop()
 

@@ -52,14 +52,16 @@ func layout_captions(safe: Rect2) -> void:
 	caption.position = Vector2(visible_frame.position.x + side, visible_frame.end.y - bottom - height)
 	caption.size = Vector2(visible_frame.size.x - side * 2.0, height)
 
-func begin(locale: String, music: bool, effects: bool, paused: bool) -> bool:
+func begin(locale: String, music: bool, effects: bool, paused: bool, music_volume := 1.0, effects_volume := 1.0) -> bool:
 	if is_visible(): return true
 	var stream = load(MOVIE_PATH) as VideoStream if ResourceLoader.exists(MOVIE_PATH) else null
 	if stream == null: return false
 	load_subtitles(locale)
 	# The one video container carries the full mix, dialogue/effects, and score.
+	music = music and music_volume > 0.0
+	effects = effects and effects_volume > 0.0
 	player.audio_track = 0 if music == effects else 1 if effects else 2
-	player.volume = 1.0 if music or effects else 0.0
+	player.volume = (music_volume + effects_volume) * .5 if music and effects else music_volume if music else effects_volume if effects else 0.0
 	player.stream = stream
 	player.paused = paused
 	player.play()
