@@ -2,6 +2,8 @@
 
 Godot 4.7.2 / GDScript. Mobil yatay arcade uzay keşfi:100 galaksi ×10 stage, madencilik, gemiye özel silahlar, ücretli geliştirme/tamir, bosslar ve isteğe bağlı yüzey/mağara/kurtarma görevleri.
 
+**1.9.9 mağara farları ve skor tablosu.** Farlar daha uzağa ve geminin baktığı yöne ışık verir. Skor tablosu en iyi puanın hangi zorlukta alındığını gösterir.
+
 **1.9.8 uçuş ve keşif rötuşları.** Ayrı müzik ve efekt seviyeleri, kapatılabilir ekran sarsıntısı, zırhı parçalanan bosslar, biyoma özgü yüzey dokuları, farla aydınlanan mağaralar ve sekiz yeni başarım. [1.9.8 değişiklikleri](godot/REVISION_1_9_8_TR.md).
 
 **1.9.7 yakın uzay katmanı.** İnce yıldız ve toz izleri ile küçük siluetler uçuşta kenarlardan daha hızlı geçer. Hareket geminin konumuna tepki verir ve meteor kuşağında hızlanır.

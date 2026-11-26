@@ -12,6 +12,8 @@ const SURFACE_MID_SPEED := .53
 const TERRAIN_SPACING := 12.0
 const TERRAIN_REPEAT := 920.0
 const TERRAIN_BLEND := 90.0
+const LAMP_NOSE := 32.0
+const LAMP_REACH := 620.0
 # UV windows stay inside the solid rock, ice, sand or roots of each panorama.
 const SURFACE_MATERIALS := [
 	Rect2(.08, .66, .84, .33), Rect2(.48, .67, .50, .32), Rect2(.55, .71, .43, .28),
@@ -101,7 +103,7 @@ static func background(painter) -> void:
 	var atlas_region = Rect2(0, slot.y / 3.0 + inset, 1.0, 1.0 / 3.0 - inset * 2.0)
 	draw_panorama(painter, size, atlas_region, profile, travel)
 	if profile.cave:
-		draw_lamp_haze(painter, world.player)
+		draw_lamp_haze(painter, cave_lamp(world.player, world.bank))
 	else:
 		draw_air_drift(painter, size, profile, travel)
 	draw_terrain(painter, size, atlas_region, profile, travel)
@@ -203,7 +205,7 @@ static func draw_panorama_strip(painter, height: float, region: Rect2, profile: 
 	var right_u = section_anchor(profile.seed, strip.section + 1)
 	var columns = maxi(1, ceili((strip.span.y-strip.span.x)/48.0))
 	var rows := 13
-	var pilot: Vector2 = painter.world.player
+	var lamp := cave_lamp(painter.world.player, painter.world.bank).inverse()
 	var points = PackedVector2Array()
 	var uvs = PackedVector2Array()
 	var colors = PackedColorArray()
@@ -218,37 +220,44 @@ static func draw_panorama_strip(painter, height: float, region: Rect2, profile: 
 			var point := Vector2(x, height*v)
 			points.append(point)
 			uvs.append(region.position + Vector2(u, image_v) * region.size)
-			colors.append(cave_tint(point, pilot, .29, .64, alpha))
+			colors.append(cave_tint(lamp * point, .29, .77, alpha))
 	draw_textured_strip(painter, points, uvs, colors, rows, texture)
 
-static func cave_light(point: Vector2, pilot: Vector2) -> float:
-	var offset := point - pilot
-	var near := 1.0 - smoothstep(38.0, 125.0, offset.length())
-	var spread := 37.0 + maxf(0.0, offset.x) * .34
-	var cone := (1.0 - smoothstep(spread * .40, spread, absf(offset.y)))
-	var reach := smoothstep(-12.0, 43.0, offset.x) * (1.0 - smoothstep(185.0, 495.0, offset.x))
-	return maxf(near * .76, cone * reach)
+static func cave_lamp(pilot: Vector2, bank: float) -> Transform2D:
+	var lamp := Transform2D(bank, pilot)
+	lamp.origin += lamp.x * LAMP_NOSE
+	return lamp
 
-static func cave_tint(point: Vector2, pilot: Vector2, ambient: float, gain: float, alpha: float) -> Color:
-	var lamp := cave_light(point, pilot) * gain
-	return Color(ambient*.80 + lamp, ambient*.92 + lamp*.96, ambient + lamp*.80, alpha)
+static func lamp_spread(distance: float) -> float:
+	return 18.0 + distance * .37
 
-static func draw_lamp_haze(painter, pilot: Vector2) -> void:
-	# A broad, feathered pool of light makes the narrow pitch-dark route readable.
-	var sections := [Vector3(28, 12, .06), Vector3(95, 37, .12), Vector3(245, 91, .09), Vector3(455, 145, 0)]
+static func cave_light(local: Vector2) -> float:
+	if local.x <= 0.0 or local.x >= LAMP_REACH: return 0.0
+	var cone := 1.0 - smoothstep(.32, 1.0, absf(local.y) / lamp_spread(local.x))
+	var reach := smoothstep(0.0, 42.0, local.x) * (1.0 - smoothstep(205.0, LAMP_REACH, local.x))
+	return cone * reach
+
+static func cave_tint(local: Vector2, ambient: float, gain: float, alpha: float) -> Color:
+	var lamp := cave_light(local) * gain
+	return Color(minf(1, ambient*.80 + lamp), minf(1, ambient*.92 + lamp*.96), minf(1, ambient + lamp*.80), alpha)
+
+static func draw_lamp_haze(painter, lamp: Transform2D) -> void:
+	# Use the same beam profile on the haze, walls and nearby creatures.
 	var points := PackedVector2Array()
 	var colors := PackedColorArray()
-	for section in sections:
+	for distance in [0.0, 42.0, 165.0, 285.0, 455.0, LAMP_REACH]:
 		for height in [-1.0, -.44, 0.0, .44, 1.0]:
-			points.append(pilot + Vector2(section.x, section.y * height))
-			colors.append(Color(.84, .88, .73, section.z * (1.0-absf(height))))
+			var local := Vector2(distance, lamp_spread(distance) * height)
+			points.append(lamp * local)
+			colors.append(Color(.91, .92, .76, .19 * cave_light(local)))
 	draw_textured_strip(painter, points, PackedVector2Array(), colors, 5, null)
 
 static func draw_headlamps(painter, pilot: Vector2, bank: float) -> void:
+	var lamps := cave_lamp(pilot, bank)
 	for y in [-9.0, 9.0]:
-		var lamp := pilot + Vector2(32.0, y).rotated(bank)
-		painter.glow(lamp, 15, Color("ffe8ae"), .84)
-		painter.draw_circle(lamp, 2.3, Color("fff2d5"), true, -1, true)
+		var lamp := lamps * Vector2(0.0, y)
+		painter.glow(lamp, 16, Color("ffe8ae"), .95)
+		painter.draw_circle(lamp, 2.5, Color("fff2d5"), true, -1, true)
 
 static func draw_terrain(painter, size: Vector2, atlas_region: Rect2, profile: Dictionary, travel: float) -> void:
 	var world = painter.world
@@ -284,7 +293,7 @@ static func draw_terrain_face(painter, edge: PackedVector2Array, material: Rect2
 static func draw_terrain_strip(painter, edge: PackedVector2Array, material: Rect2,
 		outer_y: float, inner_y: float, strip: Dictionary, cave: bool, repeat: float) -> void:
 	var mirror := not cave and posmod(strip.section,2)==1
-	var pilot: Vector2 = painter.world.player
+	var lamp := cave_lamp(painter.world.player, painter.world.bank).inverse() if cave else Transform2D.IDENTITY
 	var into_rock = signf(outer_y - inner_y)
 	var points = PackedVector2Array()
 	var uvs = PackedVector2Array()
@@ -320,7 +329,7 @@ static func draw_terrain_strip(painter, edge: PackedVector2Array, material: Rect
 			uvs.append(material.position + Vector2(u, v) * material.size)
 			var surface_tone := Color(.82,.86,.92) if surface_index == 3 else Color.WHITE
 			var tint := Color(surface_tone.r*shade,surface_tone.g*shade,surface_tone.b*shade,opacity)
-			colors.append(cave_tint(point, pilot, shade*.43, shade*.63, opacity) if cave else tint)
+			colors.append(cave_tint(lamp * point, shade*.42, shade*.84, opacity) if cave else tint)
 	draw_textured_strip(painter, points, uvs, colors, 5, texture if cave else surface_ground)
 
 static func draw_textured_strip(painter, points: PackedVector2Array, uvs: PackedVector2Array,

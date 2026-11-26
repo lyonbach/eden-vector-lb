@@ -91,6 +91,18 @@ func tests() -> void:
 	var ranks = PlayerProfiles.leaderboard()
 	check(game.ui.screens.scores.visible and ranks[0].id == nova and ranks[0].score == 1980 and ranks[1].score == 275,
 		"Local leaderboard ranks pilots by their best difficulty-weighted score")
+	check(ranks[0].record_difficulty == "hardest" and ranks[1].record_difficulty == "standard",
+		"Leaderboard shows the historical record difficulty instead of the most recent new-game selection")
+	var hard_row: Control = game.ui.widgets.score_rows.get_child(0)
+	check(hard_row.get_child(2).text == Loc.t(Difficulty.rules("hardest").title)
+		and hard_row.get_child(1).get_rect().end.x <= hard_row.get_child(2).position.x
+		and hard_row.get_child(2).get_rect().end.x + GameUI.SCORE_COLUMN_GAP <= hard_row.get_child(3).position.x,
+		"Translated difficulty has its own column between pilot and score")
+	check(PlayerProfiles.record_difficulty({"best_score":275}, 275).is_empty(), "Old scores with no mode evidence stay unlabeled")
+	check(PlayerProfiles.record_difficulty({"schema":3,"difficulty_records":{"extreme":{"best":275}}}, 275) == "hardest",
+		"Legacy Extreme scores are displayed as Hardest")
+	check(PlayerProfiles.record_difficulty({"schema":4,"difficulty_records":{"standard":{"best":275},"extreme":{"best":275}}}, 275) == "extreme",
+		"Equal record scores display the hardest matching difficulty")
 	play("scores_close")
 	play("profiles")
 	await process_frame

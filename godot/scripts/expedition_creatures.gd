@@ -25,7 +25,8 @@ static func draw(a,e: Dictionary) -> void:
 		var tint := Color.WHITE.lerp(ambient, .07).lerp(Color("ffe4ba"), clampf(float(e.hit) * 3, 0, .45))
 		var styles := ["crawler", "ray", "bell", "crawler", "urchin", "eel"]
 		if cave:
-			var power := .65 + ExpeditionArt.cave_light(e.p, a.world.player) * .35
+			var lamp := ExpeditionArt.cave_lamp(a.world.player, a.world.bank).inverse()
+			var power := .65 + ExpeditionArt.cave_light(lamp * Vector2(e.p)) * .35
 			tint *= Color(power, power, power)
 			a.glow(e.p, 52, Color(e.species_color).lightened(.2), .32)
 		CreatureMotion.draw(a, e, art, styles[int(e.species)], Vector2(100, 75), tint)

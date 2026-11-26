@@ -137,4 +137,11 @@ func test_boss_and_caves(world: FlightWorld) -> void:
 		ExpeditionArt.prepare(biome)
 		var art := ExpeditionArt.surface_ground
 		check(art != null and art.get_size() == Vector2(512,512), "Surface biome has a separate solid material")
-	check(ExpeditionArt.cave_light(Vector2(160,0),Vector2.ZERO) > .9 and ExpeditionArt.cave_light(Vector2(160,150),Vector2.ZERO) == 0, "Cave lamp illuminates ahead and falls off outside its cone")
+	var pilot := Vector2(200, 300)
+	var lamp := ExpeditionArt.cave_lamp(pilot, .1)
+	var into_lamp := lamp.inverse()
+	check(lamp.origin.is_equal_approx(pilot + Vector2(32,0).rotated(.1)), "Cave lamp starts at the banking ship's nose")
+	check(ExpeditionArt.cave_light(into_lamp * (lamp * Vector2(160,0))) > .9, "Cave lamp illuminates ahead along the banking ship")
+	check(ExpeditionArt.cave_light(into_lamp * (pilot - lamp.x * 80)) == 0.0, "Cave lamp casts no beam behind the ship")
+	check(ExpeditionArt.cave_light(Vector2(160,150)) == 0.0, "Cave lamp falls off outside the cone")
+	check(ExpeditionArt.cave_light(Vector2(410,0)) > .5 and ExpeditionArt.cave_light(Vector2(620,0)) == 0.0, "Cave lamp reaches far before softly fading")

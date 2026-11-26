@@ -67,11 +67,26 @@ static func delete(id: String) -> bool:
 static func leaderboard() -> Array:
 	var ranks = rows()
 	for player in ranks:
-		player.score = maxi(0, int(SaveStore.read("profile", player.id).get("best_score", 0)))
+		var profile := SaveStore.read("profile", player.id)
+		player.score = maxi(0, int(profile.get("best_score", 0)))
+		player.record_difficulty = record_difficulty(profile, player.score)
 	ranks.sort_custom(func(a, b):
 		if a.score != b.score: return a.score > b.score
 		return a.name.naturalnocasecmp_to(b.name) < 0)
 	return ranks
+
+static func record_difficulty(profile: Dictionary, score: int) -> String:
+	var records = profile.get("difficulty_records", {})
+	if score <= 0 or not records is Dictionary: return ""
+	var hardest_match := -1
+	var legacy := int(profile.get("schema", 0)) < 4
+	for id in records:
+		var record = records[id]
+		if not Difficulty.MODES.has(id) or not record is Dictionary or int(record.get("best", 0)) != score:
+			continue
+		var mode: String = "hardest" if legacy and id == "extreme" else id
+		hardest_match = maxi(hardest_match, Difficulty.ORDER.find(mode))
+	return Difficulty.ORDER[hardest_match] if hardest_match >= 0 else ""
 
 static func legacy_slots() -> Array[String]:
 	var slots: Array[String] = ["profile", "active", "manual", "checkpoint"]

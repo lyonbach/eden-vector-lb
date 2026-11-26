@@ -7,6 +7,9 @@ signal station_notice_read(key: String)
 const MINT = Color("79edcb")
 const TEXT = Color("e5efeb")
 const MUTED = Color("8da6b2")
+const SCORE_DIFFICULTY_WIDTH := 165.0
+const SCORE_NUMBER_WIDTH := 136.0
+const SCORE_COLUMN_GAP := 18.0
 const StationAlerts = preload("res://scripts/station_notices.gd")
 const NoticeCue = preload("res://scripts/notice_pulse.gd")
 var root: Control
@@ -1187,15 +1190,21 @@ func build_scores(s: Vector2) -> void:
 	close_button(p, "scores_close")
 	text(p, "Bu cihazdaki profiller en iyi sefer puanına göre sıralanır.",
 		Rect2(22, 64, size.x - 44, 38), 15, TEXT).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	text(p, "PİLOT", Rect2(88, 110, size.x - 360, 26), 14, MINT, true)
-	var heading = text(p, "EN İYİ SKOR", Rect2(size.x - 250, 110, 201, 26), 14, MINT, true)
+	var list := Rect2(22, 143, size.x - 44, size.y - 157)
+	var width := list.size.x - 18.0
+	var difficulty_x := width - SCORE_NUMBER_WIDTH - SCORE_DIFFICULTY_WIDTH - SCORE_COLUMN_GAP
+	text(p, "PİLOT", Rect2(88, 110, difficulty_x - 74, 26), 14, MINT, true)
+	var difficulty := text(p, "REKOR ZORLUĞU", Rect2(22 + difficulty_x, 110, SCORE_DIFFICULTY_WIDTH, 26), 14, MINT, true)
+	difficulty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var heading = text(p, "EN İYİ SKOR", Rect2(22 + width - SCORE_NUMBER_WIDTH, 110, SCORE_NUMBER_WIDTH - 8, 26), 14, MINT, true)
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	widgets.score_rows = scroll_rows(p, Rect2(22, 143, size.x - 44, size.y - 157))
+	widgets.score_rows = scroll_rows(p, list)
 
 func show_scores(players: Array, active_id: String) -> void:
 	var rows: VBoxContainer = widgets.score_rows
 	clear_rows(rows)
 	var width: float = rows.get_parent().size.x - 18
+	var difficulty_x := width - SCORE_NUMBER_WIDTH - SCORE_DIFFICULTY_WIDTH - SCORE_COLUMN_GAP
 	for i in players.size():
 		var player: Dictionary = players[i]
 		var row = Panel.new()
@@ -1204,8 +1213,12 @@ func show_scores(players: Array, active_id: String) -> void:
 		row.add_theme_stylebox_override("panel", style(Color("153136") if player.id == active_id else Color("102330")))
 		rows.add_child(row)
 		text(row, str(i + 1), Rect2(13, 5, 45, 35), 17, MINT, true)
-		text(row, player.name, Rect2(66, 5, width - 255, 35), 17, TEXT, true).set_meta("verbatim", true)
-		var score = text(row, str(player.score), Rect2(width - 174, 5, 166, 35), 17, MINT, true)
+		text(row, player.name, Rect2(66, 5, difficulty_x - 74, 35), 17, TEXT, true).set_meta("verbatim", true)
+		var mode: String = player.get("record_difficulty", "")
+		var title: String = Difficulty.rules(mode).title if not mode.is_empty() else "—"
+		var difficulty := text(row, title, Rect2(difficulty_x, 5, SCORE_DIFFICULTY_WIDTH, 35), 16, TEXT)
+		difficulty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		var score = text(row, str(player.score), Rect2(width - SCORE_NUMBER_WIDTH, 5, SCORE_NUMBER_WIDTH - 8, 35), 17, MINT, true)
 		score.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	open_player_panel("scores")
 

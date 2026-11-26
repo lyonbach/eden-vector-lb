@@ -6746,5 +6746,12 @@
     "at": [
       "godot/scripts/pilot_log.gd"
     ]
+  },
+  {
+    "id": 955,
+    "source": "REKOR ZORLUĞU",
+    "at": [
+      "godot/scripts/game_ui.gd"
+    ]
   }
 ]
