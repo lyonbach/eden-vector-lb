@@ -2,6 +2,8 @@
 
 Godot 4.7.2 / GDScript. Mobil yatay arcade uzay keşfi:100 galaksi ×10 stage, madencilik, gemiye özel silahlar, ücretli geliştirme/tamir, bosslar ve isteğe bağlı yüzey/mağara/kurtarma görevleri.
 
+**1.9.11 mağara görüşü ve yüzey canlıları.** Daha geniş far açısı ve yumuşak yansıma mağara zeminiyle tavanını görünür kılar. Altı yüzey canlısı, bacaklarına, yüzgeçlerine ve gövdesine uygun hareket kullanır.
+
 **1.9.10 mağara ışığı ve yeni müzikler.** Uzayan far hüzmesi yakın kayaları daha güçlü aydınlatır. Hüzme dışında madenler loş kalır ve canlıların ışıklı desenleri belirginleşir. Anomaly mağara keşiflerinde, Lost Signal kurtarma ve sonda uçuşlarında çalabilir. İki parça da tam uzunlukta stereo Ogg Vorbis olarak eklenmiştir.
 
 **1.9.9 mağara farları ve skor tablosu.** Farlar daha uzağa ve geminin baktığı yöne ışık verir. Skor tablosu en iyi puanın hangi zorlukta alındığını gösterir.

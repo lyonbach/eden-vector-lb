@@ -144,6 +144,11 @@ func test_boss_and_caves(world: FlightWorld) -> void:
 	check(ExpeditionArt.cave_light(into_lamp * (lamp * Vector2(160,0))) > .9, "Cave lamp illuminates ahead along the banking ship")
 	check(ExpeditionArt.cave_light(into_lamp * (pilot - lamp.x * 80)) == 0.0, "Cave lamp casts no beam behind the ship")
 	check(ExpeditionArt.cave_light(Vector2(160,150)) == 0.0, "Cave lamp falls off outside the cone")
+	check(ExpeditionArt.cave_light(Vector2(320,135)) > .14 and ExpeditionArt.cave_light(Vector2(320,-135)) > .14,
+		"The wider beam catches both cave faces at the same distance")
+	check(ExpeditionArt.cave_light(Vector2(35,150)) == 0.0 and ExpeditionArt.cave_wall_spill(Vector2(35,150)) > .35
+		and ExpeditionArt.cave_wall_spill(Vector2(-180,150)) == 0.0,
+		"Reflected light makes nearby collision edges visible outside the beam")
 	check(ExpeditionArt.cave_light(Vector2(620,0)) > .2 and ExpeditionArt.cave_light(Vector2(790,0)) == 0.0, "Extended cave lamp still fades at its outer edge")
 	check(ExpeditionArt.cave_ore_light(Vector2(160,0)) > .95 and ExpeditionArt.cave_ore_light(Vector2(-50,0)) < .35, "Ore remains visible but dark outside the beam")
 	var near := ExpeditionArt.cave_tint(Vector2(160,0), ExpeditionArt.CAVE_NEAR_AMBIENT, ExpeditionArt.CAVE_NEAR_LAMP, 1)

@@ -233,7 +233,7 @@ static func cave_lamp(pilot: Vector2, bank: float) -> Transform2D:
 	return lamp
 
 static func lamp_spread(distance: float) -> float:
-	return 18.0 + distance * .35
+	return 22.0 + distance * .49
 
 static func cave_light(local: Vector2) -> float:
 	if local.x <= 0.0 or local.x >= LAMP_REACH: return 0.0
@@ -244,8 +244,14 @@ static func cave_light(local: Vector2) -> float:
 static func cave_ore_light(local: Vector2) -> float:
 	return lerpf(.27, 1.0, cave_light(local))
 
-static func cave_tint(local: Vector2, ambient: float, gain: float, alpha: float) -> Color:
-	var lamp := cave_light(local) * gain
+static func cave_wall_spill(local: Vector2) -> float:
+	# Soft reflected light catches the nearby navigable edges outside the main beam.
+	var forward := smoothstep(-105.0, 8.0, local.x) * (1.0 - smoothstep(115.0, 490.0, local.x))
+	var vertical := 1.0 - smoothstep(125.0, 345.0, absf(local.y))
+	return .43 * forward * vertical
+
+static func cave_tint(local: Vector2, ambient: float, gain: float, alpha: float, spill := 0.0) -> Color:
+	var lamp := maxf(cave_light(local), spill) * gain
 	return Color(minf(1, ambient*.80 + lamp), minf(1, ambient*.92 + lamp*.96), minf(1, ambient + lamp*.80), alpha)
 
 static func draw_lamp_haze(painter, lamp: Transform2D) -> void:
@@ -336,7 +342,11 @@ static func draw_terrain_strip(painter, edge: PackedVector2Array, material: Rect
 			uvs.append(material.position + Vector2(u, v) * material.size)
 			var surface_tone := Color(.82,.86,.92) if surface_index == 3 else Color.WHITE
 			var tint := Color(surface_tone.r*shade,surface_tone.g*shade,surface_tone.b*shade,opacity)
-			colors.append(cave_tint(lamp * point, shade*CAVE_NEAR_AMBIENT, shade*CAVE_NEAR_LAMP, opacity) if cave else tint)
+			if cave:
+				var local := lamp * point
+				var reflected: float = [1.0, 1.0, .82, .28, 0.0][row]
+				tint = cave_tint(local, shade*CAVE_NEAR_AMBIENT, shade*CAVE_NEAR_LAMP, opacity, cave_wall_spill(local)*reflected)
+			colors.append(tint)
 	draw_textured_strip(painter, points, uvs, colors, 5, texture if cave else surface_ground)
 
 static func draw_textured_strip(painter, points: PackedVector2Array, uvs: PackedVector2Array,

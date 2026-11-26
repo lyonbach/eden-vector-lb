@@ -27,6 +27,29 @@ func setup(state: RunState) -> void:
 	world.hazard_timer = 999
 	world.gate_timer = 999
 
+func check_surface_pose(species: int) -> void:
+	var art := ExpeditionCreatures.habitat_art(false, ExpeditionBiomes.SURFACE[species]).get_image()
+	if art.is_compressed(): art.decompress()
+	var extent := Vector2(100, 75)
+	var reference := CreatureMotion.surface_pose(species, 0.0, 0.0, extent)
+	var strong_motion := 0.0
+	var mesh_valid := true
+	for sample in range(1, 13):
+		var shape := CreatureMotion.surface_pose(species, sample * .125, 0.0, extent)
+		for i in shape.size():
+			var uv := CreatureMotion.uvs[i]
+			var texel := Vector2i(uv * Vector2(art.get_size() - Vector2i.ONE))
+			if art.get_pixelv(texel).a >= .6:
+				var motion := (shape[i] - shape[27]).distance_to(reference[i] - reference[27])
+				strong_motion = maxf(strong_motion, motion)
+		for i in range(0, CreatureMotion.triangles.size(), 3):
+			var a := shape[CreatureMotion.triangles[i]]
+			var b := shape[CreatureMotion.triangles[i+1]]
+			var c := shape[CreatureMotion.triangles[i+2]]
+			mesh_valid = mesh_valid and (b-a).cross(c-a) > 0.0
+	check(strong_motion >= 11.0, "Opaque body parts visibly deform: " + ExpeditionBiomes.SURFACE[species])
+	check(mesh_valid, "Creature skin remains continuous across the cycle: " + ExpeditionBiomes.SURFACE[species])
+
 func verify() -> void:
 	world = FlightWorld.new()
 	root.add_child(world)
@@ -77,6 +100,7 @@ func verify() -> void:
 	check(not world.enemy_shots[0].has("organic"), "Mechanical enemies still fire ship ordnance")
 
 	for index in 6:
+		check_surface_pose(index)
 		for kind in ["surface", "cave"]:
 			var state := RunState.create()
 			state.exploration.activity = {"type":kind, "biome":index, "seed":17813, "min_duration":90.0, "duration":124.0}

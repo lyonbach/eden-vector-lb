@@ -43,8 +43,8 @@ static func draw(a,e: Dictionary) -> void:
 	if art != null:
 		var ambient: Color = e.get("species_light", profile.light)
 		var tint := Color.WHITE.lerp(ambient, .07).lerp(Color("ffe4ba"), clampf(float(e.hit) * 3, 0, .45))
-		var styles := ["crawler", "ray", "bell", "crawler", "urchin", "eel"]
 		if cave:
+			var styles := ["crawler", "ray", "bell", "crawler", "urchin", "eel"]
 			var lamp := ExpeditionArt.cave_lamp(a.world.player, a.world.bank).inverse()
 			var power := lerpf(.29, .95, ExpeditionArt.cave_light(lamp * Vector2(e.p)))
 			tint *= Color(power, power, power)
@@ -52,7 +52,7 @@ static func draw(a,e: Dictionary) -> void:
 			a.glow(e.p, 54, Color(e.species_color).lightened(.22), .18 * pulse)
 			CreatureMotion.draw(a, e, art, styles[int(e.species)], Vector2(100,75), tint, true, cave_emission(biome,art), pulse)
 		else:
-			CreatureMotion.draw(a, e, art, styles[int(e.species)], Vector2(100,75), tint)
+			CreatureMotion.draw_surface(a, e, art, tint)
 		return
 	var variant=posmod(int(e.get("species_seed",0)),3)
 	a.draw_set_transform(e.p,sin(e.age*2)*.12,Vector2(1+variant*.09,1-variant*.045))

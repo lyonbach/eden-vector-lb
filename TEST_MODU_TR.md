@@ -1,12 +1,12 @@
-# Galaxy Miner 1.9.10 — F6 hızlı ilerleme testi
+# Galaxy Miner 1.9.11 — F6 hızlı ilerleme testi
 
-GitHub’da `codex/cave-light-and-music-1-9-10` dalını seçip **Code → Download ZIP** ile bütün projeyi indir, ZIP’i aç. Depo özel olduğundan erişimi olan GitHub hesabınla giriş yap. Godot 4.7.2 kurulu olmalı.
+GitHub’da `codex/cave-visibility-and-creatures-1-9-11` dalını seçip **Code → Download ZIP** ile bütün projeyi indir, ZIP’i aç. Depo özel olduğundan erişimi olan GitHub hesabınla giriş yap. Godot 4.7.2 kurulu olmalı.
 
 - Mac: kökteki **GalaxyMiner-F6-Test.command** dosyasına çift tıkla. Godot.app Applications, Desktop veya Downloads klasöründe olabilir.
 - Windows: **GalaxyMiner-F6-Test.bat** dosyasını aç. Godot çalıştırıcısını proje köküne **Godot.exe** adıyla koy veya PATH üzerinde `godot` olarak bulundur.
 - Diğer sistemler: proje kökünden `godot --path godot --script res://tools/flow_test_session.gd`.
 
-Pencere başlığında **Galaxy Miner 1.9.10 — Akış Testi / F6** görünmeli. İlk kullanımda gerekirse Godot editöründe `godot/project.godot` projesini içe aktar.
+Pencere başlığında **Galaxy Miner 1.9.11 — Akış Testi / F6** görünmeli. İlk kullanımda gerekirse Godot editöründe `godot/project.godot` projesini içe aktar.
 
 ## Kontroller
 

@@ -11,6 +11,15 @@ const PROFILES := {
 	"eel": Vector3(5.2, 12.0, 2.5),
 	"urchin": Vector3(3.4, 1.7, 6.0),
 }
+# Beat rate, spine bend, fin or leg stroke, and body contraction for each surface creature.
+const SURFACE_PROFILES := [
+	Vector4(6.2, 8.0, 16.0, .030), # Obsidian beetle
+	Vector4(4.2, 8.5, 29.0, .025), # Glacier ray
+	Vector4(3.7, 13.0, 18.0, .090), # Mycelium jelly
+	Vector4(5.0, 10.0, 28.0, .030), # Dune ray
+	Vector4(4.0, 13.0, 24.0, .035), # Leviathan ray
+	Vector4(4.6, 20.0, 10.0, .040), # Tidal eel
+]
 
 static var uvs := make_uvs()
 static var triangles := make_triangles()
@@ -47,12 +56,39 @@ static func pose(style: String, time: float, phase: float, extent: Vector2, face
 		points.append(local)
 	return points
 
+static func surface_pose(species: int, time: float, phase: float, extent: Vector2) -> PackedVector2Array:
+	var profile: Vector4 = SURFACE_PROFILES[species]
+	var beat := time * profile.x + phase
+	var stretch := Vector2(1.0 + cos(beat) * profile.w, 1.0 + sin(beat) * profile.w)
+	var points := PackedVector2Array()
+	for uv in uvs:
+		var local := (uv - Vector2.ONE * .5) * extent
+		var spine := smoothstep(.06, .94, uv.x)
+		local.y += sin(beat - uv.x * 6.3) * spine * profile.y
+		if species == 0:
+			var legs := maxf(0.0, uv.y - .46) * 1.85
+			var step := beat - uv.x * 10.0
+			local += Vector2(sin(step) * 9.0, cos(step) * profile.z) * legs
+		else:
+			var wing := smoothstep(.04, .35, uv.x) * (1.0 - smoothstep(.65, 1.0, uv.x))
+			local.y += (uv.y * 2.0 - 1.0) * cos(beat - uv.x * 3.8) * wing * profile.z
+		points.append(local * stretch)
+	return points
+
+static func draw_surface(painter, entity: Dictionary, texture: Texture2D, tint: Color) -> void:
+	var points := surface_pose(int(entity.species), float(entity.age), float(entity.phase), Vector2(100,75))
+	draw_mesh(painter, entity, texture, points, tint, null, 1.0)
+
 static func draw(painter, entity: Dictionary, texture: Texture2D, style: String, extent: Vector2, tint: Color,
 		face_left := true, emission: Texture2D = null, pulse := 1.0) -> void:
+	var points := pose(style, float(entity.age), float(entity.phase), extent, face_left)
+	draw_mesh(painter, entity, texture, points, tint, emission, pulse)
+
+static func draw_mesh(painter, entity: Dictionary, texture: Texture2D, points: PackedVector2Array,
+		tint: Color, emission: Texture2D, pulse: float) -> void:
 	var age := float(entity.age)
 	var phase := float(entity.phase)
 	var drift := Vector2(sin(age * 2.2 + phase) * 2.0, sin(age * 2.8 + phase) * 4.0)
-	var points := pose(style, age, phase, extent, face_left)
 	painter.draw_set_transform(entity.p + drift, sin(age * 1.9 + phase) * .085)
 	var colors := PackedColorArray()
 	colors.resize(points.size())
