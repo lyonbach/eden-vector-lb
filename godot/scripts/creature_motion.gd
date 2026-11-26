@@ -47,7 +47,8 @@ static func pose(style: String, time: float, phase: float, extent: Vector2, face
 		points.append(local)
 	return points
 
-static func draw(painter, entity: Dictionary, texture: Texture2D, style: String, extent: Vector2, tint: Color, face_left := true) -> void:
+static func draw(painter, entity: Dictionary, texture: Texture2D, style: String, extent: Vector2, tint: Color,
+		face_left := true, emission: Texture2D = null, pulse := 1.0) -> void:
 	var age := float(entity.age)
 	var phase := float(entity.phase)
 	var drift := Vector2(sin(age * 2.2 + phase) * 2.0, sin(age * 2.8 + phase) * 4.0)
@@ -58,4 +59,8 @@ static func draw(painter, entity: Dictionary, texture: Texture2D, style: String,
 	colors.fill(tint)
 	RenderingServer.canvas_item_add_triangle_array(painter.get_canvas_item(), triangles, points, colors, uvs,
 		PackedInt32Array(), PackedFloat32Array(), texture.get_rid())
+	if emission != null:
+		colors.fill(Color(1, 1, 1, pulse))
+		RenderingServer.canvas_item_add_triangle_array(painter.get_canvas_item(), triangles, points, colors, uvs,
+			PackedInt32Array(), PackedFloat32Array(), emission.get_rid())
 	painter.draw_set_transform(Vector2.ZERO)

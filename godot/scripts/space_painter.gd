@@ -200,6 +200,7 @@ func _draw() -> void:
 	var size = get_viewport_rect().size
 	draw_rect(Rect2(Vector2.ONE * -8, size + Vector2.ONE * 16), Color("060d16"))
 	var local_scene=world!=null and world.run!=null and mode!="menu" and mode!="story" and ExpeditionLog.active(world.run) and world.run.exploration.activity.type in ["surface","cave"]
+	var cave_scene: bool = local_scene and world.run.exploration.activity.type == "cave"
 	if local_scene:ExpeditionArt.background(self)
 	else:draw_space(size)
 	if mode=="menu":return
@@ -227,9 +228,12 @@ func _draw() -> void:
 		for i in 8:
 			var angle = clock * 0.12 + i * TAU / 8
 			draw_arc(world.player, world.run.magnet_radius(), angle, angle + 0.30, 10, Color("79d8c916"), 1, true)
-	draw_mineral_tractor()
+	var lamp := ExpeditionArt.cave_lamp(world.player, world.bank).inverse() if cave_scene else Transform2D.IDENTITY
+	draw_mineral_tractor(cave_scene, lamp)
 	for ore in world.minerals:
-		if not ore.dead: mineral(ore)
+		if not ore.dead:
+			var exposure := ExpeditionArt.cave_ore_light(lamp * Vector2(ore.p)) if cave_scene else 1.0
+			mineral(ore, exposure)
 	for missile in world.missiles:
 		if missile.trail.size() > 1:
 			draw_polyline(PackedVector2Array(missile.trail), Color("8bd9dca0"), 3.2, true)
@@ -318,13 +322,14 @@ func _draw() -> void:
 	if mode not in ["defeat", "game_over"]:
 		ship(world.run.ship_id, world.player, 0.43, world.bank, 0.5 if world.invulnerable > 0 and sin(clock * 32) > 0 else 1.0, player_thrust)
 		draw_set_transform(Vector2.ZERO)
-		if local_scene and world.run.exploration.activity.type == "cave":
+		if cave_scene:
 			ExpeditionArt.draw_headlamps(self, world.player, world.bank)
 		for ore in world.minerals.slice(0, 24):
 			var distance = world.player.distance_to(ore.p)
 			if distance < 150:
 				var surface = world.player + (ore.p - world.player).normalized() * 18
-				glow(surface, 38, Catalog.MINERALS[ore.type].color, (1 - distance / 150) * 0.28)
+				var exposure := ExpeditionArt.cave_ore_light(lamp * Vector2(ore.p)) if cave_scene else 1.0
+				glow(surface, 38, Catalog.MINERALS[ore.type].color, (1 - distance / 150) * .28 * exposure)
 		if world.run.side_level > 0:
 			var spec = world.run.side_weapon()
 			for side in [-1, 1]:
@@ -507,7 +512,7 @@ func asteroid(entity: Dictionary) -> void:
 		draw_arc(entity.p, r * 1.18, clock * 0.6, clock * 0.6 + PI * 1.3, 40, Color(color, 0.65), 1.5, true)
 		flight_label(entity.p+Vector2(-r,-r-18),AsteroidCatalog.SPECIAL[special].name,13,color)
 
-func draw_mineral_tractor() -> void:
+func draw_mineral_tractor(cave: bool = false, lamp: Transform2D = Transform2D.IDENTITY) -> void:
 	var radius = world.run.magnet_radius()
 	var links := 0
 	for ore in world.minerals:
@@ -515,6 +520,7 @@ func draw_mineral_tractor() -> void:
 		if ore.dead or distance <= 31 or distance >= radius or not world.obstacles.trace(ore.p,world.player,2).is_empty(): continue
 		var tint: Color = Catalog.MINERALS[ore.type].color
 		var strength = .50 + .50 * (1.0 - distance / radius)
+		if cave: strength *= maxf(.56, ExpeditionArt.cave_ore_light(lamp * Vector2(ore.p)))
 		var direction = (ore.p - world.player).normalized()
 		var receiver = world.player + direction * 26
 		var mineral_at: Vector2 = ore.p - direction * 14
@@ -526,40 +532,41 @@ func draw_mineral_tractor() -> void:
 		links += 1
 		if links >= 6: break
 
-func mineral(ore: Dictionary) -> void:
+func mineral(ore: Dictionary, exposure: float = 1.0) -> void:
 	var c: Color = Catalog.MINERALS[ore.type].color
+	var shade := Color(exposure, exposure, exposure)
 	var p: Vector2 = ore.p + Vector2(0, sin(ore.age * 2.4 + ore.spin) * 2)
 	var r = 12.0 + mini(ore.value, 3) * 2
 	draw_set_transform(p)
 	# Dense lanes keep every crystal and readable label, with fewer halo strokes.
 	var crowded=world.minerals.size()>72
-	glow(Vector2.ZERO, r * (1.6 if crowded else 2.1), c, .18 if crowded else .27)
+	glow(Vector2.ZERO, r * (1.6 if crowded else 2.1), c, (.18 if crowded else .27) * exposure * exposure)
 	for i in (1 if crowded else 3):
 		var angle = ore.age * 0.45 + i * TAU / 3
-		draw_arc(Vector2.ZERO, r + 7, angle, angle + 0.9, 12, Color(c, 0.55), 1, true)
+		draw_arc(Vector2.ZERO, r + 7, angle, angle + 0.9, 12, Color(c * shade, .55 * exposure), 1, true)
 	if ore.type == "ferrite":
-		poly([Vector2(-1, -0.32) * r, Vector2(-0.5, -0.85) * r, Vector2(0.55, -0.65) * r, Vector2(1, 0) * r, Vector2(0.35, 0.72) * r, Vector2(-0.55, 0.6) * r], c.darkened(0.14), Color("f9e4b9"))
-		poly([Vector2(-0.5, -0.85) * r, Vector2(-0.12, 0) * r, Vector2(0.55, -0.65) * r], c.lightened(0.5))
-		poly([Vector2(-0.12, 0) * r, Vector2(1, 0) * r, Vector2(0.35, 0.72) * r], c.darkened(0.45))
+		poly([Vector2(-1, -0.32) * r, Vector2(-0.5, -0.85) * r, Vector2(0.55, -0.65) * r, Vector2(1, 0) * r, Vector2(0.35, 0.72) * r, Vector2(-0.55, 0.6) * r], c.darkened(0.14)*shade, Color("f9e4b9")*shade)
+		poly([Vector2(-0.5, -0.85) * r, Vector2(-0.12, 0) * r, Vector2(0.55, -0.65) * r], c.lightened(0.5)*shade)
+		poly([Vector2(-0.12, 0) * r, Vector2(1, 0) * r, Vector2(0.35, 0.72) * r], c.darkened(0.45)*shade)
 	elif ore.type == "crystal":
-		poly([Vector2(-0.9, -0.18) * r, Vector2(-0.45, -0.8) * r, Vector2(0, 0.63) * r, Vector2(-0.55, 0.8) * r], c.darkened(0.25), c.lightened(0.2))
-		poly([Vector2(0.2, -1.05) * r, Vector2(0.7, -0.4) * r, Vector2(0.35, 0.9) * r, Vector2(-0.3, 0.4) * r], c, Color("d4fff1"))
-		poly([Vector2(0.2, -1.05) * r, Vector2(0.12, 0.38) * r, Vector2(-0.3, 0.4) * r], c.lightened(0.5))
-		poly([Vector2(0.6, -0.25) * r, Vector2(1.05, 0) * r, Vector2(0.7, 0.7) * r, Vector2(0.35, 0.9) * r], c.darkened(0.3), c)
+		poly([Vector2(-0.9, -0.18) * r, Vector2(-0.45, -0.8) * r, Vector2(0, 0.63) * r, Vector2(-0.55, 0.8) * r], c.darkened(0.25)*shade, c.lightened(0.2)*shade)
+		poly([Vector2(0.2, -1.05) * r, Vector2(0.7, -0.4) * r, Vector2(0.35, 0.9) * r, Vector2(-0.3, 0.4) * r], c*shade, Color("d4fff1")*shade)
+		poly([Vector2(0.2, -1.05) * r, Vector2(0.12, 0.38) * r, Vector2(-0.3, 0.4) * r], c.lightened(0.5)*shade)
+		poly([Vector2(0.6, -0.25) * r, Vector2(1.05, 0) * r, Vector2(0.7, 0.7) * r, Vector2(0.35, 0.9) * r], c.darkened(0.3)*shade, c*shade)
 	elif ore.type == "cobalt":
-		poly([Vector2(0, -1) * r, Vector2(0.8, 0) * r, Vector2(0, 1) * r, Vector2(-0.8, 0) * r], c.darkened(0.1), Color("ffe2f4"))
-		poly([Vector2(0, -1) * r, Vector2.ZERO, Vector2(-0.8, 0) * r], c.lightened(0.45))
-		poly([Vector2(0.8, 0) * r, Vector2.ZERO, Vector2(0, 1) * r], c.darkened(0.45))
+		poly([Vector2(0, -1) * r, Vector2(0.8, 0) * r, Vector2(0, 1) * r, Vector2(-0.8, 0) * r], c.darkened(0.1)*shade, Color("ffe2f4")*shade)
+		poly([Vector2(0, -1) * r, Vector2.ZERO, Vector2(-0.8, 0) * r], c.lightened(0.45)*shade)
+		poly([Vector2(0.8, 0) * r, Vector2.ZERO, Vector2(0, 1) * r], c.darkened(0.45)*shade)
 	else:
 		var points: Array = []
 		for i in 6: points.append(Vector2.from_angle(-PI / 2 + i * TAU / 6) * r)
-		poly(points, c, Color("ece3ff"))
-		poly([Vector2(0, -0.57) * r, Vector2(0.48, 0) * r, Vector2(0, 0.57) * r, Vector2(-0.48, 0) * r], c.darkened(0.5), c.lightened(0.3))
+		poly(points, c*shade, Color("ece3ff")*shade)
+		poly([Vector2(0, -0.57) * r, Vector2(0.48, 0) * r, Vector2(0, 0.57) * r, Vector2(-0.48, 0) * r], c.darkened(0.5)*shade, c.lightened(0.3)*shade)
 	var label_size=ViewportLayout.flight_label_size(12)
 	var label=Catalog.MINERALS[ore.type].symbol
 	var width=font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,label_size).x
-	draw_rect(Rect2(-width*.5-6,r+9,width+12,label_size+7),Color("06131be8"))
-	draw_string(font,Vector2(-width*.5,r+label_size+10),label,HORIZONTAL_ALIGNMENT_LEFT,-1,label_size,c)
+	draw_rect(Rect2(-width*.5-6,r+9,width+12,label_size+7),Color("06131b", .91 * maxf(.62,exposure)))
+	draw_string(font,Vector2(-width*.5,r+label_size+10),label,HORIZONTAL_ALIGNMENT_LEFT,-1,label_size,c.darkened(1.0-maxf(.43,exposure)))
 	draw_set_transform(Vector2.ZERO)
 
 func drone(entity: Dictionary) -> void:

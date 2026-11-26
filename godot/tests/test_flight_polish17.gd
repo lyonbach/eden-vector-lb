@@ -37,6 +37,8 @@ func test() -> void:
 		check(boss_heard.size() > 1, "Boss music has variety")
 	check(giant_count >= 300 and giant_count <= 340, "Large rock events are present but sparse across the campaign")
 	var exploration_scores := {}
+	var rescue_scores := {}
+	var probe_scores := {}
 	var encounter_scores := {}
 	for galaxy in 6:
 		s.galaxy = galaxy
@@ -47,10 +49,28 @@ func test() -> void:
 				s.exploration.activity = {"type": kind}
 				exploration_scores[MusicCatalog.flight(s)] = true
 				s.exploration.activity = {}
+			s.exploration.activity = {"type":"rescue"}
+			rescue_scores[MusicCatalog.flight(s)] = true
+			s.exploration.activity = {"type":"probe"}
+			probe_scores[MusicCatalog.flight(s)] = true
+			s.exploration.activity = {}
 	check(exploration_scores.has("unknown_planet") and exploration_scores.has("particles"),
 		"New full-length tracks are reachable through ordinary surface and cave missions")
 	check(exploration_scores.has("digital_dojo") and exploration_scores.has("sector_7_glitch") and exploration_scores.has("hyperspace"),
 		"Exploration rotation retains the previous scores alongside the new music")
+	check(exploration_scores.has("anomaly"), "Anomaly reaches regular cave expeditions")
+	check(rescue_scores.has("lost_signal") and rescue_scores.has("escape") and rescue_scores.has("sector_1"),
+		"Rescue voyages rotate Lost Signal with their existing music")
+	check(probe_scores.has("lost_signal") and probe_scores.has("sector_1"),
+		"Probe flights can play either Lost Signal or the previous score")
+	s.galaxy = 0
+	s.route = 2
+	for stage in [4, 7]:
+		s.stage = stage
+		s.exploration.activity = ExpeditionLog.offer(s)
+		check(MusicCatalog.flight(s) == ("anomaly" if stage == 4 else "lost_signal"),
+			"The first galaxy schedules both new tracks through real optional missions")
+		s.exploration.activity = {}
 	check(encounter_scores.has("unknown_planet_boss") and encounter_scores.has("boss"),
 		"Intermediate boss fights rotate both original and new battle tracks")
 	s.galaxy = 0

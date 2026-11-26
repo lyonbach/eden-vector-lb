@@ -144,4 +144,14 @@ func test_boss_and_caves(world: FlightWorld) -> void:
 	check(ExpeditionArt.cave_light(into_lamp * (lamp * Vector2(160,0))) > .9, "Cave lamp illuminates ahead along the banking ship")
 	check(ExpeditionArt.cave_light(into_lamp * (pilot - lamp.x * 80)) == 0.0, "Cave lamp casts no beam behind the ship")
 	check(ExpeditionArt.cave_light(Vector2(160,150)) == 0.0, "Cave lamp falls off outside the cone")
-	check(ExpeditionArt.cave_light(Vector2(410,0)) > .5 and ExpeditionArt.cave_light(Vector2(620,0)) == 0.0, "Cave lamp reaches far before softly fading")
+	check(ExpeditionArt.cave_light(Vector2(620,0)) > .2 and ExpeditionArt.cave_light(Vector2(790,0)) == 0.0, "Extended cave lamp still fades at its outer edge")
+	check(ExpeditionArt.cave_ore_light(Vector2(160,0)) > .95 and ExpeditionArt.cave_ore_light(Vector2(-50,0)) < .35, "Ore remains visible but dark outside the beam")
+	var near := ExpeditionArt.cave_tint(Vector2(160,0), ExpeditionArt.CAVE_NEAR_AMBIENT, ExpeditionArt.CAVE_NEAR_LAMP, 1)
+	var distant := ExpeditionArt.cave_tint(Vector2(160,0), ExpeditionArt.CAVE_BACK_AMBIENT, ExpeditionArt.CAVE_BACK_LAMP, 1)
+	check(near.get_luminance() > distant.get_luminance() * 1.5, "Near walls catch more light than the distant panorama")
+	for cave in ExpeditionBiomes.CAVES:
+		var art := ExpeditionCreatures.habitat_art(true, cave)
+		var emission := ExpeditionCreatures.cave_emission(cave, art)
+		var image := emission.get_image()
+		check(image.detect_alpha() == Image.ALPHA_BLEND and emission == ExpeditionCreatures.cave_emission(cave, art),
+			"Each cave creature reuses a translucent emissive layer")

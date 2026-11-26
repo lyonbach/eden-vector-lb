@@ -52,6 +52,28 @@
       "pcm_sha256": "bfd516ce542695cc09a1031736b53726d01a175d91f1d8c19d51397738a801f6",
       "vorbis_quality": 6,
       "ogg_sha256": "0a292119415ed27b181776bd60e6e416c6b92ed96824d8376563c6bb08d497b0"
+    },
+    {
+      "id": "anomaly",
+      "source_file": "Anomaly.wav",
+      "frames": 4992000,
+      "sample_rate": 48000,
+      "channels": 2,
+      "wav_sha256": "625bed50a08beaba340fbef90fb9cea1da46c1bf292977e30eaa5293d52cf090",
+      "pcm_sha256": "7d344f0cad8987d553caa554c07cd8f2b2726c5f54471be48191fe6a598c482c",
+      "vorbis_quality": 5,
+      "ogg_sha256": "af6f98f3a9393975e7edef1d1931a96eaef551c67dab5388a837b5827d57adcd"
+    },
+    {
+      "id": "lost_signal",
+      "source_file": "Lost signal.wav",
+      "frames": 8780160,
+      "sample_rate": 48000,
+      "channels": 2,
+      "wav_sha256": "def03a3bae9462e44afddbd210a160bf714b37a1adc140d9de4f4cfe18e2b3ad",
+      "pcm_sha256": "6332b032b4ab44f13e6c8524e6b90b6b1cbf793c22f411c649f5525fe8ed1c61",
+      "vorbis_quality": 5,
+      "ogg_sha256": "417a0181da3d86b3cc6ec542ae7667cc02b3c245a4aa0ef54ea350375ba95188"
     }
   ]
 }

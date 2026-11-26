@@ -2,9 +2,11 @@ class_name ExpeditionCreatures
 extends RefCounted
 
 static var art_cache: Dictionary = {}
+static var emission_cache: Dictionary = {}
 
 static func clear_cache() -> void:
 	art_cache.clear()
+	emission_cache.clear()
 
 static func habitat_art(cave: bool, biome: String) -> Texture2D:
 	var key = ("cave_" if cave else "surface_") + biome
@@ -14,6 +16,24 @@ static func habitat_art(cave: bool, biome: String) -> Texture2D:
 		if art_cache.size() >= 4: art_cache.erase(art_cache.keys()[0])
 		art_cache[key] = load(path)
 	return art_cache[key]
+
+static func cave_emission(biome: String, art: Texture2D) -> Texture2D:
+	if emission_cache.has(biome):
+		return emission_cache[biome]
+	# Only the bright markings emit. The same warped mesh moves skin and light together.
+	var source := art.get_image()
+	if source.is_compressed(): source.decompress()
+	source.resize(192,144,Image.INTERPOLATE_BILINEAR)
+	var emission := Image.create_empty(192,144,false,Image.FORMAT_RGBA8)
+	for y in emission.get_height():
+		for x in emission.get_width():
+			var pixel := source.get_pixel(x,y)
+			if pixel.a <= .02: continue
+			var energy := smoothstep(.50, .94, pixel.v) * lerpf(.50, 1.0, pixel.s)
+			emission.set_pixel(x,y,Color(pixel.lightened(.18),pixel.a * energy))
+	var layer := ImageTexture.create_from_image(emission)
+	emission_cache[biome] = layer
+	return layer
 
 static func draw(a,e: Dictionary) -> void:
 	var profile: Dictionary = ExpeditionBiomes.for_world(a.world)
@@ -26,17 +46,13 @@ static func draw(a,e: Dictionary) -> void:
 		var styles := ["crawler", "ray", "bell", "crawler", "urchin", "eel"]
 		if cave:
 			var lamp := ExpeditionArt.cave_lamp(a.world.player, a.world.bank).inverse()
-			var power := .65 + ExpeditionArt.cave_light(lamp * Vector2(e.p)) * .35
+			var power := lerpf(.29, .95, ExpeditionArt.cave_light(lamp * Vector2(e.p)))
 			tint *= Color(power, power, power)
-			a.glow(e.p, 52, Color(e.species_color).lightened(.2), .32)
-		CreatureMotion.draw(a, e, art, styles[int(e.species)], Vector2(100, 75), tint)
-		if cave:
-			var color := Color(e.species_color).lightened(.38)
-			for i in 3:
-				var pulse := .65 + sin(float(e.age)*3.2 - i*.85) * .30
-				var light: Vector2 = e.p + Vector2(-15 + i*13, sin(float(e.age)*3+i*.64)*5 + (i%2)*7-3)
-				a.glow(light, 13, color, pulse)
-				a.draw_circle(light, 1.8, Color(color.lightened(.45), pulse), true, -1, true)
+			var pulse := .71 + sin(float(e.age) * (2.5 + float(e.species)*.19) + float(e.phase)) * .19
+			a.glow(e.p, 54, Color(e.species_color).lightened(.22), .18 * pulse)
+			CreatureMotion.draw(a, e, art, styles[int(e.species)], Vector2(100,75), tint, true, cave_emission(biome,art), pulse)
+		else:
+			CreatureMotion.draw(a, e, art, styles[int(e.species)], Vector2(100,75), tint)
 		return
 	var variant=posmod(int(e.get("species_seed",0)),3)
 	a.draw_set_transform(e.p,sin(e.age*2)*.12,Vector2(1+variant*.09,1-variant*.045))

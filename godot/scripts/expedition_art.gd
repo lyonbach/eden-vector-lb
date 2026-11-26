@@ -13,7 +13,11 @@ const TERRAIN_SPACING := 12.0
 const TERRAIN_REPEAT := 920.0
 const TERRAIN_BLEND := 90.0
 const LAMP_NOSE := 32.0
-const LAMP_REACH := 620.0
+const LAMP_REACH := 790.0
+const CAVE_BACK_AMBIENT := .24
+const CAVE_BACK_LAMP := .34
+const CAVE_NEAR_AMBIENT := .39
+const CAVE_NEAR_LAMP := .94
 # UV windows stay inside the solid rock, ice, sand or roots of each panorama.
 const SURFACE_MATERIALS := [
 	Rect2(.08, .66, .84, .33), Rect2(.48, .67, .50, .32), Rect2(.55, .71, .43, .28),
@@ -220,7 +224,7 @@ static func draw_panorama_strip(painter, height: float, region: Rect2, profile: 
 			var point := Vector2(x, height*v)
 			points.append(point)
 			uvs.append(region.position + Vector2(u, image_v) * region.size)
-			colors.append(cave_tint(lamp * point, .29, .77, alpha))
+			colors.append(cave_tint(lamp * point, CAVE_BACK_AMBIENT, CAVE_BACK_LAMP, alpha))
 	draw_textured_strip(painter, points, uvs, colors, rows, texture)
 
 static func cave_lamp(pilot: Vector2, bank: float) -> Transform2D:
@@ -229,13 +233,16 @@ static func cave_lamp(pilot: Vector2, bank: float) -> Transform2D:
 	return lamp
 
 static func lamp_spread(distance: float) -> float:
-	return 18.0 + distance * .37
+	return 18.0 + distance * .35
 
 static func cave_light(local: Vector2) -> float:
 	if local.x <= 0.0 or local.x >= LAMP_REACH: return 0.0
 	var cone := 1.0 - smoothstep(.32, 1.0, absf(local.y) / lamp_spread(local.x))
-	var reach := smoothstep(0.0, 42.0, local.x) * (1.0 - smoothstep(205.0, LAMP_REACH, local.x))
+	var reach := smoothstep(0.0, 42.0, local.x) * (1.0 - smoothstep(225.0, LAMP_REACH, local.x))
 	return cone * reach
+
+static func cave_ore_light(local: Vector2) -> float:
+	return lerpf(.27, 1.0, cave_light(local))
 
 static func cave_tint(local: Vector2, ambient: float, gain: float, alpha: float) -> Color:
 	var lamp := cave_light(local) * gain
@@ -245,11 +252,11 @@ static func draw_lamp_haze(painter, lamp: Transform2D) -> void:
 	# Use the same beam profile on the haze, walls and nearby creatures.
 	var points := PackedVector2Array()
 	var colors := PackedColorArray()
-	for distance in [0.0, 42.0, 165.0, 285.0, 455.0, LAMP_REACH]:
+	for distance in [0.0, 42.0, 165.0, 290.0, 470.0, 650.0, LAMP_REACH]:
 		for height in [-1.0, -.44, 0.0, .44, 1.0]:
 			var local := Vector2(distance, lamp_spread(distance) * height)
 			points.append(lamp * local)
-			colors.append(Color(.91, .92, .76, .19 * cave_light(local)))
+			colors.append(Color(.91, .92, .76, .17 * cave_light(local)))
 	draw_textured_strip(painter, points, PackedVector2Array(), colors, 5, null)
 
 static func draw_headlamps(painter, pilot: Vector2, bank: float) -> void:
@@ -329,7 +336,7 @@ static func draw_terrain_strip(painter, edge: PackedVector2Array, material: Rect
 			uvs.append(material.position + Vector2(u, v) * material.size)
 			var surface_tone := Color(.82,.86,.92) if surface_index == 3 else Color.WHITE
 			var tint := Color(surface_tone.r*shade,surface_tone.g*shade,surface_tone.b*shade,opacity)
-			colors.append(cave_tint(lamp * point, shade*.42, shade*.84, opacity) if cave else tint)
+			colors.append(cave_tint(lamp * point, shade*CAVE_NEAR_AMBIENT, shade*CAVE_NEAR_LAMP, opacity) if cave else tint)
 	draw_textured_strip(painter, points, uvs, colors, 5, texture if cave else surface_ground)
 
 static func draw_textured_strip(painter, points: PackedVector2Array, uvs: PackedVector2Array,
@@ -364,10 +371,14 @@ static func objectives(a) -> void:
 			var hp=float(w.mission.get("hp",100))/100
 			a.draw_line(w.mission.p+Vector2(-30,45),w.mission.p+Vector2(-30+60*hp,45),Color("79edcb"),3,true)
 		else:
+			var cave: bool = w.run.exploration.activity.type == "cave"
+			var lamp := cave_lamp(w.player, w.bank).inverse() if cave else Transform2D.IDENTITY
 			for node in w.mission.get("nodes",[]):
-				a.glow(node.p,50,Color("c4a1ff"),.35)
-				a.draw_arc(node.p,34,a.clock,a.clock+TAU*.8,32,Color("d7c4ff"),2,true)
-				a.poly([node.p+Vector2(-8,0),node.p+Vector2(0,-14),node.p+Vector2(8,0),node.p+Vector2(0,14)],Color("d6c2ff"))
+				var exposure := lerpf(.42, 1.0, cave_light(lamp * Vector2(node.p))) if cave else 1.0
+				var shade := Color(exposure, exposure, exposure)
+				a.glow(node.p,50,Color("c4a1ff"),.35*exposure)
+				a.draw_arc(node.p,34,a.clock,a.clock+TAU*.8,32,Color("d7c4ff")*shade,2,true)
+				a.poly([node.p+Vector2(-8,0),node.p+Vector2(0,-14),node.p+Vector2(8,0),node.p+Vector2(0,14)],Color("d6c2ff")*shade)
 			if not w.mission.nodes.is_empty():
 				var target:Vector2=w.mission.nodes[0].p
 				var delta=target-w.player

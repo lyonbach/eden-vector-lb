@@ -59,19 +59,22 @@ func tests():
   sound.effect("explosion_boss")
  sound.last_blast -= 100
  sound.effect("rock_small")
- check(sound.counters.get("rock_small",0)==1 and sound.pools.blast.all(func(v):return v.get_meta("blast_priority",0)==4),"Small blasts cannot steal a busy boss-blast voice")
+ var boss_priority = SoundSystem.BLAST_PRIORITY.explosion_boss
+ check(sound.counters.get("rock_small",0)==1 and sound.pools.blast.all(func(v):return v.get_meta("blast_priority",0)==boss_priority),"Small blasts cannot steal a busy boss-blast voice")
  sound.stop_all();sound.repeat_music()
  check(not sound.music.playing and sound.music.stream==null,"Shutdown cannot restart a finished music track")
  sound.queue_free();menu_stream=null;await process_frame;await create_timer(.2).timeout
  check(AudioServer.bus_count==bus_count and AudioServer.get_bus_effect_count(0)==master_effects,"Shutdown removes only the owned SFX bus")
- SaveStore.directory_override="res://tests/.tmp/music-polish"
+ SaveStore.directory_override="res://tests/.tmp/music-polish-%d" % Time.get_ticks_usec()
  var game=load("res://scenes/main.tscn").instantiate()
+ game.animate_transitions=false
  root.add_child(game);await process_frame
- var home=game.audio.music.stream
+ var home_path:String=game.audio.music.stream.resource_path
  game._on_action("story_replay","")
  check(game.ui.opening.visible and game.audio.track.is_empty() and not game.audio.music.playing,"The cinematic's own score replaces the menu music")
- game.animate_transitions=false;game.finish_story()
- check(game.audio.track=="menu" and game.audio.music.stream==home and game.audio.music.playing,"Leaving the cinematic restores the menu music")
- game.queue_free();home=null;await process_frame;await create_timer(.2).timeout
+ game.finish_story()
+ await process_frame
+ check(game.audio.track=="menu" and game.audio.music.stream.resource_path==home_path and game.audio.music.playing,"Leaving the cinematic restores the menu music")
+ game.queue_free();await process_frame;await create_timer(.2).timeout
  AudioServer.set_bus_volume_db(0,0);AudioServer.set_bus_mute(0,false)
  print("OGG MUSIC NATIVE TESTS: %d passed, %d failed"%[passed,failed]);quit(1 if failed else 0)
