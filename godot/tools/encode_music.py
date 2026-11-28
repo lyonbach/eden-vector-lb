@@ -15,7 +15,8 @@ target.mkdir(exist_ok=True)
 tracks = [(root / track["file"], track["id"], 8) for track in json.loads((root / "original_music.json").read_text())["tracks"]]
 if args.additional_sources:
     tracks.extend((args.additional_sources / track["source_file"], track["id"], track.get("vorbis_quality", 8))
-                  for track in json.loads((root / "music_additions.json").read_text())["tracks"])
+                  for track in json.loads((root / "music_additions.json").read_text())["tracks"]
+                  if "wav_sha256" in track)
 if args.only:
     unknown = set(args.only) - {track[1] for track in tracks}
     if unknown:

@@ -421,6 +421,7 @@
   "SONRAKİ STAGE →": "NEXT STAGE →",
   "%s TAMAMLANDI.": "%s COMPLETE.",
   "%s yenildi. Gemini seç, ateşsiz kuşağı aş. Çıkış hangarında mineral karşılığı bakım yap.": "%s defeated. Choose a ship and cross the belt without weapons. Paid service awaits at the exit hangar.",
+  "Atlas, ilk nakil gemimiz geçti.": "Atlas, our first transport is through.",
   "GÖVDE %d / KALKAN %d\nGÜÇ ×%.2f": "HULL %d / SHIELD %d\nPOWER ×%.2f",
   "GÖVDE %d / KALKAN %d\nGÜÇ ×%.2f · %s": "HULL %d / SHIELD %d\nPOWER ×%.2f · %s",
   "%s · %s / %d HIZ · %d KALKAN · ATEŞ ×%.2f": "%s · %s / SPEED %d · SHIELD %d · FIRE ×%.2f",

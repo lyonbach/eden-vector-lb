@@ -28,7 +28,7 @@ func test() -> void:
 			var multiplier = EncounterRates.resilience(s)
 			check(multiplier >= last and multiplier <= 2.75, "Enemy endurance progresses within fixed bounds")
 			last = multiplier
-			if stage < 9: heard[MusicCatalog.flight(s)] = true
+			if stage < 9: heard[MusicCatalog.flight(s, false, true)] = true
 			boss_heard[MusicCatalog.flight(s, true)] = true
 			if stage == 9: check(MusicCatalog.flight(s, true) == "boss_battle_mode", "Final galaxy duel has the new battle track")
 			s.route = 1
@@ -36,6 +36,14 @@ func test() -> void:
 		check(heard.size() == MusicCatalog.FLIGHT_PLAYLIST.size(), "Every ordinary score is heard once across each galaxy's first nine stages")
 		check(boss_heard.size() > 1, "Boss music has variety")
 	check(giant_count >= 300 and giant_count <= 340, "Large rock events are present but sparse across the campaign")
+	s.galaxy = 0
+	s.stage = 0
+	for leg in Campaign.STOPS:
+		s.route = leg
+		check(MusicCatalog.flight(s) == MusicCatalog.LAUNCH, "The opening sequence spans the early flight legs")
+		check(MusicCatalog.flight(s, false, true) in MusicCatalog.FLIGHT_PLAYLIST, "Normal music returns after Launch Sequence finishes")
+	s.route = Campaign.STOPS
+	check(MusicCatalog.flight(s) in MusicCatalog.FLIGHT_PLAYLIST, "The first boss approach uses the usual flight rotation")
 	var exploration_scores := {}
 	var rescue_scores := {}
 	var probe_scores := {}
@@ -56,9 +64,12 @@ func test() -> void:
 			s.exploration.activity = {}
 	check(exploration_scores.has("unknown_planet") and exploration_scores.has("particles"),
 		"New full-length tracks are reachable through ordinary surface and cave missions")
-	check(exploration_scores.has("digital_dojo") and exploration_scores.has("sector_7_glitch") and exploration_scores.has("hyperspace"),
-		"Exploration rotation retains the previous scores alongside the new music")
-	check(exploration_scores.has("anomaly"), "Anomaly reaches regular cave expeditions")
+	check(exploration_scores.has("digital_dojo") and exploration_scores.has("anomaly")
+		and exploration_scores.has("lightyears_away") and exploration_scores.has("dark_caves"),
+		"The general exploration and themed cave tracks are reachable")
+	for track in ["sector_7_glitch", "hyperspace"]:
+		check(MusicCatalog.FLIGHT_PLAYLIST.has(track) and not exploration_scores.has(track),
+			"The energetic track plays in space: " + track)
 	check(rescue_scores.has("lost_signal") and rescue_scores.has("escape") and rescue_scores.has("sector_1"),
 		"Rescue voyages rotate Lost Signal with their existing music")
 	check(probe_scores.has("lost_signal") and probe_scores.has("sector_1"),
@@ -70,6 +81,34 @@ func test() -> void:
 		s.exploration.activity = ExpeditionLog.offer(s)
 		check(MusicCatalog.flight(s) == ("anomaly" if stage == 4 else "lost_signal"),
 			"The first galaxy schedules both new tracks through real optional missions")
+		s.exploration.activity = {}
+	s.galaxy = 1
+	s.stage = 1
+	s.exploration.activity = ExpeditionLog.offer(s)
+	check(s.exploration.activity.get("type") == "cave" and MusicCatalog.flight(s) == "lightyears_away",
+		"The second galaxy's early cave expedition plays Lightyears Away")
+	s.exploration.activity = {}
+	var scheduled_cave_scores := {}
+	for galaxy in 100:
+		s.galaxy = galaxy
+		for stage in 10:
+			s.stage = stage
+			var proposal := ExpeditionLog.offer(s)
+			if proposal.get("type") != "cave": continue
+			s.exploration.activity = proposal
+			var track := MusicCatalog.flight(s)
+			scheduled_cave_scores[track] = scheduled_cave_scores.get(track, 0) + 1
+			s.exploration.activity = {}
+	for track in MusicCatalog.CAVE_ROTATION:
+		check(scheduled_cave_scores.get(track, 0) >= 15,
+			"Each rotation track is heard across the scheduled cave expeditions: " + track)
+	for appearance in [[3,4,"magnetic"], [4,1,"archive"]]:
+		s.galaxy = appearance[0]
+		s.stage = appearance[1]
+		s.exploration.activity = ExpeditionLog.offer(s)
+		var biome := ExpeditionBiomes.profile(s.exploration.activity, s.galaxy)
+		check(biome.cave and biome.kind == appearance[2] and MusicCatalog.flight(s) == "dark_caves",
+			"Dark Caves plays in the scheduled " + str(appearance[2]) + " expedition")
 		s.exploration.activity = {}
 	check(encounter_scores.has("unknown_planet_boss") and encounter_scores.has("boss"),
 		"Intermediate boss fights rotate both original and new battle tracks")

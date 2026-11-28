@@ -1,0 +1,46 @@
+{
+  "timings": [
+    [2.55, 5.415],
+    [13.3, 17.725],
+    [25.3, 27.215],
+    [30.85, 35.985]
+  ],
+  "languages": {
+    "tr": [
+      "Atlas, kuşağı geçtik.\nRotamızdayız.",
+      "Nakil gemisi, mesafeni koru.\nÖnünden bir şey geçti.",
+      "Öncünün etrafında\ntoplanıyorlar.",
+      "Nakil gemisi, alttaki koridora gir.\nKeşif ekibi, sürüyü takibe alın."
+    ],
+    "en": [
+      "Atlas, we’re clear of the belt.\nOn course.",
+      "Transport, keep your distance.\nSomething just crossed your path.",
+      "They’re closing ranks\naround the leader.",
+      "Transport, take the lower corridor.\nScouts, track that formation."
+    ],
+    "it": [
+      "Atlas, abbiamo superato la fascia.\nSiamo in rotta.",
+      "Trasporto, mantieni le distanze.\nQualcosa ti ha tagliato la rotta.",
+      "Si stringono attorno\nal capobranco.",
+      "Trasporto, prendi il corridoio inferiore.\nRicognitori, seguite quella formazione."
+    ],
+    "de": [
+      "Atlas, wir sind durch den Gürtel.\nWir liegen auf Kurs.",
+      "Transporter, halte Abstand.\nEtwas hat gerade deinen Kurs gekreuzt.",
+      "Sie formieren sich\num das Leittier.",
+      "Transporter, nimm den unteren Korridor.\nSpäher, folgt der Formation."
+    ],
+    "es": [
+      "Atlas, ya salimos del cinturón.\nSeguimos en ruta.",
+      "Transporte, mantén la distancia.\nAlgo acaba de cruzarse en tu ruta.",
+      "Están cerrando filas\nalrededor del líder.",
+      "Transporte, toma el corredor inferior.\nExploradores, sigan esa formación."
+    ],
+    "ru": [
+      "Атлас, мы прошли пояс.\nИдём по курсу.",
+      "Транспорт, держи дистанцию.\nЧто-то только что пересекло твой курс.",
+      "Они смыкаются\nвокруг вожака.",
+      "Транспорт, иди нижним коридором.\nРазведчики, следите за строем."
+    ]
+  }
+}

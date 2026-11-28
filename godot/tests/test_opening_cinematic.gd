@@ -1,5 +1,13 @@
 extends SceneTree
 
+class PlaybackTestGame extends "res://scripts/main.gd":
+	func _notification(what: int) -> void:
+		if what in [NOTIFICATION_APPLICATION_FOCUS_IN, NOTIFICATION_APPLICATION_FOCUS_OUT]: return
+		super._notification(what)
+
+	func exercise_focus(what: int) -> void:
+		super._notification(what)
+
 var failures := 0
 
 func _initialize() -> void:
@@ -10,9 +18,20 @@ func check(condition: bool, description: String) -> void:
 	failures += 1
 	push_error("FAIL " + description)
 
+func wait_until(condition: Callable, seconds: float) -> void:
+	var deadline := Time.get_ticks_msec() + roundi(seconds * 1000.0)
+	while not condition.call() and Time.get_ticks_msec() < deadline:
+		await process_frame
+
+func play_ending(cinematic: OpeningCinematic, position: float) -> void:
+	await wait_until(func(): return cinematic.player.stream_position > .15, 7.0)
+	cinematic.player.stream_position = position
+	await wait_until(func(): return not cinematic.visible, 10.0)
+
 func test() -> void:
 	SaveStore.directory_override = "res://tests/.tmp/opening-%d" % Time.get_ticks_usec()
 	var game = load("res://scenes/main.tscn").instantiate()
+	game.set_script(PlaybackTestGame)
 	game.cinematic_enabled = true
 	game.animate_transitions = false
 	root.add_child(game)
@@ -68,25 +87,355 @@ func test() -> void:
 		and game.run.cargo == cargo_before_skip, "F6 skips only the cinematic and keeps the same voyage and minerals")
 	game.start_intro("flight")
 	cinematic.player.speed_scale = 4.0
-	await create_timer(0.55).timeout
+	await wait_until(func(): return cinematic.player.stream_position >= 1.6 and not cinematic.caption.text.is_empty(), 8.0)
 	check(cinematic.player.stream_position >= 1.6 and not cinematic.caption.text.is_empty(),
 		"The caption follows the real playback clock")
 	var position = cinematic.player.stream_position
 	root.size = Vector2i(1200, 540)
 	await process_frame
 	check(cinematic.visible and cinematic.player.stream_position >= position, "Resizing keeps the movie and captions in sync")
-	game._notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	game.exercise_focus(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
 	check(cinematic.player.paused, "Backgrounding pauses movie and audio together")
-	game._notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+	game.exercise_focus(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
 	check(not cinematic.player.paused, "Foregrounding resumes the same movie")
 	cinematic.player.speed_scale = 1.0
-	cinematic.player.stream_position = 68.25
-	await create_timer(3.5).timeout
+	await play_ending(cinematic, 68.25)
 	check(game.phase == "flight" and not cinematic.visible and SaveStore.read("active").phase == "flight",
 		"The natural end starts flight and saves the new checkpoint")
+	await test_pod_map(game, cinematic)
+	await test_atlas_news(game, cinematic)
+	await test_beyond_gate(game, cinematic)
+	await test_orvex_signal(game, cinematic)
+	await test_distant_colony(game, cinematic)
+	await test_quarantine_code(game, cinematic)
+	await test_colony_transport(game)
+	await test_living_nebula(game, cinematic)
 	test_panel.queue_free()
+	game.audio.stop_all()
 	game.queue_free()
 	await process_frame
+	await create_timer(.2).timeout
 	PlayerProfiles.remove_directory(SaveStore.folder())
 	print("OPENING CINEMATIC TESTS: %d failures" % failures)
 	quit(1 if failures else 0)
+
+func test_pod_map(game, cinematic: OpeningCinematic) -> void:
+	game.run.stage = 1
+	game.run.stage_resolved = true
+	game.set_phase("stage_clear")
+	game.next_stage()
+	check(game.phase == "story" and game.run.stage == 2 and not game.world.active and game.audio.track.is_empty()
+		and cinematic.visible and cinematic.player.stream.resource_path == "res://assets/cinematics/pod_map.ogv",
+		"Continuing from Lost Pod plays the campaign movie before Stage 3")
+	var pending = SaveStore.read("active")
+	check(pending.phase == "story" and pending.story_kind == "event" and pending.story_payload == Story.stage_event(0, 1),
+		"The interrupted movie uses the existing story checkpoint format")
+	var captions: Array[String] = []
+	for locale in Loc.LANGUAGES:
+		Loc.configure(locale)
+		game.set_phase("menu")
+		check(game.load_game() and cinematic.visible and cinematic.movie_id == "pod_map",
+			"Continuing the event checkpoint restores the movie in " + locale)
+		check(cinematic.lines.size() == 9 and cinematic.text_at(1.0).is_empty() and not cinematic.text_at(32.35).is_empty(),
+			"The second movie has its own caption timings in " + locale)
+		captions.append(cinematic.text_at(3.0))
+	check(captions.size() == 6 and Array(captions).count(captions[0]) == 1,
+		"The second movie shows the selected language")
+	var escape := InputEventKey.new()
+	escape.keycode = KEY_ESCAPE
+	escape.pressed = true
+	game._unhandled_key_input(escape)
+	check(game.phase == "flight" and game.run.stage == 2 and not cinematic.visible,
+		"Escape skips the movie to Stage 3")
+	SaveStore.write("active", pending)
+	game.cinematic_enabled = false
+	game.set_phase("menu")
+	check(game.load_game() and not cinematic.visible and game.ui.widgets.story_title.text.contains(Loc.t("KAPSÜLDEKİ HARİTA")),
+		"The illustrated story remains available when playback is disabled")
+	game.cinematic_enabled = true
+	game.set_phase("menu")
+	check(game.load_game() and cinematic.visible, "Restoring the same event starts the movie again")
+	if cinematic.visible:
+		await play_ending(cinematic, 39.5)
+	check(game.phase == "flight" and game.run.stage == 2 and not cinematic.visible and SaveStore.read("active").phase == "flight",
+		"Finishing the second movie starts Stage 3 and saves progress")
+
+func test_atlas_news(game, cinematic: OpeningCinematic) -> void:
+	game.run.stage = 4
+	game.run.stage_resolved = true
+	game.set_phase("stage_clear")
+	game.next_stage()
+	check(game.phase == "story" and game.run.stage == 5 and not game.world.active
+		and game.audio.track.is_empty() and cinematic.visible and cinematic.movie_id == "atlas_news",
+		"Continuing from Atlas Convoy plays Atlas News before Stage 6")
+	var checkpoint = SaveStore.read("active")
+	check(checkpoint.phase == "story" and checkpoint.story_payload == Story.stage_event(0, 4),
+		"Atlas News preserves the stage event checkpoint")
+	var captions: Dictionary = {}
+	for locale in Loc.LANGUAGES:
+		Loc.configure(locale)
+		game.set_phase("menu")
+		check(game.load_game() and cinematic.visible and cinematic.movie_id == "atlas_news",
+			"Continuing Atlas News restores the movie in " + locale)
+		check(cinematic.lines.size() == 8 and cinematic.text_at(1.0).is_empty()
+			and not cinematic.text_at(27.2).is_empty() and cinematic.text_at(29.0).is_empty(),
+			"Atlas News uses its own dialogue timings in " + locale)
+		captions[cinematic.text_at(27.2)] = true
+	check(captions.size() == Loc.LANGUAGES.size(), "Atlas News has a distinct closing caption in all supported languages")
+	if cinematic.visible:
+		await play_ending(cinematic, 28.0)
+	check(game.phase == "flight" and game.run.stage == 5 and not cinematic.visible and SaveStore.read("active").phase == "flight",
+		"Finishing Atlas News starts Stage 6 and saves progress")
+
+func test_beyond_gate(game, cinematic: OpeningCinematic) -> void:
+	game.run.stage = 8
+	game.run.stage_resolved = true
+	game.set_phase("stage_clear")
+	game.next_stage()
+	check(game.phase == "story" and game.run.stage == 9 and cinematic.visible and cinematic.movie_id == "beyond_gate"
+		and not game.world.active and game.audio.track.is_empty(),
+		"Continuing from the Relay plays Beyond the Gate before Stage 10")
+	var checkpoint = SaveStore.read("active")
+	check(checkpoint.phase == "story" and checkpoint.story_payload == Story.stage_event(0, 8),
+		"Beyond the Gate preserves the stage event checkpoint")
+	var closing_captions: Dictionary = {}
+	for locale in Loc.LANGUAGES:
+		Loc.configure(locale)
+		game.set_phase("menu")
+		check(game.load_game() and cinematic.visible and cinematic.movie_id == "beyond_gate",
+			"Continuing Beyond the Gate restores the movie in " + locale)
+		check(cinematic.lines.size() == 6 and cinematic.text_at(24.14).is_empty()
+			and not cinematic.text_at(24.17).is_empty(),
+			"The Varkon caption follows the reveal in " + locale)
+		closing_captions[cinematic.text_at(24.17)] = true
+	check(closing_captions.size() == Loc.LANGUAGES.size(), "Beyond the Gate has six localized closing captions")
+	if cinematic.visible:
+		await play_ending(cinematic, 28.0)
+	check(game.phase == "flight" and game.run.stage == 9 and not cinematic.visible and SaveStore.read("active").phase == "flight",
+		"Finishing Beyond the Gate starts Stage 10 and saves progress")
+
+func test_orvex_signal(game, cinematic: OpeningCinematic) -> void:
+	game.run.galaxy = 1
+	game.run.stage = 1
+	game.run.stage_resolved = true
+	game.set_phase("stage_clear")
+	game.next_stage()
+	check(game.phase == "story" and game.run.galaxy == 1 and game.run.stage == 2
+		and cinematic.visible and cinematic.movie_id == "orvex_signal"
+		and not game.world.active and game.audio.track.is_empty(),
+		"Completing G002 Lost Pod plays Orvex's Signal before the Communications Relay")
+	var checkpoint = SaveStore.read("active")
+	check(checkpoint.phase == "story" and checkpoint.story_payload == Story.stage_event(1, 1),
+		"Orvex's Signal saves the pending story event")
+	var captions: Dictionary = {}
+	for locale in Loc.LANGUAGES:
+		cinematic.load_subtitles(locale, "res://data/cinematics/orvex_signal_subtitles.json")
+		check(cinematic.lines.size() == 8 and cinematic.text_at(9.99).is_empty()
+			and cinematic.text_at(10.0).begins_with("[")
+			and not cinematic.text_at(14.03).is_empty() and cinematic.text_at(29.44).is_empty(),
+			"Orvex's archive reveal and broadcast captions follow the edit in " + locale)
+		captions[cinematic.text_at(27.01)] = true
+	check(captions.size() == Loc.LANGUAGES.size(), "Orvex's Signal has localized closing captions")
+	for settings in [[true, true, 0], [false, true, 1], [true, false, 2]]:
+		game.preferences.music = settings[0]
+		game.preferences.sound = settings[1]
+		game.set_phase("menu")
+		check(game.load_game() and cinematic.visible and cinematic.movie_id == "orvex_signal"
+			and cinematic.player.audio_track == settings[2],
+			"Continuing Orvex's Signal selects audio track %d" % settings[2])
+	game.ui.opening_skip.pressed.emit()
+	check(game.phase == "flight" and game.run.galaxy == 1 and game.run.stage == 2 and not cinematic.visible,
+		"Skipping Orvex's Signal starts the Communications Relay")
+	SaveStore.write("active", checkpoint)
+	game.set_phase("menu")
+	check(game.load_game() and cinematic.visible, "Restoring the pending event replays Orvex's Signal")
+	if cinematic.visible:
+		await play_ending(cinematic, 30.0)
+	check(game.phase == "flight" and game.run.galaxy == 1 and game.run.stage == 2
+		and not cinematic.visible and SaveStore.read("active").phase == "flight",
+		"Finishing Orvex's Signal starts the Communications Relay and saves progress")
+
+func test_distant_colony(game, cinematic: OpeningCinematic) -> void:
+	game.run.galaxy = 1
+	game.run.stage = 4
+	game.run.stage_resolved = true
+	game.set_phase("stage_clear")
+	game.next_stage()
+	check(game.phase == "story" and game.run.galaxy == 1 and game.run.stage == 5
+		and cinematic.visible and cinematic.movie_id == "distant_colony"
+		and not game.world.active and game.audio.track.is_empty(),
+		"Completing G002 Atlas Convoy plays A Distant Colony before Living Traces")
+	var checkpoint = SaveStore.read("active")
+	check(checkpoint.phase == "story" and checkpoint.story_payload == Story.stage_event(1, 4),
+		"A Distant Colony saves the pending event")
+	var captions: Dictionary = {}
+	for locale in Loc.LANGUAGES:
+		cinematic.load_subtitles(locale, "res://data/cinematics/distant_colony_subtitles.json")
+		check(cinematic.lines.size() == 3 and cinematic.text_at(8.54).is_empty()
+			and not cinematic.text_at(8.55).is_empty() and cinematic.text_at(17.185).is_empty(),
+			"The colony reply begins on its own shot in " + locale)
+		captions[cinematic.text_at(8.55)] = true
+	check(captions.size() == Loc.LANGUAGES.size(), "A Distant Colony has localized replies")
+	for settings in [[true, true, 0], [false, true, 1], [true, false, 2]]:
+		game.preferences.music = settings[0]
+		game.preferences.sound = settings[1]
+		game.set_phase("menu")
+		check(game.load_game() and cinematic.visible and cinematic.movie_id == "distant_colony"
+			and cinematic.player.audio_track == settings[2],
+			"Continuing A Distant Colony selects audio track %d" % settings[2])
+	game.ui.opening_skip.pressed.emit()
+	check(game.phase == "flight" and game.run.galaxy == 1 and game.run.stage == 5 and not cinematic.visible,
+		"Skipping A Distant Colony starts Living Traces")
+	SaveStore.write("active", checkpoint)
+	game.set_phase("menu")
+	check(game.load_game() and cinematic.visible, "Restoring the pending event replays A Distant Colony")
+	if cinematic.visible:
+		await play_ending(cinematic, 17.0)
+	check(game.phase == "flight" and game.run.galaxy == 1 and game.run.stage == 5
+		and not cinematic.visible and SaveStore.read("active").phase == "flight",
+		"Finishing A Distant Colony starts Living Traces and saves progress")
+
+func test_quarantine_code(game, cinematic: OpeningCinematic) -> void:
+	game.run.galaxy = 1
+	game.run.stage = 8
+	game.run.stage_resolved = true
+	game.set_phase("stage_clear")
+	game.next_stage()
+	check(game.phase == "story" and game.run.stage == 9 and cinematic.visible
+		and cinematic.movie_id == "quarantine_code" and not game.world.active,
+		"Completing the G002 relay plays Quarantine Code before Gate Siege")
+	var pending = SaveStore.read("active")
+	check(pending.phase == "story" and pending.story_payload == Story.stage_event(1, 8),
+		"Quarantine Code stores the existing story event")
+	var captions: Dictionary = {}
+	for locale in Loc.LANGUAGES:
+		Loc.configure(locale)
+		game.set_phase("menu")
+		check(game.load_game() and cinematic.visible and cinematic.movie_id == "quarantine_code",
+			"Loading the pending relay event restores the movie in " + locale)
+		check(cinematic.lines.size() == 5 and cinematic.text_at(10.19).is_empty()
+			and not cinematic.text_at(10.20).is_empty() and cinematic.text_at(15.8).is_empty(),
+			"Quarantine Code subtitles follow the announcement and Atlas's pause")
+		captions[cinematic.text_at(10.20)] = true
+	check(captions.size() == Loc.LANGUAGES.size(), "Quarantine Code has six distinct localized captions")
+	for settings in [[true, true, 0], [false, true, 1], [true, false, 2]]:
+		game.preferences.music = settings[0]
+		game.preferences.sound = settings[1]
+		game.set_phase("menu")
+		check(game.load_game() and cinematic.visible and cinematic.player.audio_track == settings[2],
+			"Quarantine Code selects audio track %d" % settings[2])
+	game.ui.opening_skip.pressed.emit()
+	check(game.phase == "flight" and game.run.stage == 9 and not cinematic.visible,
+		"Skipping Quarantine Code starts Gate Siege")
+	SaveStore.write("active", pending)
+	game.set_phase("menu")
+	check(game.load_game() and cinematic.visible, "Quarantine Code replays from its interrupted checkpoint")
+	if cinematic.visible:
+		await play_ending(cinematic, 20.75)
+	check(game.phase == "flight" and game.run.stage == 9 and SaveStore.read("active").phase == "flight",
+		"Finishing Quarantine Code starts Gate Siege and saves progress")
+
+func test_living_nebula(game, cinematic: OpeningCinematic) -> void:
+	game.run.galaxy = 1
+	game.run.stage = Campaign.STAGES - 1
+	game.run.stage_resolved = true
+	game.set_phase("galaxy_clear")
+	game.next_galaxy("keep")
+	check(game.story_kind == "belt_warning" and game.run.in_belt and not cinematic.visible,
+		"The G002 exit still shows the asteroid belt warning")
+	game.complete_story()
+	game.complete_route()
+	check(game.phase == "story" and game.run.galaxy == 2 and game.run.stage == 0
+		and game.run.belt_completed and not game.run.in_belt and not game.world.active
+		and cinematic.visible and cinematic.movie_id == "living_nebula" and game.audio.track.is_empty(),
+		"Crossing the G002 belt plays The Living Nebula before the G003 hangar")
+	var pending = SaveStore.read("active")
+	check(pending.phase == "story" and pending.story_kind == "transmission" and pending.story_target == "hangar",
+		"The Living Nebula stores a pending arrival checkpoint")
+	var cargo: Dictionary = game.run.cargo.duplicate(true)
+	game.cinematic_enabled = false
+	game.set_phase("menu")
+	check(game.load_game() and game.phase == "story" and not cinematic.visible
+		and not game.ui.widgets.story_body.text.is_empty(), "The arrival retains its written fallback")
+	game.cinematic_enabled = true
+	var captions: Dictionary = {}
+	for locale in Loc.LANGUAGES:
+		Loc.configure(locale)
+		game.set_phase("menu")
+		check(game.load_game() and cinematic.visible and cinematic.movie_id == "living_nebula",
+			"Reloading a G003 arrival restores The Living Nebula in " + locale)
+		check(cinematic.lines.size() == 4 and cinematic.text_at(20.0).is_empty()
+			and not cinematic.text_at(25.3).is_empty() and cinematic.text_at(35.985).is_empty(),
+			"The Living Nebula captions follow the four radio cues in " + locale)
+		captions[cinematic.text_at(25.3)] = true
+	check(captions.size() == Loc.LANGUAGES.size(), "The Living Nebula has six distinct localized captions")
+	for settings in [[true, true, 0], [false, true, 1], [true, false, 2], [false, false, 0]]:
+		game.preferences.music = settings[0]
+		game.preferences.sound = settings[1]
+		game.set_phase("menu")
+		check(game.load_game() and cinematic.visible and cinematic.player.audio_track == settings[2]
+			and (cinematic.player.volume > 0) == (settings[0] or settings[1]),
+			"The Living Nebula selects the mix that matches the audio toggles")
+	game.ui.opening_skip.pressed.emit()
+	check(game.phase == "hangar" and game.run.galaxy == 2 and game.run.cargo == cargo
+		and Scenario.mission(2, game.run.stage) == "swarm" and not cinematic.visible,
+		"Skipping The Living Nebula enters the G003 hangar before Living Traces")
+	game.set_phase("menu")
+	check(game.load_game() and game.phase == "hangar" and not cinematic.visible,
+		"Continuing the completed arrival does not replay the movie")
+	SaveStore.write("active", pending)
+	game.set_phase("menu")
+	check(game.load_game() and cinematic.visible, "An interrupted G003 arrival can replay the movie")
+	if cinematic.visible:
+		await play_ending(cinematic, 38.6)
+	check(game.phase == "hangar" and game.run.galaxy == 2 and not cinematic.visible
+		and SaveStore.read("active").phase == "hangar", "The natural end saves the G003 hangar checkpoint")
+	check(Story.transmission_cinematic(1).is_empty() and Story.transmission_cinematic(8).is_empty(),
+		"Other galaxies keep their regular arrival transmissions")
+
+func test_colony_transport(game) -> void:
+	var reply := load("res://assets/audio/colony_transport.ogg") as AudioStreamOggVorbis
+	check(reply != null and absf(reply.get_length()-3.54) < .08 and not reply.loop,
+		"The colony reply has its full one-shot audio")
+	if reply == null: return
+	# Headless runs skip the engine's normal audio player initialization.
+	if game.audio.music == null:
+		var preview_voice := AudioStreamPlayer.new()
+		var music := AudioStreamPlayer.new()
+		game.audio.add_child(preview_voice)
+		game.audio.add_child(music)
+		game.audio.voices.append(preview_voice)
+		game.audio.pools.ui.append(preview_voice)
+		game.audio.music = music
+		game.audio.music_slots.append(music)
+	game.audio.sounds["colony_transport"] = reply
+	game.audio.effects_enabled = true
+	game.audio.music_enabled = true
+	game._on_victory()
+	game.finish_boss_exit()
+	var voice: AudioStreamPlayer
+	for candidate in game.audio.pools.ui:
+		if candidate.stream == reply:
+			voice = candidate
+			break
+	check(game.phase == "galaxy_clear" and game.ui.widgets.galaxy_colony_reply.is_visible_in_tree()
+		and game.audio.counters.get("colony_transport", 0) == 1 and voice != null,
+		"Defeating Orvex plays one colony reply on the galaxy result screen")
+	var credits: int = game.run.credits
+	var cargo: Dictionary = game.run.cargo.duplicate(true)
+	await create_timer(1.40).timeout
+	check(is_equal_approx(game.audio.music_transition_db, SoundSystem.CINEMATIC_MUSIC_START_DB),
+		"Hangar music stays low past the usual fade-in while the colony speaks")
+	await wait_until(func(): return voice != null and not voice.playing and game.audio.music_transition_db > SoundSystem.CINEMATIC_MUSIC_START_DB, 6.0)
+	check(voice != null and not voice.playing and game.audio.music_transition_db > SoundSystem.CINEMATIC_MUSIC_START_DB,
+		"The complete reply finishes before the hangar track rises")
+	game.set_phase("menu")
+	check(game.load_game() and game.phase == "galaxy_clear" and game.run.credits == credits and game.run.cargo == cargo
+		and game.audio.counters.get("colony_transport", 0) == 1,
+		"Reloading the result preserves the rewards and does not replay the reply")
+	var translations: Dictionary = {}
+	for locale in Loc.LANGUAGES:
+		Loc.configure(locale)
+		game.ui.localize_visible()
+		translations[game.ui.widgets.galaxy_colony_reply.text] = true
+	check(translations.size() == Loc.LANGUAGES.size(), "The result screen reply is localized in all six languages")

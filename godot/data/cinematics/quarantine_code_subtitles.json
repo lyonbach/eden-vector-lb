@@ -1,0 +1,68 @@
+{
+  "timings": [
+    [
+      1.12,
+      3.698
+    ],
+    [
+      5.46,
+      7.668
+    ],
+    [
+      10.2,
+      12.235
+    ],
+    [
+      13.275,
+      15.415
+    ],
+    [
+      16.213,
+      17.833
+    ]
+  ],
+  "languages": {
+    "tr": [
+      "Kod tamam. Orvex, geri çekil.",
+      "Komuta kodu kabul edildi.",
+      "Karantina emri yürürlükte.",
+      "Koloni, nakil geminizi bekletin.",
+      "Keşif gemileri, geçidi açıyoruz."
+    ],
+    "en": [
+      "Code complete. Orvex, stand down.",
+      "Command code accepted.",
+      "Quarantine order is active.",
+      "Colony, hold your transport back.",
+      "Scouts, we’re opening a route."
+    ],
+    "it": [
+      "Codice completo. Orvex, ritirati.",
+      "Codice di comando accettato.",
+      "L’ordine di quarantena è in vigore.",
+      "Colonia, tenete indietro il trasporto.",
+      "Ricognitori, apriamo un passaggio."
+    ],
+    "de": [
+      "Code vollständig. Orvex, zieh dich zurück.",
+      "Kommandocode akzeptiert.",
+      "Die Quarantäneanordnung ist in Kraft.",
+      "Kolonie, haltet euren Transporter zurück.",
+      "Späher, wir öffnen einen Korridor."
+    ],
+    "es": [
+      "Código completo. Orvex, retírate.",
+      "Código de mando aceptado.",
+      "La orden de cuarentena está en vigor.",
+      "Colonia, mantengan atrás su transporte.",
+      "Exploradores, vamos a abrir paso."
+    ],
+    "ru": [
+      "Код собран. Орвекс, отступи.",
+      "Командный код принят.",
+      "Приказ о карантине действует.",
+      "Колония, придержите транспорт.",
+      "Разведчики, открываем проход."
+    ]
+  }
+}

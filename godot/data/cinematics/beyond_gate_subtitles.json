@@ -1,0 +1,78 @@
+{
+  "timings": [
+    [
+      1.9,
+      4.515
+    ],
+    [
+      5.05,
+      7.95
+    ],
+    [
+      10.52,
+      14.565
+    ],
+    [
+      15.53,
+      17.375
+    ],
+    [
+      20.63,
+      22.95
+    ],
+    [
+      24.167,
+      27.865
+    ]
+  ],
+  "languages": {
+    "tr": [
+      "Keşif gemileri, röle o sinyali\ntekrar yakaladı.",
+      "Sinyal, eski bir Dünya konvoyunun\nkodunu taşıyor.",
+      "Dünya konvoyu burada.\nYıllar önce Dünya’dan ayrıldık.",
+      "Hâlâ bizi duyan biri var mı?",
+      "Sizi duyuyoruz. Konumunuzu koruyun.",
+      "Varkon geçidi tutuyor.\nKeşif gemileri, önümüzü açın."
+    ],
+    "en": [
+      "Scouts, the relay caught that signal again.",
+      "It is using an old Earth convoy code.",
+      "Earth convoy calling.\nWe left Earth years ago.",
+      "Is anyone still listening?",
+      "We hear you. Hold your position.",
+      "Varkon is blocking the gate.\nScouts, clear the way."
+    ],
+    "it": [
+      "Ricognitori, il ripetitore ha captato\ndi nuovo quel segnale.",
+      "Usa il codice di un vecchio\nconvoglio terrestre.",
+      "Qui convoglio terrestre.\nSiamo partiti dalla Terra anni fa.",
+      "C’è ancora qualcuno in ascolto?",
+      "Vi sentiamo. Mantenete la posizione.",
+      "Varkon blocca il varco.\nRicognitori, apriteci la strada."
+    ],
+    "de": [
+      "Aufklärer, das Relais hat das Signal\nwieder aufgefangen.",
+      "Es nutzt den Code eines alten\nKonvois von der Erde.",
+      "Hier spricht der Erdkonvoi.\nWir haben die Erde vor Jahren verlassen.",
+      "Hört uns noch jemand?",
+      "Wir hören euch. Haltet eure Position.",
+      "Varkon blockiert das Tor.\nAufklärer, macht den Weg frei."
+    ],
+    "es": [
+      "Exploradores, el repetidor\nvolvió a captar esa señal.",
+      "Utiliza el código de un antiguo\nconvoy terrestre.",
+      "Aquí convoy terrestre.\nSalimos de la Tierra hace años.",
+      "¿Sigue escuchando alguien?",
+      "Los oímos. Mantengan su posición.",
+      "Varkon bloquea el paso.\nExploradores, despejen el camino."
+    ],
+    "ru": [
+      "Разведчики, ретранслятор\nснова поймал этот сигнал.",
+      "В нём код старого\nземного конвоя.",
+      "На связи земной конвой.\nМы покинули Землю много лет назад.",
+      "Нас ещё кто-нибудь слышит?",
+      "Мы вас слышим. Оставайтесь на месте.",
+      "Варкон перекрыл проход.\nРазведчики, расчистите путь."
+    ]
+  }
+}

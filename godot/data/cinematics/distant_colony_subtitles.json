@@ -1,0 +1,48 @@
+{
+  "timings": [
+    [
+      1.17,
+      4.545
+    ],
+    [
+      8.55,
+      12.745
+    ],
+    [
+      13.33,
+      17.185
+    ]
+  ],
+  "languages": {
+    "tr": [
+      "Keşif gemileri, burası Atlas.\nBir yardım çağrısı aldık.",
+      "Burası koloni karakolu. Sizi duyuyoruz.\nBize ulaşabilir misiniz?",
+      "Vericinizi açık tutun. Keşif gemileri,\nkarantina kodunu tamamlamamız gerek."
+    ],
+    "en": [
+      "Scouts, Atlas here.\nWe’ve picked up a distress call.",
+      "Colony outpost calling. We can hear you.\nCan you reach us?",
+      "Keep your beacon on. Scouts,\nwe need the rest of that quarantine code."
+    ],
+    "it": [
+      "Ricognitori, qui Atlas.\nAbbiamo captato una richiesta d’aiuto.",
+      "Qui avamposto della colonia. Vi sentiamo.\nRiuscite a raggiungerci?",
+      "Tenete acceso il faro. Ricognitori,\nci serve il resto del codice di quarantena."
+    ],
+    "de": [
+      "Späher, hier ist Atlas.\nWir haben einen Notruf empfangen.",
+      "Hier ist der Außenposten. Wir hören euch.\nKönnt ihr uns erreichen?",
+      "Lasst die Bake an. Späher, wir brauchen\nden Rest des Quarantänecodes."
+    ],
+    "es": [
+      "Exploradores, aquí Atlas.\nHemos captado una llamada de auxilio.",
+      "Aquí el puesto de la colonia. Los oímos.\n¿Pueden llegar hasta nosotros?",
+      "Dejen la baliza encendida. Exploradores,\nfalta completar el código de cuarentena."
+    ],
+    "ru": [
+      "Разведчики, это Атлас.\nМы приняли сигнал бедствия.",
+      "Говорит аванпост колонии. Мы вас слышим.\nВы можете до нас добраться?",
+      "Не выключайте маяк. Разведчики,\nдобудьте остаток кода карантина."
+    ]
+  }
+}

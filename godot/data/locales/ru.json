@@ -421,6 +421,7 @@
   "SONRAKİ STAGE →": "СЛЕДУЮЩИЙ ЭТАП →",
   "%s TAMAMLANDI.": "%s ЗАВЕРШЕНО.",
   "%s yenildi. Gemini seç, ateşsiz kuşağı aş. Çıkış hangarında mineral karşılığı bakım yap.": "%s побеждён. Выбери корабль и пройди пояс без оружия. Ремонт за минералы доступен на выходе.",
+  "Atlas, ilk nakil gemimiz geçti.": "Атлас, наш первый транспорт прошёл.",
   "GÖVDE %d / KALKAN %d\nGÜÇ ×%.2f": "КОРПУС %d / ЩИТ %d\nМОЩНОСТЬ ×%.2f",
   "GÖVDE %d / KALKAN %d\nGÜÇ ×%.2f · %s": "КОРПУС %d / ЩИТ %d\nМОЩНОСТЬ ×%.2f · %s",
   "%s · %s / %d HIZ · %d KALKAN · ATEŞ ×%.2f": "%s · %s / СКОРОСТЬ %d · ЩИТ %d · ОГОНЬ ×%.2f",

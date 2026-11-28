@@ -2,6 +2,15 @@ class_name Story
 extends RefCounted
 
 const IMAGES = [preload("res://assets/story/earth-v1.png"), preload("res://assets/story/fleet-v1.png"), preload("res://assets/story/hope-v1.png"), preload("res://assets/story/arrival-v1.png"), preload("res://assets/story/colony-v1.png"), preload("res://assets/backgrounds/wreck-v1.png"), preload("res://assets/backgrounds/pulsar-v1.png"), preload("res://assets/backgrounds/supernova-v1.png"), preload("res://assets/backgrounds/nebula-v1.png")]
+const STAGE_CINEMATICS = {
+	Vector2i(0, 1): "pod_map",
+	Vector2i(0, 4): "atlas_news",
+	Vector2i(0, 8): "beyond_gate",
+	Vector2i(1, 1): "orvex_signal",
+	Vector2i(1, 4): "distant_colony",
+	Vector2i(1, 8): "quarantine_code",
+}
+const COLONY_TRANSPORT_REPLY = "Atlas, ilk nakil gemimiz geçti."
 const INTRO = [
 	{"title": "17.813 · SON DÜNYA", "text": "Büyük savaşlar Dünya’yı yaşanamaz hâle getirdi. İnsanlığın %97’si savaşlarda, kaynak kıtlığında ve zehirli atmosferde kayboldu. Hayatta kalanlar, gökyüzüne son kez umutla bakıyor.", "image": 0},
 	{"title": "GALAXY MINER PROJESİ", "text": "Kalan kaynaklarla üç keşif gemisi inşa edildi. Görevin: asteroidlerden maden topla, gemini geliştir ve insanlığın yaşayabileceği yeni bir dünya bul. Her mineral, Dünya’da bekleyenler için bir gün daha demek.", "image": 1},
@@ -47,6 +56,12 @@ static func ending_page(index: int, state) -> Dictionary:
 			var stats = state.chapter_stats(chapter); aid += stats.aid; rescues += stats.rescue; convoys += stats.escort
 		page.text += "\n\nSEFERİN DÜNYA’DAKİ İZİ: %d yardım kargosu, %d kurtarma kapsülü, %d korunan konvoy. Bu kayıtlar yeni yurdun ilk arşivine işlendi." % [aid, rescues, convoys]
 	return page
+
+static func stage_cinematic(galaxy: int, completed_stage: int) -> String:
+	return STAGE_CINEMATICS.get(Vector2i(galaxy, completed_stage), "")
+
+static func transmission_cinematic(galaxy: int) -> String:
+	return "living_nebula" if galaxy == 2 else ""
 
 static func stage_event(galaxy: int, stage: int) -> Dictionary:
 	var events = {

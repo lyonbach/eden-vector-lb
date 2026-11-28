@@ -1,12 +1,12 @@
-# Galaxy Miner 1.9.11 — F6 hızlı ilerleme testi
+# Galaxy Miner 1.9.17 — F6 hızlı ilerleme testi
 
-GitHub’da `codex/cave-visibility-and-creatures-1-9-11` dalını seçip **Code → Download ZIP** ile bütün projeyi indir, ZIP’i aç. Depo özel olduğundan erişimi olan GitHub hesabınla giriş yap. Godot 4.7.2 kurulu olmalı.
+GitHub’da `codex/boss-dialogue-1-9-17` dalını seçip **Code → Download ZIP** ile projeyi indir ve ZIP’i aç. Özel depoya erişebilen bir GitHub hesabı ve Godot 4.7.2 gerekir.
 
 - Mac: kökteki **GalaxyMiner-F6-Test.command** dosyasına çift tıkla. Godot.app Applications, Desktop veya Downloads klasöründe olabilir.
 - Windows: **GalaxyMiner-F6-Test.bat** dosyasını aç. Godot çalıştırıcısını proje köküne **Godot.exe** adıyla koy veya PATH üzerinde `godot` olarak bulundur.
 - Diğer sistemler: proje kökünden `godot --path godot --script res://tools/flow_test_session.gd`.
 
-Pencere başlığında **Galaxy Miner 1.9.11 — Akış Testi / F6** görünmeli. İlk kullanımda gerekirse Godot editöründe `godot/project.godot` projesini içe aktar.
+Pencere başlığında **Galaxy Miner 1.9.17 — Akış Testi / F6** görünmeli. İlk kullanımda gerekirse Godot editöründe `godot/project.godot` projesini içe aktar.
 
 ## Kontroller
 
@@ -32,9 +32,9 @@ Toplu kalibrasyon düğmesi kaldırıldı; güç ve atış hızı ayrı gelişti
 
 F6 kayıt alanı `user://galaxy_miner_flow13_test` olarak korunur ve normal oyun kayıtlarından ayrıdır. Ekonomiyi sıfırdan denemek için önce mevcut test seferini bir yuvaya kaydet, sonra F2 üzerinden yeni sefer aç.
 
-Mac’te **play-godot.command** normal oyunu açar. Windows’ta Godot editöründe **godot/project.godot** projesini açıp **F5** ile çalıştır. Profilleri gerçek oyunda bu başlatıcılarla dene. Normal ve F6 aynı oyun düzeltmelerini kullanır; F6 araçları mobil pakete dahil edilmez.
+Mac’te **play-godot.command**, Windows’ta **GalaxyMiner-Windows.bat** normal oyunu açar. Normal ve F6 aynı oyun düzeltmelerini kullanır. F6 testi bilgisayarda çalışır.
 
-Açılış sinematiği test modunda yeni sefer başında da oynar. HİKÂYE menüsünden tekrar izleyebilirsin. F6/ATLA videoyu geçer; F2 paneli videoyu duraklatır.
+Açılış sinematiği test modunda yeni sefer başında da oynar. HİKÂYE menüsünden tekrar izleyebilirsin. İlk galakside 3., 6. ve 10. bölümler başlamadan önce birer sinematik daha oynar. İkinci galakside Orvex’in İşareti Kayıp Kapsül’ün sonunda, Uzakta Bir Koloni Atlas Konvoyu’nun sonunda ve Karantina Kodu son Haberleşme Rölesi’nin sonunda oynar. Orvex yenilince galaksi tamamlama ekranında koloninin telsiz cevabı duyulur. Asteroid kuşağı bitince Canlı Bulutsu oynar ve G003 hangarı açılır. F6/ATLA videoyu geçer. F2 paneli videoyu duraklatır.
 
 ## Kilitli ileri zorluklar
 

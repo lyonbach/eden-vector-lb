@@ -5,9 +5,20 @@ signal finished
 
 const MOVIE_PATH = "res://assets/cinematics/opening.ogv"
 const SUBTITLES_PATH = "res://data/cinematics/opening_subtitles.json"
+const MOVIES = {
+	"opening": [MOVIE_PATH, SUBTITLES_PATH],
+	"pod_map": ["res://assets/cinematics/pod_map.ogv", "res://data/cinematics/pod_map_subtitles.json"],
+	"atlas_news": ["res://assets/cinematics/atlas_news.ogv", "res://data/cinematics/atlas_news_subtitles.json"],
+	"beyond_gate": ["res://assets/cinematics/beyond_gate.ogv", "res://data/cinematics/beyond_gate_subtitles.json"],
+	"orvex_signal": ["res://assets/cinematics/orvex_signal.ogv", "res://data/cinematics/orvex_signal_subtitles.json"],
+	"distant_colony": ["res://assets/cinematics/distant_colony.ogv", "res://data/cinematics/distant_colony_subtitles.json"],
+	"quarantine_code": ["res://assets/cinematics/quarantine_code.ogv", "res://data/cinematics/quarantine_code_subtitles.json"],
+	"living_nebula": ["res://assets/cinematics/living_nebula.ogv", "res://data/cinematics/living_nebula_subtitles.json"],
+}
 
 var player: VideoStreamPlayer
 var caption: Label
+var movie_id := ""
 var timings: Array = []
 var lines: Array = []
 
@@ -52,11 +63,15 @@ func layout_captions(safe: Rect2) -> void:
 	caption.position = Vector2(visible_frame.position.x + side, visible_frame.end.y - bottom - height)
 	caption.size = Vector2(visible_frame.size.x - side * 2.0, height)
 
-func begin(locale: String, music: bool, effects: bool, paused: bool, music_volume := 1.0, effects_volume := 1.0) -> bool:
-	if is_visible(): return true
-	var stream = load(MOVIE_PATH) as VideoStream if ResourceLoader.exists(MOVIE_PATH) else null
+func begin(locale: String, music: bool, effects: bool, paused: bool, music_volume := 1.0, effects_volume := 1.0, movie := "opening") -> bool:
+	if is_visible():
+		if movie == movie_id: return true
+		stop_playback()
+	var files: Array = MOVIES.get(movie, [])
+	if files.is_empty(): return false
+	var stream = load(files[0]) as VideoStream if ResourceLoader.exists(files[0]) else null
 	if stream == null: return false
-	load_subtitles(locale)
+	load_subtitles(locale, files[1])
 	# The one video container carries the full mix, dialogue/effects, and score.
 	music = music and music_volume > 0.0
 	effects = effects and effects_volume > 0.0
@@ -68,16 +83,17 @@ func begin(locale: String, music: bool, effects: bool, paused: bool, music_volum
 	if not player.is_playing():
 		stop_playback()
 		return false
+	movie_id = movie
 	caption.text = ""
 	caption.hide()
 	show()
 	set_process(true)
 	return true
 
-func load_subtitles(locale: String) -> void:
+func load_subtitles(locale: String, path := SUBTITLES_PATH) -> void:
 	timings = []
 	lines = []
-	var data = JSON.parse_string(FileAccess.get_file_as_string(SUBTITLES_PATH)) if FileAccess.file_exists(SUBTITLES_PATH) else null
+	var data = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else null
 	if not data is Dictionary or not data.get("timings") is Array or not data.get("languages") is Dictionary:
 		return
 	timings = data.timings
@@ -105,5 +121,6 @@ func set_playback_paused(paused: bool) -> void:
 func stop_playback() -> void:
 	player.stop()
 	player.stream = null
+	movie_id = ""
 	hide()
 	set_process(false)

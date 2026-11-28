@@ -27,11 +27,15 @@ var effects_volume := 1.0:
 		update_effects_level()
 
 func music_level_db() -> float:
-	return MUSIC_DB + linear_to_db(maxf(music_volume, .0001))
+	return MUSIC_DB + linear_to_db(maxf(music_volume, .0001)) + music_transition_db
 
 func update_music_pause() -> void:
+	var silent := paused or not music_enabled or music_volume <= 0.0
 	for player in music_slots:
-		player.stream_paused = paused or not music_enabled or music_volume <= 0.0
+		player.stream_paused = silent
+	if music_transition != null and music_transition.is_valid():
+		if silent: music_transition.pause()
+		else: music_transition.play()
 
 func update_effects_level() -> void:
 	if sfx_bus_name.is_empty():
@@ -48,11 +52,20 @@ var slot_names:Array[String]=[""]
 var playing_track=""
 var paused=false
 const MUSIC_DB=-8.0
+const CINEMATIC_MUSIC_START_DB := -20.0
+const CINEMATIC_MUSIC_FADE_SECONDS := 1.1
 const BLAST_GAIN_DB := 1.5
+var music_transition: Tween
+var music_transition_db := 0.0:
+	set(value):
+		music_transition_db = value
+		if music != null: music.volume_db = music_level_db()
 var sfx_bus_name=""
 var voices: Array[AudioStreamPlayer] = []
 var sounds: Dictionary = {}
 var track: String = ""
+var launch_position := 0.0
+var launch_finished := false
 var voice_index: int = 0
 var variants: Dictionary = {}
 var counters: Dictionary = {}
@@ -97,6 +110,7 @@ func _ready() -> void:
 		pools["blast" if i < 6 else "weapon" if i < 12 else "hit" if i < 15 else "ui"].append(voice)
 	for key in ["pulse", "plasma", "magma", "microwave", "side_plasma", "hybrid", "radio", "laser", "side_pulse", "side_laser", "pickup", "impact", "explosion", "upgrade", "nova", "missile", "repair", "warning"]:
 		sounds[key] = load("res://assets/audio/%s.wav" % key)
+	sounds["colony_transport"] = load("res://assets/audio/colony_transport.ogg")
 	for key in ["pulse", "explosion_small", "explosion_medium", "explosion_large", "explosion_boss"]:
 		var files: Array = []
 		for index in (2 if key in ["explosion_large", "explosion_boss"] else 3):
@@ -117,22 +131,76 @@ func _ready() -> void:
 
 # Play the complete encoded song from beginning to end, with a single music voice.
 # Switching scenes stops the previous song before loading the next one.
-func set_track(name:String) -> void:
+func set_track(name:String, fade_in: bool = false, fade_delay: float = 0.0) -> void:
 	if name==track:return
+	if track == MusicCatalog.LAUNCH:
+		launch_position = current_launch_position()
 	track=name
 	if music==null:return
 	music.stop();music.stream=null;playing_track=""
 	slot_names[0] = ""
+	if music_transition != null: music_transition.kill()
+	music_transition = null
+	music_transition_db = CINEMATIC_MUSIC_START_DB if fade_in else 0.0
 	if name.is_empty(): return
 	var stream=load(MusicCatalog.path(name))
 	if stream==null:return
 	music.stream=stream;playing_track=name;slot_names[0]=name
 	music.pitch_scale=1.0;music.volume_db=music_level_db()
-	music.play();update_music_pause()
+	var offset := minf(launch_position, maxf(0.0, music.stream.get_length() - .02)) if name == MusicCatalog.LAUNCH else 0.0
+	music.play(offset)
+	if fade_in:
+		fade_music_in(fade_delay)
+	update_music_pause()
+
+func fade_music_in(delay: float = 0.0) -> void:
+	if music_transition != null: music_transition.kill()
+	music_transition = create_tween()
+	if delay > 0.0:
+		music_transition.tween_interval(delay)
+	music_transition.tween_property(self, "music_transition_db", 0.0, CINEMATIC_MUSIC_FADE_SECONDS).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+func play_colony_transport() -> void:
+	var cue := sounds.get("colony_transport") as AudioStream
+	var play_reply := cue != null and effects_enabled and effects_volume > 0.0 and not paused and not voices.is_empty()
+	set_track("hangar", play_reply, cue.get_length() if play_reply else 0.0)
+	if play_reply:
+		effect("colony_transport")
+
+func stop_colony_transport() -> void:
+	var cue := sounds.get("colony_transport") as AudioStream
+	if cue == null: return
+	for voice in pools.ui:
+		if voice.stream == cue:
+			voice.stop()
+			voice.stream = null
+			if track == "hangar" and music_transition_db < 0.0:
+				fade_music_in()
+				update_music_pause()
+			return
 
 func repeat_music() -> void:
 	if music==null or music.stream==null or playing_track.is_empty():return
+	if playing_track == MusicCatalog.LAUNCH:
+		launch_finished = true
+		return
 	music.play();update_music_pause()
+
+func current_launch_position() -> float:
+	if track == MusicCatalog.LAUNCH and music != null and music.playing:
+		# A save can occur before the audio mixer applies the resume offset.
+		return maxf(launch_position, music.get_playback_position())
+	return launch_position
+
+func launch_music_state() -> Dictionary:
+	return {"position":current_launch_position(), "finished":launch_finished}
+
+func restore_launch_music(data: Dictionary = {}) -> void:
+	if track == MusicCatalog.LAUNCH:
+		set_track("")
+	var position := float(data.get("position", 0.0))
+	launch_position = maxf(0.0, position) if is_finite(position) else 0.0
+	launch_finished = bool(data.get("finished", false))
 
 func effect(name: String) -> void:
 	if not effects_enabled or effects_volume <= 0.0 or paused or (not sounds.has(name) and not variants.has(name)) or voices.is_empty():
@@ -172,6 +240,7 @@ func effect(name: String) -> void:
 	elif name == "missile": db = -10.5
 	elif name == "explosion_missile": db = -9.0
 	elif name == "explosion_boss_rupture": db = -9.5
+	elif name == "colony_transport": db = -1.0
 	if SIGNATURE_SOUNDS.has(name): db = SIGNATURE_SOUNDS[name].db
 	if blast: db += BLAST_GAIN_DB
 	voice.volume_db = db + (SHOT_GAIN[index % SHOT_GAIN.size()] if weapon else 0.0)
@@ -185,6 +254,8 @@ func suspend(value:bool) -> void:
 
 func stop_all() -> void:
 	enabled = false
+	if music_transition != null: music_transition.kill()
+	music_transition = null
 	track="";playing_track=""
 	for player in music_slots:
 		player.stream_paused=false;player.stop();player.stream=null

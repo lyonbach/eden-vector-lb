@@ -85,9 +85,10 @@ func layout_opening() -> void:
 	opening_skip.position = Vector2(safe.end.x - 150 * factor, safe.position.y + 14 * factor)
 	opening_skip.scale = Vector2.ONE * factor
 
-func show_opening(preferences: Dictionary, focused: bool) -> bool:
+func show_cinematic(movie: String, preferences: Dictionary, focused: bool) -> bool:
 	opening_skip.text = Loc.t("ATLA")
-	return opening.begin(Loc.locale, preferences.music, preferences.sound, not focused, preferences.get("music_volume", 1.0), preferences.get("sound_volume", 1.0))
+	return opening.begin(Loc.locale, preferences.music, preferences.sound, not focused,
+		preferences.get("music_volume", 1.0), preferences.get("sound_volume", 1.0), movie)
 
 func style(bg: Color, border: Color = Color("94b8c028"), border_width: int = 1) -> StyleBoxFlat:
 	var box = StyleBoxFlat.new(); box.bg_color = bg; box.border_color = border
@@ -512,10 +513,14 @@ func build_galaxy_clear(s: Vector2) -> void:
 	add_save_button(p, Rect2(size.x - 205, 8, 183, 56))
 	text(p, "GALAKSİ GÜVENCE ALTINDA / YENİ GÖVDE", Rect2(22, 8 if phone else 25, size.x - 44, 28), 12 if phone else 14, MINT)
 	widgets.galaxy_title = text(p, "", Rect2(22, 39 if phone else 72, size.x - 44, 42), 30 if phone else 45, TEXT, true)
-	widgets.galaxy_description = text(p, "", Rect2(22, 86 if phone else 140, size.x - 44, 30), 15 if phone else 19, MUTED)
+	widgets.galaxy_description = text(p, "", Rect2(22, 82 if phone else 140, size.x - 44, 23 if phone else 27), 15 if phone else 19, MUTED)
+	widgets.galaxy_boss_quote = text(p, "", Rect2(22, 106 if phone else 168, size.x - 44, 23 if phone else 26), 14 if phone else 17, TEXT)
+	widgets.galaxy_boss_quote.set_meta("verbatim", true)
+	widgets.galaxy_colony_reply = text(p, Story.COLONY_TRANSPORT_REPLY, Rect2(22, 130 if phone else 195, size.x - 44, 23 if phone else 25), 13 if phone else 17, MINT)
+	widgets.galaxy_colony_reply.hide()
 	var col_width = (size.x - 58) * 0.5
-	var art_y = 123.0 if phone else 205.0
-	var art_height = 140.0 if phone else 245.0
+	var art_y = 156.0 if phone else 225.0
+	var art_height = 107.0 if phone else 225.0
 	widgets.old_ship_art = ship_image(p, Rect2(22, art_y, col_width, art_height))
 	widgets.new_ship_art = ship_image(p, Rect2(36 + col_width, art_y, col_width, art_height))
 	widgets.old_ship_title = text(p, "", Rect2(22, art_y + art_height + 8, col_width, 30), 21 if phone else 28, MUTED, true)
@@ -564,16 +569,20 @@ func show_fleet(ids: Array, index: int) -> void:
 	screens.fleet.show()
 
 func show_clear(run: RunState) -> void:
+	var captain: String = BossRoster.NAMES[run.galaxy]
+	var farewell := BossDialogue.departure(run.galaxy, run.stage)
 	if run.stage < Campaign.STAGES - 1:
 		widgets.result_kicker.text = Campaign.position_text(run.galaxy, run.stage)
 		widgets.result_title.text = "BOSS GERİ ÇEKİLDİ."
-		widgets.result_description.text = "%s: “%s”\n\nKoridor açıldı, maden ödülü alındı. İstersen şimdi seferini kaydet. Sonraki durakta onarım için mineral ayır." % [Campaign.boss(run.galaxy).short_name, Campaign.ESCAPES[run.stage]]
+		widgets.result_description.text = "%s: “%s”\n\nKoridor açıldı, maden ödülü alındı. İstersen şimdi seferini kaydet. Sonraki durakta onarım için mineral ayır." % [captain, farewell]
 		widgets.result_stats.text = "SONRAKİ: STAGE %02d · %s" % [run.stage + 2, Campaign.stage_name(run.stage + 1)]
 		widgets.result_retry.text = "SONRAKİ STAGE →"
 	else:
 		var reward = Catalog.ship_spec(Campaign.reward_id(run.galaxy))
 		widgets.galaxy_title.text = "%s TAMAMLANDI." % Campaign.galaxy_name(run.galaxy)
-		widgets.galaxy_description.text = "%s yenildi. Gemini seç, ateşsiz kuşağı aş. Çıkış hangarında mineral karşılığı bakım yap." % Campaign.boss(run.galaxy).short_name
+		widgets.galaxy_description.text = "%s yenildi. Gemini seç, ateşsiz kuşağı aş. Çıkış hangarında mineral karşılığı bakım yap." % captain
+		widgets.galaxy_boss_quote.text = "%s · “%s”" % [captain, farewell]
+		widgets.galaxy_colony_reply.visible = run.galaxy == 1
 		widgets.old_ship_art.texture = run.ship().art; widgets.new_ship_art.texture = reward.art
 		widgets.old_ship_title.text = run.ship().title; widgets.new_ship_title.text = reward.title
 		widgets.old_ship_stats.text = "GÖVDE %d / KALKAN %d\nGÜÇ ×%.2f" % [run.max_hull(), run.max_shield(), run.damage_power()]
@@ -589,6 +598,7 @@ func build_comms(parent: Control, s: Vector2) -> void:
 	widgets.comms_name = notification_text(p, "", Rect2(height, 0, width - height - 8, 20), 11 if phone else 13, Color("efb384"), true)
 	widgets.comms_line = notification_text(p, "", Rect2(height, 21, width - height - 8, height - 21), 14 if phone else 17, TEXT)
 	widgets.comms_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	widgets.comms_line.set_meta("verbatim", true)
 	p.hide()
 
 func show_comms(spec: Dictionary, speaker: String, line: String) -> void:
@@ -763,6 +773,10 @@ func show_result(won: bool, run: RunState) -> void:
 	widgets.result_description.text = "Yüz galaksinin geçitleri açıldı. Yaşanabilir dünyaya ulaşan keşif filosu, insanlığın yeni yurdunu kuruyor. Son gövde de filona katıldı. Bu uzun yolculuk tamamlandı." if won else "Elle kaydettiğin son seferi yükleyerek o andaki gemini, madenlerini ve geliştirmelerini geri alabilirsin."
 	widgets.result_stats.text = "PUAN %06d    MADEN %d    SÜRE %s" % [Difficulty.score_for(run), run.mined, Catalog.time_text(run.time)]
 	widgets.result_retry.text = "YENİ SEFER     →" if won else "YEDEK GEMİ AL · 1 KREDİ     →"
+	if won:
+		var captain: String = BossRoster.NAMES[run.galaxy]
+		var farewell := BossDialogue.departure(run.galaxy, run.stage)
+		widgets.result_description.text = "%s: “%s”\n\n%s" % [captain, farewell, widgets.result_description.text]
 
 func toast(message: String) -> void:
 	widgets.toast_text.add_theme_font_size_override("font_size",16 if not phone or phase!="hangar" else 14)

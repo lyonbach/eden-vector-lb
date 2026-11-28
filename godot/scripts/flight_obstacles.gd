@@ -116,6 +116,26 @@ func exact_channel(x:float,radius:float)->Vector2:
  if not ceiling_line.is_empty():low=maxf(low,terrain_span(ceiling_line,x-radius,x+radius).y+radius+1)
  return Vector2(low,high)
 
+func steer_ship(from: Vector2, wanted: Vector2, radius: float, dt: float) -> Vector2:
+ var climb := 240.0 * dt
+ if rocks.is_empty():
+  return Vector2(wanted.x, move_toward(from.y, wanted.y, climb))
+ var drift: Vector2 = rocks[0].motion
+ var limits := exact_channel(wanted.x, radius)
+ var lead := clampf((wanted.x - from.x - drift.x) * 1.2 / maxf(dt, .001), -145.0, 145.0)
+ var ahead := exact_channel(wanted.x + lead, radius)
+ var room := Vector2(maxf(limits.x, ahead.x), minf(limits.y, ahead.y))
+ var target_y := clampf(wanted.y, room.x, room.y) if room.x <= room.y else wanted.y
+ var y := move_toward(from.y, target_y, climb)
+ if y >= limits.x and y <= limits.y:
+  return Vector2(wanted.x, y)
+ # Stay on the same side of a blocked opening and slide with the rocks.
+ var held_x := from.x + drift.x
+ var held := exact_channel(held_x, radius)
+ if held.x > held.y:
+  return from + drift
+ return Vector2(held_x, clampf(y, held.x, held.y))
+
 func fit(at:Vector2,radius:float)->Vector2:
  if rocks.is_empty() and floor_line.is_empty():return at
  var limits=channel(at.x,radius)

@@ -1,0 +1,108 @@
+{
+  "timings": [
+    [
+      2.78,
+      3.91
+    ],
+    [
+      4.32,
+      7.02
+    ],
+    [
+      14.45,
+      17.12
+    ],
+    [
+      17.24,
+      18.486
+    ],
+    [
+      20.66,
+      22.88
+    ],
+    [
+      23.23,
+      25.03
+    ],
+    [
+      25.44,
+      27.61
+    ],
+    [
+      30.17,
+      31.82
+    ],
+    [
+      32.15,
+      33.18
+    ]
+  ],
+  "languages": {
+    "tr": [
+      "Atlas’tan tüm keşif gemilerine.",
+      "Kapsülün kaydedicisinde bir yörünge haritası var.",
+      "Kaptan Varkon Dünya’nın ikmal rotalarını kapattı.",
+      "Madenlerimizin peşinde.",
+      "Meridyen’in hava filtreleri arızalanıyor.",
+      "Onarım parçaları yardım konvoyunda.",
+      "Konvoyu geçirmek için haritaya ihtiyacımız var.",
+      "Haritayı sıradaki röleden gönder.",
+      "Atlas, tamam."
+    ],
+    "en": [
+      "Atlas to all scouts.",
+      "The escape pod’s recorder holds an orbital map.",
+      "Captain Varkon has sealed Earth’s supply routes.",
+      "He wants our ore.",
+      "Meridyen’s air filters are failing.",
+      "The relief convoy has the parts.",
+      "We need that map to get them through.",
+      "Upload the map at the next relay.",
+      "Atlas out."
+    ],
+    "it": [
+      "Atlas a tutte le navi da ricognizione.",
+      "Il registratore della capsula contiene una mappa orbitale.",
+      "Il capitano Varkon ha bloccato le rotte di rifornimento della Terra.",
+      "Vuole i nostri minerali.",
+      "I filtri dell’aria di Meridyen stanno cedendo.",
+      "Il convoglio di soccorso ha i ricambi.",
+      "Ci serve quella mappa per farlo passare.",
+      "Trasmettete la mappa dal prossimo ripetitore.",
+      "Atlas, chiudo."
+    ],
+    "de": [
+      "Atlas an alle Aufklärungsschiffe.",
+      "Der Flugschreiber der Rettungskapsel enthält eine Orbitalkarte.",
+      "Kapitän Varkon hat die Versorgungsrouten der Erde gesperrt.",
+      "Er will unser Erz.",
+      "Meridyens Luftfilter fallen aus.",
+      "Der Hilfskonvoi hat die Ersatzteile.",
+      "Wir brauchen die Karte, um ihn durchzubringen.",
+      "Übertragt die Karte am nächsten Relais.",
+      "Atlas, Ende."
+    ],
+    "es": [
+      "Atlas a todas las naves de exploración.",
+      "El registrador de la cápsula contiene un mapa orbital.",
+      "El capitán Varkon bloqueó las rutas de suministro de la Tierra.",
+      "Quiere nuestro mineral.",
+      "Los filtros de aire de Meridyen están fallando.",
+      "El convoy de ayuda lleva los repuestos.",
+      "Necesitamos ese mapa para que pueda pasar.",
+      "Envíen el mapa desde el siguiente relé.",
+      "Atlas, cambio y fuera."
+    ],
+    "ru": [
+      "Атлас — всем разведчикам.",
+      "В регистраторе спасательной капсулы есть орбитальная карта.",
+      "Капитан Варкон перекрыл маршруты снабжения Земли.",
+      "Ему нужна наша руда.",
+      "Воздушные фильтры Меридьена выходят из строя.",
+      "Конвой помощи везёт запчасти.",
+      "Чтобы провести конвой, нужна эта карта.",
+      "Передайте карту через следующий ретранслятор.",
+      "Атлас, конец связи."
+    ]
+  }
+}

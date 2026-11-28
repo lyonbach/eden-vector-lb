@@ -20,6 +20,10 @@ signal tactile(kind: String)
 const DAMAGE_PULSE_DURATION := 0.36
 const TARGET_HIT_DURATION := 0.15
 const ROCK_HEAT_DURATION := 0.48
+const FIRST_GATE_DELAY := 13.0
+const GATE_INTERVAL := 16.0
+const GATE_SPEED := 145.0
+const ENEMY_CRUISE_SPEED := 120.0
 
 var obstacles=Obstacles.new()
 var obstacle_fx_cooldown=0.0
@@ -37,7 +41,8 @@ var bank: float = 0.0
 var mission: Dictionary = {}
 var status_effects: Array = []
 var signature_hits: int = 0
-var gate_timer: float = 13.0
+var gate_timer: float = FIRST_GATE_DELAY
+var gates_spawned := 0
 var player_mines: Array = []
 var invulnerable: float = 0.0
 var shield_delay: float = 0.0
@@ -98,7 +103,7 @@ func begin(state: RunState) -> void:
 func reset_field() -> void:
 	entities.clear(); shots.clear(); enemy_shots.clear(); minerals.clear(); missiles.clear()
 	motherlode_spawned = false
-	hazards.clear(); player_mines.clear(); mission.clear(); status_effects.clear(); signature_hits = 0; gate_timer = 13.0; velocity = Vector2.ZERO; hazard_timer = 12.0; repair_cooldown = 0.0
+	hazards.clear(); player_mines.clear(); mission.clear(); status_effects.clear(); signature_hits = 0; gate_timer = FIRST_GATE_DELAY; gates_spawned = 0; velocity = Vector2.ZERO; hazard_timer = 12.0; repair_cooldown = 0.0
 	particles.clear(); floaters.clear(); explosions.clear(); escape_actor.clear()
 	support_timer=0; lattice_cooldown=0
 	rng.seed = Campaign.encounter_seed(run.galaxy, run.stage, run.route)
@@ -182,23 +187,25 @@ func spawn_asteroid(x: float = -1.0, extra: Dictionary = {}) -> void:
 		motherlode_spawned = true
 		special_delay = maxf(special_delay, 24.0)
 		notice.emit(ExpeditionText.t("motherlode"))
+	var vx := -rng.randf_range(55,75) if motherlode else -rng.randf_range(115, 205) * (1.0 + minf(0.35, run.stage * 0.018 + run.galaxy * 0.004))
 	entities.append({"id": next_id, "kind": "asteroid", "p": Vector2(x if x >= 0 else bounds().x + 100, y),
-		"v": Vector2(-rng.randf_range(55,75) if motherlode else -rng.randf_range(115, 205) * (1.0 + minf(0.35, run.stage * 0.018 + run.galaxy * 0.004)), extra.get("vy", rng.randf_range(-12, 12))),
+		"v": Vector2(extra.get("vx", vx), extra.get("vy", rng.randf_range(-12, 12))),
 		"r": radius, "hp": health, "max_hp": health, "angle": rng.randf() * TAU,
 		"spin": rng.randf_range(-0.45, 0.45), "ore": ore, "shape": shape, "rock_type": rock_type, "special": special,
 		"detail_seed": rng.randi(), "vein":3 if motherlode or special>=0 else Economy.grade(rng),"motherlode":motherlode,"hit": 0.0, "dead": false, "split": extra.get("split", false)})
 	next_id += 1
 
-func spawn_drone(forced: String = "") -> void:
+func spawn_drone(forced: String = "", entry: Vector2 = Vector2.INF) -> void:
 	if entities.size() >= 32: return
-	var y = rng.randf_range(170, bounds().y - 170)
+	if not entry.is_finite():
+		entry = Vector2(bounds().x + 90, rng.randf_range(170, bounds().y - 170))
 	var pool = Scenario.enemy_pool(run.galaxy, run.stage)
 	var kind = forced if not forced.is_empty() else pool[rng.randi_range(0, pool.size() - 1)]
 	if forced.is_empty() and run.route == 1:
 		var focus = {"scavengers": "scavenger", "snipers": "sniper", "shield": "bulwark", "swarm": "manta", "siege": "carrier"}.get(Scenario.mission(run.galaxy, run.stage), "")
 		if not focus.is_empty() and rng.randf() < 0.65: kind = focus
 	var health = Difficulty.rules(run.difficulty_id).health * {"carrier": 100.0, "bulwark": 80.0, "sniper": 40.0, "scavenger": 45.0, "interceptor": 35.0}.get(kind, 45.0) * Campaign.pressure(run.galaxy, run.stage, run.route) * EncounterRates.resilience(run)
-	entities.append({"id": next_id, "kind": kind, "p": Vector2(bounds().x + 90, y), "base_y": y,
+	entities.append({"id": next_id, "kind": kind, "p": entry, "base_y": entry.y,
 		"r": 39.0 if kind == "carrier" else 28.0, "hp": health, "max_hp": health, "age": 0.0, "phase": rng.randf() * TAU,
 		"cooldown": 3.0 if kind == "sniper" else 2.4, "hit": 0.0, "dead": false, "stolen": {}})
 	Encounters.normalize_size(entities[-1])
@@ -217,7 +224,7 @@ func spawn_boss() -> void:
 		"archetype": spec.archetype, "identity": run.galaxy, "volley":0, "color": spec.color, "rank": run.stage})
 	next_id += 1; boss_spawned = true
 	sound.emit("warning")
-	comms.emit(spec.name, Campaign.THREATS[run.stage])
+	comms.emit(spec.name, BossDialogue.arrival(run.galaxy, run.stage))
 
 func get_boss() -> Dictionary:
 	for entity in entities:
@@ -501,6 +508,7 @@ func tick(dt: float) -> void:
 	BossCollapse.tick(self,dt)
 	if not active:return
 	var area = bounds()
+	var surface_or_cave: bool = ExpeditionLog.active(run) and run.exploration.activity.type in ["surface", "cave"]
 	obstacle_fx_cooldown=maxf(0,obstacle_fx_cooldown-dt)
 	run.time += dt
 	if salvage_left<0:run.route_time+=dt
@@ -580,7 +588,8 @@ func tick(dt: float) -> void:
 			if entity.kind == "boss":
 				move_boss(entity, entity_dt);BossArsenal.phase_tick(self,entity,dt)
 			else:
-				entity.p = Vector2(entity.p.x - (85 if entity.kind == "carrier" else 180 if entity.kind == "interceptor" else 120) * entity_dt, entity.base_y + sin(entity.age * 1.6 + entity.phase) * (75 if entity.kind == "interceptor" else 45))
+				var speed := 85.0 if entity.kind == "carrier" else 180.0 if entity.kind == "interceptor" else ENEMY_CRUISE_SPEED
+				entity.p = Vector2(entity.p.x - speed * entity_dt, entity.base_y + sin(entity.age * 1.6 + entity.phase) * (75 if entity.kind == "interceptor" else 45))
 				if entity.kind == "scavenger": scavenge(entity, entity_dt)
 				if CreatureEcology.is_creature(entity.kind) and not entity.has("species"):
 					var swim := sin(float(entity.age) * 3.1 + float(entity.phase))
@@ -592,12 +601,16 @@ func tick(dt: float) -> void:
 					entity.p.x -= 45 * dt
 			ExpeditionFlight.adjust_enemy(self,entity)
 		var body_radius=float(entity.r)
-		if AlienHull.supports(entity):
+		var is_ship := AlienHull.supports(entity)
+		if is_ship:
 			var key=Encounters.enemy_key(entity.kind,entity.get("technology","")=="solar")
 			body_radius=maxf(body_radius,float(AlienHull.shapes[key].radius)*Encounters.draw_scale(entity))
-		var safe=obstacles.fit(entity.p,body_radius)
-		if entity.kind!="asteroid" and entity.has("base_y"):entity.base_y+=safe.y-entity.p.y
-		entity.p=safe
+		if is_ship and not surface_or_cave:
+			entity.p = obstacles.steer_ship(previous_entity, entity.p, body_radius, dt)
+		else:
+			var safe=obstacles.fit(entity.p,body_radius)
+			if entity.kind!="asteroid" and entity.has("base_y"):entity.base_y+=safe.y-entity.p.y
+			entity.p=safe
 		if entity.kind!="asteroid" and entity.cooldown<=0 and entity.p.x>player.x+75 and entity.p.x<area.x:enemy_attack(entity)
 		if entity.kind=="asteroid" and ExpeditionFlight.friendly_hit(self,previous_entity,entity.p,22,float(entity.r)):
 			entity.dead=true;rock_blast(entity, .7)
@@ -734,16 +747,18 @@ func snapshot() -> Dictionary:
 		"entities": entities.duplicate(true), "shots": shots.duplicate(true), "enemy_shots": enemy_shots.duplicate(true),
 		"minerals": minerals.duplicate(true), "missiles": missiles.duplicate(true), "next_id": next_id,
 		"fire_timer": fire_timer, "missile_timer": missile_timer, "side_timer": side_timer, "spawn_timer": spawn_timer, "drone_timer": drone_timer,
-		"defeated_boss": defeated_boss.duplicate(true), "cleanup_announced": cleanup_announced, "gate_timer": gate_timer, "status_effects": status_effects.duplicate(true), "signature_hits": signature_hits, "boss_spawned": boss_spawned, "mission": mission.duplicate(true), "player_mines": player_mines.duplicate(true), "rng_state": rng.state, "escape_actor": escape_actor.duplicate(true)}
+		"defeated_boss": defeated_boss.duplicate(true), "cleanup_announced": cleanup_announced, "gate_timer": gate_timer, "gates_spawned": gates_spawned, "status_effects": status_effects.duplicate(true), "signature_hits": signature_hits, "boss_spawned": boss_spawned, "mission": mission.duplicate(true), "player_mines": player_mines.duplicate(true), "rng_state": rng.state, "escape_actor": escape_actor.duplicate(true)}
 
 func restore(state: RunState, data: Dictionary) -> void:
 	run = state
 	salvage_left=float(data.get("salvage_left",-1.0))
 	support_timer=float(data.get("support_timer",0));lattice_cooldown=float(data.get("lattice_cooldown",0))
 	defeated_boss = data.get("defeated_boss", {}).duplicate(true); cleanup_announced = bool(data.get("cleanup_announced", false))
-	status_effects = valid_list(data.get("status_effects", [])); signature_hits = int(data.get("signature_hits", 0)); gate_timer = float(data.get("gate_timer", 13))
+	status_effects = valid_list(data.get("status_effects", [])); signature_hits = int(data.get("signature_hits", 0)); gate_timer = float(data.get("gate_timer", FIRST_GATE_DELAY))
 	mission = data.get("mission", {}).duplicate(true); player_mines = valid_list(data.get("player_mines", []))
 	velocity = data.get("velocity", Vector2.ZERO); hazards = valid_list(data.get("hazards", []))
+	var previous_gate: bool = run.route_time >= FIRST_GATE_DELAY or hazards.any(func(h): return h.get("kind") == "gate")
+	gates_spawned = int(data.get("gates_spawned", int(previous_gate)))
 	hazard_timer = float(data.get("hazard_timer", 12)); special_delay = float(data.get("special_delay", 35)); repair_cooldown = float(data.get("repair_cooldown", 0)); belt_gap = float(data.get("belt_gap", 0.5))
 	player = data.get("player", Vector2(285, bounds().y * 0.5))
 	bank = data.get("bank", 0.0); invulnerable = data.get("invulnerable", 1.0); shield_delay = data.get("shield_delay", 0.0)
@@ -960,9 +975,23 @@ func tick_gates(dt: float, prior_player: Vector2 = Vector2.INF) -> void:
 	if not boss_spawned and not clearing_field() and Scenario.region(run.galaxy) == "wreck" and (run.galaxy > 0 or run.stage >= 2):
 		gate_timer -= dt
 		if gate_timer <= 0 and hazards.filter(func(h): return h.get("kind") == "gate").size() < 2:
-			hazards.append({"kind": "gate", "rock_profile":2, "rock_seed":Campaign.encounter_seed(run.galaxy,run.stage,int(run.time)), "p": Vector2(bounds().x + Passage.spawn_margin(bounds()), bounds().y * rng.randf_range(.38,.62)), "v": Vector2(-145,0), "warning": 1.5, "life":(bounds().x+Passage.spawn_margin(bounds())*2+180)/145.0+3.0, "r": 30.0, "age": 0.0, "gap": 210.0})
-			gate_timer = 16.0; notice.emit("DEV ASTEROİDLER · ARADAN GEÇ")
-			if run.stage >= 4: spawn_drone("interceptor")
+			var area := bounds()
+			var margin := Passage.spawn_margin(area)
+			var entry := Vector2(area.x + margin, area.y * rng.randf_range(.38,.62))
+			hazards.append({
+				"kind": "gate", "rock_profile": 2, "rock_seed": Campaign.encounter_seed(run.galaxy, run.stage, int(run.time)),
+				"p": entry, "v": Vector2(-GATE_SPEED, 0), "warning": 1.5,
+				"life": (area.x + margin * 2 + 180) / GATE_SPEED + 3.0, "r": 30.0, "age": 0.0, "gap": 210.0,
+			})
+			gates_spawned += 1
+			gate_timer = GATE_INTERVAL; notice.emit("DEV ASTEROİDLER · ARADAN GEÇ")
+			if gates_spawned > 1:
+				# Queue the escort with the passage so it arrives even if the route closes first.
+				# A slower drone needs a larger lead when the rocks start farther out.
+				var lead := 100.0 + margin * (1.0 - ENEMY_CRUISE_SPEED / GATE_SPEED)
+				spawn_drone("drone", entry + Vector2(-lead, 34))
+				spawn_asteroid(entry.x - 310, {"r":28.0, "y":entry.y - 34, "vx":-GATE_SPEED, "vy":0.0, "split":true})
+			elif run.stage >= 4: spawn_drone("interceptor")
 	for gate in hazards:
 		if gate.get("kind") != "gate": continue
 		var previous = gate.p.x
@@ -1017,8 +1046,7 @@ func finish_transition_if_clear() -> void:
 		var spec = Campaign.boss(run.galaxy)
 		if run.stage < Campaign.STAGES - 1:
 			escape_actor = actor; escape_actor.retreating=true; escape_actor.dead = false; escape_actor.age = 0.0
-			comms.emit(spec.name, Campaign.ESCAPES[run.stage])
-		else: comms.emit(spec.name, "Bu... mümkün değil. Koridor... artık sizin...")
+		comms.emit(spec.name, BossDialogue.departure(run.galaxy, run.stage))
 		active = false; cancel_drag(); victory.emit()
 	elif run.route == Campaign.LEGS - 1 and not run.in_belt and not ExpeditionLog.active(run):
 		salvage_left=-1;spawn_boss()

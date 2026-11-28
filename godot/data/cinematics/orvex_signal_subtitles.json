@@ -1,0 +1,98 @@
+{
+  "timings": [
+    [
+      1.31,
+      4.17
+    ],
+    [
+      5.38,
+      7.272
+    ],
+    [
+      10.0,
+      12.675
+    ],
+    [
+      14.03,
+      15.88
+    ],
+    [
+      16.59,
+      19.18
+    ],
+    [
+      19.65,
+      21.5
+    ],
+    [
+      22.6,
+      25.05
+    ],
+    [
+      27.01,
+      29.44
+    ]
+  ],
+  "languages": {
+    "tr": [
+      "Keşif gemileri, kapsülün\nvericisi hâlâ yayında.",
+      "Aynı kaydı tekrar tekrar oynatıyor.",
+      "[Atlas] Orvex.\nEski bir insan filosunun kanalı bu.",
+      "[Otomatik karantina anonsu]\nKarantina emri yürürlükte.",
+      "Sivil gemiler, geri dönün.",
+      "[Otomatik karantina anonsu]\nKarantina emri yürürlükte.",
+      "Bu emir yürürlükteyken\nkonvoya ulaşamayız.",
+      "Keşif gemileri, kodu rölelerden alın."
+    ],
+    "en": [
+      "Scouts, the capsule beacon\nis still transmitting.",
+      "It keeps replaying the same log.",
+      "[Atlas] Orvex.\nThat’s an old human fleet channel.",
+      "[Automated quarantine broadcast]\nQuarantine order is active.",
+      "Civilian vessels, turn back.",
+      "[Automated quarantine broadcast]\nQuarantine order is active.",
+      "We can’t reach the convoy\nwhile that order stands.",
+      "Scouts, get the code from the relays."
+    ],
+    "it": [
+      "Ricognitori, il trasmettitore\ndella capsula è ancora attivo.",
+      "Continua a ripetere lo stesso messaggio.",
+      "[Atlas] Orvex.\nÈ un vecchio canale della flotta umana.",
+      "[Annuncio automatico]\nL’ordine di quarantena è in vigore.",
+      "Navi civili, tornate indietro.",
+      "[Annuncio automatico]\nL’ordine di quarantena è in vigore.",
+      "Non possiamo raggiungere il convoglio\nfinché l’ordine è in vigore.",
+      "Ricognitori, recuperate il codice\ndai ripetitori."
+    ],
+    "de": [
+      "Späher, der Sender der Kapsel\nfunkt noch.",
+      "Er wiederholt immer dieselbe Aufzeichnung.",
+      "[Atlas] Orvex.\nDas ist ein alter Kanal der Menschenflotte.",
+      "[Automatische Durchsage]\nDie Quarantäneanordnung ist in Kraft.",
+      "Zivile Schiffe, kehrt um.",
+      "[Automatische Durchsage]\nDie Quarantäneanordnung ist in Kraft.",
+      "Solange der Befehl gilt,\nerreichen wir den Konvoi nicht.",
+      "Späher, holt den Code\nvon den Relaisstationen."
+    ],
+    "es": [
+      "Exploradores, la baliza de la cápsula\nsigue transmitiendo.",
+      "Repite la misma grabación una y otra vez.",
+      "[Atlas] Orvex.\nEs un antiguo canal de la flota humana.",
+      "[Aviso automático]\nLa orden de cuarentena está en vigor.",
+      "Naves civiles, den media vuelta.",
+      "[Aviso automático]\nLa orden de cuarentena está en vigor.",
+      "No podremos llegar al convoy\nmientras siga vigente la orden.",
+      "Exploradores, recuperen el código\nde los repetidores."
+    ],
+    "ru": [
+      "Разведчики, маяк капсулы\nвсё ещё передаёт сигнал.",
+      "Он снова и снова повторяет одну запись.",
+      "[Атлас] Орвекс.\nЭто старый канал человеческого флота.",
+      "[Автоматическое оповещение]\nПриказ о карантине действует.",
+      "Гражданские суда, возвращайтесь.",
+      "[Автоматическое оповещение]\nПриказ о карантине действует.",
+      "Пока приказ в силе,\nмы не доберёмся до конвоя.",
+      "Разведчики, возьмите код\nс ретрансляторов."
+    ]
+  }
+}

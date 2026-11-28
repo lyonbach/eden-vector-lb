@@ -23,7 +23,7 @@ for row in manifest["tracks"] + additions:
         assert presets.count("assets/audio/" + row["file"]) == 2, "Exclude archived WAV on iOS and Android"
     else:
         assert hashlib.sha256(ogg.read_bytes()).hexdigest() == row["ogg_sha256"]
-        if extra_source is None:
+        if extra_source is None or "wav_sha256" not in row:
             continue
         wav = extra_source / row["source_file"]
         assert hashlib.sha256(wav.read_bytes()).hexdigest() == row["wav_sha256"]

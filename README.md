@@ -2,6 +2,10 @@
 
 Godot 4.7.2 / GDScript. Mobil yatay arcade uzay keşfi:100 galaksi ×10 stage, madencilik, gemiye özel silahlar, ücretli geliştirme/tamir, bosslar ve isteğe bağlı yüzey/mağara/kurtarma görevleri.
 
+**1.9.17 kaptan diyalogları.** 100 kaptanın ayrı birer giriş repliği ve son sözü var. Tehdit ve geri çekilme konuşmaları karşılaşmaya göre değişir. Son sözler sonuç ekranlarında da okunabilir. Altı dilin her birinde 2.000 farklı boss repliği bulunur.
+
+**1.9.16 sinematikler.** *Canlı Bulutsu*, ikinci galaksiden sonraki asteroid kuşağı geçilince, G003 hangarından önce oynar. İkinci galakside *Orvex’in İşareti*, *Uzakta Bir Koloni* ve *Karantina Kodu* sırasıyla 3., 6. ve 10. bölümler başlamadan önce oynar. Orvex yenilince koloni, ilk nakil gemisinin geçtiğini telsizden bildirir. İlk galakside *Kapsüldeki Harita*, *Atlas’tan Haber* ve *Geçidin Ötesinde* sırasıyla 3., 6. ve 10. bölümler başlamadan önce oynar. Açılışla birlikte sekiz film altı dilde altyazı içerir.
+
 **1.9.11 mağara görüşü ve yüzey canlıları.** Daha geniş far açısı ve yumuşak yansıma mağara zeminiyle tavanını görünür kılar. Altı yüzey canlısı, bacaklarına, yüzgeçlerine ve gövdesine uygun hareket kullanır.
 
 **1.9.10 mağara ışığı ve yeni müzikler.** Uzayan far hüzmesi yakın kayaları daha güçlü aydınlatır. Hüzme dışında madenler loş kalır ve canlıların ışıklı desenleri belirginleşir. Anomaly mağara keşiflerinde, Lost Signal kurtarma ve sonda uçuşlarında çalabilir. İki parça da tam uzunlukta stereo Ogg Vorbis olarak eklenmiştir.
@@ -40,7 +44,7 @@ Unknown Planet gezegen yüzeyi görevlerinde, Particles mağara keşiflerinde, U
 
 Yeni sefere başlarken ilk hikâye videosu oynar. Altyazılar seçilen altı dilden birinde gösterilir. Oyuncu profillerinin kayıtları ve ilerlemeleri ayrıdır. Skor tablosu, ayrı müzik/ses düğmeleri ve dört zorluk seviyesi bulunur. [1.8.0 değişiklik notları](godot/REVISION_1_8_0_TR.md).
 
-**Normal oyun:** `play-godot.command`; veya Godot'ta `godot/project.godot` dosyasını içe aktar. İlk açılışta bir oyuncu profili oluştur veya seç. Yeni seferin başında video oynar. Ana menüdeki Hikâye düğmesiyle tekrar izlenebilir.
+**Normal oyun.** Mac’te `play-godot.command`, Windows’ta `GalaxyMiner-Windows.bat` kullan. Godot’ta `godot/project.godot` dosyasını doğrudan da açabilirsin. İlk açılışta bir oyuncu profili oluştur veya seç. Yeni seferin başında video oynar. Ana menüdeki Hikâye düğmesiyle tekrar izlenebilir.
 
 **Hızlı ilerleme testi:** Mac’te `GalaxyMiner-F6-Test.command`, Windows’ta `GalaxyMiner-F6-Test.bat`. **F6** kalan uçuşu tahmini ortalama maden ve aşınmayla tamamlar. Gerçek hangarda geliştirmeleri kendin yaparsın. **F2** test yardımı/kayıt menüsüdür. Bu mod ayrı test kaydı kullanır. Yeni seferde açılış sinematiği de oynar. F6 veya Atla düğmesi videoyu geçer. F2 yardım paneli videoyu duraklatır.
 
@@ -52,4 +56,4 @@ Yeni sefere başlarken ilk hikâye videosu oynar. Altyazılar seçilen altı dil
 
 Kaynaklar `godot/scripts`, görseller/sesler `godot/assets`, yerelleştirmeler `godot/data/locales`, otomatik kontroller `godot/tests`, geliştirme araçları `godot/tools` altındadır. Eski tarayıcı prototipi ayrı tarihsel kaynak olarak korunur; ana geliştirme Godot projesidir.
 
-**Arkadaşınla F6 testi:** Bu dalın ZIP’ini indir; Mac için `GalaxyMiner-F6-Test.command`, Windows için `GalaxyMiner-F6-Test.bat`. [Kurulum ve kullanım](TEST_MODU_TR.md).
+**Arkadaşınla F6 testi.** Bu dalın ZIP dosyasını indir. Mac’te `GalaxyMiner-F6-Test.command`, Windows’ta `GalaxyMiner-F6-Test.bat` dosyasını aç. [Kurulum ve kullanım](TEST_MODU_TR.md)

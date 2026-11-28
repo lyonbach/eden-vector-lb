@@ -12,10 +12,13 @@ const SUFFIX = ["ara","eth","ion","ora","une","is","arae","yx","eia","oth"]
 static func site_name(galaxy: int, stage: int) -> String:
 	return PREFIX[posmod(galaxy,10)]+SUFFIX[posmod(galaxy/10,10)]+[" Prime"," Veil"," Reach"][posmod(stage/3,3)]
 
+static func biome_index(event: Dictionary, galaxy: int) -> int:
+	return posmod(int(event.get("biome",galaxy)), CAVES.size())
+
 static func profile(event: Dictionary, galaxy: int=0) -> Dictionary:
 	var cave = event.get("type","")=="cave"
 	var seed = int(event.get("seed",17813))
-	var index = posmod(int(event.get("biome",galaxy)),6)
+	var index = biome_index(event, galaxy)
 	var palette = CAVE_COLORS[index] if cave else COLORS[index]
 	var challenge=clampf(float(event.get("challenge_progress",galaxy*10))/999.0,0,1) if int(event.get("challenge",0))>=1 else -1.0
 	var shift = float(posmod(seed,17)-8)*.002

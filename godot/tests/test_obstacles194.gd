@@ -15,6 +15,46 @@ func gate():
  w.obstacles.refresh(w)
 func projectile(at:Vector2,v:Vector2,kind:String="pulse")->Dictionary:
  return {"p":at,"previous":at,"v":v,"kind":kind,"width":4.0,"length":90.0,"life":2.0,"travel":0.0,"previous_travel":0.0,"damage":10.0,"remaining":10,"hits":[],"dead":false}
+func test_second_passage():
+ reset()
+ w.run.stage=2
+ w.gate_timer=FlightWorld.FIRST_GATE_DELAY
+ for frame in 14*60:
+  w.tick(1.0/60.0)
+ check(w.gates_spawned==1 and w.entities.is_empty(),"The first early-campaign passage keeps its original encounter")
+ for frame in 14*60:
+  w.tick(1.0/60.0)
+ var saved:Dictionary=w.snapshot()
+ saved.erase("gates_spawned")
+ w.restore(w.run,saved)
+ w.active=true
+ w.gate_timer=0.0
+ w.tick(1.0/60.0)
+ check(w.gates_spawned==2 and w.entities.size()==2,"A legacy save still gets the second passage's escort and small asteroid")
+ if w.entities.size()!=2: return
+ var escort:Dictionary=w.entities[0]
+ var rock:Dictionary=w.entities[1]
+ check(escort.kind=="drone" and rock.kind=="asteroid" and escort.p.x>w.bounds().x and rock.p.x>w.bounds().x,
+  "Both threats approach from outside the screen")
+ saved=w.snapshot()
+ w.restore(w.run,saved)
+ w.active=true
+ escort=w.entities[0];rock=w.entities[1]
+ var passage:Dictionary=w.hazards.back()
+ w.run.route_time=w.run.route_spec().duration
+ w.gate_timer=0.0;w.spawn_timer=0.0;w.drone_timer=0.0
+ var next_id:int=w.next_id
+ var escort_moves_smoothly:=true
+ var frame:=0
+ while passage.p.x>w.bounds().x-100 and frame<900:
+  var before:Vector2=escort.p
+  w.tick(1.0/60.0)
+  escort_moves_smoothly=escort_moves_smoothly and before.distance_to(escort.p)<6.0
+  frame+=1
+ check(escort_moves_smoothly and escort.p.x<w.bounds().x and rock.p.x<w.bounds().x,
+  "The escort and rock come into view with the second passage, and the escort follows its lane smoothly")
+ check(w.gates_spawned==2 and w.next_id==next_id,"The saved escort arrives without spawning a new wave during cleanup")
+
 func tests():
  w=FlightWorld.new();root.add_child(w);reset();gate()
  var y=w.player.y
@@ -61,4 +101,5 @@ func tests():
   for ore in w.minerals:check(w.obstacles.trace(ore.p,ore.p,18).is_empty(),"Minerals never disappear inside stone during motion")
   if not enemy.dead:check(w.obstacles.trace(enemy.p,enemy.p,enemy.r).is_empty(),"Enemy motion stays outside the rocks")
  check(w.run.cargo==cargo,"Obstacle avoidance neither awards nor confiscates minerals")
+ test_second_passage()
  w.queue_free();await process_frame;Catalog.ship_cache.clear();SignatureArsenal.cache.clear();HumanFleet.clear_cache();print("OBSTACLES194: %d passed, %d failed"%[passed,failed]);quit(1 if failed else 0)

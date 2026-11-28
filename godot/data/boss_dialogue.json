@@ -1,0 +1,3262 @@
+{
+  "captains": {
+    "VARKON": {
+      "voice": "broker",
+      "ship": "Copper Writ",
+      "sector": "Meral",
+      "opening": [
+        "Atlas'ın hurdadan bir donanma kurduğunu duydum. Hurdadan fiyat biçmeyi iyi bilirim.",
+        "Heard Atlas built a fleet from scrap. I know what scrap is worth.",
+        "Ho sentito che Atlas ha fatto una flotta coi rottami. So quanto valgono.",
+        "Atlas hat aus Schrott eine Flotte gebaut. Ich weiß, was Schrott wert ist.",
+        "Oí que Atlas armó una flota con chatarra. Sé cuánto vale.",
+        "Слышал, «Атлас» собрал флот из лома. Я знаю цену лому."
+      ],
+      "farewell": [
+        "Kasamı aç, pilot. Geçidin anahtarı paranın altında.",
+        "Open my safe, pilot. The gate key's under the money.",
+        "Apri la cassaforte, pilota. La chiave è sotto il denaro.",
+        "Öffne den Tresor, Pilot. Der Schlüssel liegt unterm Geld.",
+        "Abre mi caja fuerte, piloto. La llave está bajo el dinero.",
+        "Открой сейф, пилот. Ключ от ворот под деньгами."
+      ]
+    },
+    "ORVEX": {
+      "voice": "warden",
+      "ship": "Pale Directive",
+      "sector": "Nivara",
+      "opening": [
+        "Tanıma tamam. İnsan gemisi. Karantina emri hâlâ yürürlükte.",
+        "Identification complete. Human vessel. Quarantine order remains in force.",
+        "Identificazione completata. Nave umana. Ordine di quarantena in vigore.",
+        "Identifizierung abgeschlossen. Menschliches Schiff. Quarantänebefehl bleibt in Kraft.",
+        "Identificación completa. Nave humana. La orden de cuarentena sigue vigente.",
+        "Опознание завершено. Корабль людей. Приказ о карантине остаётся в силе."
+      ],
+      "farewell": [
+        "Geçit açık. Nakil gemisine… geciktiğimi söyle.",
+        "Gate open. Tell the transport… I was late.",
+        "Varco aperto. Dite alla nave da trasporto… che ho tardato.",
+        "Tor offen. Sagt dem Transportschiff … ich war zu spät.",
+        "Paso abierto. Decid al transporte… que llegué tarde.",
+        "Проход открыт. Скажите транспортнику… что я опоздал."
+      ]
+    },
+    "SARETH": {
+      "voice": "oracle",
+      "ship": "Glass Gill",
+      "sector": "Sular",
+      "opening": [
+        "Bulutsunun nabzını duymuyor musun? Motorların onun için bir çığlık.",
+        "Can't you hear the nebula's pulse? Your engines sound like a scream to it.",
+        "Non senti il battito della nebulosa? Per lei i tuoi motori sono un urlo.",
+        "Hörst du den Puls des Nebels nicht? Deine Triebwerke klingen für ihn wie ein Schrei.",
+        "¿No oyes el pulso de la nebulosa? Tus motores son un grito para ella.",
+        "Не слышишь пульс туманности? Твои двигатели для неё — крик."
+      ],
+      "farewell": [
+        "Geç, pilot. Motorların sustuğunda onların sesini duyarsın.",
+        "Go, pilot. When you cut your engines, you'll hear them.",
+        "Vai, pilota. Quando spegnerai i motori, li sentirai.",
+        "Flieg, Pilot. Stell deine Triebwerke ab, dann hörst du sie.",
+        "Sigue, piloto. Cuando apagues los motores, los oirás.",
+        "Лети, пилот. Выключишь двигатели — услышишь их."
+      ]
+    },
+    "KORDA": {
+      "voice": "duelist",
+      "ship": "Cinder Spur",
+      "sector": "Damaris",
+      "opening": [
+        "Topçuları çekin. İlk atışı ben yapacağım.",
+        "Gunners, stand down. The first shot is mine.",
+        "Artiglieri, fermi. Il primo colpo è mio.",
+        "Geschützmannschaft, zurück. Der erste Schuss gehört mir.",
+        "Artilleros, alto. El primer disparo es mío.",
+        "Артиллеристы, отставить. Первый выстрел за мной."
+      ],
+      "farewell": [
+        "Topçular… bu son selam benim.",
+        "Gunners… this last salute is mine.",
+        "Artiglieri… l'ultimo saluto è mio.",
+        "Geschützmannschaft … der letzte Salut gehört mir.",
+        "Artilleros… el último saludo es mío.",
+        "Артиллеристы… последний салют за мной."
+      ]
+    },
+    "NYRAX": {
+      "voice": "hunter",
+      "ship": "Briar Fang",
+      "sector": "Verdan",
+      "opening": [
+        "Motorunu dinledim. Yavaşlarken nasıl titrediğini biliyorum.",
+        "I listened to your engine. I know how it shakes when you slow down.",
+        "Ho ascoltato il tuo motore. So come trema quando rallenti.",
+        "Ich habe dein Triebwerk abgehört. Ich weiß, wie es beim Bremsen zittert.",
+        "Escuché tu motor. Sé cómo tiembla cuando frenas.",
+        "Я слушал твой двигатель. Знаю, как он дрожит при торможении."
+      ],
+      "farewell": [
+        "İlk kez kendi motorumu duyamıyorum.",
+        "For once, I can't hear my own engine.",
+        "Per una volta non sento il mio motore.",
+        "Zum ersten Mal höre ich mein Triebwerk nicht.",
+        "Por una vez, no oigo mi motor.",
+        "Впервые не слышу собственного двигателя."
+      ]
+    },
+    "THALEN": {
+      "voice": "duelist",
+      "ship": "Veteran's Oath",
+      "sector": "Caedor",
+      "opening": [
+        "Sancakları indirin. Bu hesap iki pilot arasında.",
+        "Lower the banners. This is between two pilots.",
+        "Abbassate gli stendardi. È una questione tra due piloti.",
+        "Holt die Banner ein. Das ist eine Sache zwischen zwei Piloten.",
+        "Arriad los estandartes. Esto es entre dos pilotos.",
+        "Спустить знамёна. Это дело двух пилотов."
+      ],
+      "farewell": [
+        "Sancakları kaldırın. Pilot hak etti.",
+        "Raise the banners. The pilot earned it.",
+        "Alzate gli stendardi. Il pilota se l'è meritato.",
+        "Hisst die Banner. Der Pilot hat es verdient.",
+        "Izad los estandartes. El piloto se lo ha ganado.",
+        "Поднять знамёна. Пилот заслужил."
+      ]
+    },
+    "ZORVA": {
+      "voice": "warden",
+      "ship": "Daywatch",
+      "sector": "Soline",
+      "opening": [
+        "Buraya giren her gölgeyi sayarım. Seninki kayıtsız.",
+        "I count every shadow that enters. Yours is unregistered.",
+        "Conto ogni ombra che entra. La tua non è registrata.",
+        "Ich zähle jeden eintretenden Schatten. Deiner ist nicht registriert.",
+        "Cuento cada sombra que entra. La tuya no está registrada.",
+        "Я считаю все тени на входе. Твоей нет в реестре."
+      ],
+      "farewell": [
+        "Yeni gölge kaydedildi. Geçiş serbest.",
+        "New shadow logged. Passage authorized.",
+        "Nuova ombra registrata. Passaggio autorizzato.",
+        "Neuer Schatten erfasst. Durchlass genehmigt.",
+        "Nueva sombra registrada. Paso autorizado.",
+        "Новая тень учтена. Проход разрешён."
+      ]
+    },
+    "VEYRA": {
+      "voice": "exile",
+      "ship": "Morrow Wake",
+      "sector": "Tirassa",
+      "opening": [
+        "Tahliye ışıklarını söndürme. Arkadakiler onları takip ediyor.",
+        "Leave the evacuation lights on. The ships behind us follow them.",
+        "Lascia accese le luci d'evacuazione. Le navi dietro di noi le seguono.",
+        "Lass die Evakuierungslichter an. Die Schiffe hinter uns folgen ihnen.",
+        "Deja encendidas las luces de evacuación. Las naves de atrás las siguen.",
+        "Не гаси эвакуационные огни. Корабли позади держат по ним курс."
+      ],
+      "farewell": [
+        "Önce arkadakileri çıkar. Işıkları açık bırak.",
+        "Get those behind us out first. Leave the lights on.",
+        "Porta fuori prima chi è dietro. Lascia le luci accese.",
+        "Bring die hinter uns zuerst raus. Lass das Licht an.",
+        "Saca primero a los de atrás. Deja las luces encendidas.",
+        "Сперва выведи тех, кто позади. Огни оставь."
+      ]
+    },
+    "ARKHEL": {
+      "voice": "hunter",
+      "ship": "Split Comet",
+      "sector": "Alcair",
+      "opening": [
+        "Yıldız ışığına güvenme. Ben karanlıktaki izleri okurum.",
+        "Don't trust the starlight. I read tracks in the dark.",
+        "Non fidarti della luce stellare. Io leggo le tracce al buio.",
+        "Vertrau dem Sternenlicht nicht. Ich lese Spuren im Dunkeln.",
+        "No te fíes de la luz estelar. Leo rastros en la oscuridad.",
+        "Не верь свету звёзд. Я читаю следы в темноте."
+      ],
+      "farewell": [
+        "Gölgeni artık takip etmeyeceğim.",
+        "I won't follow your shadow anymore.",
+        "Non seguirò più la tua ombra.",
+        "Deinem Schatten werde ich nicht mehr folgen.",
+        "Ya no seguiré tu sombra.",
+        "Больше не пойду за твоей тенью."
+      ]
+    },
+    "MORVEN": {
+      "voice": "sovereign",
+      "ship": "Ivory Throne",
+      "sector": "Vorn Reach",
+      "opening": [
+        "Bu geçitte önce adını söylemek bir ayrıcalıktır. Sana vermedim.",
+        "Speaking your name first is a privilege here. I haven't granted it.",
+        "Dire per primi il proprio nome qui è un privilegio. Non te l'ho concesso.",
+        "Hier zuerst seinen Namen zu nennen ist ein Vorrecht. Du hast es nicht.",
+        "Aquí es un privilegio decir primero tu nombre. No te lo he concedido.",
+        "Назвать своё имя первым здесь — привилегия. Я тебе её не давал."
+      ],
+      "farewell": [
+        "Adını söyle, pilot. Bu kez dinliyorum.",
+        "Give me your name, pilot. I'm listening now.",
+        "Dimmi il tuo nome, pilota. Ora ti ascolto.",
+        "Nenne deinen Namen, Pilot. Jetzt höre ich zu.",
+        "Dime tu nombre, piloto. Ahora escucho.",
+        "Назови своё имя, пилот. Теперь я слушаю."
+      ]
+    },
+    "DRAKIS": {
+      "voice": "broker",
+      "ship": "Slate Ledger",
+      "sector": "Rukan",
+      "opening": [
+        "İmdat çağrısı göndermeden önce tarifemi sor.",
+        "Ask my rate before you send a distress call.",
+        "Chiedi la mia tariffa prima di lanciare un SOS.",
+        "Frag nach meinem Tarif, bevor du einen Notruf sendest.",
+        "Pregunta mi tarifa antes de lanzar un SOS.",
+        "Узнай мой тариф, прежде чем отправлять сигнал бедствия."
+      ],
+      "farewell": [
+        "İmdat çağrımın tarifesini sen belirle.",
+        "You set the rate on my distress call.",
+        "Fissa tu la tariffa del mio SOS.",
+        "Meinen Notruftarif bestimmst jetzt du.",
+        "Fija tú la tarifa de mi SOS.",
+        "Тариф на мой сигнал бедствия назначай ты."
+      ]
+    },
+    "ISEL": {
+      "voice": "oracle",
+      "ship": "Hush Prism",
+      "sector": "Ais Var",
+      "opening": [
+        "Bir buz çatlağının sesine benziyorsun. En tehlikelileri küçük başlar.",
+        "You sound like ice cracking. The dangerous cracks begin small.",
+        "Sembri il ghiaccio che si crepa. Le crepe pericolose iniziano piccole.",
+        "Du klingst wie brechendes Eis. Gefährliche Risse fangen klein an.",
+        "Suenas a hielo al quebrarse. Las grietas peligrosas empiezan pequeñas.",
+        "Ты звучишь как треск льда. Опасные трещины начинаются с малого."
+      ],
+      "farewell": [
+        "Çatlak sonunda ışığı içeri aldı.",
+        "The crack finally let the light in.",
+        "Alla fine la crepa ha lasciato entrare la luce.",
+        "Der Riss ließ endlich Licht herein.",
+        "Al fin la grieta dejó entrar la luz.",
+        "Трещина наконец впустила свет."
+      ]
+    },
+    "KHEZRA": {
+      "voice": "hunter",
+      "ship": "Thread Moth",
+      "sector": "Nethiel",
+      "opening": [
+        "Beni görmeden önce antenin sustu. Güzel bir başlangıç.",
+        "Your antenna went quiet before you saw me. A promising start.",
+        "La tua antenna ha taciuto prima che mi vedessi. Un buon inizio.",
+        "Deine Antenne verstummte, bevor du mich sahst. Ein guter Anfang.",
+        "Tu antena calló antes de que me vieras. Buen comienzo.",
+        "Твоя антенна смолкла раньше, чем ты заметил меня. Хорошее начало."
+      ],
+      "farewell": [
+        "Anten yok. Yine de seni duyuyorum.",
+        "No antenna. I hear you anyway.",
+        "Niente antenna. Ti sento lo stesso.",
+        "Keine Antenne. Ich höre dich trotzdem.",
+        "Sin antena. Aun así te oigo.",
+        "Антенны нет. Но я тебя слышу."
+      ]
+    },
+    "NAEV": {
+      "voice": "exile",
+      "ship": "Little Kiln",
+      "sector": "Abarin",
+      "opening": [
+        "Dışarıdan sıcak görünüyor. Buradakiler yıllardır donuyor.",
+        "It looks warm from outside. The people here have frozen for years.",
+        "Da fuori sembra caldo. Qui la gente gela da anni.",
+        "Von außen sieht es warm aus. Hier frieren die Menschen seit Jahren.",
+        "Parece cálido desde fuera. Aquí llevan años pasando frío.",
+        "Снаружи кажется, что здесь тепло. А мы мёрзнем годами."
+      ],
+      "farewell": [
+        "Ocaktan uzaklaşın. Kimseyi içeri almayın.",
+        "Away from the kiln. Keep everyone out.",
+        "Lontano dal forno. Non fate entrare nessuno.",
+        "Weg vom Ofen. Lasst niemanden hinein.",
+        "Alejaos del horno. Que no entre nadie.",
+        "Отойдите от печи. Никого не впускать."
+      ]
+    },
+    "RHYX": {
+      "voice": "hunter",
+      "ship": "Rootlash",
+      "sector": "Vessar",
+      "opening": [
+        "Yapraklar ışığa döner. Ben gölgeni takip ederim.",
+        "Leaves turn to the light. I follow your shadow.",
+        "Le foglie cercano la luce. Io seguo la tua ombra.",
+        "Blätter wenden sich zum Licht. Ich folge deinem Schatten.",
+        "Las hojas se vuelven hacia la luz. Yo sigo tu sombra.",
+        "Листья тянутся к свету. Я иду за твоей тенью."
+      ],
+      "farewell": [
+        "Yapraklara dokunma. Benimle işleri yok.",
+        "Leave the leaves alone. They're not part of this.",
+        "Lascia stare le foglie. Non c'entrano.",
+        "Lass die Blätter. Sie haben damit nichts zu tun.",
+        "Deja las hojas. Ellas no tienen nada que ver.",
+        "Листья не трогай. Они здесь ни при чём."
+      ]
+    },
+    "VOLGRAN": {
+      "voice": "warden",
+      "ship": "Red Muster",
+      "sector": "Oskel",
+      "opening": [
+        "Listede bir eksik var. Adını tutanağa kendin söyle.",
+        "One name is missing. Give it for the record.",
+        "Manca un nome. Dillo per il verbale.",
+        "Ein Name fehlt. Nenne ihn fürs Protokoll.",
+        "Falta un nombre. Dilo para que conste.",
+        "В списке не хватает имени. Назови его для протокола."
+      ],
+      "farewell": [
+        "Son tutanak. İhlal… tarafıma ait.",
+        "Final record. Infraction… mine.",
+        "Verbale finale. Infrazione… mia.",
+        "Letzter Eintrag. Verstoß … meinerseits.",
+        "Acta final. Infracción… por mi parte.",
+        "Последняя запись. Нарушение… с моей стороны."
+      ]
+    },
+    "ELVORA": {
+      "voice": "duelist",
+      "ship": "Halo Blade",
+      "sector": "Elyon",
+      "opening": [
+        "Siper arıyorsan Güneş'i arkana al. Sonra karşıma çık.",
+        "If you need cover, put the sun behind you. Then face me.",
+        "Se cerchi riparo, mettiti il sole alle spalle. Poi affrontami.",
+        "Brauchst du Deckung, nimm die Sonne in den Rücken. Dann stell dich mir.",
+        "Si buscas cobertura, ponte el sol a la espalda. Luego enfréntame.",
+        "Ищешь укрытие — оставь солнце за спиной. Потом выходи против меня."
+      ],
+      "farewell": [
+        "Şimdi Güneş'e dön. Güzel vuruştu.",
+        "Turn toward the sun now. Fine shot.",
+        "Ora voltati verso il sole. Bel colpo.",
+        "Dreh dich jetzt zur Sonne. Guter Treffer.",
+        "Gira hacia el sol. Buen disparo.",
+        "Теперь повернись к солнцу. Хороший выстрел."
+      ]
+    },
+    "SORN": {
+      "voice": "exile",
+      "ship": "Lowwater",
+      "sector": "Varessa",
+      "opening": [
+        "Tahliye gününde yayılan şarkıyı hatırlayan kaldı mı?",
+        "Does anyone remember the song they broadcast on evacuation day?",
+        "Qualcuno ricorda la canzone trasmessa il giorno dell'evacuazione?",
+        "Erinnert sich jemand an das Lied vom Tag der Evakuierung?",
+        "¿Alguien recuerda la canción del día de la evacuación?",
+        "Кто-нибудь помнит песню, звучавшую в день эвакуации?"
+      ],
+      "farewell": [
+        "Şarkıyı bırakın. Sonunu hatırladım.",
+        "Leave the song on. I remember the ending.",
+        "Lasciate la canzone. Ricordo il finale.",
+        "Lasst das Lied laufen. Ich erinnere mich ans Ende.",
+        "Dejad la canción. Ya recuerdo el final.",
+        "Оставьте песню. Я вспомнил конец."
+      ]
+    },
+    "MAZREK": {
+      "voice": "broker",
+      "ship": "Beam Mortgage",
+      "sector": "Azoth",
+      "opening": [
+        "Burada bir yıldızın gölgesini bile kiraya veririm.",
+        "Here, even a star's shadow goes for rent.",
+        "Qui affitto perfino l'ombra di una stella.",
+        "Hier vermiete ich sogar den Schatten eines Sterns.",
+        "Aquí alquilo hasta la sombra de una estrella.",
+        "Здесь я сдаю в аренду даже тень звезды."
+      ],
+      "farewell": [
+        "O gölgeyi artık bedavaya veririm.",
+        "I'd give that shadow away for free now.",
+        "Ora quell'ombra la cederei gratis.",
+        "Den Schatten verschenke ich jetzt.",
+        "Ahora regalaría esa sombra.",
+        "Теперь эту тень отдам даром."
+      ]
+    },
+    "ILYTH": {
+      "voice": "sovereign",
+      "ship": "Velvet Dais",
+      "sector": "Orvai",
+      "opening": [
+        "Sarayımın ilk kuralı: sessizliğimi izin sayma.",
+        "First rule of my court: never mistake my silence for consent.",
+        "Prima regola della mia corte: non scambiare il mio silenzio per assenso.",
+        "Erste Regel meines Hofes: Verwechsle mein Schweigen nie mit Zustimmung.",
+        "Primera regla de mi corte: jamás tomes mi silencio por permiso.",
+        "Первое правило моего двора: моё молчание не означает согласия."
+      ],
+      "farewell": [
+        "Saray sustu. Bu kez izin verdim.",
+        "The court is silent. This time I consent.",
+        "La corte tace. Stavolta acconsento.",
+        "Der Hof schweigt. Diesmal stimme ich zu.",
+        "La corte calla. Esta vez doy permiso.",
+        "Двор молчит. На этот раз я согласна."
+      ]
+    },
+    "TARVOS": {
+      "voice": "sovereign",
+      "ship": "Mortar Crown",
+      "sector": "Drekhal",
+      "opening": [
+        "Benim taç giydiğim günü burada üç nesil hatırlar.",
+        "Three generations here remember my coronation.",
+        "Qui tre generazioni ricordano la mia incoronazione.",
+        "Drei Generationen erinnern sich hier an meine Krönung.",
+        "Tres generaciones de aquí recuerdan mi coronación.",
+        "Здесь три поколения помнят мою коронацию."
+      ],
+      "farewell": [
+        "Dördüncü nesil bunu da hatırlasın.",
+        "Let the fourth generation remember this too.",
+        "Anche la quarta generazione lo ricordi.",
+        "Auch die vierte Generation soll sich daran erinnern.",
+        "Que la cuarta generación recuerde esto también.",
+        "Пусть и четвёртое поколение запомнит это."
+      ]
+    },
+    "VEKH": {
+      "voice": "exile",
+      "ship": "Thaw Vessel",
+      "sector": "Sivren",
+      "opening": [
+        "Buzun altında adlarımız yazılı. Geriye kalan tek sicil o.",
+        "Our names are written under the ice. It's the only register left.",
+        "I nostri nomi sono scritti sotto il ghiaccio. È l'unico registro rimasto.",
+        "Unter dem Eis stehen unsere Namen. Es ist das einzige verbliebene Register.",
+        "Nuestros nombres están bajo el hielo. Es el único registro que queda.",
+        "Наши имена подо льдом. Других списков не осталось."
+      ],
+      "farewell": [
+        "Buz çözülürse adımızı yüksek sesle okuyun.",
+        "If the ice thaws, read our names aloud.",
+        "Se il ghiaccio si scioglie, leggete i nomi ad alta voce.",
+        "Wenn das Eis taut, lest unsere Namen laut vor.",
+        "Si se derrite el hielo, leed nuestros nombres en voz alta.",
+        "Если лёд растает, прочтите наши имена вслух."
+      ]
+    },
+    "ASHARA": {
+      "voice": "oracle",
+      "ship": "Mirror Spindle",
+      "sector": "Qaleth",
+      "opening": [
+        "Aynama baktığında kendi gemini görürsen geç kaldın.",
+        "If you see your own ship in my mirror, you're too late.",
+        "Se vedi la tua nave nel mio specchio, è troppo tardi.",
+        "Siehst du dein Schiff in meinem Spiegel, ist es zu spät.",
+        "Si ves tu nave en mi espejo, llegas tarde.",
+        "Увидишь свой корабль в моём зеркале — значит, уже поздно."
+      ],
+      "farewell": [
+        "Aynayı çevir. Kendi sonumu gördüm.",
+        "Turn the mirror. I saw my own end.",
+        "Volta lo specchio. Ho visto la mia fine.",
+        "Dreh den Spiegel weg. Ich sah mein Ende.",
+        "Gira el espejo. He visto mi final.",
+        "Отверни зеркало. Я увидела свой конец."
+      ]
+    },
+    "KORVIN": {
+      "voice": "warden",
+      "ship": "Ash Register",
+      "sector": "Ishkar",
+      "opening": [
+        "Yangın hattı mühürlü. Bu sefer kimse içeride kalmayacak.",
+        "The fireline is sealed. Nobody gets left inside this time.",
+        "La linea dell'incendio è sigillata. Stavolta nessuno resterà dentro.",
+        "Die Feuerlinie ist versiegelt. Diesmal bleibt niemand drinnen zurück.",
+        "La línea del incendio está sellada. Esta vez nadie se queda dentro.",
+        "Огненный рубеж запечатан. На этот раз внутри никого не оставим."
+      ],
+      "farewell": [
+        "Son kontrol. İçeride kimse kalmadı mı?",
+        "Final check. Is anyone still inside?",
+        "Ultimo controllo. È rimasto qualcuno dentro?",
+        "Letzte Kontrolle. Ist noch jemand drinnen?",
+        "Última comprobación. ¿Queda alguien dentro?",
+        "Последняя проверка. Внутри никого?"
+      ]
+    },
+    "VELDRIS": {
+      "voice": "hunter",
+      "ship": "Amber Talon",
+      "sector": "Veygrove",
+      "opening": [
+        "Avına isim takarsan tereddüt edersin. Ben bu hatayı yaptım.",
+        "Name your prey and you'll hesitate. I made that mistake.",
+        "Dai un nome alla preda e avrai un'esitazione. Ho commesso quell'errore.",
+        "Gib deiner Beute einen Namen, und du zögerst. Den Fehler habe ich gemacht.",
+        "Si le pones nombre a tu presa, dudarás. Yo cometí ese error.",
+        "Дай добыче имя — и замешкаешься. Я уже допустил эту ошибку."
+      ],
+      "farewell": [
+        "Adını sormam gerekirdi.",
+        "I should have asked your name.",
+        "Avrei dovuto chiederti il nome.",
+        "Ich hätte nach deinem Namen fragen sollen.",
+        "Debí preguntarte tu nombre.",
+        "Надо было спросить твоё имя."
+      ]
+    },
+    "ORENA": {
+      "voice": "warden",
+      "ship": "Last Standard",
+      "sector": "Ressa",
+      "opening": [
+        "Kayıp sancaklar geri dönene kadar burada nöbet tutacağım.",
+        "I'll hold this watch until the lost standards come home.",
+        "Resterò di guardia finché non torneranno gli stendardi perduti.",
+        "Ich halte Wache, bis die verlorenen Banner heimkehren.",
+        "Montaré guardia hasta que vuelvan los estandartes perdidos.",
+        "Я останусь на посту, пока потерянные знамёна не вернутся."
+      ],
+      "farewell": [
+        "Sancağı yere bırakma. Nöbet senin.",
+        "Keep the standard off the ground. The watch is yours.",
+        "Non far cadere lo stendardo. La guardia è tua.",
+        "Lass das Banner nicht fallen. Du hast die Wache.",
+        "Que el estandarte no toque el suelo. La guardia es tuya.",
+        "Знамя не роняй. Теперь твой пост."
+      ]
+    },
+    "ZHAAL": {
+      "voice": "oracle",
+      "ship": "Sun's Needle",
+      "sector": "Zafir",
+      "opening": [
+        "Güneş lekeleri bu sabah senin rotana benziyordu.",
+        "The sunspots looked like your flight path this morning.",
+        "Stamattina le macchie solari disegnavano la tua rotta.",
+        "Die Sonnenflecken sahen heute Morgen aus wie deine Flugbahn.",
+        "Esta mañana las manchas solares dibujaban tu rumbo.",
+        "Утром солнечные пятна сложились в твой маршрут."
+      ],
+      "farewell": [
+        "Güneş'teki son leke benimmiş.",
+        "That final spot on the sun was me.",
+        "L'ultima macchia solare ero io.",
+        "Der letzte Sonnenfleck war ich.",
+        "La última mancha del sol era yo.",
+        "Последним пятном на солнце был я."
+      ]
+    },
+    "NEMRA": {
+      "voice": "exile",
+      "ship": "Tide's Letter",
+      "sector": "Ceyla",
+      "opening": [
+        "Eve mektup yazmayı bıraktığım gün kaptan oldum.",
+        "I became a captain the day I stopped writing home.",
+        "Sono diventata capitana il giorno in cui ho smesso di scrivere a casa.",
+        "Kapitänin wurde ich an dem Tag, als ich aufhörte, nach Hause zu schreiben.",
+        "Me hice capitana el día que dejé de escribir a casa.",
+        "Я стала капитаном в тот день, когда перестала писать домой."
+      ],
+      "farewell": [
+        "Mesajı kaydet. Ev adresini hatırladım.",
+        "Record this. I remembered my home address.",
+        "Registra il messaggio. Ricordo l'indirizzo di casa.",
+        "Zeichne das auf. Mir fiel meine alte Adresse ein.",
+        "Graba el mensaje. Recordé mi dirección de casa.",
+        "Запиши это. Я вспомнила домашний адрес."
+      ]
+    },
+    "KRYSS": {
+      "voice": "duelist",
+      "ship": "Shatter Pike",
+      "sector": "Kel Sar",
+      "opening": [
+        "Sana engel olan o ışık benim nişan çizgim. Yeniden dene.",
+        "That light in your way is my sightline. Try again.",
+        "La luce che ti ostacola è la mia linea di mira. Riprova.",
+        "Das Licht in deinem Weg ist meine Ziellinie. Versuch's noch mal.",
+        "La luz que te estorba es mi línea de tiro. Inténtalo de nuevo.",
+        "Свет у тебя на пути — моя линия прицела. Попробуй ещё."
+      ],
+      "farewell": [
+        "Nişangâhı kapatın. Vuruşu gördüm.",
+        "Kill the sights. I saw the hit.",
+        "Spegnete il mirino. Ho visto il colpo.",
+        "Visier aus. Ich habe den Treffer gesehen.",
+        "Apagad la mira. He visto el impacto.",
+        "Прицел выключить. Попадание видел."
+      ]
+    },
+    "SAEL": {
+      "voice": "sovereign",
+      "ship": "Quiet Patent",
+      "sector": "Levant Arch",
+      "opening": [
+        "Tahtı hatırlayan son kişi benim. Bu yeterli.",
+        "I'm the last who remembers the throne. That's enough.",
+        "Sono l'ultima a ricordare il trono. Basta così.",
+        "Ich bin die Letzte, die sich an den Thron erinnert. Das genügt.",
+        "Soy la última que recuerda el trono. Con eso basta.",
+        "Я последняя, кто помнит трон. Этого достаточно."
+      ],
+      "farewell": [
+        "Taht salonunda yaşayanları hatırla.",
+        "Remember the people there. Let the throne go.",
+        "Ricorda chi viveva lì. Lascia andare il trono.",
+        "Erinnere dich an die Leute dort. Vergiss den Thron.",
+        "Recuerda a la gente de allí. Deja ir el trono.",
+        "Помни людей оттуда. Трон оставь."
+      ]
+    },
+    "VAROSH": {
+      "voice": "broker",
+      "ship": "Iron Odometer",
+      "sector": "Vosaran",
+      "opening": [
+        "Haritalarımda kör nokta yok. Bazı yerlerin fiyatı gizli.",
+        "My maps have no blind spots. Some prices are private.",
+        "Le mie mappe non hanno punti ciechi. Certi prezzi sono riservati.",
+        "Meine Karten haben keine blinden Flecken. Manche Preise sind geheim.",
+        "Mis mapas no tienen puntos ciegos. Algunos precios son secretos.",
+        "На моих картах нет слепых зон. Есть скрытые цены."
+      ],
+      "farewell": [
+        "Haritayı al. Gizli yazıları artık okuyabilirsin.",
+        "Take the map. You can read the hidden notes now.",
+        "Prendi la mappa. Ora puoi leggere le note in segreto.",
+        "Nimm die Karte. Jetzt kannst du die Geheimnotizen lesen.",
+        "Toma el mapa. Ya puedes leer las anotaciones ocultas.",
+        "Бери карту. Тайные пометки теперь открыты."
+      ]
+    },
+    "YLENA": {
+      "voice": "exile",
+      "ship": "Cold Lantern",
+      "sector": "Jorvak",
+      "opening": [
+        "Dönüş fenerimiz söneli yedi kış oldu. Yine de bakıyorum.",
+        "Our homeward beacon went dark seven winters ago. I still look for it.",
+        "Il faro di casa si è spento sette inverni fa. Lo cerco ancora.",
+        "Unser Heimatsignal erlosch vor sieben Wintern. Ich suche es noch.",
+        "Nuestro faro se apagó hace siete inviernos. Aún lo busco.",
+        "Наш маяк погас семь зим назад. Я всё ещё ищу его."
+      ],
+      "farewell": [
+        "Yedi kış. Feneri bir daha yakamam.",
+        "Seven winters. I can't relight it now.",
+        "Sette inverni. Non posso più riaccenderlo.",
+        "Sieben Winter. Ich kann es nicht mehr anzünden.",
+        "Siete inviernos. Ya no puedo volver a encenderlo.",
+        "Семь зим. Зажечь его снова уже не могу."
+      ]
+    },
+    "RHEKAR": {
+      "voice": "oracle",
+      "ship": "One-Eye Almanac",
+      "sector": "Ossira",
+      "opening": [
+        "Kaybettiğim göz yıldızları sayardı. Kalanı hangilerinin eksildiğini biliyor.",
+        "The eye I lost counted stars. The one I kept knows which are missing.",
+        "L'occhio che ho perso contava le stelle. L'altro sa quali mancano.",
+        "Mein verlorenes Auge zählte Sterne. Das andere weiß, welche fehlen.",
+        "El ojo que perdí contaba estrellas. El otro sabe cuáles faltan.",
+        "Потерянный глаз считал звёзды. Оставшийся знает, каких не хватает."
+      ],
+      "farewell": [
+        "Şimdi hangi yıldızın eksildiğini biliyorum.",
+        "Now I know which star went missing.",
+        "Ora so quale stella è scomparsa.",
+        "Jetzt weiß ich, welcher Stern fehlt.",
+        "Ya sé qué estrella falta.",
+        "Теперь я знаю, какой звезды не стало."
+      ]
+    },
+    "AXIRA": {
+      "voice": "duelist",
+      "ship": "Molten Shear",
+      "sector": "Tavrix",
+      "opening": [
+        "Pruvamın yarısını daha önce kaybettim. Boş tarafı sana çevirdim.",
+        "I lost half my bow before. I've turned the empty side toward you.",
+        "Ho già perso mezza prua. Ti ho rivolto il lato vuoto.",
+        "Die Hälfte meines Bugs ist längst weg. Die leere Seite zeigt zu dir.",
+        "Ya perdí media proa. He girado el lado vacío hacia ti.",
+        "Половину носа я уже потеряла. Теперь я повернула к тебе пустую сторону."
+      ],
+      "farewell": [
+        "Boş tarafı saklayamadım. Hakkını verdin.",
+        "I couldn't hide the gap. You earned that hit.",
+        "Non ho nascosto il vuoto. Quel colpo te lo sei meritato.",
+        "Ich konnte die Lücke nicht verbergen. Den Treffer hast du verdient.",
+        "No pude ocultar el hueco. Te ganaste ese golpe.",
+        "Не смогла скрыть брешь. Ты заслужил этот удар."
+      ]
+    },
+    "MORDAL": {
+      "voice": "hunter",
+      "ship": "Green Hook",
+      "sector": "Brannan",
+      "opening": [
+        "Ateş etmeden seni üç dönüş boyunca izledim.",
+        "I watched you for three turns without firing.",
+        "Ti ho osservato per tre virate senza sparare.",
+        "Drei Wendungen lang sah ich dir zu, ohne zu feuern.",
+        "Te observé durante tres giros sin disparar.",
+        "Три поворота я следил за тобой, не стреляя."
+      ],
+      "farewell": [
+        "Üç dönüş yetmedi demek.",
+        "Three turns weren't enough after all.",
+        "Tre virate non sono bastate.",
+        "Drei Wendungen waren also nicht genug.",
+        "Tres giros no bastaron.",
+        "Значит, трёх поворотов было мало."
+      ]
+    },
+    "KESH": {
+      "voice": "warden",
+      "ship": "Drill Bell",
+      "sector": "Karam",
+      "opening": [
+        "Tekrarlanan manevra tespit edildi. Bu sefer notumuz var.",
+        "Repeated maneuver detected. This time we have notes.",
+        "Manovra ripetuta rilevata. Stavolta abbiamo preso appunti.",
+        "Wiederholtes Manöver erkannt. Diesmal haben wir Aufzeichnungen.",
+        "Maniobra repetida detectada. Esta vez tenemos notas.",
+        "Обнаружен повтор манёвра. На этот раз есть записи."
+      ],
+      "farewell": [
+        "Son manevrayı da deftere yazın.",
+        "Put that last maneuver in the log too.",
+        "Annotate anche l'ultima manovra.",
+        "Schreibt auch das letzte Manöver ins Logbuch.",
+        "Anotad también la última maniobra.",
+        "Последний манёвр тоже запишите."
+      ]
+    },
+    "SEVRA": {
+      "voice": "duelist",
+      "ship": "Sundial Edge",
+      "sector": "Heliora",
+      "opening": [
+        "Saatimi kurdum. İlk tereddüt kime ait, görelim.",
+        "I've set my watch. Let's see who hesitates first.",
+        "Ho regolato l'orologio. Vediamo chi esita per primo.",
+        "Die Uhr läuft. Mal sehen, wer zuerst zögert.",
+        "He puesto el reloj en hora. Veamos quién vacila primero.",
+        "Я сверила часы. Посмотрим, кто замешкается первым."
+      ],
+      "farewell": [
+        "Saati durdur. İlk tereddüt benimdi.",
+        "Stop the clock. I hesitated first.",
+        "Ferma l'orologio. Ho esitato per prima io.",
+        "Halt die Uhr an. Ich habe zuerst gezögert.",
+        "Para el reloj. Yo vacilé primero.",
+        "Останови часы. Первой замешкалась я."
+      ]
+    },
+    "TYRAN": {
+      "voice": "exile",
+      "ship": "Undertow Bride",
+      "sector": "Namar",
+      "opening": [
+        "Suyu ilk kez uzayda özledim. Şimdi her metal bana kıyı gibi geliyor.",
+        "Space taught me to miss water. Now every scrap of metal feels like shore.",
+        "Nello spazio ho sentito la mancanza dell'acqua. Ora ogni metallo sembra una riva.",
+        "Erst im All vermisste ich Wasser. Jetzt fühlt sich jedes Metall wie Ufer an.",
+        "En el espacio eché de menos el agua. Ahora todo metal parece costa.",
+        "Лишь в космосе я затосковал по воде. Теперь любой металл кажется берегом."
+      ],
+      "farewell": [
+        "Metal soğudu. Kıyıya ulaşmış gibiyim.",
+        "The metal's gone cold. Feels like shore at last.",
+        "Il metallo è freddo. Sembra di essere a riva.",
+        "Das Metall ist kalt. Endlich fühlt es sich wie Ufer an.",
+        "El metal se enfrió. Por fin parece la orilla.",
+        "Металл остыл. Будто я наконец на берегу."
+      ]
+    },
+    "NORVAK": {
+      "voice": "hunter",
+      "ship": "Sunken Flare",
+      "sector": "Daros",
+      "opening": [
+        "Mikrofonumu kapatıyorum. Av sırasında sessizlik isterim.",
+        "I'm cutting my mic. I like a quiet hunt.",
+        "Spengo il microfono. A caccia voglio silenzio.",
+        "Ich schalte mein Mikro aus. Bei der Jagd will ich Ruhe.",
+        "Apago el micrófono. Me gusta cazar en silencio.",
+        "Отключаю микрофон. На охоте люблю тишину."
+      ],
+      "farewell": [
+        "Mikrofonu açın. Bu ses de kalsın.",
+        "Open the mic. Let this sound stay too.",
+        "Aprite il microfono. Resti anche questo suono.",
+        "Mikro an. Auch dieses Geräusch soll bleiben.",
+        "Abrid el micrófono. Que quede también este sonido.",
+        "Микрофон включить. Пусть и этот звук останется."
+      ]
+    },
+    "AZIEL": {
+      "voice": "sovereign",
+      "ship": "Pearl Decree",
+      "sector": "Tenovar",
+      "opening": [
+        "Yörüngende bana ayrılmış bir yer var. Ekrana bak.",
+        "There's a place reserved for me in your orbit. Look at your screen.",
+        "Nella tua orbita c'è un posto per me. Guarda lo schermo.",
+        "In deiner Umlaufbahn ist ein Platz für mich reserviert. Sieh auf den Schirm.",
+        "Hay un lugar reservado para mí en tu órbita. Mira la pantalla.",
+        "В твоей орбите есть место для меня. Смотри на экран."
+      ],
+      "farewell": [
+        "O yer boş kalacak. Yörüngeni bozma.",
+        "That place will stay empty. Hold your orbit.",
+        "Quel posto resterà vuoto. Mantieni l'orbita.",
+        "Der Platz bleibt leer. Halte deinen Orbit.",
+        "Ese lugar quedará vacío. Mantén tu órbita.",
+        "Это место останется пустым. Держи орбиту."
+      ]
+    },
+    "GHOR": {
+      "voice": "broker",
+      "ship": "Kiln Receipt",
+      "sector": "Dorsan",
+      "opening": [
+        "Herkes hurdama bakar. Kimse içindeki bakırı saymaz.",
+        "Everyone sees my scrap. Nobody counts the copper inside.",
+        "Tutti vedono i miei rottami. Nessuno conta il rame che contengono.",
+        "Alle sehen meinen Schrott. Niemand zählt das Kupfer darin.",
+        "Todos ven mi chatarra. Nadie cuenta el cobre que lleva dentro.",
+        "Все видят мой лом. Никто не считает медь внутри."
+      ],
+      "farewell": [
+        "Bakırı al. Küle fiyat biçme.",
+        "Take the copper. Don't put a price on ashes.",
+        "Prendi il rame. Non dare un prezzo alla cenere.",
+        "Nimm das Kupfer. Gib der Asche keinen Preis.",
+        "Llévate el cobre. No pongas precio a las cenizas.",
+        "Медь забирай. Пеплу цены не назначай."
+      ]
+    },
+    "EMBRIS": {
+      "voice": "warden",
+      "ship": "Lockfrost",
+      "sector": "Brem Vale",
+      "opening": [
+        "Sıcaklık sınırı aşıldı. Geçit soğuyana kadar bekle.",
+        "Heat threshold exceeded. Hold until the gate cools.",
+        "Soglia termica superata. Attendi che il varco si raffreddi.",
+        "Temperaturgrenze überschritten. Warten, bis das Tor abkühlt.",
+        "Umbral térmico superado. Espera a que el paso se enfríe.",
+        "Температурный порог превышен. Жди охлаждения ворот."
+      ],
+      "farewell": [
+        "Soğuma tamamlandı. Kendi yoluna bak.",
+        "Cooldown complete. Proceed on your own course.",
+        "Raffreddamento completato. Prosegui sulla tua rotta.",
+        "Abkühlung abgeschlossen. Eigenen Kurs fortsetzen.",
+        "Enfriamiento completo. Sigue tu rumbo.",
+        "Охлаждение завершено. Следуй своим курсом."
+      ]
+    },
+    "XALEN": {
+      "voice": "oracle",
+      "ship": "Dark Pendulum",
+      "sector": "Neskar",
+      "opening": [
+        "Sonsuzlukta bir saniye kayboldu. Sende olabilir mi?",
+        "A second went missing from eternity. Could you have it?",
+        "È sparito un secondo dall'eternità. Ce l'hai tu?",
+        "Der Ewigkeit fehlt eine Sekunde. Hast du sie etwa?",
+        "Le falta un segundo a la eternidad. ¿Lo tienes tú?",
+        "Из вечности пропала секунда. Она случайно не у тебя?"
+      ],
+      "farewell": [
+        "O kayıp saniye bende kalmış.",
+        "I had the missing second all along.",
+        "Il secondo perduto era con me da sempre.",
+        "Die verlorene Sekunde war die ganze Zeit bei mir.",
+        "Siempre tuve yo el segundo perdido.",
+        "Пропавшая секунда всё время была у меня."
+      ]
+    },
+    "RAZHA": {
+      "voice": "duelist",
+      "ship": "Torch Parry",
+      "sector": "Kalor",
+      "opening": [
+        "İki kez kalkan kaldırmam. İlkini iyi kullan.",
+        "I won't raise my shield twice. Use the first chance well.",
+        "Non alzerò lo scudo due volte. Sfrutta la prima occasione.",
+        "Meinen Schild hebe ich nur einmal. Nutze die Gelegenheit.",
+        "Solo levantaré el escudo una vez. Aprovecha la oportunidad.",
+        "Щит я подниму лишь раз. Используй этот шанс."
+      ],
+      "farewell": [
+        "Sözüm söz. Kalkanı kaldırmayın.",
+        "I gave my word. Leave the shield down.",
+        "Ho dato la mia parola. Lasciate lo scudo abbassato.",
+        "Ich gab mein Wort. Lasst den Schild unten.",
+        "Di mi palabra. Dejad el escudo abajo.",
+        "Я дал слово. Щит не поднимать."
+      ]
+    },
+    "ILVEX": {
+      "voice": "hunter",
+      "ship": "Creeping Thorn",
+      "sector": "Ruvia",
+      "opening": [
+        "Rüzgâr yok burada. Seni ele veren başka bir şey.",
+        "There's no wind here. Something else gives you away.",
+        "Qui non c'è vento. È qualcos'altro a tradirti.",
+        "Hier gibt es keinen Wind. Etwas anderes verrät dich.",
+        "Aquí no hay viento. Algo más te delata.",
+        "Здесь нет ветра. Тебя выдаёт что-то другое."
+      ],
+      "farewell": [
+        "Beni ele veren… nefesimdi.",
+        "What gave me away… was my breathing.",
+        "A tradirmi… è stato il mio respiro.",
+        "Verraten hat mich … mein Atem.",
+        "Me delató… mi respiración.",
+        "Меня выдало… собственное дыхание."
+      ]
+    },
+    "KAER": {
+      "voice": "warden",
+      "ship": "Formation Ember",
+      "sector": "Ulnar",
+      "opening": [
+        "Benimle savaşmaya geldin. Ekibimin kim olduğunu öğrenmedin.",
+        "You came to fight me. You never learned who my crew is.",
+        "Sei venuto a combattere me. Non sai chi è il mio equipaggio.",
+        "Du willst gegen mich kämpfen. Du kennst meine Besatzung nicht.",
+        "Viniste a luchar conmigo. Ignoras quién va en mi tripulación.",
+        "Ты пришёл сражаться со мной. Но не узнал, кто в моём экипаже."
+      ],
+      "farewell": [
+        "Ekibimin adlarını oku. Onlar gitmiyor.",
+        "Read my crew's names. They're staying.",
+        "Leggi i nomi del mio equipaggio. Loro restano.",
+        "Lies die Namen meiner Besatzung. Sie bleiben.",
+        "Lee los nombres de mi tripulación. Ellos se quedan.",
+        "Прочти имена экипажа. Они остаются."
+      ]
+    },
+    "SORAYA": {
+      "voice": "exile",
+      "ship": "Sunrise Loan",
+      "sector": "Sorym",
+      "opening": [
+        "Bir çocuğa yıldızın doğuşunu gösterecektim. Gemiye dönmedi.",
+        "I promised a child a sunrise. They never got back aboard.",
+        "Avevo promesso un'alba a un bambino. Non è tornato a bordo.",
+        "Ich versprach einem Kind einen Sonnenaufgang. Es kam nie an Bord zurück.",
+        "Le prometí un amanecer a un niño. Nunca volvió a bordo.",
+        "Я обещала ребёнку показать рассвет. Он так и не вернулся на борт."
+      ],
+      "farewell": [
+        "Şafağın koordinatlarını çocuğa bırak.",
+        "Leave the coordinates of sunrise for the child.",
+        "Lascia le coordinate dell'alba al bambino.",
+        "Lass dem Kind die Koordinaten des Sonnenaufgangs.",
+        "Deja al niño las coordenadas del amanecer.",
+        "Оставь ребёнку координаты рассвета."
+      ]
+    },
+    "DRELL": {
+      "voice": "broker",
+      "ship": "Salt Pawn",
+      "sector": "Tressal",
+      "opening": [
+        "Borcun varsa önce adını silerim. Sonra hesabı kapatırım.",
+        "If you owe me, I erase your name first. Then I settle the bill.",
+        "Se mi devi qualcosa, cancello prima il tuo nome. Poi saldo il conto.",
+        "Schuldest du mir etwas, streiche ich erst deinen Namen. Dann rechne ich ab.",
+        "Si me debes, primero borro tu nombre. Luego cierro la cuenta.",
+        "Если ты должен, сперва я стираю имя. Потом закрываю счёт."
+      ],
+      "farewell": [
+        "Benim adımı da sil. Hesap kapandı.",
+        "Erase my name too. The account is closed.",
+        "Cancella anche il mio nome. Il conto è chiuso.",
+        "Streich auch meinen Namen. Das Konto ist geschlossen.",
+        "Borra también mi nombre. La cuenta está cerrada.",
+        "Сотри и моё имя. Счёт закрыт."
+      ]
+    },
+    "ITHRA": {
+      "voice": "duelist",
+      "ship": "Bright Anvil",
+      "sector": "Pelas",
+      "opening": [
+        "Sende hâlâ fabrika boyası var. Bunu ilk düellomda ben de taşıyordum.",
+        "You've still got factory paint. So did I in my first duel.",
+        "Hai ancora la vernice di fabbrica. L'avevo anch'io al primo duello.",
+        "Du hast noch Werkslack. Bei meinem ersten Duell hatte ich ihn auch.",
+        "Aún llevas la pintura de fábrica. Yo también en mi primer duelo.",
+        "У тебя ещё заводская краска. На моей первой дуэли было так же."
+      ],
+      "farewell": [
+        "Boyanda bir iz kaldıysa sakla.",
+        "Keep the mark if I left one on your paint.",
+        "Se ho lasciato un segno sulla vernice, tienilo.",
+        "Wenn ich eine Spur im Lack hinterließ, lass sie.",
+        "Si dejé marca en tu pintura, consérvala.",
+        "Если я оставила след на краске, сохрани его."
+      ]
+    },
+    "VESK": {
+      "voice": "sovereign",
+      "ship": "Mute Scepter",
+      "sector": "Carov",
+      "opening": [
+        "Bir imparatorluk mühürle kurulmaz. Mührü tanıyanlarla kurulur.",
+        "A seal can't found an empire. Those who honor it can.",
+        "Un sigillo non fonda un impero. Lo fonda chi lo riconosce.",
+        "Ein Siegel gründet kein Reich. Das tun die, die es anerkennen.",
+        "Un sello no funda un imperio. Lo fundan quienes lo reconocen.",
+        "Империю создаёт не печать, а те, кто её признаёт."
+      ],
+      "farewell": [
+        "Mührü kır. Bizi tanıyanlar zaten gitti.",
+        "Break the seal. Those who honored it are gone.",
+        "Spezza il sigillo. Chi lo riconosceva è già andato.",
+        "Brich das Siegel. Wer es anerkannte, ist fort.",
+        "Rompe el sello. Quienes lo reconocían ya se fueron.",
+        "Сломай печать. Те, кто её признавал, ушли."
+      ]
+    },
+    "NAZIR": {
+      "voice": "oracle",
+      "ship": "Bell of Ore",
+      "sector": "Nazerin",
+      "opening": [
+        "Ham cevherin içinde bir nota var. Sen yalnızca ağırlığını ölçüyorsun.",
+        "Raw ore holds a note. You only weigh it.",
+        "Nel minerale grezzo c'è una nota. Tu ne misuri solo il peso.",
+        "Im rohen Erz steckt ein Ton. Du misst nur sein Gewicht.",
+        "El mineral en bruto guarda una nota. Tú solo lo pesas.",
+        "В сырой руде есть нота. Ты измеряешь только вес."
+      ],
+      "farewell": [
+        "İşte o nota. Sonunda duydun mu?",
+        "That's the note. Did you hear it at last?",
+        "Ecco la nota. L'hai sentita, finalmente?",
+        "Das ist der Ton. Hast du ihn endlich gehört?",
+        "Esa era la nota. ¿La oíste al fin?",
+        "Вот та нота. Наконец услышал?"
+      ]
+    },
+    "OZHEK": {
+      "voice": "exile",
+      "ship": "Thin Hearth",
+      "sector": "Iovar",
+      "opening": [
+        "Isıyı önce köprüye verdiler. Güverteyi aynı gecede kaybettik.",
+        "They heated the bridge first. We lost the lower deck that night.",
+        "Scaldarono prima il ponte di comando. Quella notte perdemmo il ponte inferiore.",
+        "Die Brücke bekam zuerst Wärme. In derselben Nacht verloren wir das Unterdeck.",
+        "Calentaron primero el puente. Esa noche perdimos la cubierta inferior.",
+        "Сперва обогрели мостик. В ту же ночь мы потеряли нижнюю палубу."
+      ],
+      "farewell": [
+        "Isıyı aşağıya verin. Köprü boş sayılır.",
+        "Send the heat downstairs. Mark the bridge empty.",
+        "Mandate il calore di sotto. Ponte dichiarato vuoto.",
+        "Wärme nach unten. Die Brücke gilt als leer.",
+        "Mandad el calor abajo. Dad el puente por vacío.",
+        "Тепло вниз. Мостик считать пустым."
+      ]
+    },
+    "MYRRA": {
+      "voice": "oracle",
+      "ship": "Waking Lens",
+      "sector": "Nysa Key",
+      "opening": [
+        "Uykumda gelen gemiler isimsiz olur. Senin adını hatırlıyorum.",
+        "The ships in my dreams have no names. I remember yours.",
+        "Le navi dei miei sogni non hanno nomi. La tua la ricordo.",
+        "Die Schiffe in meinen Träumen haben keine Namen. Deines kenne ich.",
+        "Las naves de mis sueños no tienen nombre. Recuerdo el de la tuya.",
+        "У кораблей в моих снах нет имён. Твоё я помню."
+      ],
+      "farewell": [
+        "Uyandığımda geminin adını yine hatırladım.",
+        "I woke up still remembering your ship's name.",
+        "Al risveglio ricordavo ancora il nome della tua nave.",
+        "Beim Aufwachen wusste ich deinen Schiffsnamen noch.",
+        "Al despertar aún recordaba el nombre de tu nave.",
+        "Проснувшись, я всё ещё помнила имя твоего корабля."
+      ]
+    },
+    "TALGOR": {
+      "voice": "sovereign",
+      "ship": "Ember Court",
+      "sector": "Sulven",
+      "opening": [
+        "Yasalarımı taşlara yazdım. Ateş onların dilini değiştiremedi.",
+        "I wrote my laws on stone. Fire couldn't change their language.",
+        "Ho scritto le mie leggi sulla pietra. Il fuoco non ne ha cambiato la lingua.",
+        "Meine Gesetze stehen in Stein. Feuer konnte ihre Sprache nicht ändern.",
+        "Escribí mis leyes en piedra. El fuego no pudo cambiar su lengua.",
+        "Я высек законы в камне. Огонь не смог изменить их язык."
+      ],
+      "farewell": [
+        "Taşı okuyun. Son hükmü kazımadım.",
+        "Read the stone. I never carved the final ruling.",
+        "Leggete la pietra. Non incisi l'ultimo verdetto.",
+        "Lest den Stein. Das letzte Urteil habe ich nicht eingeritzt.",
+        "Leed la piedra. Nunca grabé el último fallo.",
+        "Читайте камень. Последнее решение я не высек."
+      ]
+    },
+    "ESKARA": {
+      "voice": "hunter",
+      "ship": "Moss Lure",
+      "sector": "Eshven",
+      "opening": [
+        "Herkes canlı şeylerin kaçtığını sanır. Duranlar daha iyi avcıdır.",
+        "People think living things run. The still ones hunt better.",
+        "Tutti pensano che i vivi fuggano. Chi resta immobile caccia meglio.",
+        "Alle glauben, Lebewesen fliehen. Die reglosen jagen besser.",
+        "Creen que todo ser vivo huye. Los quietos cazan mejor.",
+        "Все думают, что живое бежит. Неподвижные охотятся лучше."
+      ],
+      "farewell": [
+        "Sonunda dinlenmek için kıpırdamadan duracağım.",
+        "At last, I'm still enough to rest.",
+        "Finalmente posso stare immobile e riposare.",
+        "Endlich kann ich still sein und ruhen.",
+        "Por fin puedo quedarme quieta y descansar.",
+        "Наконец я могу замереть и отдохнуть."
+      ]
+    },
+    "VENDEL": {
+      "voice": "exile",
+      "ship": "Empty Rollcall",
+      "sector": "Cinderhold",
+      "opening": [
+        "Yoklamayı hâlâ alıyorum. Duyulan tek ses benimki.",
+        "I still call the roll. Mine is the only voice left.",
+        "Faccio ancora l'appello. È rimasta solo la mia voce.",
+        "Ich rufe noch immer die Namen auf. Nur meine Stimme ist geblieben.",
+        "Aún paso lista. Solo queda mi voz.",
+        "Я всё ещё провожу перекличку. Остался только мой голос."
+      ],
+      "farewell": [
+        "Yoklamaya benim adımı da ekle.",
+        "Put my name on the roll too.",
+        "Aggiungi anche il mio nome all'appello.",
+        "Setz auch meinen Namen auf die Liste.",
+        "Añade mi nombre a la lista.",
+        "Внеси и моё имя в список."
+      ]
+    },
+    "KHOZ": {
+      "voice": "oracle",
+      "ship": "Helio Psalm",
+      "sector": "Marase",
+      "opening": [
+        "Bir yıldızın duası, ışığı beklemektir.",
+        "A star's prayer is the waiting before the light.",
+        "La preghiera di una stella è l'attesa prima della luce.",
+        "Das Gebet eines Sterns ist das Warten vor dem Licht.",
+        "La plegaria de una estrella es la espera antes de la luz.",
+        "Молитва звезды — ожидание перед светом."
+      ],
+      "farewell": [
+        "Işık geldi. Bekleyiş sona erdi.",
+        "The light came. The waiting is over.",
+        "È arrivata la luce. L'attesa è finita.",
+        "Das Licht kam. Das Warten ist vorbei.",
+        "Llegó la luz. La espera terminó.",
+        "Свет пришёл. Ожидание кончилось."
+      ]
+    },
+    "ALYRA": {
+      "voice": "exile",
+      "ship": "Patient Current",
+      "sector": "Neral Tide",
+      "opening": [
+        "Dalgalarıma karışan bir sığınak çağrısı aldım. Sen duydun mu?",
+        "A shelter call came through my tides. Did you hear it?",
+        "Una chiamata da un rifugio è arrivata con le maree. L'hai sentita?",
+        "Ein Hilferuf mischte sich in meine Gezeiten. Hast du ihn gehört?",
+        "Una llamada de refugio llegó con la marea. ¿La oíste?",
+        "С приливом пришёл сигнал убежища. Ты его слышал?"
+      ],
+      "farewell": [
+        "O çağrı duyulduysa bana yeter.",
+        "If someone heard that call, it's enough for me.",
+        "Se qualcuno ha sentito quella chiamata, mi basta.",
+        "Wenn jemand den Ruf hörte, reicht mir das.",
+        "Si alguien oyó la llamada, me basta.",
+        "Если кто-то услышал зов, мне достаточно."
+      ]
+    },
+    "SKARTH": {
+      "voice": "duelist",
+      "ship": "Radiant Scar",
+      "sector": "Ildaran",
+      "opening": [
+        "Yaramı kapattılar. Nasıl açıldığını gösterebilirim.",
+        "They sealed my scar. I can show you how it opened.",
+        "Mi hanno chiuso la ferita. Posso mostrarti come si è aperta.",
+        "Sie haben meine Wunde geschlossen. Ich kann zeigen, wie sie entstand.",
+        "Me cerraron la herida. Puedo enseñarte cómo se abrió.",
+        "Рану зашили. Могу показать, как она появилась."
+      ],
+      "farewell": [
+        "Bunu kapatacak bir dikiş yok.",
+        "No stitches will close this one.",
+        "Non ci sono punti per chiudere questa ferita.",
+        "Keine Naht hält diese Wunde zu.",
+        "No hay puntos que cierren esta herida.",
+        "Такую рану не зашьёшь."
+      ]
+    },
+    "REYTH": {
+      "voice": "sovereign",
+      "ship": "Night Edict",
+      "sector": "Velmora",
+      "opening": [
+        "Karanlığın kendi kanunu olur. Burada onu ben okurum.",
+        "Darkness has its own law. Here I give it voice.",
+        "Il buio ha una legge sua. Qui la pronuncio io.",
+        "Die Dunkelheit hat ihr Gesetz. Hier verlese ich es.",
+        "La oscuridad tiene su ley. Aquí la dicto yo.",
+        "У тьмы свой закон. Здесь я его оглашаю."
+      ],
+      "farewell": [
+        "Karanlığın kanununda son satır boş.",
+        "The last line of the dark's law is blank.",
+        "L'ultima riga della legge del buio è vuota.",
+        "Die letzte Zeile des dunklen Gesetzes ist leer.",
+        "La última línea de la ley oscura está en blanco.",
+        "Последняя строка закона тьмы пуста."
+      ]
+    },
+    "URDAN": {
+      "voice": "broker",
+      "ship": "Knucklebone",
+      "sector": "Umbrel",
+      "opening": [
+        "Söküp sattığım her omurga defterimde hâlâ gemi sayılır.",
+        "Every keel I've sold for scrap still counts as a ship in my books.",
+        "Ogni chiglia venduta come rottame conta ancora come nave nei miei registri.",
+        "Jeder verschrottete Kiel zählt in meinem Buch noch als Schiff.",
+        "Cada quilla vendida como chatarra sigue siendo una nave en mis cuentas.",
+        "В моих книгах каждый проданный на лом киль всё ещё числится кораблём."
+      ],
+      "farewell": [
+        "Son omurgayı da gemi diye kaydet.",
+        "Enter the last keel as a ship, too.",
+        "Registra come nave anche l'ultima chiglia.",
+        "Trag auch den letzten Kiel als Schiff ein.",
+        "Registra también la última quilla como nave.",
+        "Запиши и последний киль как корабль."
+      ]
+    },
+    "IXORA": {
+      "voice": "hunter",
+      "ship": "Glass Trawl",
+      "sector": "Selk Drift",
+      "opening": [
+        "Buz sana yakışıyor. Isınmadan işimi bitireyim.",
+        "Ice suits you. I'll finish before you warm up.",
+        "Il ghiaccio ti dona. Finirò prima che tu ti scaldi.",
+        "Eis steht dir. Ich bin fertig, bevor dir warm wird.",
+        "El hielo te sienta bien. Acabaré antes de que entres en calor.",
+        "Лёд тебе к лицу. Закончу, пока ты не согрелся."
+      ],
+      "farewell": [
+        "Soğuk sandım. Meğer korkuymuş.",
+        "I thought it was cold. It was fear.",
+        "Credevo fosse freddo. Era paura.",
+        "Ich hielt es für Kälte. Es war Angst.",
+        "Pensé que era frío. Era miedo.",
+        "Я думала, это холод. Оказалось, страх."
+      ]
+    },
+    "VHAL": {
+      "voice": "oracle",
+      "ship": "Plumb Star",
+      "sector": "Oranth",
+      "opening": [
+        "Ölü bir yıldızın yönünü hâlâ pusulada tutuyorum.",
+        "My compass still keeps the bearing of a dead star.",
+        "La mia bussola conserva ancora il rilevamento di una stella morta.",
+        "Mein Kompass hält noch die Peilung eines toten Sterns.",
+        "Mi brújula aún conserva el rumbo de una estrella muerta.",
+        "Мой компас всё ещё хранит пеленг мёртвой звезды."
+      ],
+      "farewell": [
+        "Pusulayı bırak. O yıldız bizi beklemiyor.",
+        "Leave the compass. That star isn't waiting for us.",
+        "Lascia la bussola. Quella stella non ci aspetta.",
+        "Lass den Kompass. Der Stern wartet nicht auf uns.",
+        "Deja la brújula. Esa estrella no nos espera.",
+        "Оставь компас. Та звезда нас не ждёт."
+      ]
+    },
+    "NERATH": {
+      "voice": "duelist",
+      "ship": "Burning Witness",
+      "sector": "Maladar",
+      "opening": [
+        "Alevler şahidim olsun. Bu defa arkadan ateş etmeyeceğim.",
+        "Let the flames witness it. This time I won't shoot from behind.",
+        "Le fiamme mi siano testimoni. Stavolta non sparerò alle spalle.",
+        "Die Flammen seien Zeugen. Diesmal schieße ich nicht von hinten.",
+        "Que las llamas sean testigo. Esta vez no dispararé por la espalda.",
+        "Пусть пламя будет свидетелем. На этот раз в спину не выстрелю."
+      ],
+      "farewell": [
+        "Yüzünü gördüm. Bu bana yeter.",
+        "I saw your face. That's enough for me.",
+        "Ti ho visto in faccia. Mi basta.",
+        "Ich habe dein Gesicht gesehen. Das genügt mir.",
+        "Te vi la cara. Con eso basta.",
+        "Я увидел твоё лицо. Мне достаточно."
+      ]
+    },
+    "KOZRA": {
+      "voice": "hunter",
+      "ship": "Spore Knife",
+      "sector": "Vesryn",
+      "opening": [
+        "Köklerin nerede bittiğini çok geç anlayacaksın.",
+        "You'll learn too late where the roots end.",
+        "Capirai troppo tardi dove finiscono le radici.",
+        "Du wirst zu spät merken, wo die Wurzeln enden.",
+        "Sabrás demasiado tarde dónde acaban las raíces.",
+        "Слишком поздно поймёшь, где кончаются корни."
+      ],
+      "farewell": [
+        "Son kökü kesme. O canlı.",
+        "Don't cut the last root. It's alive.",
+        "Non tagliare l'ultima radice. È viva.",
+        "Schneid die letzte Wurzel nicht ab. Sie lebt.",
+        "No cortes la última raíz. Está viva.",
+        "Не срезай последний корень. Он жив."
+      ]
+    },
+    "EIRIS": {
+      "voice": "warden",
+      "ship": "Red Diapason",
+      "sector": "Nerion",
+      "opening": [
+        "Üç alarm çaldı. Dördüncüye kendin karar ver.",
+        "Three alarms sounded. You decide whether there's a fourth.",
+        "Sono scattati tre allarmi. Decidi tu se ce ne sarà un quarto.",
+        "Drei Alarme. Ob ein vierter folgt, entscheidest du.",
+        "Han sonado tres alarmas. Tú decides si habrá una cuarta.",
+        "Прозвучали три сигнала. Будет ли четвёртый — решай сам."
+      ],
+      "farewell": [
+        "Dördüncü alarmı kapatın. Duydum.",
+        "Silence the fourth alarm. I heard it.",
+        "Spegnete il quarto allarme. L'ho sentito.",
+        "Den vierten Alarm aus. Ich habe ihn gehört.",
+        "Apagad la cuarta alarma. La he oído.",
+        "Четвёртую тревогу отключить. Я слышала."
+      ]
+    },
+    "ZURAK": {
+      "voice": "sovereign",
+      "ship": "Sable Halo",
+      "sector": "Aurelon",
+      "opening": [
+        "Işığımda yol alanlar tacımın gölgesini de taşır.",
+        "Those who sail by my light carry my crown's shadow.",
+        "Chi naviga alla mia luce porta anche l'ombra della mia corona.",
+        "Wer in meinem Licht fährt, trägt auch den Schatten meiner Krone.",
+        "Quien navega con mi luz lleva la sombra de mi corona.",
+        "Кто летит на мой свет, несёт тень моей короны."
+      ],
+      "farewell": [
+        "Tacın gölgesi bitti. Işık senin.",
+        "The crown's shadow is gone. The light is yours.",
+        "L'ombra della corona è svanita. La luce è tua.",
+        "Der Schatten der Krone ist fort. Das Licht gehört dir.",
+        "Ya no hay sombra de la corona. La luz es tuya.",
+        "Тень короны исчезла. Свет твой."
+      ]
+    },
+    "OMRETH": {
+      "voice": "exile",
+      "ship": "Brackish Harbor",
+      "sector": "Cerassa",
+      "opening": [
+        "Kıyıyı kaybettiğimizden beri gemide kimse yüksek sesle uyumuyor.",
+        "Since we lost the coast, even sleep has been quiet aboard.",
+        "Da quando abbiamo perso la costa, anche il sonno a bordo è silenzioso.",
+        "Seit wir die Küste verloren, ist selbst der Schlaf an Bord still.",
+        "Desde que perdimos la costa, hasta el sueño a bordo es silencioso.",
+        "С тех пор как мы потеряли берег, даже спят на борту тихо."
+      ],
+      "farewell": [
+        "Gürültü yapın. Sessiz bir veda istemiyorum.",
+        "Make some noise. I don't want a quiet goodbye.",
+        "Fate rumore. Non voglio un addio in silenzio.",
+        "Macht Lärm. Ich will keinen leisen Abschied.",
+        "Haced ruido. No quiero una despedida en silencio.",
+        "Шумите. Не хочу тихого прощания."
+      ]
+    },
+    "VAEL": {
+      "voice": "hunter",
+      "ship": "Dark Feather",
+      "sector": "Vask",
+      "opening": [
+        "Benim rotamı çizersen bir noktada eksik kalırım.",
+        "Plot my course and you'll find me missing at one point.",
+        "Traccia la mia rotta e in un punto non mi troverai.",
+        "Zeichnest du meinen Kurs, fehle ich an einem Punkt.",
+        "Traza mi ruta y en un punto no me encontrarás.",
+        "Начерти мой курс — в одной точке меня не будет."
+      ],
+      "farewell": [
+        "Haritana bir işaret koy. Şimdi bulunduğum yere.",
+        "Put a mark on your chart. Where I am now.",
+        "Metti un segno sulla carta. Dove sono adesso.",
+        "Setz ein Zeichen auf die Karte. Genau hier.",
+        "Pon una marca en el mapa. Donde estoy ahora.",
+        "Поставь метку на карте. Там, где я сейчас."
+      ]
+    },
+    "SHENRA": {
+      "voice": "sovereign",
+      "ship": "Lacquer Seat",
+      "sector": "Herun",
+      "opening": [
+        "Veliaht aramıyorum. Adını kimseye bırakmayacak biri arıyorum.",
+        "I need someone who'll leave no name behind. A poor choice for an heir.",
+        "Cerco chi non lascerà un nome. Sarebbe un pessimo erede.",
+        "Ich suche jemanden, der keinen Namen hinterlässt. Ein schlechter Erbe.",
+        "Busco a quien no deje nombre. Sería un mal heredero.",
+        "Я ищу того, кто не оставит имени. Плохой выбор для наследника."
+      ],
+      "farewell": [
+        "Adımı yaz. Bir varis yeter.",
+        "Write down my name. One heir will do.",
+        "Scrivi il mio nome. Basta un erede.",
+        "Schreib meinen Namen auf. Ein Erbe reicht.",
+        "Escribe mi nombre. Basta un heredero.",
+        "Запиши моё имя. Одного наследника хватит."
+      ]
+    },
+    "KADREK": {
+      "voice": "broker",
+      "ship": "Brass Invoice",
+      "sector": "Kadel",
+      "opening": [
+        "Bedelini ödeyemediğim tek şey, kendi eski kolumdu.",
+        "The only thing I couldn't afford was my old arm.",
+        "L'unica cosa che non potevo permettermi era il mio vecchio braccio.",
+        "Als Einziges konnte ich mir meinen alten Arm nicht leisten.",
+        "Lo único que no pude pagar fue mi antiguo brazo.",
+        "Единственное, чего я не мог себе позволить, — собственная старая рука."
+      ],
+      "farewell": [
+        "O kolu bulursan borcumu çıkar.",
+        "If you find that arm, take it off my bill.",
+        "Se trovi quel braccio, toglilo dal mio conto.",
+        "Findest du den Arm, streich ihn von meiner Rechnung.",
+        "Si encuentras el brazo, quítalo de mi cuenta.",
+        "Найдёшь руку — вычти её из моего счёта."
+      ]
+    },
+    "YTHRA": {
+      "voice": "warden",
+      "ship": "Frozen Interpreter",
+      "sector": "Ithuun",
+      "opening": [
+        "Tercüme kanalı açık. Emirlerimi makine sanıp hafife alma.",
+        "Translation channel open. Don't mistake my orders for machine noise.",
+        "Canale di traduzione aperto. Non scambiare i miei ordini per rumore di macchina.",
+        "Übersetzungskanal offen. Halte meine Befehle nicht für Maschinenrauschen.",
+        "Canal de traducción abierto. No confundas mis órdenes con ruido de máquina.",
+        "Канал перевода открыт. Не принимай мои приказы за машинный шум."
+      ],
+      "farewell": [
+        "Çeviriyi kapat. Sessizliği ben istedim.",
+        "Turn off translation. I asked for silence.",
+        "Disattiva la traduzione. Ho chiesto silenzio.",
+        "Übersetzung aus. Ich habe um Stille gebeten.",
+        "Corta la traducción. Yo pedí silencio.",
+        "Перевод выключить. Тишины попросила я."
+      ]
+    },
+    "MAEVOR": {
+      "voice": "oracle",
+      "ship": "Forked Echo",
+      "sector": "Ulara",
+      "opening": [
+        "Sesimi iki kez duyacaksın. Hangisinin bana ait olduğunu bilmeyeceksin.",
+        "You'll hear me twice. You won't know which voice is mine.",
+        "Mi sentirai due volte. Non saprai quale voce è mia.",
+        "Du hörst mich zweimal. Welche Stimme mir gehört, wirst du nicht wissen.",
+        "Me oirás dos veces. No sabrás qué voz es la mía.",
+        "Ты услышишь меня дважды. Не узнаешь, какой голос мой."
+      ],
+      "farewell": [
+        "İkinci ses gelirse ona cevap verme.",
+        "If the second voice comes, don't answer.",
+        "Se arriva la seconda voce, non rispondere.",
+        "Kommt die zweite Stimme, antworte nicht.",
+        "Si llega la segunda voz, no contestes.",
+        "Услышишь второй голос — не отвечай."
+      ]
+    },
+    "XENYA": {
+      "voice": "duelist",
+      "ship": "Kindled Mirror",
+      "sector": "Shakra",
+      "opening": [
+        "Aynada gördüğüm eski yüzümü bana hatırlatma. Düelloya bak.",
+        "Don't remind me of the face I used to see in the mirror. Focus on the duel.",
+        "Non ricordarmi il volto che vedevo allo specchio. Pensa al duello.",
+        "Erinnere mich nicht an mein altes Spiegelbild. Konzentrier dich aufs Duell.",
+        "No me recuerdes la cara que veía en el espejo. Céntrate en el duelo.",
+        "Не напоминай, какое лицо я видел в зеркале. Следи за поединком."
+      ],
+      "farewell": [
+        "Aynayı kır. Kalanını hatırlamak istemem.",
+        "Break the mirror. I don't want to remember what's left.",
+        "Rompi lo specchio. Non voglio ricordare ciò che resta.",
+        "Zerbrich den Spiegel. An den Rest will ich mich nicht erinnern.",
+        "Rompe el espejo. No quiero recordar lo que queda.",
+        "Разбей зеркало. Не хочу помнить, что осталось."
+      ]
+    },
+    "TORVAL": {
+      "voice": "hunter",
+      "ship": "Steel Pollen",
+      "sector": "Voral Grove",
+      "opening": [
+        "Ciğerlerim metal. Avımın kokusunu yine de alırım.",
+        "My lungs are metal. I can still smell prey.",
+        "Ho polmoni di metallo. Sento ancora l'odore della preda.",
+        "Meine Lungen sind aus Metall. Beute rieche ich trotzdem.",
+        "Mis pulmones son de metal. Aún huelo a mi presa.",
+        "Мои лёгкие из металла. Но добычу я всё ещё чую."
+      ],
+      "farewell": [
+        "Metalde de nefes kesiliyormuş.",
+        "Even metal can run out of breath.",
+        "Anche il metallo può restare senza fiato.",
+        "Auch Metall kann die Luft ausgehen.",
+        "Hasta el metal se queda sin aliento.",
+        "Даже у металла дыхание кончается."
+      ]
+    },
+    "OSKARIS": {
+      "voice": "warden",
+      "ship": "Crimson Relay",
+      "sector": "Duras",
+      "opening": [
+        "Röleye yolladığın sahte cevabı ekip defterine aldım.",
+        "I entered your fake relay reply in the crew log.",
+        "Ho registrato la tua falsa risposta al ripetitore nel diario di bordo.",
+        "Deine falsche Relaisantwort steht jetzt im Logbuch.",
+        "Anoté tu respuesta falsa al repetidor en el diario de a bordo.",
+        "Я внёс твой ложный ответ ретранслятору в вахтенный журнал."
+      ],
+      "farewell": [
+        "Son kaydı düzelt. Bu yanıt gerçek.",
+        "Correct the last entry. This reply is genuine.",
+        "Correggete l'ultima voce. Questa risposta è autentica.",
+        "Berichtigt den Eintrag. Diese Antwort ist echt.",
+        "Corregid la última entrada. Esta respuesta es auténtica.",
+        "Исправьте последнюю запись. Этот ответ настоящий."
+      ]
+    },
+    "ZHYRA": {
+      "voice": "oracle",
+      "ship": "Sunblind Glass",
+      "sector": "Hessara",
+      "opening": [
+        "Işık her şeyi gösterseydi gözlerimi korumam gerekmezdi.",
+        "If light showed everything, I wouldn't need to shield my eyes.",
+        "Se la luce mostrasse tutto, non dovrei proteggermi gli occhi.",
+        "Wenn Licht alles zeigte, müsste ich meine Augen nicht schützen.",
+        "Si la luz lo mostrara todo, no tendría que protegerme los ojos.",
+        "Если бы свет показывал всё, мне не пришлось бы беречь глаза."
+      ],
+      "farewell": [
+        "Biraz gölge bırak. Gözlerim yanıyor.",
+        "Leave a little shade. My eyes burn.",
+        "Lascia un po' d'ombra. Mi bruciano gli occhi.",
+        "Lass etwas Schatten. Meine Augen brennen.",
+        "Deja un poco de sombra. Me arden los ojos.",
+        "Оставь немного тени. Глаза горят."
+      ]
+    },
+    "ELDRAN": {
+      "voice": "exile",
+      "ship": "Homeward Basin",
+      "sector": "Idris Sound",
+      "opening": [
+        "Dalgaların kaydını açın. Sessizlik başımıza iş açıyor.",
+        "Play the recording of the waves. Silence gets us into trouble.",
+        "Mettete la registrazione delle onde. Il silenzio ci mette nei guai.",
+        "Spielt die Aufnahme der Wellen. Stille bringt uns in Schwierigkeiten.",
+        "Poned la grabación de las olas. El silencio nos mete en problemas.",
+        "Включите запись волн. От тишины у нас одни неприятности."
+      ],
+      "farewell": [
+        "Dalgaları açın. Kıyı çok yakın.",
+        "Play the waves. The shore is close.",
+        "Mettete le onde. La riva è vicina.",
+        "Spielt die Wellen. Das Ufer ist nah.",
+        "Poned las olas. La costa está cerca.",
+        "Включите волны. Берег близко."
+      ]
+    },
+    "KAELIS": {
+      "voice": "duelist",
+      "ship": "Silver Tremor",
+      "sector": "Kelior",
+      "opening": [
+        "Elimdeki titremeye aldırma. Tetiğin yolu kısa.",
+        "Ignore the shake in my hand. The trigger has a short travel.",
+        "Ignora il tremore della mano. Il grilletto ha poca corsa.",
+        "Ignoriere meine zitternde Hand. Der Abzug hat einen kurzen Weg.",
+        "Ignora el temblor de mi mano. El gatillo tiene poco recorrido.",
+        "Не обращай внимания на дрожь руки. Ход у спуска короткий."
+      ],
+      "farewell": [
+        "Tetik soğudu. Elim artık titremiyor.",
+        "The trigger's cold. My hand has stopped shaking.",
+        "Il grilletto è freddo. La mano non trema più.",
+        "Der Abzug ist kalt. Meine Hand zittert nicht mehr.",
+        "El gatillo está frío. Mi mano ya no tiembla.",
+        "Спуск остыл. Рука больше не дрожит."
+      ]
+    },
+    "MORXA": {
+      "voice": "sovereign",
+      "ship": "Empty Diadem",
+      "sector": "Namaris",
+      "opening": [
+        "Tacımı yazılımla çıkarmayı denediler. Komut hâlâ bekliyor.",
+        "They tried to remove my crown with software. The command is still pending.",
+        "Hanno tentato di togliermi la corona via software. Il comando è ancora in attesa.",
+        "Sie wollten meine Krone per Software entfernen. Der Befehl wartet noch.",
+        "Intentaron quitarme la corona por software. La orden sigue pendiente.",
+        "Мою корону пытались снять программой. Команда всё ещё ждёт."
+      ],
+      "farewell": [
+        "Bekleyen komutu çalıştırın. Tacı çıkarın.",
+        "Run the pending command. Remove the crown.",
+        "Eseguite il comando in attesa. Togliete la corona.",
+        "Führt den wartenden Befehl aus. Nehmt die Krone ab.",
+        "Ejecutad la orden pendiente. Quitad la corona.",
+        "Выполнить ожидающую команду. Снять корону."
+      ]
+    },
+    "VEZHRAN": {
+      "voice": "broker",
+      "ship": "Grindstone Credit",
+      "sector": "Rheval",
+      "opening": [
+        "Hurda pazarında sana donanma gözüyle bakan tek kişi benim.",
+        "I'm the only one in the scrap market who sees a fleet in you.",
+        "Al mercato dei rottami solo io vedo una flotta in te.",
+        "Auf dem Schrottmarkt sehe nur ich eine Flotte in dir.",
+        "Soy el único del mercado de chatarra que ve en ti una flota.",
+        "На рынке лома только я вижу в тебе целый флот."
+      ],
+      "farewell": [
+        "Filonu pazara çıkarma. Teklifler hep düşük olur.",
+        "Don't take your fleet to market. The offers are always low.",
+        "Non portare la flotta al mercato. Ti offriranno sempre poco.",
+        "Bring deine Flotte nicht zum Markt. Die Gebote sind immer zu niedrig.",
+        "No lleves tu flota al mercado. Siempre pujan a la baja.",
+        "Не вези флот на рынок. Там всегда дают мало."
+      ]
+    },
+    "IOLEN": {
+      "voice": "warden",
+      "ship": "Frost Dial",
+      "sector": "Iovra",
+      "opening": [
+        "Isınmak için yaktığın yakıtın kaynağı doğrulanmadı.",
+        "The fuel you're burning for heat has no verified origin.",
+        "L'origine del combustibile che bruci per scaldarti non è verificata.",
+        "Die Herkunft deines Heiztreibstoffs ist nicht bestätigt.",
+        "No se ha verificado el origen del combustible que quemas para calentarte.",
+        "Происхождение топлива, которым ты греешься, не подтверждено."
+      ],
+      "farewell": [
+        "O yakıtı köprüye getir. Ellerim buz kesti.",
+        "Bring that fuel to the bridge. My hands are freezing.",
+        "Porta quel combustibile al ponte. Ho le mani gelate.",
+        "Bring den Treibstoff auf die Brücke. Meine Hände sind eiskalt.",
+        "Trae ese combustible al puente. Tengo las manos heladas.",
+        "Топливо на мостик. Руки замёрзли."
+      ]
+    },
+    "KRAEV": {
+      "voice": "oracle",
+      "ship": "Underglass",
+      "sector": "Nemel",
+      "opening": [
+        "Cam kırılırken hep aynı geleceği seçer. Ben biraz daha kararsızım.",
+        "Glass chooses the same future every time it breaks. I'm less certain.",
+        "Il vetro sceglie sempre lo stesso futuro quando si rompe. Io sono meno sicuro.",
+        "Glas wählt beim Brechen dieselbe Zukunft. Ich bin unentschlossener.",
+        "El cristal elige el mismo futuro al romperse. Yo dudo un poco más.",
+        "Разбиваясь, стекло всегда выбирает одно будущее. Я менее уверен."
+      ],
+      "farewell": [
+        "Cam kırıldı. Bu defa başka türlü oldu.",
+        "The glass broke. It was different this time.",
+        "Il vetro si è rotto. Stavolta è stato diverso.",
+        "Das Glas brach. Diesmal war es anders.",
+        "El cristal se rompió. Esta vez fue distinto.",
+        "Стекло разбилось. На этот раз иначе."
+      ]
+    },
+    "SERAYA": {
+      "voice": "duelist",
+      "ship": "Brazen Salute",
+      "sector": "Ardune",
+      "opening": [
+        "Düelloya selamla başladım. Ateş edeceğini bilerek.",
+        "I opened with a salute. I knew you'd fire.",
+        "Ho iniziato col saluto. Sapevo che avresti sparato.",
+        "Ich habe zuerst gegrüßt. Ich wusste, dass du schießen würdest.",
+        "Empecé con un saludo. Sabía que dispararías.",
+        "Я начала с приветствия. Знала, что ты выстрелишь."
+      ],
+      "farewell": [
+        "Son selam... hâlâ sana ait.",
+        "The last salute… still belongs to you.",
+        "L'ultimo saluto… è ancora tuo.",
+        "Der letzte Salut … gehört immer noch dir.",
+        "El último saludo… sigue siendo tuyo.",
+        "Последний салют… всё ещё за тобой."
+      ]
+    },
+    "THORIX": {
+      "voice": "hunter",
+      "ship": "Hollow Thorn",
+      "sector": "Drevan",
+      "opening": [
+        "Arkanda bıraktığın boşluk kokundan daha belirgindi.",
+        "The silence behind you was easier to trace than your scent.",
+        "Il silenzio alle tue spalle era più facile da seguire del tuo odore.",
+        "Die Stille hinter dir ließ sich leichter verfolgen als dein Geruch.",
+        "Fue más fácil seguir el silencio que dejabas que tu olor.",
+        "По тишине за тобой было проще идти, чем по запаху."
+      ],
+      "farewell": [
+        "Arkamdaki boşluk seni ele vermesin.",
+        "Don't let the silence behind me give you away.",
+        "Non farti tradire dal silenzio alle mie spalle.",
+        "Lass dich von der Stille hinter mir nicht verraten.",
+        "Que el silencio a mi espalda no te delate.",
+        "Пусть тишина за мной тебя не выдаст."
+      ]
+    },
+    "UVERA": {
+      "voice": "warden",
+      "ship": "Drum Signal",
+      "sector": "Vantrel",
+      "opening": [
+        "Savaş davulunu duymamış olabilirsin. Ben iki kez çalmam.",
+        "Maybe you missed the war drum. I don't beat it twice.",
+        "Forse non hai udito il tamburo di guerra. Non lo batto due volte.",
+        "Vielleicht hast du die Kriegstrommel überhört. Ich schlage sie nicht zweimal.",
+        "Quizá no oíste el tambor de guerra. No lo toco dos veces.",
+        "Может, ты не слышал боевой барабан. Дважды я в него не бью."
+      ],
+      "farewell": [
+        "Davula dokunmayın. Bir ses yeterdi.",
+        "Don't touch the drum. One call was enough.",
+        "Non toccate il tamburo. Un richiamo bastava.",
+        "Rührt die Trommel nicht an. Ein Ruf genügte.",
+        "No toquéis el tambor. Bastó una llamada.",
+        "Барабан не трогать. Одного сигнала хватило."
+      ]
+    },
+    "MYZEK": {
+      "voice": "hunter",
+      "ship": "Light Snare",
+      "sector": "Myros",
+      "opening": [
+        "Yıldızı arkama aldım. Gölgemi görünce geç olacak.",
+        "The star is at my back. It'll be too late when you see my shadow.",
+        "Ho la stella alle spalle. Quando vedrai la mia ombra sarà tardi.",
+        "Der Stern steht hinter mir. Siehst du meinen Schatten, ist es zu spät.",
+        "Tengo la estrella a mi espalda. Cuando veas mi sombra será tarde.",
+        "Звезда у меня за спиной. Увидишь мою тень — будет поздно."
+      ],
+      "farewell": [
+        "Şimdi gölgem seni korusun.",
+        "Let my shadow cover you now.",
+        "Ora lascia che la mia ombra ti copra.",
+        "Lass dich jetzt von meinem Schatten decken.",
+        "Que mi sombra te cubra ahora.",
+        "Теперь пусть моя тень тебя прикроет."
+      ]
+    },
+    "AETHRA": {
+      "voice": "exile",
+      "ship": "Night Ferry",
+      "sector": "Essin",
+      "opening": [
+        "Nakil gemisiydik. Bizi buraya getiren pilota hâlâ borçluyuz.",
+        "We were a ferry. We still owe the pilot who brought us here.",
+        "Eravamo un traghetto. Siamo ancora in debito col pilota che ci portò qui.",
+        "Wir waren eine Fähre. Dem Piloten, der uns herbrachte, schulden wir noch etwas.",
+        "Éramos un transbordador. Aún le debemos al piloto que nos trajo aquí.",
+        "Мы были паромом. Мы всё ещё в долгу перед пилотом, который привёл нас сюда."
+      ],
+      "farewell": [
+        "Beni de o pilotun defterine yaz.",
+        "Put me in that pilot's log too.",
+        "Scrivi anche me nel diario di quel pilota.",
+        "Trag mich auch ins Logbuch dieses Piloten ein.",
+        "Apúntame también en el diario de aquel piloto.",
+        "Впиши и меня в журнал того пилота."
+      ]
+    },
+    "KORZEL": {
+      "voice": "duelist",
+      "ship": "Broken Applause",
+      "sector": "Korsai",
+      "opening": [
+        "Bu düelloyu seyredecek kimse kalmadı. Yine de kuralları biliyorum.",
+        "No one is left to watch this duel. I still know the rules.",
+        "Non è rimasto nessuno a guardare il duello. Conosco ancora le regole.",
+        "Niemand sieht diesem Duell mehr zu. Ich kenne die Regeln trotzdem.",
+        "No queda nadie para ver este duelo. Aún sé las reglas.",
+        "Смотреть поединок уже некому. Правила я всё равно помню."
+      ],
+      "farewell": [
+        "Hakem olsaydı elini kaldırırdı.",
+        "A referee would be raising your hand now.",
+        "Un arbitro ora ti alzerebbe la mano.",
+        "Ein Schiedsrichter würde jetzt deine Hand heben.",
+        "Un árbitro ahora te levantaría la mano.",
+        "Судья сейчас поднял бы твою руку."
+      ]
+    },
+    "NARETH": {
+      "voice": "sovereign",
+      "ship": "Last Audience",
+      "sector": "Zerun",
+      "opening": [
+        "Taht salonunda çatlak var. Oradan halkımı duyabiliyorum.",
+        "There's a crack in the throne room. I can hear my people through it.",
+        "C'è una crepa nella sala del trono. Da lì sento il mio popolo.",
+        "Im Thronsaal ist ein Riss. Dadurch höre ich mein Volk.",
+        "Hay una grieta en la sala del trono. Por ella oigo a mi pueblo.",
+        "В тронном зале трещина. Через неё я слышу свой народ."
+      ],
+      "farewell": [
+        "Halkımı duy. Salon benimle kalsın.",
+        "Listen to my people. Leave me the hall.",
+        "Ascolta il mio popolo. Lasciami la sala.",
+        "Hör auf mein Volk. Lass mir den Saal.",
+        "Escucha a mi pueblo. Déjame el salón.",
+        "Слушай мой народ. Зал оставь мне."
+      ]
+    },
+    "ZAREK": {
+      "voice": "broker",
+      "ship": "First Dividend",
+      "sector": "Arkas",
+      "opening": [
+        "Bu kadar yolu gelen bir geminin değeri kargosuyla ölçülmez.",
+        "A ship that came this far is worth more than its cargo.",
+        "Una nave arrivata fin qui vale più del suo carico.",
+        "Ein Schiff, das so weit kam, ist mehr wert als seine Ladung.",
+        "Una nave que llegó tan lejos vale más que su carga.",
+        "Корабль, прошедший такой путь, стоит больше своего груза."
+      ],
+      "farewell": [
+        "Kargoyu koru. Beni tartmana gerek yok.",
+        "Protect the cargo. No need to weigh me.",
+        "Proteggi il carico. Non serve pesarmi.",
+        "Schütz die Fracht. Mich brauchst du nicht zu wiegen.",
+        "Protege la carga. No hace falta pesarme.",
+        "Береги груз. Меня взвешивать незачем."
+      ]
+    },
+    "VEYLIN": {
+      "voice": "warden",
+      "ship": "White Custody",
+      "sector": "Fjellin",
+      "opening": [
+        "Hat sağır olsa da nöbet değişimi yapılır. Sesimi kayda al.",
+        "The watch changes even when the line is dead. Record my voice.",
+        "La guardia cambia anche se la linea è muta. Registra la mia voce.",
+        "Auch bei toter Leitung wechselt die Wache. Zeichne meine Stimme auf.",
+        "La guardia cambia aunque la línea esté muerta. Graba mi voz.",
+        "Даже на глухой линии сменяют караул. Запиши мой голос."
+      ],
+      "farewell": [
+        "Ses kaydı tamam. Nöbet devredildi.",
+        "Voice recording complete. Watch relieved.",
+        "Registrazione vocale completata. Cambio di guardia effettuato.",
+        "Sprachaufnahme abgeschlossen. Wache übergeben.",
+        "Grabación de voz completa. Guardia relevada.",
+        "Запись голоса завершена. Караул сменён."
+      ]
+    },
+    "GHAROS": {
+      "voice": "oracle",
+      "ship": "Graviton Loom",
+      "sector": "Orovai",
+      "opening": [
+        "En ağır şeyi biliyor musun? Yörüngeden düşmeyi beklemek.",
+        "Know what weighs most? Waiting to fall out of orbit.",
+        "Sai cosa pesa di più? Aspettare di cadere dall'orbita.",
+        "Weißt du, was am schwersten wiegt? Auf den Sturz aus dem Orbit zu warten.",
+        "¿Sabes qué pesa más? Esperar a caer de la órbita.",
+        "Знаешь, что тяжелее всего? Ждать падения с орбиты."
+      ],
+      "farewell": [
+        "Artık beklemiyorum. Yörünge bitti.",
+        "I'm done waiting. The orbit is over.",
+        "Ho finito di aspettare. L'orbita è finita.",
+        "Ich warte nicht mehr. Der Orbit ist vorbei.",
+        "Ya no espero. La órbita terminó.",
+        "Я больше не жду. Орбита кончилась."
+      ]
+    },
+    "ISSARA": {
+      "voice": "duelist",
+      "ship": "Melted Signet",
+      "sector": "Azmare",
+      "opening": [
+        "Mührümü eskiden yüzüğümde taşırdım. Şimdi nişangâhımda.",
+        "I used to carry my seal on a ring. Now it's in my sights.",
+        "Portavo il sigillo su un anello. Ora è nel mirino.",
+        "Früher trug ich mein Siegel am Ring. Jetzt ist es im Visier.",
+        "Antes llevaba el sello en un anillo. Ahora está en la mira.",
+        "Раньше моя печать была на перстне. Теперь она в прицеле."
+      ],
+      "farewell": [
+        "Yüzüğü bulursan mührü sana borçluyum.",
+        "If you find the ring, you're owed the seal.",
+        "Se trovi l'anello, ti devo il sigillo.",
+        "Findest du den Ring, schulde ich dir das Siegel.",
+        "Si encuentras el anillo, te debo el sello.",
+        "Найдёшь перстень — печать твоя."
+      ]
+    },
+    "OZRYN": {
+      "voice": "hunter",
+      "ship": "Pale Orchard",
+      "sector": "Zeygrove",
+      "opening": [
+        "Gemi izlerini meyve bahçesinde saymayı öğrendim. Beşinci iz seninki.",
+        "I learned to count ship trails in an orchard. The fifth is yours.",
+        "Ho imparato a contare le scie in un frutteto. La quinta è tua.",
+        "In einem Obstgarten lernte ich, Schiffsspuren zu zählen. Die fünfte ist deine.",
+        "Aprendí a contar estelas en un huerto. La quinta es tuya.",
+        "Я научился считать следы кораблей в саду. Пятый — твой."
+      ],
+      "farewell": [
+        "Altıncı iz bahçeye dönüyor.",
+        "The sixth trail leads back to the orchard.",
+        "La sesta scia torna al frutteto.",
+        "Die sechste Spur führt zurück zum Obstgarten.",
+        "La sexta estela vuelve al huerto.",
+        "Шестой след ведёт обратно в сад."
+      ]
+    },
+    "TELVAK": {
+      "voice": "warden",
+      "ship": "Unbroken Signal",
+      "sector": "Drexal",
+      "opening": [
+        "Merkez hattı kapandı. Sancağın yanında duran herkes merkez sayılır.",
+        "Central command is down. Whoever stands by the flag is command now.",
+        "Il comando centrale tace. Chi sta accanto alla bandiera è il comando.",
+        "Die Zentrale ist ausgefallen. Wer bei der Fahne steht, ist jetzt die Zentrale.",
+        "El mando central cayó. Quien siga junto a la bandera es el mando.",
+        "Центр молчит. Теперь командует тот, кто стоит у знамени."
+      ],
+      "farewell": [
+        "Sancak düştü. Emri kendiniz verin.",
+        "The flag fell. Give your own orders.",
+        "La bandiera è caduta. Date voi gli ordini.",
+        "Die Fahne ist gefallen. Gebt eure eigenen Befehle.",
+        "Cayó la bandera. Dad vuestras propias órdenes.",
+        "Знамя пало. Приказывайте сами."
+      ]
+    },
+    "NAERIS": {
+      "voice": "oracle",
+      "ship": "Dawn Jewel",
+      "sector": "Avelon",
+      "opening": [
+        "Bak. Yeni bir şafak, henüz kimsenin adını bilmiyor.",
+        "Look. A new dawn that doesn't know anybody's name yet.",
+        "Guarda. Una nuova alba che ancora non conosce il nome di nessuno.",
+        "Sieh hin. Ein neuer Morgen, der noch keinen Namen kennt.",
+        "Mira. Un nuevo amanecer que aún no conoce el nombre de nadie.",
+        "Смотри. Новый рассвет ещё не знает ничьих имён."
+      ],
+      "farewell": [
+        "Şafağa bir isim ver. Benimkini kullanma.",
+        "Give that dawn a name. Don't use mine.",
+        "Dai un nome all'alba. Non usare il mio.",
+        "Gib dem Morgen einen Namen. Nimm nicht meinen.",
+        "Dale un nombre al amanecer. No uses el mío.",
+        "Назови этот рассвет. Только не моим именем."
+      ]
+    },
+    "XORATH": {
+      "voice": "exile",
+      "ship": "Deepwater Hour",
+      "sector": "Xorren",
+      "opening": [
+        "Bize tahliye için bir saat verdiler. O saat hiç bitmedi.",
+        "They gave us one hour to evacuate. That hour never ended.",
+        "Ci diedero un'ora per evacuare. Quell'ora non è mai finita.",
+        "Sie gaben uns eine Stunde zur Evakuierung. Diese Stunde endete nie.",
+        "Nos dieron una hora para evacuar. Esa hora nunca acabó.",
+        "Нам дали час на эвакуацию. Этот час так и не закончился."
+      ],
+      "farewell": [
+        "Saat doldu. Tahliye edebilirsiniz.",
+        "The hour is up. You can evacuate.",
+        "L'ora è scaduta. Potete evacuare.",
+        "Die Stunde ist um. Ihr könnt evakuieren.",
+        "Se acabó la hora. Ya podéis evacuar.",
+        "Час истёк. Можете эвакуироваться."
+      ]
+    },
+    "ARKYRA": {
+      "voice": "duelist",
+      "ship": "Severed Zenith",
+      "sector": "Oryxa",
+      "opening": [
+        "Işık sönene kadar arkanı dönme. Sonrası senin kararın.",
+        "Keep facing me until the light goes out. After that, decide for yourself.",
+        "Guardami finché la luce si spegne. Dopo decidi tu.",
+        "Sieh mich an, bis das Licht erlischt. Danach entscheidest du.",
+        "Mírame hasta que se apague la luz. Después lo decides tú.",
+        "Не отворачивайся, пока не погаснет свет. Потом решай сам."
+      ],
+      "farewell": [
+        "Işık söndü. Arkanı dönebilirsin.",
+        "The light's out. You can turn away.",
+        "La luce si è spenta. Puoi voltarti.",
+        "Das Licht ist aus. Du kannst dich umdrehen.",
+        "Se apagó la luz. Ya puedes darte la vuelta.",
+        "Свет погас. Можешь отвернуться."
+      ]
+    },
+    "VORAKH": {
+      "voice": "sovereign",
+      "ship": "Still Crown",
+      "sector": "Voraeth",
+      "opening": [
+        "Bu geçidin kapalı kalması için yüz taç verdim. Sonuncusunu taşıyorum.",
+        "I gave a hundred crowns to keep this gate shut. I wear the last.",
+        "Ho dato cento corone per tenere chiuso questo varco. Indosso l'ultima.",
+        "Hundert Kronen gab ich, um dieses Tor geschlossen zu halten. Die letzte trage ich.",
+        "Di cien coronas para mantener cerrado este paso. Llevo la última.",
+        "Я отдал сотню корон, чтобы ворота оставались закрыты. Последняя на мне."
+      ],
+      "farewell": [
+        "Taç bende kalsın. Geçitten ilk çocuk gemisi geçsin.",
+        "Leave me the crown. Let the ship with the children go first.",
+        "Lasciami la corona. Passi per prima la nave con i bambini.",
+        "Lass mir die Krone. Das Schiff mit den Kindern soll zuerst passieren.",
+        "Déjame la corona. Que pase primero la nave de los niños.",
+        "Оставь мне корону. Пусть корабль с детьми пройдёт первым."
+      ]
+    }
+  },
+  "voices": {
+    "broker": {
+      "arrival": [
+        [
+          "{sector} için yeni fiyatım var. Silahlarını indir, konuşalım.",
+          "New price for {sector}. Power down your guns and we'll talk.",
+          "Nuovo prezzo per {sector}. Abbassa le armi e parliamo.",
+          "Neuer Preis für {sector}. Waffen runter, dann reden wir.",
+          "Nuevo precio para {sector}. Baja las armas y hablamos.",
+          "На {sector} новая цена. Опусти оружие — поговорим."
+        ],
+        [
+          "Kargoyu gördüm. {ship} gemisinin boş ambarı var.",
+          "I've seen the cargo. The {ship} has room in its hold.",
+          "Ho visto il carico. La {ship} ha spazio in stiva.",
+          "Ich habe die Fracht gesehen. Auf der {ship} ist Platz im Laderaum.",
+          "He visto la carga. En la {ship} hay sitio en la bodega.",
+          "Груз я видел. В трюме «{ship}» есть место."
+        ],
+        [
+          "{sector} rotalarını ucuza satmışım. Bir daha olmaz.",
+          "I sold the {sector} routes cheap. Won't make that mistake again.",
+          "Ho svenduto le rotte di {sector}. Non succederà più.",
+          "Die Routen von {sector} waren zu billig. Das passiert mir nicht noch mal.",
+          "Vendí baratas las rutas de {sector}. No volverá a pasar.",
+          "Дёшево я отдал маршруты {sector}. Больше не повторю."
+        ],
+        [
+          "Kârı bölelim. {ship} filoyu alır, sen yoluna gidersin.",
+          "Split the profit. The {ship} takes the fleet, you go free.",
+          "Dividiamo il guadagno. La {ship} prende la flotta, tu vai.",
+          "Teilen wir den Gewinn. Die {ship} nimmt die Flotte, du darfst gehen.",
+          "Repartamos las ganancias. La {ship} se queda con la flota y tú te vas.",
+          "Разделим прибыль. «{ship}» забирает флот, ты летишь дальше."
+        ],
+        [
+          "{ship} hurdacıları seni görür görmez ihaleye çıktı.",
+          "My scrappers on the {ship} started bidding when they saw you.",
+          "I rottamatori della {ship} hanno aperto le offerte appena ti hanno visto.",
+          "Die Schrotthändler auf der {ship} bieten, seit sie dich sahen.",
+          "Los chatarreros de la {ship} pujan desde que te vieron.",
+          "Скупщики на «{ship}» начали торг, едва тебя увидели."
+        ],
+        [
+          "{sector} borçlarını başkasına sattım. Benim payım senin reaktörün.",
+          "I sold the debts at {sector}. My cut is your reactor.",
+          "Ho ceduto i crediti di {sector}. La mia parte è il tuo reattore.",
+          "Die Schulden von {sector} sind verkauft. Mein Anteil ist dein Reaktor.",
+          "Vendí las deudas de {sector}. Mi parte es tu reactor.",
+          "Долги {sector} я продал. Моя доля — твой реактор."
+        ],
+        [
+          "{ship} için yedek parça buldum. Seninkiler de uyar.",
+          "I found parts for the {ship}. Yours will fit too.",
+          "Ho trovato ricambi per la {ship}. Andranno bene anche i tuoi.",
+          "Ersatzteile für die {ship} sind da. Deine passen auch.",
+          "Encontré repuestos para la {ship}. Los tuyos también sirven.",
+          "Я нашёл запчасти для «{ship}». Твои тоже подойдут."
+        ],
+        [
+          "{sector} pazarında adın var. Kimse canlı diye yazmamış.",
+          "You're listed on the {sector} market. Nobody listed you alive.",
+          "Il tuo nome è al mercato di {sector}. Nessuno ti vende vivo.",
+          "Dein Name steht am Markt von {sector}. Angeboten wirst du tot.",
+          "Figuras en el mercado de {sector}. Nadie te ofrece con vida.",
+          "На рынке {sector} есть твоё имя. Живым не числишься."
+        ],
+        [
+          "Açık artırma bitti. {ship} gemisini almaya şahsen gel.",
+          "Auction's over. Come claim the {ship} yourself.",
+          "L'asta è finita. Vieni a prendere la {ship} di persona.",
+          "Die Auktion ist vorbei. Hol dir die {ship} persönlich.",
+          "Terminó la subasta. Ven a reclamar la {ship} en persona.",
+          "Торги окончены. За «{ship}» придётся прийти самому."
+        ]
+      ],
+      "departure": [
+        [
+          "{sector} hesabına bunu avans yaz.",
+          "Put that down as a deposit on {sector}.",
+          "Segnalo come anticipo su {sector}.",
+          "Buch das als Anzahlung auf {sector}.",
+          "Apúntalo como anticipo de {sector}.",
+          "Запиши это авансом за {sector}."
+        ],
+        [
+          "{ship} hâlâ benim. Sözleşmenin küçük yazısını oku.",
+          "The {ship} is still mine. Read the fine print.",
+          "La {ship} è ancora mia. Leggi le clausole in piccolo.",
+          "Die {ship} gehört noch mir. Lies das Kleingedruckte.",
+          "La {ship} sigue siendo mía. Lee la letra pequeña.",
+          "«{ship}» ещё мой. Читай мелкий шрифт."
+        ],
+        [
+          "{sector} fiyatından bir sıfır sildin. İki tane daha var.",
+          "You knocked one zero off {sector}. There are two left.",
+          "Hai tolto uno zero al prezzo di {sector}. Ne restano due.",
+          "Du hast bei {sector} eine Null gestrichen. Zwei sind noch da.",
+          "Quitaste un cero al precio de {sector}. Quedan dos.",
+          "У цены {sector} ты убрал один ноль. Осталось два."
+        ],
+        [
+          "{ship} teknisyenine fazla mesai çıktı. Faturayı sana keserim.",
+          "My engineer on the {ship} gets overtime. You're paying.",
+          "Al tecnico della {ship} toccano gli straordinari. Paghi tu.",
+          "Mein Techniker auf der {ship} macht Überstunden. Du zahlst.",
+          "Al técnico de la {ship} le esperan horas extra. Pagas tú.",
+          "Техник «{ship}» остаётся сверхурочно. Платишь ты."
+        ],
+        [
+          "{sector} alıcıları dağıldı. Güzel. Komisyon da ödemem.",
+          "The buyers at {sector} scattered. Good. No commission to pay.",
+          "I compratori a {sector} si sono dispersi. Bene, niente commissione.",
+          "Die Käufer in {sector} sind weg. Gut, keine Provision.",
+          "Los compradores de {sector} se dispersaron. Bien, sin comisión.",
+          "Покупатели в {sector} разбежались. Отлично, без комиссионных."
+        ],
+        [
+          "{ship} gemisini rehin veririm ama dümeni bırakmam.",
+          "I'll pawn the {ship} before I give up the helm.",
+          "Impegno la {ship} prima di cedere il timone.",
+          "Ich verpfände die {ship}, ehe ich das Steuer abgebe.",
+          "Empeñaré la {ship} antes de soltar el timón.",
+          "Заложу «{ship}», но штурвал не отдам."
+        ],
+        [
+          "{sector} sözleşmesinde tahliye maddesi var. Şimdi kullanıyorum.",
+          "My {sector} contract has an evacuation clause. I'm invoking it.",
+          "Il contratto di {sector} prevede l'evacuazione. La esercito ora.",
+          "Der Vertrag für {sector} hat eine Evakuierungsklausel. Ich ziehe sie.",
+          "El contrato de {sector} tiene cláusula de evacuación. La activo ya.",
+          "В договоре {sector} есть пункт об эвакуации. Воспользуюсь."
+        ],
+        [
+          "{ship} için artık sigorta yok. Kalanı kendim cebimden öderim.",
+          "The {ship} is uninsured now. The rest comes from my pocket.",
+          "La {ship} non è più assicurata. Il resto lo pago di tasca mia.",
+          "Die {ship} ist nicht mehr versichert. Den Rest zahle ich selbst.",
+          "La {ship} ya no tiene seguro. Pagaré lo demás de mi bolsillo.",
+          "«{ship}» больше не застрахован. Остальное оплачу сам."
+        ],
+        [
+          "{sector} dosyasını masada bırak. Son teklifimi daha vermedim.",
+          "Leave the {sector} file on the table. I've one offer left.",
+          "Lascia il fascicolo di {sector} sul tavolo. Ho ancora un'offerta.",
+          "Lass die Akte {sector} auf dem Tisch. Ein Angebot habe ich noch.",
+          "Deja el expediente de {sector} en la mesa. Aún me queda una oferta.",
+          "Дело {sector} оставь на столе. У меня есть последнее предложение."
+        ]
+      ]
+    },
+    "warden": {
+      "arrival": [
+        [
+          "{sector} bekleme emri yineleniyor. Rotanı değiştir.",
+          "{sector} hold order repeated. Alter your course.",
+          "Ripeto l'ordine di attesa a {sector}. Cambia rotta.",
+          "Wartebefehl für {sector} wiederholt. Kurs ändern.",
+          "Reitero la orden de espera en {sector}. Cambia de rumbo.",
+          "Повторяю приказ для {sector}: ожидать. Сменить курс."
+        ],
+        [
+          "{ship} ikinci taramayı tamamladı. İhlal kayda alındı.",
+          "The {ship} completed its second scan. Infraction logged.",
+          "Seconda scansione della {ship} completata. Infrazione registrata.",
+          "Zweiter Scan der {ship} abgeschlossen. Verstoß erfasst.",
+          "La {ship} completó el segundo escaneo. Infracción registrada.",
+          "«{ship}» завершил второй досмотр. Нарушение внесено в журнал."
+        ],
+        [
+          "{sector} sınır işaretlerini aştın. Tüm izinler askıda.",
+          "You crossed the {sector} markers. All permissions suspended.",
+          "Hai superato i segnali di {sector}. Permessi sospesi.",
+          "Du hast die Marken von {sector} passiert. Alle Freigaben ausgesetzt.",
+          "Rebasaste las balizas de {sector}. Permisos suspendidos.",
+          "Ты пересёк буйки {sector}. Все допуски приостановлены."
+        ],
+        [
+          "{ship} komuta kanalı devrede. Filon ayrı ayrı sorgulanacak.",
+          "Command channel of the {ship} online. Your fleet will be queried one by one.",
+          "Canale di comando della {ship} attivo. La tua flotta risponderà nave per nave.",
+          "Kommandokanal der {ship} aktiv. Deine Flotte wird einzeln abgefragt.",
+          "Canal de mando de la {ship} activo. Interrogaré tu flota nave por nave.",
+          "Командный канал «{ship}» активен. Флот опросят по одному кораблю."
+        ],
+        [
+          "{sector} için tahliye isteğin reddedildi. İşlemi durdur.",
+          "Evacuation request for {sector} denied. Abort the operation.",
+          "Evacuazione di {sector} negata. Interrompi l'operazione.",
+          "Evakuierung von {sector} abgelehnt. Vorgang abbrechen.",
+          "Evacuación de {sector} denegada. Cancela la operación.",
+          "Эвакуация {sector} отклонена. Прекратить операцию."
+        ],
+        [
+          "{ship} yedek kumandada. Komuta boşluğu yok.",
+          "The {ship} is on backup control. Command is uninterrupted.",
+          "La {ship} passa al controllo di riserva. Comando ininterrotto.",
+          "Die {ship} läuft mit Ersatzsteuerung. Das Kommando bleibt bestehen.",
+          "La {ship} usa el mando de reserva. No hay vacío de mando.",
+          "«{ship}» на резервном управлении. Командование непрерывно."
+        ],
+        [
+          "{sector} geçici kapatma talebini aldım. Yetkin yetersiz.",
+          "I received the suspension request for {sector}. Clearance insufficient.",
+          "Ricevuta la sospensione per {sector}. Autorizzazione insufficiente.",
+          "Antrag auf Aussetzung für {sector} erhalten. Berechtigung unzureichend.",
+          "Recibida la suspensión de {sector}. Autorización insuficiente.",
+          "Запрос о приостановке в {sector} получен. Допуск недостаточен."
+        ],
+        [
+          "{ship} için üst makam aranıyor. Yanıt yok. Emir geçerli.",
+          "Seeking higher authority for the {ship}. No reply. Orders stand.",
+          "La {ship} cerca il comando superiore. Nessuna risposta. Ordini validi.",
+          "Die {ship} ruft die höhere Instanz. Keine Antwort. Befehle gelten.",
+          "La {ship} busca a la autoridad superior. Sin respuesta. Orden vigente.",
+          "«{ship}» запрашивает старшего. Ответа нет. Приказ действует."
+        ],
+        [
+          "{sector} son savunma yetkisini açtı. Geri dönüş çizgisini geçtin.",
+          "{sector} final defense authorized. You've crossed the point of no return.",
+          "Ultima difesa di {sector} autorizzata. Hai superato il punto di non ritorno.",
+          "Letzte Verteidigung für {sector} freigegeben. Du bist zu weit vorgerückt.",
+          "Defensa final de {sector} autorizada. Cruzaste el punto de no retorno.",
+          "Последняя оборона {sector} разрешена. Рубеж возврата пройден."
+        ]
+      ],
+      "departure": [
+        [
+          "{ship} geri manevrada. Engelleme emri yürürlükte.",
+          "The {ship} is reversing. Interdiction order remains active.",
+          "La {ship} arretra. Ordine di interdizione in vigore.",
+          "{ship} weicht zurück. Sperrbefehl bleibt aktiv.",
+          "La {ship} retrocede. La orden de bloqueo sigue activa.",
+          "«{ship}» отходит. Приказ о блокировании в силе."
+        ],
+        [
+          "{sector} birinci çevre hattı düştü. İkinci hatta geç.",
+          "First perimeter of {sector} lost. Move to the second.",
+          "Primo perimetro di {sector} perso. Passate al secondo.",
+          "Erster Ring von {sector} verloren. In den zweiten Ring.",
+          "Primer perímetro de {sector} perdido. Pasad al segundo.",
+          "Первый периметр {sector} потерян. Отойти ко второму."
+        ],
+        [
+          "{ship} taramayı kaybetti. Konum kaydı yedek kanalda.",
+          "The {ship} lost its scan. Position logged on the backup channel.",
+          "La {ship} ha perso la scansione. Posizione sul canale di riserva.",
+          "Scan der {ship} verloren. Position auf Ersatzkanal gespeichert.",
+          "La {ship} perdió el escaneo. Posición en el canal de reserva.",
+          "«{ship}» потерял сканирование. Позиция хранится на резервном канале."
+        ],
+        [
+          "{sector} nöbeti yeniden düzenlensin. Hasarlı birimler ayrılsın.",
+          "Reorganize the {sector} watch. Damaged units detach.",
+          "Riorganizzate la guardia di {sector}. Le unità danneggiate si separino.",
+          "Wache von {sector} neu ordnen. Beschädigte Einheiten lösen.",
+          "Reorganizad la guardia de {sector}. Separad unidades dañadas.",
+          "Перестроить дозор {sector}. Повреждённым звеньям отойти."
+        ],
+        [
+          "{ship} güç kaybı bildiriyor. Yedek kapı mühürlendi.",
+          "The {ship} reports power loss. Backup gate sealed.",
+          "La {ship} segnala un calo. Varco di riserva sigillato.",
+          "{ship} meldet Leistungsverlust. Ersatztor versiegelt.",
+          "La {ship} informa de una pérdida de energía. Paso de reserva sellado.",
+          "«{ship}» сообщает о потере мощности. Резервный шлюз запечатан."
+        ],
+        [
+          "{sector} kanalındaki sesler giderek azalıyor. Rapor bekliyorum.",
+          "Voices on the {sector} channel are fading. Report in.",
+          "Le voci sul canale di {sector} svaniscono. Fate rapporto.",
+          "Die Stimmen auf dem {sector}-Kanal verstummen. Meldung erbeten.",
+          "Las voces del canal de {sector} se apagan. Informad.",
+          "Голоса на канале {sector} стихают. Жду доклада."
+        ],
+        [
+          "{ship} kaybı tahmin eşiğini aştı. Emir tamamlanmadı.",
+          "Losses aboard the {ship} exceed estimates. Order incomplete.",
+          "Perdite della {ship} oltre le stime. Ordine incompleto.",
+          "Verluste der {ship} über der Prognose. Befehl unerfüllt.",
+          "Las pérdidas de la {ship} superan la estimación. Orden incompleta.",
+          "Потери «{ship}» выше расчётных. Приказ не выполнен."
+        ],
+        [
+          "{sector} son istasyonuna çekiliyoruz. Yedek emir kalmadı.",
+          "Retreat to the last station at {sector}. No reserve orders remaining.",
+          "Ripieghiamo all'ultima stazione di {sector}. Nessun ordine di riserva.",
+          "Rückzug zur letzten Station von {sector}. Keine Reservebefehle.",
+          "Retirada a la última estación de {sector}. Sin órdenes de reserva.",
+          "Отходим к последней станции {sector}. Запасных приказов нет."
+        ],
+        [
+          "{ship} üst makama son çağrıyı yaptı. Bir sonraki kararı ben vereceğim.",
+          "The {ship} made its last call to command. The next decision is mine.",
+          "Ultima chiamata della {ship} al comando. Deciderò io la prossima mossa.",
+          "Letzter Ruf der {ship} ans Kommando. Die nächste Entscheidung treffe ich.",
+          "Última llamada de la {ship} al mando. La próxima decisión es mía.",
+          "Последний вызов «{ship}» командованию. Дальше решаю я."
+        ]
+      ]
+    },
+    "oracle": {
+      "arrival": [
+        [
+          "{sector} duvarları bugünkü yankını tanıdı.",
+          "The walls of {sector} recognize your echo today.",
+          "Le pareti di {sector} hanno riconosciuto la tua eco.",
+          "Die Wände von {sector} erkennen heute dein Echo.",
+          "Los muros de {sector} han reconocido hoy tu eco.",
+          "Стены {sector} сегодня узнали твоё эхо."
+        ],
+        [
+          "{ship} içinde bir ışık yanıp söndü. O ışık sensin.",
+          "A light flickered aboard the {ship}. That light was you.",
+          "Una luce ha tremato sulla {ship}. Quella luce eri tu.",
+          "Ein Licht flackerte auf der {ship}. Dieses Licht warst du.",
+          "Una luz parpadeó en la {ship}. Esa luz eras tú.",
+          "На «{ship}» мигнул огонёк. Это был ты."
+        ],
+        [
+          "{sector} sessizleşince soruyu yeniden sor. Yanıt bende.",
+          "Ask again when {sector} falls quiet. I have the answer.",
+          "Chiedilo di nuovo quando {sector} tace. Ho la risposta.",
+          "Frag erneut, wenn {sector} still wird. Ich habe die Antwort.",
+          "Vuelve a preguntar cuando calle {sector}. Yo tengo la respuesta.",
+          "Когда {sector} стихнет, спроси снова. Ответ у меня."
+        ],
+        [
+          "{ship} düşlerinde bir tünel var. Ucu sana çıkıyor.",
+          "The {ship} dreams of a tunnel. It ends with you.",
+          "La {ship} sogna un tunnel. Alla fine ci sei tu.",
+          "Die {ship} träumt von einem Tunnel. Am Ende stehst du.",
+          "La {ship} sueña con un túnel. Tú estás al final.",
+          "«{ship}» снится туннель. В конце туннеля ты."
+        ],
+        [
+          "{sector} yıldızları tersine doğdu. Bu sefer işareti kaçırmadım.",
+          "The stars over {sector} rose backward. This time I saw the sign.",
+          "Le stelle di {sector} sono sorte al contrario. Stavolta ho visto il segno.",
+          "Über {sector} gingen die Sterne rückwärts auf. Diesmal sah ich das Zeichen.",
+          "Las estrellas de {sector} salieron al revés. Esta vez vi la señal.",
+          "Звёзды над {sector} взошли вспять. На этот раз я заметил знак."
+        ],
+        [
+          "{ship} gemisinin yankısı sesinden önce geliyor. Dinle.",
+          "The echo of the {ship} comes before its voice. Listen.",
+          "L'eco della {ship} arriva prima della voce. Ascolta.",
+          "Das Echo der {ship} kommt vor ihrer Stimme. Hör hin.",
+          "El eco de la {ship} llega antes que su voz. Escucha.",
+          "Эхо «{ship}» опережает голос. Прислушайся."
+        ],
+        [
+          "{sector} karnında fırtına var. Yoluna ses etmeden devam et.",
+          "A storm lives inside {sector}. Fly onward without a sound.",
+          "Dentro {sector} vive una tempesta. Prosegui senza fare rumore.",
+          "In {sector} lebt ein Sturm. Flieg lautlos weiter.",
+          "Dentro de {sector} vive una tormenta. Sigue sin hacer ruido.",
+          "Внутри {sector} живёт буря. Продолжай путь без звука."
+        ],
+        [
+          "{ship} gemisine üç çıkış görünüyordu. Birini sen kararttın.",
+          "The {ship} could see three ways out. You darkened one.",
+          "La {ship} vedeva tre vie d'uscita. Tu ne hai oscurata una.",
+          "Die {ship} sah drei Auswege. Einen hast du verdunkelt.",
+          "La {ship} veía tres salidas. Tú has oscurecido una.",
+          "«{ship}» видел три выхода. Один ты погасил."
+        ],
+        [
+          "{sector} için gördüğüm son düş bu. Gerisini ikimiz yazacağız.",
+          "This is my last dream of {sector}. We write the rest together.",
+          "È il mio ultimo sogno di {sector}. Il resto lo scriviamo insieme.",
+          "Der letzte Traum von {sector}. Den Rest schreiben wir gemeinsam.",
+          "Es mi último sueño de {sector}. El resto lo escribimos juntos.",
+          "Это мой последний сон о {sector}. Остальное напишем вместе."
+        ]
+      ],
+      "departure": [
+        [
+          "{ship} ilk notayı yanlış çaldı. Şimdi melodiyi duydum.",
+          "The {ship} played the wrong first note. Now I hear the melody.",
+          "La {ship} ha sbagliato la prima nota. Ora sento la melodia.",
+          "Die {ship} spielte den ersten Ton falsch. Jetzt höre ich die Melodie.",
+          "La {ship} erró la primera nota. Ahora oigo la melodía.",
+          "«{ship}» взял неверную ноту. Теперь я слышу мелодию."
+        ],
+        [
+          "{sector} gördüğümü geri aldı. Önümü karanlıkta bulacağım.",
+          "{sector} took back my sight. I'll find my way in the dark.",
+          "{sector} mi ha ripreso la vista. Troverò la via al buio.",
+          "{sector} nahm mir die Sicht. Ich finde den Weg im Dunkeln.",
+          "{sector} me arrebató la vista. Hallaré el camino a oscuras.",
+          "{sector} отнял зрение. Найду путь в темноте."
+        ],
+        [
+          "{ship} ateşin sesini kaydetti. Sonrasını rüyamda arayacağım.",
+          "The {ship} recorded the fire. I'll look for what follows in my dreams.",
+          "La {ship} ha registrato gli spari. Cercherò il seguito nei sogni.",
+          "Die {ship} hat das Feuer aufgezeichnet. Den Rest suche ich im Traum.",
+          "La {ship} grabó los disparos. Buscaré lo que sigue en mis sueños.",
+          "«{ship}» записал выстрелы. Продолжение поищу во сне."
+        ],
+        [
+          "{sector} sessizliğe döndü. Onda dinlenebilirim.",
+          "{sector} has gone quiet. I can rest in it.",
+          "{sector} è tornato al silenzio. Posso riposarci.",
+          "{sector} ist wieder still. Darin kann ich ruhen.",
+          "{sector} ha vuelto al silencio. Puedo descansar en él.",
+          "{sector} снова затих. Там я отдохну."
+        ],
+        [
+          "{ship} gemisinin camında bir çizgi var. Önce onu okuyayım.",
+          "There's a line in the glass of the {ship}. Let me read it first.",
+          "C'è un segno sul vetro della {ship}. Lascia che lo legga.",
+          "Im Glas der {ship} ist ein Strich. Lass mich ihn zuerst lesen.",
+          "Hay una marca en el cristal de la {ship}. Déjame leerla.",
+          "На стекле «{ship}» появилась черта. Дай я её прочту."
+        ],
+        [
+          "{sector} için gördüğüm geleceklerden biri kapandı.",
+          "One of the futures I saw for {sector} has closed.",
+          "Uno dei futuri che ho visto per {sector} si è chiuso.",
+          "Eine der Zukünfte von {sector}, die ich sah, ist versperrt.",
+          "Se cerró uno de los futuros que vi para {sector}.",
+          "Одно из будущих {sector}, которые я видел, закрылось."
+        ],
+        [
+          "{ship} gemisini yankılarla onardım. Bu kez yetmeyecek.",
+          "I repaired the {ship} with echoes. This time it won't be enough.",
+          "Ho riparato la {ship} con echi. Stavolta non basterà.",
+          "Ich flickte die {ship} mit Echos. Diesmal reicht das nicht.",
+          "Reparé la {ship} con ecos. Esta vez no bastará.",
+          "Я чинил «{ship}» отголосками. На этот раз их не хватит."
+        ],
+        [
+          "{sector} karanlığında hâlâ bir kapı görüyorum. Oraya dönüyorum.",
+          "I still see a door in the dark of {sector}. I'm going back there.",
+          "Nel buio di {sector} vedo ancora una porta. Torno lì.",
+          "Im Dunkel von {sector} sehe ich noch eine Tür. Dorthin kehre ich um.",
+          "Aún veo una puerta en la oscuridad de {sector}. Regreso allí.",
+          "Во тьме {sector} я всё ещё вижу дверь. Возвращаюсь туда."
+        ],
+        [
+          "{ship} son resmi gördü. Sabahı ben göremeyebilirim.",
+          "The {ship} has seen the last image. I may not see the morning.",
+          "La {ship} ha visto l'ultima immagine. Io potrei non vedere il mattino.",
+          "Die {ship} sah das letzte Bild. Den Morgen sehe ich vielleicht nicht.",
+          "La {ship} vio la última imagen. Quizá yo no vea la mañana.",
+          "«{ship}» увидел последний образ. Утра я могу не увидеть."
+        ]
+      ]
+    },
+    "duelist": {
+      "arrival": [
+        [
+          "{ship} gölgesinden çık. Ustalığını görelim.",
+          "Out of the {ship}'s shadow. Show me your skill.",
+          "Esci dall'ombra della {ship}. Mostrami la tua abilità.",
+          "Raus aus dem Schatten der {ship}. Zeig, was du kannst.",
+          "Sal de la sombra de la {ship}. Enséñame tu destreza.",
+          "Выйди из тени «{ship}». Покажи своё мастерство."
+        ],
+        [
+          "{sector} hakem istemez. Kimin döndüğü yeter.",
+          "{sector} needs no referee. We'll see who returns.",
+          "A {sector} non serve un arbitro. Vedremo chi torna.",
+          "{sector} braucht keinen Schiedsrichter. Wir sehen, wer zurückkehrt.",
+          "{sector} no necesita árbitro. Veremos quién vuelve.",
+          "В {sector} судья не нужен. Увидим, кто вернётся."
+        ],
+        [
+          "{ship} bu kez önden geliyor. Siperin ardından çık.",
+          "The {ship} is coming head-on. Step out of cover.",
+          "La {ship} viene di fronte. Esci dal riparo.",
+          "Die {ship} kommt frontal. Raus aus der Deckung.",
+          "La {ship} viene de frente. Sal de la cobertura.",
+          "«{ship}» идёт в лоб. Выходи из укрытия."
+        ],
+        [
+          "{sector} için savaşanlara gıpta ederdim. Şimdi sıra bende.",
+          "I used to envy those who fought for {sector}. Now it's my turn.",
+          "Invidiavo chi lottava per {sector}. Ora tocca a me.",
+          "Ich beneidete die, die für {sector} kämpften. Jetzt bin ich dran.",
+          "Envidiaba a quienes luchaban por {sector}. Ahora me toca.",
+          "Я завидовал тем, кто сражался за {sector}. Теперь мой черёд."
+        ],
+        [
+          "{ship} silahlarını gördün. Nişan alırken bana bak.",
+          "You've seen the {ship}'s weapons. Look at me when you aim.",
+          "Hai visto le armi della {ship}. Guardami mentre miri.",
+          "Du kennst die Waffen der {ship}. Sieh mich beim Zielen an.",
+          "Has visto las armas de la {ship}. Mírame al apuntar.",
+          "Орудия «{ship}» ты видел. Целясь, смотри на меня."
+        ],
+        [
+          "{sector} rotasında daha hızlısın. Ben daha sabırlıyım.",
+          "You're faster on the {sector} run. I'm more patient.",
+          "Sulla rotta di {sector} sei più veloce. Io ho più pazienza.",
+          "Auf der Route von {sector} bist du schneller. Ich bin geduldiger.",
+          "En la ruta de {sector} eres más rápido. Yo tengo más paciencia.",
+          "На маршруте {sector} ты быстрее. Зато у меня больше терпения."
+        ],
+        [
+          "{ship} kalkanlarını açtı. Bu fırsatı iki kez vermem.",
+          "The {ship} dropped its shields. I won't give you two chances.",
+          "La {ship} ha abbassato gli scudi. Non ti darò due occasioni.",
+          "Die {ship} senkt die Schilde. Ein zweites Mal kriegst du diese Chance nicht.",
+          "La {ship} bajó los escudos. No tendrás dos oportunidades.",
+          "«{ship}» снял щиты. Второй возможности не дам."
+        ],
+        [
+          "{sector} meydanını boşalttım. Atış çizgimiz açık.",
+          "I cleared the arena at {sector}. We have a clean line.",
+          "Ho sgomberato l'arena di {sector}. La linea di tiro è libera.",
+          "Die Arena von {sector} ist geräumt. Freie Schusslinie.",
+          "Vacié la arena de {sector}. Tenemos línea de tiro.",
+          "Я очистил арену {sector}. Линия огня открыта."
+        ],
+        [
+          "{ship} ile son selamımı verdim. Artık ikimiziz.",
+          "I've given my last salute aboard the {ship}. Now it's just us.",
+          "Ho dato l'ultimo saluto sulla {ship}. Ora siamo soli.",
+          "An Bord der {ship} habe ich zum letzten Mal salutiert. Jetzt sind wir allein.",
+          "Di mi último saludo en la {ship}. Ahora solo estamos tú y yo.",
+          "На «{ship}» я отдал последний салют. Теперь только мы."
+        ]
+      ],
+      "departure": [
+        [
+          "{ship} puanı kaydetti. İlk vuruş senin.",
+          "The {ship} kept score. First hit to you.",
+          "La {ship} ha segnato il punto. Il primo colpo è tuo.",
+          "Die {ship} hat mitgezählt. Der erste Treffer geht an dich.",
+          "La {ship} anotó el punto. El primer golpe es tuyo.",
+          "«{ship}» ведёт счёт. Первый удар твой."
+        ],
+        [
+          "{sector} için çalışma yapacağım. Temiz bir vuruştu.",
+          "I'll train for {sector}. That was a clean hit.",
+          "Mi allenerò per {sector}. È stato un colpo pulito.",
+          "Ich trainiere für {sector}. Das war ein sauberer Treffer.",
+          "Entrenaré para {sector}. Fue un golpe limpio.",
+          "Потренируюсь к {sector}. Удар был чистый."
+        ],
+        [
+          "{ship} fazlasıyla açıldı. Bunu sen öğrettin.",
+          "The {ship} left itself open. You taught me that.",
+          "La {ship} si è scoperta troppo. Me l'hai insegnato tu.",
+          "Die {ship} hat sich geöffnet. Das hast du mir beigebracht.",
+          "La {ship} se descubrió demasiado. Tú me lo has enseñado.",
+          "«{ship}» слишком открылся. Ты меня этому научил."
+        ],
+        [
+          "{sector} meydanını bugün sana bırakıyorum. Başını dik tut.",
+          "The {sector} arena is yours today. Keep your head high.",
+          "Oggi l'arena di {sector} è tua. Tieni la testa alta.",
+          "Heute gehört dir die Arena von {sector}. Kopf hoch.",
+          "Hoy la arena de {sector} es tuya. Mantén la cabeza alta.",
+          "Сегодня арена {sector} твоя. Держи голову выше."
+        ],
+        [
+          "{ship} ikinci silahını kaybetti. İlkini saklayacağım.",
+          "The {ship} lost its second weapon. I'll save the first.",
+          "La {ship} ha perso la seconda arma. Salverò la prima.",
+          "Die {ship} hat die zweite Waffe verloren. Die erste hebe ich auf.",
+          "La {ship} perdió su segunda arma. Guardaré la primera.",
+          "«{ship}» потерял второе орудие. Первое сберегу."
+        ],
+        [
+          "{sector} için kazanmaktan çok seni yenmek istediğimi fark ettim.",
+          "I realized beating you matters more to me than winning {sector}.",
+          "Ho capito che batterti conta più che conquistare {sector}.",
+          "Dich zu schlagen bedeutet mir mehr als der Sieg um {sector}.",
+          "Vencerte me importa más que ganar {sector}.",
+          "Победить тебя для меня важнее, чем выиграть {sector}."
+        ],
+        [
+          "{ship} ile çekiliyorum. Ekip arkadaşlarımın hakkı var.",
+          "I'm pulling the {ship} back. I owe it to my crew.",
+          "Ritiro la {ship}. Lo devo all'equipaggio.",
+          "Ich ziehe die {ship} zurück. Das schulde ich meiner Besatzung.",
+          "Retiro la {ship}. Se lo debo a mi tripulación.",
+          "Отвожу «{ship}». Я в долгу перед экипажем."
+        ],
+        [
+          "{sector} için bir silah daha sakladım. Onu senden gizlemeyeceğim.",
+          "I kept one weapon for {sector}. I won't hide it from you.",
+          "Ho tenuto un'arma per {sector}. Non te la nasconderò.",
+          "Eine Waffe sparte ich für {sector}. Ich werde sie dir nicht verbergen.",
+          "Guardé un arma para {sector}. No te la ocultaré.",
+          "Для {sector} я сберёг одно орудие. Прятать его не буду."
+        ],
+        [
+          "{ship} son kez limana gidiyor. Bir daha geri çekilmeyeceğim.",
+          "The {ship} is heading to port for the last time. No more retreats.",
+          "La {ship} rientra in porto per l'ultima volta. Niente più ritirate.",
+          "Die {ship} läuft zum letzten Mal den Hafen an. Kein Rückzug mehr.",
+          "La {ship} vuelve a puerto por última vez. Se acabaron las retiradas.",
+          "«{ship}» в последний раз идёт в порт. Больше не отступлю."
+        ]
+      ]
+    },
+    "hunter": {
+      "arrival": [
+        [
+          "{ship} motorlarını kesti. Biraz daha yaklaş.",
+          "The {ship} cut its engines. Come a little closer.",
+          "La {ship} ha spento i motori. Avvicinati ancora.",
+          "Die {ship} hat die Triebwerke aus. Komm näher.",
+          "La {ship} apagó los motores. Acércate un poco más.",
+          "«{ship}» выключил двигатели. Подойди поближе."
+        ],
+        [
+          "{sector} izlerinle dolu. Üçü sahte, biri gerçek.",
+          "{sector} is full of your tracks. Three false, one real.",
+          "{sector} è pieno delle tue tracce. Tre false, una vera.",
+          "{sector} ist voller Spuren von dir. Drei falsch, eine echt.",
+          "{sector} está lleno de tus rastros. Tres falsos, uno real.",
+          "{sector} полон твоих следов. Три ложных, один верный."
+        ],
+        [
+          "{ship} için far yakmayın. Hedef bizi kendisi bulsun.",
+          "Keep the lights off on the {ship}. Let the target find us.",
+          "Tenete spente le luci della {ship}. Il bersaglio ci troverà.",
+          "Auf der {ship} bleibt das Licht aus. Das Ziel findet uns.",
+          "Luces apagadas en la {ship}. Que el blanco nos encuentre.",
+          "На «{ship}» огни не включать. Цель сама нас найдёт."
+        ],
+        [
+          "{sector} sürüsü yoldan çekildi. Sessizliği fark ettin mi?",
+          "The pack in {sector} gave us room. Notice the silence?",
+          "Il branco di {sector} si è fatto da parte. Hai notato il silenzio?",
+          "Das Rudel in {sector} macht Platz. Hörst du die Stille?",
+          "La manada de {sector} se apartó. ¿Has notado el silencio?",
+          "Стая {sector} расступилась. Замечаешь тишину?"
+        ],
+        [
+          "{ship} gideceğin yerde seni bekliyor.",
+          "The {ship} is already waiting at your destination.",
+          "La {ship} ti aspetta già a destinazione.",
+          "Die {ship} wartet schon an deinem Ziel.",
+          "La {ship} ya te espera en tu destino.",
+          "«{ship}» уже ждёт тебя в конце маршрута."
+        ],
+        [
+          "{sector} karanlığında en çok yanan motoru ararım.",
+          "In the dark of {sector}, I look for the engine burning hottest.",
+          "Nel buio di {sector} cerco il motore che brucia di più.",
+          "Im Dunkel von {sector} suche ich das heißeste Triebwerk.",
+          "En la oscuridad de {sector} busco el motor que más arde.",
+          "Во тьме {sector} я ищу самый горячий двигатель."
+        ],
+        [
+          "{ship} bugün sustu. Geriye sadece senin nefesin kaldı.",
+          "The {ship} went quiet today. Only your breathing is left.",
+          "Oggi la {ship} tace. È rimasto solo il tuo respiro.",
+          "Die {ship} schweigt heute. Nur dein Atem bleibt.",
+          "Hoy la {ship} calla. Solo queda tu respiración.",
+          "«{ship}» сегодня затих. Осталось лишь твоё дыхание."
+        ],
+        [
+          "{sector} dönüş yoluna bak. İzini ben kapattım.",
+          "Look at the way back through {sector}. I covered your tracks.",
+          "Guarda la via del ritorno da {sector}. Ho cancellato le tue tracce.",
+          "Sieh zum Rückweg durch {sector}. Ich habe deine Spur verwischt.",
+          "Mira la vuelta por {sector}. Yo borré tu rastro.",
+          "Посмотри на обратный путь через {sector}. Я замёл твои следы."
+        ],
+        [
+          "{ship} yemi bıraktı. Yem bu sefer benim.",
+          "The {ship} set the bait. This time, it's me.",
+          "La {ship} ha posato l'esca. Stavolta sono io.",
+          "Die {ship} hat den Köder ausgelegt. Diesmal bin ich es.",
+          "La {ship} puso el cebo. Esta vez soy yo.",
+          "«{ship}» выставил приманку. На этот раз это я."
+        ]
+      ],
+      "departure": [
+        [
+          "{sector} kokuna karıştı. Şimdi izini ayırabilirim.",
+          "{sector} mixed with your scent. Now I can tell it apart.",
+          "{sector} si è mescolato al tuo odore. Ora lo distinguo.",
+          "{sector} mischte sich in deinen Geruch. Jetzt erkenne ich ihn.",
+          "{sector} se mezcló con tu olor. Ahora sé distinguirlo.",
+          "{sector} смешался с твоим запахом. Теперь его различаю."
+        ],
+        [
+          "{ship} yaralı. Ateşimi izle, beni bulamazsın.",
+          "The {ship} is wounded. Follow the fire. You won't find me.",
+          "La {ship} è ferita. Segui il fuoco. Non mi troverai.",
+          "Die {ship} ist verwundet. Folge dem Feuer. Mich findest du nicht.",
+          "La {ship} está herida. Sigue el fuego. No me encontrarás.",
+          "«{ship}» ранен. Иди на огонь — меня не найдёшь."
+        ],
+        [
+          "{sector} izini sildi. Bir dahakine çevrene bak.",
+          "{sector} erased your trail. Next time look around you.",
+          "{sector} ha cancellato le tue tracce. La prossima volta guarda intorno.",
+          "{sector} hat deine Spur getilgt. Sieh dich nächstes Mal um.",
+          "{sector} borró tu rastro. La próxima vez, mira a tu alrededor.",
+          "{sector} стёр твой след. В следующий раз оглянись."
+        ],
+        [
+          "{ship} iki pençesini de kaybetmedi. Bu sonuncusuydu sanma.",
+          "The {ship} hasn't lost both claws. That wasn't the last.",
+          "La {ship} ha ancora un artiglio. Non hai visto l'ultimo.",
+          "Die {ship} hat noch eine Klaue. Die letzte war das nicht.",
+          "A la {ship} le queda una garra. Aún no has visto la última.",
+          "У «{ship}» остался коготь. Это был не последний."
+        ],
+        [
+          "{sector} sürüsü geri döner. Ben yaralı yürürüm.",
+          "The pack will return to {sector}. I move even when wounded.",
+          "Il branco tornerà a {sector}. Mi muovo anche da ferito.",
+          "Das Rudel kehrt nach {sector} zurück. Ich bewege mich auch verwundet.",
+          "La manada volverá a {sector}. Yo sigo moviéndome aunque me hieran.",
+          "Стая вернётся в {sector}. Я и раненым могу идти."
+        ],
+        [
+          "{ship} gölgesi çok uzadı. Onu kısaltmam gerek.",
+          "The {ship}'s shadow has grown too long. I need to shorten it.",
+          "L'ombra della {ship} si è allungata troppo. Devo accorciarla.",
+          "Der Schatten der {ship} ist zu lang geworden. Ich muss ihn kürzen.",
+          "La sombra de la {ship} se alargó demasiado. Tengo que acortarla.",
+          "Тень «{ship}» стала слишком длинной. Надо укоротить её."
+        ],
+        [
+          "{sector} avında yer değiştirdik. Ben bunu sevmiyorum.",
+          "We switched places in the hunt at {sector}. I don't like it.",
+          "Nella caccia a {sector} ci siamo scambiati i ruoli. Non mi piace.",
+          "Bei der Jagd in {sector} haben wir die Rollen getauscht. Das gefällt mir nicht.",
+          "En la caza en {sector} cambiamos de papel. No me gusta.",
+          "На охоте в {sector} мы поменялись местами. Мне это не нравится."
+        ],
+        [
+          "{ship} ışığını söndürdüm. Bir daha iz bırakmayacağım.",
+          "I killed the {ship}'s light. I won't leave a trail again.",
+          "Ho spento la luce della {ship}. Non lascerò più tracce.",
+          "Das Licht der {ship} ist aus. Ich hinterlasse keine Spur mehr.",
+          "Apagué la luz de la {ship}. No volveré a dejar rastro.",
+          "Огни «{ship}» погасил. Больше следа не оставлю."
+        ],
+        [
+          "{sector} son yuvam. Orada kaçacak yol aramayacağım.",
+          "{sector} is my last den. I won't look for an escape there.",
+          "{sector} è la mia ultima tana. Lì non cercherò una via di fuga.",
+          "{sector} ist mein letzter Bau. Dort suche ich keinen Fluchtweg.",
+          "{sector} es mi última guarida. Allí no buscaré salida.",
+          "{sector} — моё последнее логово. Там я не стану искать выход."
+        ]
+      ]
+    },
+    "exile": {
+      "arrival": [
+        [
+          "{sector} feneri sana da aynı şeyi mi söyledi? Eve dön.",
+          "Did the beacon at {sector} tell you the same thing? Go home.",
+          "Il faro di {sector} ha detto lo stesso anche a te? Torna a casa.",
+          "Sagte dir das Signal von {sector} dasselbe? Kehr heim.",
+          "¿Te dijo lo mismo el faro de {sector}? Vuelve a casa.",
+          "Маяк {sector} сказал тебе то же? Возвращайся домой."
+        ],
+        [
+          "{ship} gemisindekilere bir gün dinlenme sözü verdim.",
+          "I promised the people aboard the {ship} a day of rest.",
+          "Ho promesso un giorno di riposo a chi è sulla {ship}.",
+          "Den Leuten auf der {ship} habe ich einen Ruhetag versprochen.",
+          "Prometí un día de descanso a quienes van en la {ship}.",
+          "Я обещал людям на «{ship}» день отдыха."
+        ],
+        [
+          "{sector} iskelesi boş. Bir gemi daha kaybetmek istemiyorum.",
+          "The dock at {sector} is empty. I can't lose another ship.",
+          "Il molo di {sector} è vuoto. Non voglio perdere un'altra nave.",
+          "Das Dock von {sector} ist leer. Ich will kein Schiff mehr verlieren.",
+          "El muelle de {sector} está vacío. No quiero perder otra nave.",
+          "Причал {sector} пуст. Не хочу потерять ещё один корабль."
+        ],
+        [
+          "{ship} yaralı taşıyor. Burada durursak onları çıkarabiliriz.",
+          "The {ship} carries wounded. If we stop, we can get them out.",
+          "La {ship} ha feriti a bordo. Se ci fermiamo, possiamo evacuarli.",
+          "Die {ship} hat Verletzte an Bord. Wenn wir anhalten, holen wir sie heraus.",
+          "La {ship} lleva heridos. Si paramos, podremos sacarlos.",
+          "На «{ship}» раненые. Остановимся — сможем их вывести."
+        ],
+        [
+          "{sector} rotasını paylaşamam. Arkasında sığınanlar var.",
+          "I can't share the route through {sector}. People hide beyond it.",
+          "Non posso rivelare la rotta di {sector}. Dietro c'è chi si nasconde.",
+          "Ich kann die Route durch {sector} nicht verraten. Dahinter verstecken sich Leute.",
+          "No puedo revelar la ruta de {sector}. Hay gente refugiada detrás.",
+          "Я не могу открыть маршрут через {sector}. За ним скрываются люди."
+        ],
+        [
+          "{ship} gemisinde boş yataklar var. Hepsinin bir sahibi vardı.",
+          "The {ship} has empty bunks. Each once had a name.",
+          "Sulla {ship} ci sono cuccette vuote. Ognuna aveva un nome.",
+          "Auf der {ship} sind Kojen leer. Jede hatte einst einen Namen.",
+          "En la {ship} hay literas vacías. Todas tuvieron nombre.",
+          "На «{ship}» пустые койки. У каждой когда-то было имя."
+        ],
+        [
+          "{sector} bir şarkı gönderdi. Onu yarıda kesme.",
+          "A song came from {sector}. Let it finish.",
+          "Da {sector} è arrivata una canzone. Lasciala finire.",
+          "Aus {sector} kam ein Lied. Lass es zu Ende spielen.",
+          "Llegó una canción de {sector}. Deja que termine.",
+          "Из {sector} пришла песня. Дай ей прозвучать до конца."
+        ],
+        [
+          "{ship} ambarı son malzemeyi aldı. Bize bir rota gerek.",
+          "The {ship} took the last supplies aboard. We need a route.",
+          "La {ship} ha caricato le ultime scorte. Ci serve una rotta.",
+          "Die {ship} nahm die letzten Vorräte an Bord. Wir brauchen einen Kurs.",
+          "La {ship} embarcó las últimas provisiones. Necesitamos una ruta.",
+          "«{ship}» принял последние припасы. Нам нужен маршрут."
+        ],
+        [
+          "{sector} arkamda kaldı. Pilot, ben başka bir yol bilmiyorum.",
+          "{sector} is behind me. Pilot, I know no other way.",
+          "{sector} è alle mie spalle. Pilota, non conosco altra via.",
+          "{sector} liegt hinter mir. Pilot, ich kenne keinen anderen Weg.",
+          "{sector} queda atrás. Piloto, no conozco otro camino.",
+          "{sector} позади. Пилот, другого пути я не знаю."
+        ]
+      ],
+      "departure": [
+        [
+          "{ship} geri çekiliyor. Biri feneri açık bıraksın.",
+          "The {ship} is falling back. Someone leave the light on.",
+          "La {ship} si ritira. Qualcuno lasci acceso il faro.",
+          "Die {ship} zieht sich zurück. Lasst das Licht an.",
+          "La {ship} se retira. Que alguien deje la luz encendida.",
+          "«{ship}» отступает. Кто-нибудь, оставьте свет."
+        ],
+        [
+          "{sector} sesimi duymadı. Bir daha ararım.",
+          "{sector} didn't hear me. I'll try them again.",
+          "{sector} non mi ha sentito. Li richiamerò.",
+          "{sector} hat mich nicht gehört. Ich rufe noch mal.",
+          "{sector} no me oyó. Volveré a llamar.",
+          "{sector} меня не услышал. Вызову ещё раз."
+        ],
+        [
+          "{ship} tek motorla dönebilir. Daha kötüsünü gördük.",
+          "The {ship} can return on one engine. We've seen worse.",
+          "La {ship} può rientrare con un motore. Abbiamo visto di peggio.",
+          "Die {ship} kommt mit einem Triebwerk zurück. Wir kennen Schlimmeres.",
+          "La {ship} puede volver con un motor. Hemos visto cosas peores.",
+          "«{ship}» вернётся на одном двигателе. Бывало и хуже."
+        ],
+        [
+          "{sector} için götürdüğüm battaniyeleri bırakın. Ağırlık yapıyor.",
+          "Leave the blankets I brought for {sector}. They're weighing us down.",
+          "Lasciate le coperte per {sector}. Ci appesantiscono.",
+          "Lasst die Decken für {sector} zurück. Sie machen uns zu schwer.",
+          "Dejad las mantas para {sector}. Nos pesan demasiado.",
+          "Оставьте одеяла для {sector}. Они нас отяжеляют."
+        ],
+        [
+          "{ship} hâlâ nakil yapabilir. Yolcuları saymayı bırakmayın.",
+          "The {ship} can still carry people. Keep counting passengers.",
+          "La {ship} può ancora portare gente. Continuate a contare i passeggeri.",
+          "Die {ship} kann noch Leute mitnehmen. Zählt die Passagiere weiter.",
+          "La {ship} aún puede llevar gente. Seguid contando pasajeros.",
+          "«{ship}» ещё может везти людей. Продолжайте считать пассажиров."
+        ],
+        [
+          "{sector} duman altında. Yine de bir kez daha uğrayacağım.",
+          "There's smoke over {sector}. I'll call there one more time.",
+          "{sector} è sotto il fumo. Ci passerò ancora una volta.",
+          "Über {sector} liegt Rauch. Ich fliege trotzdem noch einmal hin.",
+          "{sector} está cubierto de humo. Aun así pasaré otra vez.",
+          "Над {sector} дым. Я всё равно зайду туда ещё раз."
+        ],
+        [
+          "{ship} acil rota istiyor. Tahliye ışıklarını bana göster.",
+          "The {ship} needs an emergency route. Show me the evacuation lights.",
+          "Alla {ship} serve una rotta d'emergenza. Mostrami le luci d'evacuazione.",
+          "Die {ship} braucht einen Notkurs. Zeig mir die Evakuierungslichter.",
+          "La {ship} necesita ruta de emergencia. Muéstrame las luces de evacuación.",
+          "«{ship}» нужен аварийный курс. Покажи мне эвакуационные огни."
+        ],
+        [
+          "{sector} adını artık fısıltıyla söylüyorum. Yine de duyarlar.",
+          "I only whisper {sector} now. They'll hear it anyway.",
+          "Ora sussurro il nome di {sector}. Lo sentiranno comunque.",
+          "Ich flüstere nur noch {sector}. Sie hören es trotzdem.",
+          "Ya solo susurro {sector}. Lo oirán de todos modos.",
+          "Имя {sector} я теперь шепчу. Они всё равно услышат."
+        ],
+        [
+          "{ship} son kez yuvasını arıyor. Sinyal geri dönmedi.",
+          "The {ship} is calling home one last time. No answer.",
+          "La {ship} chiama casa per l'ultima volta. Nessuna risposta.",
+          "Die {ship} ruft ein letztes Mal die Heimat. Keine Antwort.",
+          "La {ship} llama a casa por última vez. No hay respuesta.",
+          "«{ship}» в последний раз зовёт дом. Ответа нет."
+        ]
+      ]
+    },
+    "sovereign": {
+      "arrival": [
+        [
+          "{sector} geçidinde kapıyı benim adımla açarlar. Senin adını bilmiyorlar.",
+          "At {sector}, my name opens the gate. Yours is unknown.",
+          "A {sector} il mio nome apre il varco. Il tuo è sconosciuto.",
+          "In {sector} öffnet mein Name das Tor. Deinen kennt man nicht.",
+          "En {sector} mi nombre abre el paso. El tuyo no lo conocen.",
+          "У ворот {sector} моё имя открывает проход. Твоего не знают."
+        ],
+        [
+          "{ship} selam verdi. Bunu alçak bir eğilme sanma.",
+          "The {ship} saluted. Don't mistake it for a bow.",
+          "La {ship} ha salutato. Non scambiarlo per un inchino.",
+          "Die {ship} hat salutiert. Verwechsle das nicht mit einer Verbeugung.",
+          "La {ship} saludó. No lo confundas con una reverencia.",
+          "«{ship}» салютовал. Не спутай салют с поклоном."
+        ],
+        [
+          "{sector} yeminini bozacak bir pilot beklemiyordum. Yine de geldin.",
+          "I didn't expect a pilot to break the oath of {sector}. Yet here you are.",
+          "Non aspettavo un pilota che infrangesse il giuramento di {sector}. Eccoti.",
+          "Ich erwartete keinen Piloten, der den Eid von {sector} bricht. Und doch bist du hier.",
+          "No esperaba a quien rompiera el juramento de {sector}. Y aquí estás.",
+          "Я не ждал пилота, готового нарушить клятву {sector}. Но ты пришёл."
+        ],
+        [
+          "{ship} konseyimi taşıyor. Onlara bir hüküm borçluyum.",
+          "The {ship} carries my council. I owe them a verdict.",
+          "La {ship} porta il mio consiglio. Gli devo una sentenza.",
+          "Die {ship} trägt meinen Rat. Ich schulde ihm ein Urteil.",
+          "La {ship} lleva a mi consejo. Le debo un veredicto.",
+          "На «{ship}» мой совет. Я должен вынести решение."
+        ],
+        [
+          "{sector} defterlerini açın. Az sonra bir hanedan eksilecek.",
+          "Open the books of {sector}. A dynasty is about to fall.",
+          "Aprite i registri di {sector}. Una dinastia sta per cadere.",
+          "Öffnet die Bücher von {sector}. Gleich fällt eine Dynastie.",
+          "Abrid los libros de {sector}. Está a punto de caer una dinastía.",
+          "Откройте книги {sector}. Скоро падёт одна династия."
+        ],
+        [
+          "{ship} tacımı taşıyor. Bu sefer onu kendim savunacağım.",
+          "The {ship} carries my crown. This time I defend it myself.",
+          "La {ship} porta la mia corona. Stavolta la difendo in persona.",
+          "Die {ship} trägt meine Krone. Diesmal verteidige ich sie selbst.",
+          "La {ship} lleva mi corona. Esta vez la defenderé en persona.",
+          "«{ship}» несёт мою корону. На этот раз я защищу её сам."
+        ],
+        [
+          "{sector} savaşına tek mühür vuracağım. Ondan sonra söz hakkın var.",
+          "I'll stamp one decree on the war for {sector}. Then you may speak.",
+          "Metterò un sigillo sulla guerra di {sector}. Poi potrai parlare.",
+          "Ein Siegel für den Krieg um {sector}. Danach darfst du sprechen.",
+          "Pondré un sello a la guerra de {sector}. Luego podrás hablar.",
+          "На войну за {sector} я поставлю одну печать. Потом можешь говорить."
+        ],
+        [
+          "{ship} önünde mazeret dinlemem. Sadece tanıkları çağır.",
+          "I hear no excuses before the {ship}. Call only the witnesses.",
+          "Davanti alla {ship} non ascolto scuse. Chiamate solo i testimoni.",
+          "Vor der {ship} höre ich keine Ausreden. Ruft nur die Zeugen.",
+          "Ante la {ship} no oigo excusas. Llamad solo a los testigos.",
+          "Перед «{ship}» оправданий не слушаю. Зовите только свидетелей."
+        ],
+        [
+          "{sector} kapısı için tahta oturdum. Kapanana dek burada kalacağım.",
+          "I took the throne for the gate of {sector}. I'll stay until it closes.",
+          "Ho preso il trono per il varco di {sector}. Resterò finché si chiude.",
+          "Für das Tor von {sector} bestieg ich den Thron. Ich bleibe, bis es schließt.",
+          "Tomé el trono por el paso de {sector}. Me quedaré hasta que se cierre.",
+          "Я взошёл на трон ради ворот {sector}. Останусь, пока не закроются."
+        ]
+      ],
+      "departure": [
+        [
+          "{ship} geri çekilebilir. Kraliyet buyruğu geçerli.",
+          "The {ship} may withdraw. The royal decree stands.",
+          "La {ship} può ritirarsi. Il decreto reale resta valido.",
+          "Die {ship} darf zurückweichen. Der Erlass gilt.",
+          "La {ship} puede retirarse. El decreto sigue en pie.",
+          "«{ship}» может отойти. Королевский указ в силе."
+        ],
+        [
+          "{sector} boyunca bu küçük yenilgiyi ilan edecek habercim yok.",
+          "I have no herald to announce this little defeat across {sector}.",
+          "Non ho un araldo per annunciare questa piccola sconfitta a {sector}.",
+          "Kein Herold wird diese kleine Niederlage in {sector} ausrufen.",
+          "No tengo heraldo para anunciar esta pequeña derrota en {sector}.",
+          "Нет у меня глашатая, чтобы объявить эту малую неудачу в {sector}."
+        ],
+        [
+          "{ship} sancak odasını kapatın. Bu görüşme sona erdi.",
+          "Seal the flag room on the {ship}. This audience is over.",
+          "Chiudete la sala delle bandiere sulla {ship}. L'udienza è finita.",
+          "Versiegelt den Flaggenraum der {ship}. Die Audienz ist beendet.",
+          "Cerrad la sala de banderas de la {ship}. Terminó la audiencia.",
+          "Опечатать флаговый зал «{ship}». Аудиенция окончена."
+        ],
+        [
+          "{sector} seçimini açıkça yaptı. Benimki biraz zaman alacak.",
+          "{sector} made its choice clear. Mine will take a little longer.",
+          "{sector} ha fatto la sua scelta. La mia richiederà più tempo.",
+          "{sector} hat entschieden. Meine Wahl braucht etwas länger.",
+          "{sector} se decidió. Mi decisión tardará un poco más.",
+          "{sector} сделал выбор. Мне потребуется чуть больше времени."
+        ],
+        [
+          "{ship} limana dönüyor. Kimse merdivenlerde alkışlamasın.",
+          "The {ship} is returning to port. No applause on the stairs.",
+          "La {ship} torna al porto. Nessun applauso sulle scale.",
+          "Die {ship} kehrt zum Hafen zurück. Kein Beifall auf der Treppe.",
+          "La {ship} vuelve a puerto. Sin aplausos en la escalera.",
+          "«{ship}» возвращается в порт. На лестнице не рукоплескать."
+        ],
+        [
+          "{sector} mühürlerine kendi elimle baktım. Biri eksik.",
+          "I checked the seals of {sector} myself. One is missing.",
+          "Ho controllato di persona i sigilli di {sector}. Ne manca uno.",
+          "Ich prüfte die Siegel von {sector} selbst. Eines fehlt.",
+          "Revisé en persona los sellos de {sector}. Falta uno.",
+          "Я сам проверил печати {sector}. Одной не хватает."
+        ],
+        [
+          "{ship} filosu andını tutmadı. Bundan sonra kendime kefilim.",
+          "The {ship}'s escort broke its oath. From now on I answer for myself.",
+          "La scorta della {ship} ha infranto il giuramento. Ora rispondo per me.",
+          "Die Eskorte der {ship} brach den Eid. Jetzt stehe ich für mich ein.",
+          "La escolta de la {ship} rompió su juramento. Ahora respondo por mí.",
+          "Эскорт «{ship}» нарушил клятву. Отныне отвечаю только за себя."
+        ],
+        [
+          "{sector} için hâlâ bir taç var. Kaç kişi altında durur, göreceğiz.",
+          "There's still a crown for {sector}. We'll see who stands beneath it.",
+          "Resta una corona per {sector}. Vedremo chi le resterà accanto.",
+          "Für {sector} gibt es noch eine Krone. Wer darunter steht, wird sich zeigen.",
+          "Aún queda corona para {sector}. Veremos quién se queda bajo ella.",
+          "У {sector} ещё есть корона. Посмотрим, кто встанет под ней."
+        ],
+        [
+          "{ship} taht salonunu boşalttı. Son emri kendim vereceğim.",
+          "The {ship} cleared the throne room. I'll give the final order myself.",
+          "La {ship} ha sgomberato la sala del trono. L'ultimo ordine lo darò io.",
+          "Die {ship} hat den Thronsaal geräumt. Den letzten Befehl gebe ich selbst.",
+          "La {ship} vació la sala del trono. Daré personalmente la última orden.",
+          "«{ship}» очистил тронный зал. Последний приказ я отдам сам."
+        ]
+      ]
+    }
+  },
+  "scenes": {
+    "VARKON": {
+      "a3": [
+        "Kapsülü dinledin. Benim fiyatımı da duyacaksın.",
+        "You heard the pod. Now you'll hear my price.",
+        "Hai ascoltato la capsula. Ora sentirai il mio prezzo.",
+        "Du hast die Kapsel gehört. Jetzt hörst du meinen Preis.",
+        "Oíste la cápsula. Ahora oirás mi precio.",
+        "Капсулу ты услышал. Теперь услышишь мою цену."
+      ],
+      "a5": [
+        "Konvoyun arıtma parçaları pahalı. Meridyen bunu öğrenmek üzere.",
+        "Those filters on the convoy cost plenty. Meridian's about to find out.",
+        "I filtri del convoglio costano cari. Meridian sta per scoprirlo.",
+        "Die Filter im Konvoi sind teuer. Meridian wird es gleich erfahren.",
+        "Los filtros del convoy son caros. Meridian está a punto de saberlo.",
+        "Фильтры в конвое недёшевы. Меридиан скоро это узнает."
+      ],
+      "d5": [
+        "Atlas'a o konvoyu borç yaz. Tek kuruşunu unutmam.",
+        "Put that convoy on Atlas's tab. I won't forget a credit.",
+        "Metti il convoglio sul conto di Atlas. Non dimentico un credito.",
+        "Schreib den Konvoi auf Atlas' Rechnung. Ich vergesse keinen Credit.",
+        "Carga ese convoy a Atlas. No olvidaré ni un crédito.",
+        "Запиши конвой на счёт «Атласа». Ни одного кредита не забуду."
+      ],
+      "a10": [
+        "Röleye kadar geldin. Geçidin anahtarı hâlâ bende.",
+        "You reached the relay. I've still got the key to the gate.",
+        "Sei arrivato al ripetitore. Io ho ancora la chiave del varco.",
+        "Du hast das Relais erreicht. Den Torschlüssel habe immer noch ich.",
+        "Llegaste al repetidor. Aún tengo la llave del paso.",
+        "До ретранслятора добрался. Ключ от ворот всё ещё у меня."
+      ]
+    },
+    "ORVEX": {
+      "a3": [
+        "Kayıp kapsül dosyası açıldı. Karantinadan muafiyet yok.",
+        "Lost pod file open. No exemption from quarantine.",
+        "Fascicolo della capsula perduta aperto. Nessuna deroga alla quarantena.",
+        "Akte der verlorenen Kapsel geöffnet. Keine Ausnahme von der Quarantäne.",
+        "Expediente de cápsula perdida abierto. Sin exención de cuarentena.",
+        "Дело потерянной капсулы открыто. Исключений из карантина нет."
+      ],
+      "a6": [
+        "Koloni çağrısı algılandı. Tahliye izni onay bekliyor.",
+        "Colony distress call detected. Evacuation awaits authorization.",
+        "SOS della colonia rilevato. Evacuazione in attesa di autorizzazione.",
+        "Notruf der Kolonie erfasst. Evakuierung wartet auf Freigabe.",
+        "SOS de la colonia detectado. Evacuación pendiente de autorización.",
+        "Сигнал бедствия колонии принят. Эвакуация ждёт разрешения."
+      ],
+      "d8": [
+        "Komuta merkezine çağrı tekrarlandı. Kaç yıldır yanıt yok?",
+        "Calling command again. How many years without a reply?",
+        "Chiamo di nuovo il comando. Da quanti anni non risponde?",
+        "Erneuter Ruf ans Kommando. Seit wie vielen Jahren keine Antwort?",
+        "Repito la llamada al mando. ¿Cuántos años sin respuesta?",
+        "Снова вызываю командование. Сколько лет оно молчит?"
+      ],
+      "a10": [
+        "Karantina kodu doğru. Emri veren makam artık yok. Kilit açılmıyor.",
+        "Quarantine code valid. Issuing authority gone. Lock won't release.",
+        "Codice di quarantena valido. Autorità estinta. Il blocco non cede.",
+        "Quarantänecode gültig. Befehlsstelle aufgelöst. Sperre bleibt.",
+        "Código de cuarentena válido. Autoridad extinta. El bloqueo no cede.",
+        "Код карантина верен. Командования больше нет. Замок не открывается."
+      ]
+    },
+    "SARETH": {
+      "a4": [
+        "Bulutsu o dalgayla yavrularını geri çağırdı. Onlara yol ver.",
+        "The nebula sent that wave to call its young home. Make room.",
+        "Con quell'onda la nebulosa ha richiamato i piccoli. Fai spazio.",
+        "Mit dieser Welle hat der Nebel seine Jungen gerufen. Mach Platz.",
+        "Con esa oleada la nebulosa ha llamado a sus crías. Déjales paso.",
+        "Этой волной туманность позвала детёнышей домой. Дай им дорогу."
+      ],
+      "d7": [
+        "Bulutsu nefesini tutuyor. Sessizleşince ne olduğunu izle.",
+        "The nebula is holding its breath. Watch what moves when it goes quiet.",
+        "La nebulosa trattiene il respiro. Guarda cosa si muove quando tace.",
+        "Der Nebel hält den Atem an. Schau, was sich bewegt, wenn er still wird.",
+        "La nebulosa contiene el aliento. Mira qué se mueve cuando calla.",
+        "Туманность затаила дыхание. Смотри, что шевельнётся в тишине."
+      ]
+    },
+    "VORAKH": {
+      "a9": [
+        "Tahliye gemilerin ardında toplanmış. Onları görüyorum, pilot.",
+        "Your evacuation ships are gathering behind you. I see them, pilot.",
+        "Le navi d'evacuazione si radunano dietro di te. Le vedo, pilota.",
+        "Deine Evakuierungsschiffe sammeln sich hinter dir. Ich sehe sie, Pilot.",
+        "Tus naves de evacuación se reúnen detrás de ti. Las veo, piloto.",
+        "Твои эвакуационные корабли собираются за тобой. Я их вижу, пилот."
+      ],
+      "a10": [
+        "Son geçit. Son taç. Dünya gemileri için ikisini de alman gerekecek.",
+        "The final gate. The last crown. You'll need both for Earth's ships.",
+        "L'ultimo varco. L'ultima corona. Ti serviranno entrambi per le navi della Terra.",
+        "Das letzte Tor. Die letzte Krone. Für die Schiffe der Erde brauchst du beides.",
+        "El último paso. La última corona. Las naves de la Tierra necesitan ambos.",
+        "Последние ворота. Последняя корона. Кораблям Земли нужны обе."
+      ]
+    }
+  }
+}

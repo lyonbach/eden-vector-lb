@@ -1,5 +1,40 @@
 # Galaxy Miner — Devam notu
 
+## 28 Kasım 2026 — Ortak durum
+
+**1.9.17 build 52.** 100 kaptan için ayrı giriş ve kapanış replikleri, aşamaya göre değişen telsiz konuşmaları ve sonuç ekranlarında bossların son sözleri eklendi. Altı dildeki diyaloglar, Canlı Bulutsu dahil sekiz sinematik ve önceki oynanış düzeltmeleri aynı kaynak ağacında.
+
+- Sekiz sinematiğin doğal bitişi, atlama ve kayıt dönüşü doğrulandı. Kaptan diyalogları, engel, müzik ve dalga temizliği testleri geçti.
+- iPhone paketi imzalandı ve cihazda **1.9.17 build 52** olarak başlatıldı. Açılıştan önce 17 kayıt ve profil dosyasının güncelleme öncesi ve sonrası SHA-256 değerleri eşleşti.
+
+### 1.9.16 build 51
+
+**Yerel sürüm 1.9.16 build 51.** *Canlı Bulutsu* (`living_nebula`), G002 sonrası asteroid kuşağı tamamlanınca G003 hangarından önceki varış geçişinde oynar. Dense Nebula’lı 40 saniyelik kurgu, 4,1 MB’lık OGV’de üç ses kanalı ve altı dilde altyazı taşır.
+
+- Sinematik testi G003’e giriş, altı dil, ses seçenekleri, yazılı varış ekranı, sahne sırasında kaydedilmiş seferi yükleme, atlama ve doğal bitiş yollarını doğruladı. 72 müzik ve 127 mobil/ekipman kontrolü geçti.
+- Yerel [Mac/Windows ZIP](godot/exports/desktop/GalaxyMiner-1.9.16-Mac-Windows.zip), [Android APK](godot/exports/android/GalaxyMiner-1.9.16-test.apk) ve [imzalı iOS uygulaması](godot/exports/iphone1916/GalaxyMiner.app) hazır. Üç pakette de sinematik ve altyazı dosyaları doğrulandı.
+- Canlı Bulutsu’nun onaylı MP4’ü yerel video çalışma klasöründe. Oyun dosyası [living_nebula.ogv](godot/assets/cinematics/living_nebula.ogv).
+- USB üzerinden bağlı iPhone’da iOS **27.2.1 (24B156)** ve Galaxy Miner **1.9.15 build 50** doğrulandı. Ana proje ve hazır iOS paketi **1.9.16 build 51** ile eşleşiyor.
+
+### Yerel depolama bakımı
+
+- Xcode’un iOS 26.6.2 ve 27.2 için sakladığı eski sistem sembolleri temizlendi. Etkin 27.2.1 desteği, eski imzalı iPhone paketleri ve kayıt yedekleri korundu. Eski klasörler taşındıktan sonra telefon tekrar doğrulandı, 127 mobil/ekipman kontrolü geçti ve yeni bir iOS kaynak paketi üretildi.
+- Tarihsel Android kaynak ZIP’leri, içeriği karşılık gelen APK’larla birebir karşılaştırıldıktan sonra temizlendi. Kurulu JDK, Android SDK, SDK lisansları ve test imzalama anahtarı korundu.
+- 1.9.14 kaynak yedeği `artifacts/backups/pre-xcode-cleanup-2026-11-28` altında. İndirilenler’den kaldırılan müziklerin proje kopyaları ve yedi özgün WAV’ın kayıpsız arşivi `artifacts/backups/music-masters-2026-11-28.zip` içindeki manifestte kayıtlı.
+
+### 1.9.15 build 50
+
+**Yerel sürüm 1.9.15 build 50.** Dal `codex/cave-visibility-and-creatures-1-9-11`, HEAD `336efd5` (1.9.11). Son sinematikler, mağara müzikleri, dev asteroid geçidi düzeltmeleri ve sinematikten oyuna 1,1 saniyelik müzik geçişi ortak çalışma ağacında.
+
+- **Orvex’in İşareti** (`orvex_signal`), ikinci galakside Kayıp Kapsül tamamlanınca Haberleşme Rölesi başlamadan önce oynar. Onaylı 32 saniyelik kurgu, yaklaşık 4,3 MB’lık tek OGV’de tam miks, telsiz ve efektler, müzik olmak üzere üç ses kanalı taşır. Altyazılar Türkçe, İngilizce, İtalyanca, Almanca, İspanyolca ve Rusça.
+- **Uzakta Bir Koloni** (`distant_colony`), ikinci galakside Atlas Konvoyu tamamlandığında, 6. bölüm Canlı İzler’den önce oynar. The Lone Miner’lı 18,5 saniyelik kurgu 1,8 MB OGV, üç ses kanalı ve altı dilde altyazı içerir.
+- **Karantina Kodu** (`quarantine_code`), ikinci galakside son Haberleşme Rölesi tamamlanınca Geçit Kuşatması’ndan önce oynar. Cold Reveal’lı 22,25 saniyelik kurgu 2,9 MB OGV, üç ses kanalı ve altı dilde altyazı taşır. Orvex yenilince galaksi tamamlama ekranında koloninin 3,54 saniyelik telsiz cevabı bir kez çalar. Hangar müziği replik boyunca alçakta kalır ve metin altı dilde görünür.
+- Sinematik geçiş, altyazı, ses seçeneği, atlama, kayıttan devam, zafer telsizi ve yeniden yüklemede ödül koruması testleri geçti. 72 müzik, 127 mobil ve ekipman, 23 düşman dalgası temizliği kontrolü de geçti. Masaüstü ZIP, Android ve iOS imzaları doğrulandı. iOS PCK’sinde yedi video, yedi altyazı dosyası ve koloni telsizi kontrol edildi.
+- Yerel çıktılar [Mac/Windows ZIP](godot/exports/desktop/GalaxyMiner-1.9.15-Mac-Windows.zip), [Android APK](godot/exports/android/GalaxyMiner-1.9.15-test.apk) ve [imzalı iOS uygulaması](godot/exports/iphone1915/GalaxyMiner.app).
+- iPhone’da **1.9.15 build 50** mevcut uygulamanın üzerine kuruldu ve başlatıldı. Açılıştan önce 17 kayıt ve profil dosyasının güncelleme öncesi ve sonrası SHA-256 değerleri birebir eşleşti. Yerel yedek `artifacts/backups/iphone-pre-1.9.15-g3TcXn` klasöründe.
+
+## Tarihsel kayıtlar
+
 2 Kasım2026. Güncel sürüm **Godot1.0.2 / Metin Kaydırma**, dal **`codex/final-1-0`**. Kullanıcı bütün revizyonu, testten sonra iPhone kurulumunu, Android APK'sini ve AYRI final dalına GitHub yüklemesini açıkça yetkilendirdi. 1.0.2/build12 cihazın üstüne kuruldu ve açıldı; eski kayıt silinmedi. Önceki dal `codex/yeni-ufuk-06` korunur. Aşağıdaki0.8–0.11 notları tarihseldir.
 
 ## 1.0.2 kaydırma düzeltmesi

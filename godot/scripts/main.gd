@@ -94,7 +94,20 @@ func _on_station_notice_read(_key: String) -> void:
 
 func set_phase(next: String) -> void:
 	var entering_ending = phase == "flight" and next == "game_over"
-	if ui.opening.visible and (next != "story" or story_kind != "opening"):
+	var colony_result := phase == "boss_exit" and next == "galaxy_clear" and run != null and run.galaxy == 1
+	if phase == "galaxy_clear" and next != "galaxy_clear":
+		audio.stop_colony_transport()
+	var movie := ""
+	if next == "story" and cinematic_enabled:
+		if story_kind == "opening":
+			movie = "opening"
+		elif story_kind == "event" and run != null:
+			# The completed stage also identifies the event when loading older saves.
+			movie = Story.stage_cinematic(run.galaxy, run.stage - 1)
+		elif story_kind == "transmission" and run != null and run.stage == 0:
+			movie = Story.transmission_cinematic(run.galaxy)
+	var leaving_cinematic := ui.opening.visible and movie.is_empty()
+	if leaving_cinematic:
 		ui.opening.stop_playback()
 	replacement_fleet = false
 	phase = next
@@ -111,7 +124,7 @@ func set_phase(next: String) -> void:
 	haptics.suspend(next in ["paused", "menu", "story", "hangar"] or not window_focused)
 	if next == "menu":
 		painter.selected_ship = selected_ship
-		audio.set_track("menu")
+		audio.set_track("menu", leaving_cinematic)
 		update_continue_label()
 		ui.update_settings()
 		ui.update_difficulty_profile(profile,postgame_preview)
@@ -119,15 +132,13 @@ func set_phase(next: String) -> void:
 		ui.select_ship(selected_ship)
 		ui.show_player_name(player_name)
 	elif next == "hangar":
-		audio.set_track("hangar"); ui.update_hangar(run)
+		audio.set_track("hangar", leaving_cinematic); ui.update_hangar(run)
 	elif next == "flight":
-		audio.set_track(MusicCatalog.flight(run,world.boss_spawned))
+		audio.set_track(MusicCatalog.flight(run,world.boss_spawned,audio.launch_finished), leaving_cinematic)
 	elif next == "story":
-		if story_kind == "opening" and cinematic_enabled:
+		if not movie.is_empty() and ui.show_cinematic(movie, preferences, window_focused):
 			audio.set_track("")
-			if not ui.show_opening(preferences, window_focused):
-				story_kind = "intro"
-		if story_kind != "opening" or not cinematic_enabled:
+		else:
 			if story_kind == "opening": story_kind = "intro"
 			audio.set_track("hangar")
 			show_story_page()
@@ -141,7 +152,11 @@ func set_phase(next: String) -> void:
 	elif next == "victory":
 		audio.set_track("menu"); ui.show_result(next == "victory", run)
 	elif next in ["stage_clear", "galaxy_clear"]:
-		audio.set_track("hangar"); ui.show_clear(run)
+		ui.show_clear(run)
+		if colony_result:
+			audio.play_colony_transport()
+		else:
+			audio.set_track("hangar")
 	if run != null: ui.update_hud(run, world)
 	ui.update_save_state(can_manual_save(), has_manual_save());ui.localize_visible()
 
@@ -152,6 +167,7 @@ func start_run() -> void:
 	var seed_profile=PilotLog.seed_profile(profile,selected_difficulty)
 	seed_profile.bank=Catalog.inventory();seed_profile.stages=0;seed_profile.routes=0
 	run = RunState.create(selected_ship,seed_profile,selected_difficulty)
+	audio.restore_launch_music()
 	if postgame_preview and not Difficulty.available(selected_difficulty,profile):run.practice=true
 	excursion_return.clear();gear_index=0
 	world.begin(run)
@@ -186,6 +202,8 @@ func load_game(slot: String = "active") -> bool:
 	if data.is_empty() or not data.get("run") is Dictionary or not data.get("world") is Dictionary: return false
 	var loaded = RunState.restore(data.run)
 	if loaded == null: return false
+	var launch_music = data.get("launch_music", {})
+	audio.restore_launch_music(launch_music if launch_music is Dictionary else {})
 	run = loaded; selected_ship = run.ship_id; gear_index = 0
 	excursion_return=data.get("excursion_return",{}).duplicate(true) if data.get("excursion_return") is Dictionary else {}
 	var saved_phase = str(data.get("phase", "flight"))
@@ -574,7 +592,7 @@ func _on_action(command: String, argument: String) -> void:
 				if phase == "hangar": ui.update_hangar(run)
 				if phase in ["victory", "defeat", "game_over"]: ui.show_result(phase == "victory", run)
 				if phase in ["stage_clear", "galaxy_clear"]: ui.show_clear(run)
-			if phase == "story" and story_kind != "opening": show_story_page()
+			if phase == "story" and not ui.opening.visible: show_story_page()
 			if phase in ["defeat", "game_over"]: ui.show_loss(run, ExpeditionLog.fleet(run,profile.ships), has_manual_save())
 			if phase == "game_over" and ui.screens.gameover_story.visible: ui.show_gameover(run, has_manual_save())
 			ui.update_save_state(can_manual_save(), has_manual_save())
@@ -593,7 +611,7 @@ func _process(dt: float) -> void:
 		autosave += dt
 		if autosave > 8.0:
 			autosave = 0; save_game()
-		var wanted_music=MusicCatalog.flight(run,world.boss_spawned)
+		var wanted_music=MusicCatalog.flight(run,world.boss_spawned,audio.launch_finished)
 		if audio.track!=wanted_music:audio.set_track(wanted_music)
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -601,7 +619,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	var key = event.physical_keycode if event.physical_keycode != 0 else event.keycode
 	match key:
 		KEY_ESCAPE, KEY_P:
-			if key == KEY_ESCAPE and phase == "story" and story_kind == "opening": finish_story()
+			if key == KEY_ESCAPE and phase == "story" and ui.opening.visible: finish_story()
 			elif ui.screens.settings.visible:ui.screens.settings.hide()
 			elif ui.screens.profile_delete.visible:_on_action("profile_delete_cancel","")
 			elif ui.screens.profiles.visible:_on_action("profiles_close","")
@@ -695,7 +713,7 @@ func show_story_page() -> void:
 	if story_kind=="expedition_brief" and ExpeditionLog.active(run):ui.show_site_illustration(world)
 
 func snapshot_data() -> Dictionary:
-	return {"phase": "flight" if phase == "paused" else phase, "run": run.serialize(), "world": world.snapshot(), "story_index": story_index, "story_kind": story_kind, "story_target": story_target, "story_payload": story_payload.duplicate(),"excursion_return":excursion_return.duplicate(true)}
+	return {"phase": "flight" if phase == "paused" else phase, "run": run.serialize(), "world": world.snapshot(), "story_index": story_index, "story_kind": story_kind, "story_target": story_target, "story_payload": story_payload.duplicate(),"excursion_return":excursion_return.duplicate(true), "launch_music":audio.launch_music_state()}
 
 func can_manual_save() -> bool:
 	return run != null and (phase in ["paused","hangar", "stage_clear", "galaxy_clear"] or (phase == "story" and story_kind in ["belt_warning","expedition_brief","expedition_result","arrival"]))

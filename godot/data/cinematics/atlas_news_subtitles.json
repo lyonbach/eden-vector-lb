@@ -1,0 +1,98 @@
+{
+  "timings": [
+    [
+      1.62,
+      5.42
+    ],
+    [
+      5.6899999999999995,
+      6.91
+    ],
+    [
+      7.75,
+      10.6
+    ],
+    [
+      10.64,
+      12.89
+    ],
+    [
+      15.25,
+      17.67
+    ],
+    [
+      17.71,
+      19.245
+    ],
+    [
+      23.4,
+      24.35
+    ],
+    [
+      27.1,
+      28.55
+    ]
+  ],
+  "languages": {
+    "tr": [
+      "Atlas, burası Meridyen.\nTek bir hava filtremiz kaldı.",
+      "Doğu kanadını kapattık.",
+      "Anlaşıldı Meridyen.\nİniş ışıklarını açık tutun.",
+      "Keşif gemileri, açtığınız koridordan\nMeridyen’e ulaşacağız.",
+      "Varkon’un vericisi enkazda\nhâlâ çalışıyordu.",
+      "Pulsar geçidine sürekli\nsinyal gönderiyor.",
+      "Bir dakika.",
+      "Bir şey cevap verdi."
+    ],
+    "en": [
+      "Atlas, Meridyen here.\nWe have one air filter left.",
+      "We sealed the east wing.",
+      "Copy, Meridyen.\nKeep your landing lights on.",
+      "Scouts, that corridor you opened\nis our way in.",
+      "Varkon’s transmitter\nsurvived the wreck.",
+      "It keeps calling the pulsar gate.",
+      "Wait.",
+      "Something just answered."
+    ],
+    "it": [
+      "Atlas, qui Meridyen.\nCi resta un solo filtro dell’aria.",
+      "Abbiamo sigillato l’ala est.",
+      "Ricevuto, Meridyen.\nTenete accese le luci di atterraggio.",
+      "Ricognitori, entreremo dal corridoio\nche avete aperto.",
+      "Il trasmettitore di Varkon\nè sopravvissuto nel relitto.",
+      "Continua a inviare segnali\nal varco della pulsar.",
+      "Aspettate.",
+      "Qualcosa ha appena risposto."
+    ],
+    "de": [
+      "Atlas, hier ist Meridyen.\nWir haben nur noch einen Luftfilter.",
+      "Wir haben den Ostflügel versiegelt.",
+      "Verstanden, Meridyen.\nLasst eure Landelichter an.",
+      "Aufklärer, durch den Korridor,\nden ihr geöffnet habt, kommen wir rein.",
+      "Varkons Sender\nhat den Absturz überstanden.",
+      "Er sendet weiter Signale\nan das Pulsartor.",
+      "Moment.",
+      "Etwas hat gerade geantwortet."
+    ],
+    "es": [
+      "Atlas, aquí Meridyen.\nNos queda un solo filtro de aire.",
+      "Hemos sellado el ala este.",
+      "Recibido, Meridyen.\nMantengan las luces de aterrizaje encendidas.",
+      "Exploradores, entraremos\npor el corredor que abrieron.",
+      "El transmisor de Varkon\nsobrevivió al naufragio.",
+      "Sigue enviando señales\na la puerta del púlsar.",
+      "Esperen.",
+      "Algo acaba de responder."
+    ],
+    "ru": [
+      "«Атлас», на связи Меридьен.\nУ нас остался один воздушный фильтр.",
+      "Мы загерметизировали восточное крыло.",
+      "Принято, Меридьен.\nОставьте посадочные огни включёнными.",
+      "Разведчики, мы войдём по коридору,\nкоторый вы открыли.",
+      "Передатчик Варкона\nуцелел при крушении.",
+      "Он всё ещё посылает сигнал\nк пульсарным вратам.",
+      "Подождите.",
+      "Что-то только что ответило."
+    ]
+  }
+}

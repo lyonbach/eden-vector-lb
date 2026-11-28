@@ -74,6 +74,49 @@
       "pcm_sha256": "6332b032b4ab44f13e6c8524e6b90b6b1cbf793c22f411c649f5525fe8ed1c61",
       "vorbis_quality": 5,
       "ogg_sha256": "417a0181da3d86b3cc6ec542ae7667cc02b3c245a4aa0ef54ea350375ba95188"
+    },
+    {
+      "id": "lightyears_away",
+      "source_file": "Lightyears Away.wav",
+      "frames": 7929600,
+      "sample_rate": 48000,
+      "channels": 2,
+      "wav_sha256": "e7df7b1146383f61ae33261ed06888aebfc7bbf998e8b22fc99431eb6fe5ba40",
+      "pcm_sha256": "5f683a51abdd764a80d30ebd99780a95fde807f16ef9908ac3f99c192dda077c",
+      "vorbis_quality": 5,
+      "ogg_sha256": "2bd766af94f6f6d2048b7a7a9846f6cdc349950f05a9e0df124da1ae6fca8bfb"
+    },
+    {
+      "id": "dark_caves",
+      "source_file": "Dark Caves.wav",
+      "frames": 5477760,
+      "sample_rate": 48000,
+      "channels": 2,
+      "wav_sha256": "0f659cb62c6364d5cd5bafc1415a0eff6aa8412177c1522e8a6e466ec4470d67",
+      "pcm_sha256": "bfb2de5b4ead87cc8afb9358757ada4eb6d669f7773d6b8e82520cea831c93bf",
+      "vorbis_quality": 5,
+      "ogg_sha256": "cc951cd31002fe223eef1d457d42714f829040dd30ab285530048205ae2f4d0d"
+    },
+    {
+      "id": "launch_sequence",
+      "source_file": "Launch Sequence.wav",
+      "frames": 5727360,
+      "sample_rate": 48000,
+      "channels": 2,
+      "wav_sha256": "8b362deaa2ffb27d8a4f0713869ab70855683757b921e831c3db569b3e0a6c37",
+      "pcm_sha256": "575e4fab0d5bf4b850cb602e1f92ed3eb7ebbebc1b25e714c202fdadc0e33254",
+      "vorbis_quality": 5,
+      "ogg_sha256": "a7ab6b1322db8ccbdb4a9252afeb0e0b29ff5117105d0fae4feeb385cc57133b"
+    },
+    {
+      "id": "the_lone_miner",
+      "source_file": "the_lone_miner.ogg",
+      "source_branch": "lb/music",
+      "source_commit": "b3ceca4d558151cb1f92401b41bc684f3e80e22e",
+      "frames": 9542400,
+      "sample_rate": 48000,
+      "channels": 2,
+      "ogg_sha256": "b831839cdef99dc0681bff98b70d359ebd75978fe754b1acde7a0cb13aa0b379"
     }
   ]
 }
