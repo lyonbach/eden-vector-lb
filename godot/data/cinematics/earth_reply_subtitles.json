@@ -1,0 +1,68 @@
+{
+  "timings": [
+    [
+      5.65,
+      9.393
+    ],
+    [
+      10.4,
+      14.143
+    ],
+    [
+      16.7,
+      18.093
+    ],
+    [
+      22.22,
+      25.563
+    ],
+    [
+      36.65,
+      40.722
+    ]
+  ],
+  "languages": {
+    "tr": [
+      "Meridyen, koridor açık.\nNakil geminizi gönderin.",
+      "Anlaşıldı Atlas.\nYolcularımız kapıda bekliyor.",
+      "Kapıyı açıyorum.",
+      "İlk grup, nakil bölümüne geçin.",
+      "Meridyen nakli yola çıktı.\nKeşif ekibi, önümüzdeki hattı tarayın."
+    ],
+    "en": [
+      "Meridyen, the corridor is clear.\nSend your transport.",
+      "Understood, Atlas.\nOur passengers are at the gate.",
+      "Opening the gate now.",
+      "First boarding group,\nproceed to the transit deck.",
+      "Meridyen transport is underway.\nScouts, sweep the route ahead."
+    ],
+    "it": [
+      "Meridyen, il corridoio è libero.\nFate partire il vostro trasporto.",
+      "Ricevuto, Atlas.\nI nostri passeggeri sono al portello.",
+      "Apro il portello.",
+      "Primo gruppo, dirigetevi al ponte d'imbarco.",
+      "Il trasporto di Meridyen è partito.\nRicognitori, controllate la rotta davanti a voi."
+    ],
+    "de": [
+      "Meridyen, der Korridor ist frei.\nSchickt euer Transportschiff.",
+      "Verstanden, Atlas.\nUnsere Passagiere warten am Tor.",
+      "Ich öffne das Tor.",
+      "Erste Gruppe, bitte zum Transportdeck.",
+      "Das Meridyen-Transportschiff ist unterwegs.\nSpäher, prüft die Route voraus."
+    ],
+    "es": [
+      "Meridyen, el corredor está despejado.\nEnvíen su nave de transporte.",
+      "Entendido, Atlas.\nNuestros pasajeros esperan en la puerta.",
+      "Abro la puerta.",
+      "Primer grupo, pasen a la cubierta de embarque.",
+      "El transporte de Meridyen está en marcha.\nExploradores, revisen la ruta por delante."
+    ],
+    "ru": [
+      "Меридиен, коридор свободен.\nОтправляйте транспорт.",
+      "Принято, «Атлас».\nНаши пассажиры ждут у шлюза.",
+      "Открываю шлюз.",
+      "Первая группа, пройдите на посадочную палубу.",
+      "Транспорт Меридиена в пути.\nРазведчики, проверьте маршрут впереди."
+    ]
+  }
+}

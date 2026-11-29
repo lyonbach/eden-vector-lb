@@ -1,6 +1,51 @@
 # Galaxy Miner — Devam notu
 
+## 30 Kasım 2026 — 1.9.20 build 55
+
+Bu sürüm, açılış dahil 15 sinematikle G050 finaline kadar gelen yeni hikâye sahnelerini içerir. G010, G020, G030, G040 ve G050’de son boss karşılaşmasının ardından film oynar. Doğal bitiş ve atlama, kişisel yardım raporuna ve sonraki galaksiye giden mevcut akışa döner.
+
+- Sinematik, kampanya, müzik, mobil ekipman, kaptan diyalogları ve dalga temizliği testleri geçti. İmzalı iOS paketinde 15 video ve altı dil içeren 15 altyazı dosyası kaynaklarıyla karşılaştırıldı.
+- GitHub dalı `codex/cinematics-1-9-20`. Bilgisayarda normal oyun ve F6 akış testi için [test rehberi](TEST_MODU_TR.md) kullanılabilir. Yerel imzalı iOS çıktısı `godot/exports/iphone1920/GalaxyMiner.app`.
+
+## 30 Kasım 2026 — Elli Galaksi Sonra
+
+*Elli Galaksi Sonra*, ortak Godot projesinde G050’nin son boss karşılaşmasından sonra oynar. Film bittiğinde veya atlandığında kişisel yardım raporu açılır. Ardından gemi seçimi ve G051’e giden asteroid kuşağı gelir. [Onaylı Star Dust V2](<Videolar ve Animasyonlar/15 - Elli Galaksi Sonra/Elli-Galaksi-Sonra-Star-Dust-V2.mp4>) ve [oyun kopyası](godot/assets/cinematics/fifty_galaxies.ogv) 45 saniyedir. Oyun kopyasında üç ses kanalı ve altı dilde altyazı var. Platform paketleri sinematik grubu tamamlandığında birlikte hazırlanacak.
+
+## 29 Kasım 2026 — Nera’nın Emaneti
+
+*Nera’nın Emaneti*, ortak Godot projesinde G040’ın son boss karşılaşmasından sonra, kişisel bölüm raporu ve G041 yolculuğundan önce oynar. [Onaylı MP4](<Videolar ve Animasyonlar/14 - Neranin Emaneti/Neranin-Emaneti-Harmonic-Air.mp4>) ve [oyun videosu](godot/assets/cinematics/nera_legacy.ogv) 40 saniyedir. Oyun kopyasında üç ses kanalı ve altı dilde altyazı var. [Elli Galaksi Sonra çekim ve müzik planı](<Videolar ve Animasyonlar/15 - Elli Galaksi Sonra/00 - Komutlar.md>) G050 finali ve açılış anlatıcısının dönüşü için hazırlandı.
+
+## 29 Kasım 2026 — Nera’nın Sesi
+
+*Nera’nın Sesi*, ortak Godot projesinde G030’un son boss karşılaşmasından sonra, kişisel bölüm raporu ve G031 yolculuğundan önce oynar. [Onaylı MP4](<Videolar ve Animasyonlar/13 - Neranin Sesi/Neranin-Sesi-Warmth-In-The-Void.mp4>) ve [oyun videosu](godot/assets/cinematics/nera_voice.ogv) 40 saniyedir. Oyun kopyasında üç ses kanalı ve altı dilde altyazı var. [Nera’nın Emaneti çekim ve müzik planı](<Videolar ve Animasyonlar/14 - Neranin Emaneti/00 - Komutlar.md>) G040 finali için hazırlandı.
+
+## 29 Kasım 2026 — Son Emir
+
+*Son Emir*, ortak Godot projesinde G020’nin son boss karşılaşmasından sonra, kişisel bölüm raporu ve G021 yolculuğundan önce oynar. [Onaylı MP4](<Videolar ve Animasyonlar/12 - Son Emir/Son-Emir-Unease-In-The-Void.mp4>) ve [oyun videosu](godot/assets/cinematics/last_order.ogv) 34,25 saniyedir. Oyun kopyasında üç ses kanalı ve altı dilde altyazı var. [Nera’nın Sesi çekim ve müzik planı](<Videolar ve Animasyonlar/13 - Neranin Sesi/00 - Komutlar.md>) bir sonraki bölüm finali G030 için hazırlandı.
+
+## 29 Kasım 2026 — Dünya’dan Cevap
+
+*Dünya’dan Cevap*, ortak Godot projesinde G010’un son boss karşılaşmasından sonra oynar. Film bitince veya atlanınca oyuncunun kişisel yardım raporu açılır. Devam edince gemi seçimi ve G011’e giden asteroid kuşağına geçilir. [Onaylı MP4](<Videolar ve Animasyonlar/11 - Dunyadan Cevap/Dunyadan-Cevap-Departure-Into-The-Quiet.mp4>) ve [oyun videosu](godot/assets/cinematics/earth_reply.ogv) 45 saniyedir. Oyun kopyası üç ses kanalı ve altı dilde altyazı kullanır.
+
+Platform paketleri animasyon grubu tamamlandığında topluca hazırlanacak. Son paket sürümü 1.9.19 build 54. [Son Emir çekim planı](<Videolar ve Animasyonlar/12 - Son Emir/00 - Komutlar.md>) G020’nin finali ve G021’e geçiş için hazırlandı.
+
+## 29 Kasım 2026 — Ortak durum
+
+**Yerel sürüm 1.9.19 build 54.** *Koloninin Işıkları* (`colony_lights`), G005’te ilk Atlas Konvoyu ile Haberleşme Rölesi arasındaki 2→3 geçişinde oynar. Waiting for the Signal’lı 45 saniyelik film, yaklaşık 3,5 MB OGV’de üç ses kanalı ve altı dilde altyazı taşır.
+
+- Sinematik testi G005 geçişini, atlamayı, doğal bitişi, kayıttan dönüşü, yazılı hikâye ekranını, altyazı zamanını ve ses seçeneklerini doğruladı. 72 müzik ve 127 mobil/ekipman kontrolü geçti.
+- [Mac/Windows ZIP](godot/exports/desktop/GalaxyMiner-1.9.19-Mac-Windows.zip), [Android APK](godot/exports/android/GalaxyMiner-1.9.19-test.apk) ve [imzalı iOS uygulaması](godot/exports/iphone1919/GalaxyMiner.app) hazır. iPhone’da son doğrulanan kurulum 1.9.17 build 52.
+- [Onaylı MP4](<Videolar ve Animasyonlar/10 - Koloninin Isiklari/Koloninin-Isiklari-Waiting-for-the-Signal.mp4>) ve oyun kopyası projede. Ham klipler, müzik kaynağı ve eski denemeler Çöp Kutusu’nda. Star Dust’ın ana kaydı kullanılabilir durumda.
+
 ## 28 Kasım 2026 — Ortak durum
+
+**Yerel sürüm 1.9.18 build 53.** *Damarın Bedeli* (`mining_cost`), G004’te ilk Zengin Damar tamamlanınca, Maden Karteli’nden önce oynar. Sub-Hazard’lı 40 saniyelik film, 5,2 MB OGV’de üç ses kanalı ve altı dilde altyazı taşır.
+
+- Doğal bitiş, atlama, kayıttan dönüş, yazılı hikâye ekranı, altyazılar ve ses seçenekleri doğrulandı. Oyuncu 3. bölüme mevcut yüküyle giriyor. 72 müzik ve 127 mobil/ekipman kontrolü geçti.
+- [Mac/Windows ZIP](godot/exports/desktop/GalaxyMiner-1.9.18-Mac-Windows.zip), [Android APK](godot/exports/android/GalaxyMiner-1.9.18-test.apk) ve [imzalı iOS uygulaması](godot/exports/iphone1918/GalaxyMiner.app) hazır. Paketlerde yeni sinematik, altyazılar ve 1.9.17 kaptan diyalogları doğrulandı.
+- [Onaylı MP4](<Videolar ve Animasyonlar/09 - Damarin Bedeli/Damarin-Bedeli-Sub-Hazard.mp4>) ile oyun kopyası projede. Dört ham klip, Sub-Hazard kaynağı ve eski ön montaj Çöp Kutusu’nda. iPhone’da son doğrulanan kurulum 1.9.17 build 52.
+
+### 1.9.17 build 52
 
 **1.9.17 build 52.** 100 kaptan için ayrı giriş ve kapanış replikleri, aşamaya göre değişen telsiz konuşmaları ve sonuç ekranlarında bossların son sözleri eklendi. Altı dildeki diyaloglar, Canlı Bulutsu dahil sekiz sinematik ve önceki oynanış düzeltmeleri aynı kaynak ağacında.
 

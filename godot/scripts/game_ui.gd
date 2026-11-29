@@ -574,7 +574,10 @@ func show_clear(run: RunState) -> void:
 	if run.stage < Campaign.STAGES - 1:
 		widgets.result_kicker.text = Campaign.position_text(run.galaxy, run.stage)
 		widgets.result_title.text = "BOSS GERİ ÇEKİLDİ."
-		widgets.result_description.text = "%s: “%s”\n\nKoridor açıldı, maden ödülü alındı. İstersen şimdi seferini kaydet. Sonraki durakta onarım için mineral ayır." % [captain, farewell]
+		var radio_reply := Story.stage_radio_reply(run)
+		var speaker := captain if radio_reply.is_empty() else "MERİDYEN"
+		var line := farewell if radio_reply.is_empty() else radio_reply
+		widgets.result_description.text = "%s: “%s”\n\nKoridor açıldı, maden ödülü alındı. İstersen şimdi seferini kaydet. Sonraki durakta onarım için mineral ayır." % [speaker, line]
 		widgets.result_stats.text = "SONRAKİ: STAGE %02d · %s" % [run.stage + 2, Campaign.stage_name(run.stage + 1)]
 		widgets.result_retry.text = "SONRAKİ STAGE →"
 	else:

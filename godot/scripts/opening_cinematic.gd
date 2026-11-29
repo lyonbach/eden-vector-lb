@@ -14,6 +14,13 @@ const MOVIES = {
 	"distant_colony": ["res://assets/cinematics/distant_colony.ogv", "res://data/cinematics/distant_colony_subtitles.json"],
 	"quarantine_code": ["res://assets/cinematics/quarantine_code.ogv", "res://data/cinematics/quarantine_code_subtitles.json"],
 	"living_nebula": ["res://assets/cinematics/living_nebula.ogv", "res://data/cinematics/living_nebula_subtitles.json"],
+	"mining_cost": ["res://assets/cinematics/mining_cost.ogv", "res://data/cinematics/mining_cost_subtitles.json"],
+	"colony_lights": ["res://assets/cinematics/colony_lights.ogv", "res://data/cinematics/colony_lights_subtitles.json"],
+	"earth_reply": ["res://assets/cinematics/earth_reply.ogv", "res://data/cinematics/earth_reply_subtitles.json"],
+	"last_order": ["res://assets/cinematics/last_order.ogv", "res://data/cinematics/last_order_subtitles.json"],
+	"nera_voice": ["res://assets/cinematics/nera_voice.ogv", "res://data/cinematics/nera_voice_subtitles.json"],
+	"nera_legacy": ["res://assets/cinematics/nera_legacy.ogv", "res://data/cinematics/nera_legacy_subtitles.json"],
+	"fifty_galaxies": ["res://assets/cinematics/fifty_galaxies.ogv", "res://data/cinematics/fifty_galaxies_subtitles.json"],
 }
 
 var player: VideoStreamPlayer

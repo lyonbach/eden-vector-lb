@@ -110,6 +110,13 @@ func test() -> void:
 	await test_quarantine_code(game, cinematic)
 	await test_colony_transport(game)
 	await test_living_nebula(game, cinematic)
+	await test_mining_cost(game, cinematic)
+	await test_colony_lights(game, cinematic)
+	await test_chapter_cinematic(game, cinematic, 9, "earth_reply", "Civilian transports", 17.0, 43.6)
+	await test_chapter_cinematic(game, cinematic, 19, "last_order", "quarantine network", 27.0, 32.85)
+	await test_chapter_cinematic(game, cinematic, 29, "nera_voice", "A faint human signal", 32.0, 38.6)
+	await test_chapter_cinematic(game, cinematic, 39, "nera_legacy", "Nera's evacuation route", 19.0, 38.6)
+	await test_chapter_cinematic(game, cinematic, 49, "fifty_galaxies", "shelter screens now show", 18.0, 43.6)
 	test_panel.queue_free()
 	game.audio.stop_all()
 	game.queue_free()
@@ -392,6 +399,167 @@ func test_living_nebula(game, cinematic: OpeningCinematic) -> void:
 		and SaveStore.read("active").phase == "hangar", "The natural end saves the G003 hangar checkpoint")
 	check(Story.transmission_cinematic(1).is_empty() and Story.transmission_cinematic(8).is_empty(),
 		"Other galaxies keep their regular arrival transmissions")
+
+func test_mining_cost(game, cinematic: OpeningCinematic) -> void:
+	game.run.galaxy = 3
+	game.run.stage = 1
+	game.run.stage_resolved = true
+	check(Scenario.mission(3, 1) == "ore", "G004 stage two is Rich Vein")
+	game.set_phase("stage_clear")
+	game.next_stage()
+	check(game.phase == "story" and game.run.galaxy == 3 and game.run.stage == 2
+		and cinematic.visible and cinematic.movie_id == "mining_cost"
+		and not game.world.active and game.audio.track.is_empty(),
+		"Completing the first G004 Rich Vein plays The Price of the Vein")
+	var pending = SaveStore.read("active")
+	check(pending.phase == "story" and pending.story_kind == "event" and pending.story_target == "flight"
+		and pending.story_payload == Story.stage_event(3, 1),
+		"The Price of the Vein saves the pending G004 event")
+	var cargo: Dictionary = game.run.cargo.duplicate(true)
+	game.cinematic_enabled = false
+	game.set_phase("menu")
+	Loc.configure("en")
+	check(game.load_game() and game.phase == "story" and not cinematic.visible
+		and game.ui.widgets.story_title.text == "THE PRICE OF THE VEIN"
+		and game.ui.widgets.story_body.text.contains("Cartel ships stole the ore"),
+		"The new event keeps a localized written fallback")
+	game.cinematic_enabled = true
+	var captions: Dictionary = {}
+	for locale in Loc.LANGUAGES:
+		Loc.configure(locale)
+		game.set_phase("menu")
+		check(game.load_game() and cinematic.visible and cinematic.movie_id == "mining_cost",
+			"The saved G004 event replays in " + locale)
+		check(cinematic.lines.size() == 4 and cinematic.text_at(23.65).is_empty()
+			and not cinematic.text_at(24.05).is_empty() and cinematic.text_at(36.68).is_empty(),
+			"The Price of the Vein captions follow the four lines in " + locale)
+		captions[cinematic.text_at(32.85)] = true
+	check(captions.size() == Loc.LANGUAGES.size(), "The last line is localized in all six languages")
+	for settings in [[true, true, 0], [false, true, 1], [true, false, 2], [false, false, 0]]:
+		game.preferences.music = settings[0]
+		game.preferences.sound = settings[1]
+		game.set_phase("menu")
+		check(game.load_game() and cinematic.visible and cinematic.player.audio_track == settings[2]
+			and (cinematic.player.volume > 0) == (settings[0] or settings[1]),
+			"The Price of the Vein respects both audio settings")
+	game.ui.opening_skip.pressed.emit()
+	check(game.phase == "flight" and game.run.galaxy == 3 and game.run.stage == 2
+		and Scenario.mission(3, 2) == "scavengers" and game.run.cargo == cargo and not cinematic.visible,
+		"Skipping enters the first Mining Cartel mission with the same cargo")
+	SaveStore.write("active", pending)
+	game.set_phase("menu")
+	check(game.load_game() and cinematic.visible, "Loading the pending story restores The Price of the Vein")
+	if cinematic.visible: await play_ending(cinematic, 38.6)
+	check(game.phase == "flight" and game.run.stage == 2 and SaveStore.read("active").phase == "flight",
+		"Finishing the movie starts and saves the Mining Cartel mission")
+	check(Story.stage_cinematic(3, 5).is_empty(), "The second G004 Rich Vein does not repeat the movie")
+
+func test_colony_lights(game, cinematic: OpeningCinematic) -> void:
+	game.run.galaxy = 4
+	game.run.stage = 1
+	game.run.stage_resolved = true
+	check(Scenario.mission(4, 1) == "escort", "G005 stage two is Atlas Convoy")
+	game.set_phase("stage_clear")
+	game.next_stage()
+	check(game.phase == "story" and game.run.galaxy == 4 and game.run.stage == 2
+		and cinematic.visible and cinematic.movie_id == "colony_lights"
+		and not game.world.active and game.audio.track.is_empty(),
+		"Completing the first G005 convoy plays Colony Lights before the relay")
+	var pending = SaveStore.read("active")
+	check(pending.phase == "story" and pending.story_kind == "event" and pending.story_target == "flight"
+		and pending.story_payload == Story.stage_event(4, 1), "Colony Lights saves the pending convoy event")
+	var cargo: Dictionary = game.run.cargo.duplicate(true)
+	game.cinematic_enabled = false
+	game.set_phase("menu")
+	Loc.configure("en")
+	check(game.load_game() and game.phase == "story" and not cinematic.visible
+		and game.ui.widgets.story_title.text == "COLONY LIGHTS"
+		and game.ui.widgets.story_body.text.contains("orbital relay"), "The colony has a localized written fallback")
+	game.cinematic_enabled = true
+	var questions: Dictionary = {}
+	for locale in Loc.LANGUAGES:
+		Loc.configure(locale)
+		game.set_phase("menu")
+		check(game.load_game() and cinematic.visible and cinematic.movie_id == "colony_lights",
+			"Reloading the convoy event restores Colony Lights in " + locale)
+		check(cinematic.lines.size() == 5 and not cinematic.text_at(30.0).is_empty()
+			and cinematic.text_at(30.0) != cinematic.text_at(31.25) and cinematic.text_at(32.41).is_empty(),
+			"The question begins on the transmitter shot in " + locale)
+		questions[cinematic.text_at(31.25)] = true
+	check(questions.size() == Loc.LANGUAGES.size(), "The colony question is localized in all six languages")
+	for settings in [[true, true, 0], [false, true, 1], [true, false, 2], [false, false, 0]]:
+		game.preferences.music = settings[0]
+		game.preferences.sound = settings[1]
+		game.set_phase("menu")
+		check(game.load_game() and cinematic.visible and cinematic.player.audio_track == settings[2]
+			and (cinematic.player.volume > 0) == (settings[0] or settings[1]),
+			"Colony Lights respects the audio settings")
+	game.ui.opening_skip.pressed.emit()
+	check(game.phase == "flight" and game.run.galaxy == 4 and game.run.stage == 2
+		and Scenario.mission(4, 2) == "relay" and game.run.cargo == cargo and not cinematic.visible,
+		"Skipping starts the G005 Communications Relay mission with the same cargo")
+	SaveStore.write("active", pending)
+	game.set_phase("menu")
+	check(game.load_game() and cinematic.visible, "An interrupted Colony Lights playback can resume")
+	if cinematic.visible: await play_ending(cinematic, 43.6)
+	check(game.phase == "flight" and game.run.stage == 2 and SaveStore.read("active").phase == "flight",
+		"Finishing Colony Lights starts and saves the G005 relay mission")
+	check(Story.stage_cinematic(4, 5).is_empty(), "Later convoy missions do not repeat Colony Lights")
+
+func test_chapter_cinematic(game, cinematic: OpeningCinematic, galaxy: int, movie: String,
+		fallback: String, cue_time: float, end_seek: float) -> void:
+	game.run.galaxy = galaxy
+	game.run.stage = Campaign.STAGES - 1
+	game.run.stage_resolved = true
+	game.run.in_belt = false
+	var chapter := CampaignStory.chapter(game.run)
+	game.run.story_state["aid"] = {str(chapter * 10): true}
+	var report := CampaignStory.aid_report(game.run, chapter)
+	var cargo: Dictionary = game.run.cargo.duplicate(true)
+	game.set_phase("boss_exit")
+	game.complete_boss_exit()
+	check(game.phase == "story" and game.story_index == 0 and cinematic.movie_id == movie
+		and cinematic.visible and not game.world.active and game.audio.track.is_empty(),
+		"The final boss starts %s before the aid report and next journey" % movie)
+	var pending := SaveStore.read("active")
+	check(pending.phase == "story" and pending.story_target == "galaxy_clear" and pending.story_payload.pages[1].text == report,
+		"The saved film transition keeps the player's chapter report")
+	game.cinematic_enabled = false
+	game.set_phase("menu")
+	Loc.configure("en")
+	check(game.load_game() and game.story_index == 0 and not cinematic.visible
+		and game.ui.widgets.story_body.text.contains(fallback), movie + " uses the localized chapter result as a written fallback")
+	game.cinematic_enabled = true
+	var localized_lines: Dictionary = {}
+	for locale in Loc.LANGUAGES:
+		Loc.configure(locale)
+		game.set_phase("menu")
+		check(game.load_game() and cinematic.visible and cinematic.movie_id == movie, movie + " reloads in " + locale)
+		localized_lines[cinematic.text_at(cue_time)] = true
+	check(localized_lines.size() == Loc.LANGUAGES.size() and not localized_lines.has(""), movie + " displays its cue in all six languages")
+	for settings in [[true, true, 0], [false, true, 1], [true, false, 2], [false, false, 0]]:
+		game.preferences.music = settings[0]
+		game.preferences.sound = settings[1]
+		game.set_phase("menu")
+		check(game.load_game() and cinematic.visible and cinematic.player.audio_track == settings[2]
+			and (cinematic.player.volume > 0) == (settings[0] or settings[1]), movie + " respects audio preferences")
+	Loc.configure("tr")
+	game.ui.opening_skip.pressed.emit()
+	check(game.phase == "story" and game.story_index == 1 and not cinematic.visible
+		and game.ui.widgets.story_body.text == report, "Skipping %s opens the personalized report" % movie)
+	check(game.load_game() and game.story_index == 1 and not cinematic.visible, "The report checkpoint does not replay the film")
+	SaveStore.write("active", pending)
+	game.set_phase("menu")
+	check(game.load_game() and cinematic.visible, "Reloading an interrupted %s restores the film" % movie)
+	if cinematic.visible: await play_ending(cinematic, end_seek)
+	check(game.phase == "story" and game.story_index == 1 and not cinematic.visible
+		and SaveStore.read("active").story_index == 1, "The natural end of %s also saves the report checkpoint" % movie)
+	game._on_action("story_next", "")
+	check(game.phase == "galaxy_clear" and game.run.galaxy == galaxy and game.run.cargo == cargo,
+		"Continuing the report preserves the reward and ship choice before the next journey")
+	game.next_galaxy("current")
+	check(game.run.in_belt and game.story_kind == "belt_warning" and not cinematic.visible,
+		"The next journey starts at the existing asteroid belt warning")
 
 func test_colony_transport(game) -> void:
 	var reply := load("res://assets/audio/colony_transport.ogg") as AudioStreamOggVorbis

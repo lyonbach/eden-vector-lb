@@ -1,0 +1,58 @@
+{
+  "timings": [
+    [
+      5.97,
+      8.54
+    ],
+    [
+      16.33,
+      18.325
+    ],
+    [
+      26.67,
+      30.06
+    ],
+    [
+      30.06,
+      32.535
+    ]
+  ],
+  "languages": {
+    "tr": [
+      "Son karantina rölesi devre dışı.",
+      "Atlas, konvoy geçidi aştı.",
+      "Sinyaller birlikte ilerliyor.\nNakilleri bekletin.",
+      "Keşif ekibi, sürünün etrafından\nbir rota bulun."
+    ],
+    "en": [
+      "The last quarantine relay is offline.",
+      "Atlas, the convoy is through.",
+      "Those pulses are moving together.\nHold the transports.",
+      "Scouts, find a route around the swarm."
+    ],
+    "it": [
+      "L’ultimo ripetitore di quarantena\nè fuori servizio.",
+      "Atlas, il convoglio è passato.",
+      "Gli impulsi si muovono insieme.\nFermate i trasporti.",
+      "Ricognitori, trovate una rotta\nche aggiri lo sciame."
+    ],
+    "de": [
+      "Das letzte Quarantänerelais ist offline.",
+      "Atlas, der Konvoi ist durch.",
+      "Die Signale bewegen sich gemeinsam.\nHaltet die Transportschiffe an.",
+      "Späher, findet eine Route\num den Schwarm herum."
+    ],
+    "es": [
+      "El último relé de cuarentena\nestá fuera de servicio.",
+      "Atlas, el convoy ha cruzado.",
+      "Los pulsos se mueven juntos.\nDetengan los transportes.",
+      "Exploradores, busquen una ruta\npara rodear el enjambre."
+    ],
+    "ru": [
+      "Последний карантинный ретранслятор\nотключён.",
+      "«Атлас», конвой прошёл.",
+      "Импульсы движутся вместе.\nОстановите транспорты.",
+      "Разведчики, найдите путь\nв обход стаи."
+    ]
+  }
+}

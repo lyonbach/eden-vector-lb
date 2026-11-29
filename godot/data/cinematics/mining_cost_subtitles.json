@@ -1,0 +1,46 @@
+{
+  "timings": [
+    [2.15, 5.93],
+    [12.1, 14.96],
+    [24.05, 27.05],
+    [32.85, 36.68]
+  ],
+  "languages": {
+    "tr": [
+      "Bu madenler koloni gemileri için.\nYüklemeye hazırız.",
+      "Bu damar bizim.\nYükleme hattını boşaltın.",
+      "Madenleri çekiyorlar.\nO gemiyi işaretleyin.",
+      "Bu, Varkon’un eski nakliye hattı.\nPeşlerine düşün. O yükü geri almalıyız."
+    ],
+    "en": [
+      "This ore is for the colony ships.\nReady to load.",
+      "We claim this vein.\nClear the loading lane.",
+      "They’re pulling the ore in.\nMark that ship.",
+      "That’s Varkon’s old haul route.\nFollow them. We need that ore back."
+    ],
+    "it": [
+      "Il minerale è per le navi della colonia.\nSiamo pronti a caricarlo.",
+      "Questo filone è nostro.\nSgomberate la corsia di carico.",
+      "Stanno attirando il minerale.\nSegnalate quella nave.",
+      "È la vecchia rotta di carico di Varkon.\nSeguiteli. Recuperiamo quel minerale."
+    ],
+    "de": [
+      "Das Erz ist für die Kolonieschiffe.\nWir sind bereit zum Verladen.",
+      "Diese Ader gehört uns.\nRäumt den Ladebereich.",
+      "Sie ziehen das Erz ein.\nMarkiert das Schiff.",
+      "Das ist Varkons alte Frachtroute.\nFolgt ihnen. Wir brauchen das Erz zurück."
+    ],
+    "es": [
+      "El mineral es para las naves de la colonia.\nTodo listo para cargar.",
+      "Esta veta es nuestra.\nDespejen el carril de carga.",
+      "Están atrayendo el mineral.\nMarquen esa nave.",
+      "Es la antigua ruta de carga de Varkon.\nSíganlos. Hay que recuperar el mineral."
+    ],
+    "ru": [
+      "Эта руда для кораблей колонии.\nГотовы к погрузке.",
+      "Эта жила наша.\nОсвободите погрузочный коридор.",
+      "Они захватывают руду.\nОтметьте этот корабль.",
+      "Это старый грузовой маршрут Варкона.\nЗа ними. Нужно вернуть руду."
+    ]
+  }
+}

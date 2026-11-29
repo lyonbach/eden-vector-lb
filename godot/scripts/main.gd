@@ -95,6 +95,7 @@ func _on_station_notice_read(_key: String) -> void:
 func set_phase(next: String) -> void:
 	var entering_ending = phase == "flight" and next == "game_over"
 	var colony_result := phase == "boss_exit" and next == "galaxy_clear" and run != null and run.galaxy == 1
+	var relay_result := phase == "boss_exit" and next == "stage_clear" and run != null and not Story.stage_radio_reply(run).is_empty()
 	if phase == "galaxy_clear" and next != "galaxy_clear":
 		audio.stop_colony_transport()
 	var movie := ""
@@ -106,6 +107,8 @@ func set_phase(next: String) -> void:
 			movie = Story.stage_cinematic(run.galaxy, run.stage - 1)
 		elif story_kind == "transmission" and run != null and run.stage == 0:
 			movie = Story.transmission_cinematic(run.galaxy)
+		elif story_kind == "chapter" and story_index == 0 and run != null and run.stage == Campaign.STAGES - 1 and run.stage_resolved:
+			movie = Story.chapter_cinematic(run.galaxy)
 	var leaving_cinematic := ui.opening.visible and movie.is_empty()
 	if leaving_cinematic:
 		ui.opening.stop_playback()
@@ -140,7 +143,7 @@ func set_phase(next: String) -> void:
 			audio.set_track("")
 		else:
 			if story_kind == "opening": story_kind = "intro"
-			audio.set_track("hangar")
+			audio.set_track("hangar", leaving_cinematic)
 			show_story_page()
 	elif next in ["defeat", "game_over"]:
 		audio.set_track("" if next == "game_over" else "menu")
@@ -157,6 +160,7 @@ func set_phase(next: String) -> void:
 			audio.play_colony_transport()
 		else:
 			audio.set_track("hangar")
+			if relay_result: audio.effect("radio")
 	if run != null: ui.update_hud(run, world)
 	ui.update_save_state(can_manual_save(), has_manual_save());ui.localize_visible()
 
@@ -437,13 +441,12 @@ func _on_action(command: String, argument: String) -> void:
 				ui.screens.confirm_new.show()
 				ui.localize_visible()
 		"confirm_start": start_run()
-		"story_next":
+		"story_next", "story_skip":
 			if phase != "story": return
-			if story_index < story_page_count() - 1:
+			var chapter_movie := story_kind == "chapter" and ui.opening.visible
+			if (command == "story_next" or chapter_movie) and story_index < story_page_count() - 1:
 				story_index += 1; set_phase("story"); save_game()
 			else: finish_story()
-		"story_skip":
-			if phase == "story": finish_story()
 		"story_replay":
 			if phase == "menu": start_intro("menu")
 		"cancel_start": ui.screens.confirm_new.hide()

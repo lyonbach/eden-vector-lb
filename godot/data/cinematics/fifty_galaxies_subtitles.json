@@ -1,0 +1,78 @@
+{
+  "timings": [
+    [
+      1.7,
+      5.445
+    ],
+    [
+      7.45,
+      10.695
+    ],
+    [
+      16.15,
+      20.775
+    ],
+    [
+      22.82,
+      25.775
+    ],
+    [
+      31.96,
+      34.155
+    ],
+    [
+      37.35,
+      42.24
+    ]
+  ],
+  "languages": {
+    "tr": [
+      "Dünya’dan ayrıldığımızda Meridyen’in\ntek bir hava filtresi kalmıştı.",
+      "Şimdi sığınak ekranları\nsıradaki tahliye grubunu gösteriyor.",
+      "Dünya’dan elli galaksi uzakta\nağır gemiler fırtınaları aştı.",
+      "Arkalarından başka gemiler\nde geliyordu.",
+      "Yeni rotayı başkaları da görmüştü.",
+      "Keşif ekibi, konvoyu gözleyin.\nKartel bekliyor."
+    ],
+    "en": [
+      "When we left Earth, Meridyen\nhad one air filter left.",
+      "Now the shelter screens\nshow who's leaving next.",
+      "Fifty galaxies from Earth,\nthe heavy ships came through the storms.",
+      "And behind them,\nmore ships were on their way.",
+      "Someone else had seen the new route.",
+      "Scouts, watch the convoy.\nThe cartel is waiting."
+    ],
+    "it": [
+      "Quando abbiamo lasciato la Terra,\na Meridyen restava un solo filtro dell’aria.",
+      "Ora gli schermi del rifugio indicano\nchi sarà il prossimo a partire.",
+      "A cinquanta galassie dalla Terra,\nle navi pesanti hanno superato le tempeste.",
+      "Dietro di loro, altre navi\nerano già in viaggio.",
+      "Qualcun altro aveva visto la nuova rotta.",
+      "Ricognitori, sorvegliate il convoglio.\nIl cartello è in attesa."
+    ],
+    "de": [
+      "Als wir die Erde verließen,\nhatte Meridyen nur noch einen Luftfilter.",
+      "Jetzt zeigen die Anzeigen im Schutzraum,\nwer als Nächstes aufbricht.",
+      "Fünfzig Galaxien von der Erde entfernt\nkamen die schweren Schiffe durch die Stürme.",
+      "Hinter ihnen waren\nweitere Schiffe unterwegs.",
+      "Jemand anderes hatte die neue Route gesehen.",
+      "Späher, behaltet den Konvoi im Auge.\nDas Kartell wartet."
+    ],
+    "es": [
+      "Cuando salimos de la Tierra, a Meridyen\nsolo le quedaba un filtro de aire.",
+      "Ahora las pantallas del refugio indican\nquiénes saldrán a continuación.",
+      "A cincuenta galaxias de la Tierra,\nlas naves pesadas cruzaron las tormentas.",
+      "Y detrás de ellas venían más naves.",
+      "Alguien más había visto la nueva ruta.",
+      "Exploradores, vigilen el convoy.\nEl cartel está esperando."
+    ],
+    "ru": [
+      "Когда мы покинули Землю,\nу Меридиена остался один воздушный фильтр.",
+      "Теперь на экранах убежища видно,\nкто отправится следующим.",
+      "В пятидесяти галактиках от Земли\nтяжёлые корабли прошли сквозь бури.",
+      "А за ними уже шли другие корабли.",
+      "Кто-то ещё заметил новый маршрут.",
+      "Разведчики, следите за конвоем.\nКартель ждёт."
+    ]
+  }
+}

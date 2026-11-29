@@ -10,13 +10,16 @@ func check(condition: bool, message: String) -> void:
 func _initialize() -> void:
 	call_deferred("run_tests")
 
-func finish_stage(main, galaxy: int, stage: int) -> int:
+func finish_stage(main, galaxy: int, stage: int, complete_relay := false) -> int:
 	main.run = RunState.create("kestrel", main.profile)
 	main.run.galaxy = galaxy; main.run.stage = stage
 	main.world.begin(main.run); main.set_phase("flight")
 	var stops = 0
 	for leg in Campaign.LEGS:
 		main.world.entities.clear(); main.world.hazards.clear(); main.world.enemy_shots.clear()
+		if complete_relay and leg == 1:
+			main.world.player = main.world.mission.p
+			main.world.tick_mission(4.0)
 		main.run.route_time = main.run.route_spec().duration
 		main.world.tick(0.001)
 		if leg < Campaign.STOPS:
@@ -151,6 +154,7 @@ func run_tests() -> void:
 	check(main.world.shots.size() >= 2 and main.world.shots.all(func(s): return s.source == "signature"), "Reward hull fires its own physical signature projectiles")
 	main.pause_game(); main.save_game()
 	check(main.load_game() and main.run.ship_id == "relic_002" and main.run.weapon_id == "hybrid", "A later galaxy save retains the reward hull and hybrid weapon")
+	test_story_pacing(main)
 	finish_stage(main, 99, 9); main.finish_boss_exit()
 	check(main.phase == "story" and main.story_kind == "ending", "Final boss enters the illustrated ending before the campaign summary")
 	for i in 3: main._on_action("story_next", "")
@@ -199,6 +203,43 @@ func run_tests() -> void:
 	Catalog.ship_cache.clear()
 	print("CAMPAIGN TESTS: %d passed, %d failed" % [passed, failed])
 	call_deferred("finish")
+
+func test_story_pacing(main) -> void:
+	finish_stage(main, 4, 2)
+	main.finish_boss_exit()
+	check(main.phase == "stage_clear" and Story.stage_radio_reply(main.run).is_empty(),
+		"Clearing the stage without using the relay does not claim contact")
+	finish_stage(main, 4, 2, true)
+	main.finish_boss_exit()
+	var result: Label = main.ui.widgets.result_description
+	var reply := Story.stage_radio_reply(main.run)
+	check(main.phase == "stage_clear" and not reply.is_empty() and result.text.contains(reply),
+		"The G005 relay delivers Meridyen's reply on the regular result screen")
+	check(main.load_game() and main.phase == "stage_clear" and result.text.contains(reply),
+		"Loading the relay result keeps the reply available")
+	for locale in Loc.LANGUAGES:
+		if locale == "tr": continue
+		Loc.configure(locale)
+		main.ui.localize_visible()
+		check(Loc.t(reply) != reply and result.text.contains(Loc.t(reply)), "Relay result is translated in " + locale)
+	Loc.configure("tr")
+	main.ui.localize_visible()
+	main.next_stage()
+	check(main.phase == "flight" and main.run.stage == 3 and not main.ui.opening.visible,
+		"The relay result continues directly to the next mission without a movie")
+	check(Story.stage_event(4, 4).is_empty() and Story.stage_event(9, 4).is_empty()
+		and not Story.stage_event(14, 4).is_empty(), "Only first-chapter discovery repeats are removed")
+	var state := RunState.create()
+	state.galaxy = 4
+	check(CampaignStory.resolution(state)[0].text.contains("kendi vericisiyle"), "G005 accounts for a skipped relay")
+	state.mission_records[Story.COLONY_RELAY_KEY] = true
+	var clue: String = CampaignStory.resolution(state)[0].text
+	check(clue.contains("düzenli ikmal") and not clue.contains("kendi vericisiyle"), "G005 builds on a successful relay without repeating the reply")
+	state.galaxy = 9
+	var pages := CampaignStory.resolution(state)
+	check(pages.size() == 2 and pages[0].text.contains("sivil nakil") and pages[1].text == CampaignStory.aid_report(state, 0),
+		"G010 pairs a new civilian transport outcome with the existing personalized aid report")
+	check(state.story_state.outcomes["0"] == pages[0].text + "\n\n" + pages[1].text, "Both chapter pages are recorded in the voyage log")
 
 func check_unresolved(state: RunState, first: bool) -> void:
 	if first: check(not state.advance_stage() and not state.advance_galaxy(), "Unresolved boss encounters cannot advance the campaign")

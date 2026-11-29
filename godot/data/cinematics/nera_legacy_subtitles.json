@@ -1,0 +1,58 @@
+{
+  "timings": [
+    [
+      2.45,
+      6.666
+    ],
+    [
+      16.18,
+      18.5
+    ],
+    [
+      18.5,
+      20.956
+    ],
+    [
+      31.62,
+      36.81
+    ]
+  ],
+  "languages": {
+    "tr": [
+      "Yeni röleler çalışıyor.\nİnsanları çıkarmaya başlayabiliriz.",
+      "Arşiv bize yönü gösteriyor.",
+      "Rotayı fırtına hattına kadar\nizleyebiliyorum.",
+      "Keşif ekibi, güvenli bir yaklaşma rotası çıkarın.\nAğır gemiler bekleyecek."
+    ],
+    "en": [
+      "The new relays are holding.\nWe can start moving people out.",
+      "The archive gives us a bearing.",
+      "I can trace it as far as\nthe storm front.",
+      "Scouts, chart a safe approach.\nThe heavy ships will wait."
+    ],
+    "it": [
+      "I nuovi ripetitori tengono.\nPossiamo iniziare l’evacuazione.",
+      "L’archivio ci dà una direzione.",
+      "Riesco a seguire la rotta\nfino al fronte della tempesta.",
+      "Ricognitori, tracciate un ingresso sicuro.\nLe navi pesanti aspetteranno."
+    ],
+    "de": [
+      "Die neuen Relais halten durch.\nWir können mit der Evakuierung beginnen.",
+      "Das Archiv gibt uns eine Richtung.",
+      "Ich kann die Route bis\nzur Sturmfront verfolgen.",
+      "Späher, markiert einen sicheren Zugang.\nDie schweren Schiffe warten."
+    ],
+    "es": [
+      "Los nuevos relés aguantan.\nYa podemos iniciar la evacuación.",
+      "El archivo nos indica una dirección.",
+      "Puedo seguir la ruta hasta\nel frente de la tormenta.",
+      "Exploradores, tracen una entrada segura.\nLas naves pesadas esperarán."
+    ],
+    "ru": [
+      "Новые ретрансляторы работают.\nМожно начинать эвакуацию.",
+      "Архив указал нам направление.",
+      "Я могу проследить маршрут\nдо самого фронта бури.",
+      "Разведчики, проложите безопасный путь.\nТяжёлые корабли подождут."
+    ]
+  }
+}

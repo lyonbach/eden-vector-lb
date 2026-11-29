@@ -1,0 +1,68 @@
+{
+  "timings": [
+    [
+      6.4,
+      10.13
+    ],
+    [
+      20.83,
+      24.09
+    ],
+    [
+      27.94,
+      30.69
+    ],
+    [
+      30.69,
+      34.162
+    ],
+    [
+      35.08,
+      39.38
+    ]
+  ],
+  "languages": {
+    "tr": [
+      "Konvoy geçidi aştı.\nSürüyle aranızdaki mesafeyi koruyun.",
+      "Bir dakika. Sinyal enkazın\niçinden geliyor.",
+      "Burası Nera.\nYeraltına sığındık.",
+      "Rölemiz fazla dayanmayacak.\nBizi duyan var mı?",
+      "Nera, sizi duyuyoruz.\nKeşif ekibi, vericinin izini sürün."
+    ],
+    "en": [
+      "The convoy is clear.\nKeep your distance from the swarm.",
+      "Wait. That signal is coming\nfrom the wreckage.",
+      "This is Nera.\nWe're sheltering underground.",
+      "Our relay won't hold much longer.\nCan anyone hear us?",
+      "Nera, we hear you.\nScouts, follow the beacon."
+    ],
+    "it": [
+      "Il convoglio è passato.\nTenetevi a distanza dallo sciame.",
+      "Aspettate. Il segnale proviene\ndai rottami.",
+      "Qui Nera.\nCi siamo rifugiati sottoterra.",
+      "Il ripetitore non reggerà a lungo.\nQualcuno ci sente?",
+      "Nera, vi sentiamo.\nRicognitori, seguite il segnale."
+    ],
+    "de": [
+      "Der Konvoi ist durch.\nHaltet Abstand zum Schwarm.",
+      "Wartet. Das Signal kommt\naus den Trümmern.",
+      "Hier ist Nera.\nWir sind unter der Erde.",
+      "Unser Relais hält nicht mehr lange.\nKann uns jemand hören?",
+      "Nera, wir hören euch.\nSpäher, folgt dem Peilsender."
+    ],
+    "es": [
+      "El convoy ha pasado.\nMantengan la distancia del enjambre.",
+      "Esperen. Esa señal viene\nde entre los restos.",
+      "Aquí Nera.\nEstamos refugiados bajo tierra.",
+      "Nuestro relé no aguantará mucho más.\n¿Alguien nos oye?",
+      "Nera, los oímos.\nExploradores, sigan la baliza."
+    ],
+    "ru": [
+      "Конвой прошёл.\nДержитесь подальше от стаи.",
+      "Подождите. Сигнал идёт\nиз обломков.",
+      "Это Нера.\nМы укрылись под землёй.",
+      "Ретранслятор долго не продержится.\nНас кто-нибудь слышит?",
+      "Нера, мы вас слышим.\nРазведчики, следуйте за маяком."
+    ]
+  }
+}

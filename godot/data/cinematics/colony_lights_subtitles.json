@@ -1,0 +1,53 @@
+{
+  "timings": [
+    [6.3, 9.24],
+    [11.36, 13.24],
+    [29.91, 31.25],
+    [31.25, 32.41],
+    [39.85, 43.8]
+  ],
+  "languages": {
+    "tr": [
+      "Koloni, güç ünitesi\niniş alanında.",
+      "Yeni üniteye geçiyorum.",
+      "Işıklar yandı.",
+      "Dünya bizi duyuyor mu?",
+      "Vericiniz çalışıyor. Keşif ekibi,\nyörünge rölesini devreye alın."
+    ],
+    "en": [
+      "Colony, the power unit\nis on the pad.",
+      "Switching over to the new unit.",
+      "The lights are back.",
+      "Can Earth hear us?",
+      "Your transmitter is up. Scouts,\nbring the orbital relay online."
+    ],
+    "it": [
+      "Colonia, l’unità di alimentazione\nè sulla piattaforma.",
+      "Passo alla nuova unità.",
+      "Le luci sono tornate.",
+      "La Terra ci sente?",
+      "Il vostro trasmettitore è attivo.\nRicognitori, attivate il relè orbitale."
+    ],
+    "de": [
+      "Kolonie, die Energieeinheit\nist auf dem Landeplatz.",
+      "Ich schalte auf die neue Einheit um.",
+      "Die Lichter brennen wieder.",
+      "Kann die Erde uns hören?",
+      "Euer Sender läuft. Späher,\nschaltet das Orbitalrelais ein."
+    ],
+    "es": [
+      "Colonia, la unidad de energía\nestá en la plataforma.",
+      "Cambio a la unidad nueva.",
+      "Volvieron las luces.",
+      "¿La Tierra nos oye?",
+      "Su transmisor ya funciona. Exploradores,\nactiven el repetidor orbital."
+    ],
+    "ru": [
+      "Колония, блок питания\nна посадочной площадке.",
+      "Переключаюсь на новый блок.",
+      "Свет вернулся.",
+      "Земля нас слышит?",
+      "Ваш передатчик работает. Разведчики,\nзапустите орбитальный ретранслятор."
+    ]
+  }
+}

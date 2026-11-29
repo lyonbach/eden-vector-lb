@@ -1,12 +1,12 @@
-# Galaxy Miner 1.9.17 — F6 hızlı ilerleme testi
+# Galaxy Miner 1.9.20 — F6 hızlı ilerleme testi
 
-GitHub’da `codex/boss-dialogue-1-9-17` dalını seçip **Code → Download ZIP** ile projeyi indir ve ZIP’i aç. Özel depoya erişebilen bir GitHub hesabı ve Godot 4.7.2 gerekir.
+GitHub’da `codex/cinematics-1-9-20` dalını seç, **Code → Download ZIP** ile projeyi indir ve ZIP’i aç. Özel depoya erişebilen bir GitHub hesabı ve Godot 4.7.2 gerekir.
 
 - Mac: kökteki **GalaxyMiner-F6-Test.command** dosyasına çift tıkla. Godot.app Applications, Desktop veya Downloads klasöründe olabilir.
 - Windows: **GalaxyMiner-F6-Test.bat** dosyasını aç. Godot çalıştırıcısını proje köküne **Godot.exe** adıyla koy veya PATH üzerinde `godot` olarak bulundur.
 - Diğer sistemler: proje kökünden `godot --path godot --script res://tools/flow_test_session.gd`.
 
-Pencere başlığında **Galaxy Miner 1.9.17 — Akış Testi / F6** görünmeli. İlk kullanımda gerekirse Godot editöründe `godot/project.godot` projesini içe aktar.
+Pencere başlığında **Galaxy Miner 1.9.20 — Akış Testi / F6** görünmeli. İlk kullanımda gerekirse Godot editöründe `godot/project.godot` projesini içe aktar.
 
 ## Kontroller
 
@@ -34,7 +34,9 @@ F6 kayıt alanı `user://galaxy_miner_flow13_test` olarak korunur ve normal oyun
 
 Mac’te **play-godot.command**, Windows’ta **GalaxyMiner-Windows.bat** normal oyunu açar. Normal ve F6 aynı oyun düzeltmelerini kullanır. F6 testi bilgisayarda çalışır.
 
-Açılış sinematiği test modunda yeni sefer başında da oynar. HİKÂYE menüsünden tekrar izleyebilirsin. İlk galakside 3., 6. ve 10. bölümler başlamadan önce birer sinematik daha oynar. İkinci galakside Orvex’in İşareti Kayıp Kapsül’ün sonunda, Uzakta Bir Koloni Atlas Konvoyu’nun sonunda ve Karantina Kodu son Haberleşme Rölesi’nin sonunda oynar. Orvex yenilince galaksi tamamlama ekranında koloninin telsiz cevabı duyulur. Asteroid kuşağı bitince Canlı Bulutsu oynar ve G003 hangarı açılır. F6/ATLA videoyu geçer. F2 paneli videoyu duraklatır.
+G010, G020, G030, G040 ve G050’nin son boss karşılaşmasından sonra bölüm sinematiği oynar. Film bittiğinde veya atlandığında kişisel yardım raporuna dönülür.
+
+Açılış sinematiği test modunda yeni sefer başında da oynar. HİKÂYE menüsünden tekrar izleyebilirsin. İlk galakside 3., 6. ve 10. bölümler başlamadan önce birer sinematik daha oynar. İkinci galakside Orvex’in İşareti Kayıp Kapsül’ün sonunda, Uzakta Bir Koloni Atlas Konvoyu’nun sonunda ve Karantina Kodu son Haberleşme Rölesi’nin sonunda oynar. Orvex yenilince galaksi tamamlama ekranında koloninin telsiz cevabı duyulur. Asteroid kuşağı bitince Canlı Bulutsu oynar ve G003 hangarı açılır. G004’te 2. bölümü bitirince Damarın Bedeli oynar, ardından ilk Maden Karteli görevi başlar. G005’te 2. bölüm tamamlandığında, Haberleşme Rölesi görevinden önce Koloninin Işıkları oynar. F6/ATLA videoyu geçer. F2 paneli videoyu duraklatır.
 
 ## Kilitli ileri zorluklar
 
