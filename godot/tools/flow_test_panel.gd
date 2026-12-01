@@ -67,7 +67,7 @@ func saves():
 func modal_open() -> bool:
 	for key in ["fleet","saves","settings","help","operations","exploration","new_game","confirm_new","gameover_story","discovery","scores","profiles","profile_delete"]:
 		if main.ui.screens.has(key) and main.ui.screens[key].visible:return true
-	return false
+	return main.ui.screens.cinematic_archive.visible and not main.ui.opening.visible
 
 func step():
 	if busy or opened or main.quitting or main.transition_busy or modal_open():return
@@ -76,6 +76,7 @@ func step():
 	main.fast_forwarding=false;busy=false
 
 func advance_once():
+	if main.phase=="menu" and main.ui.opening.visible:main._on_action("story_skip","");return
 	if main.phase=="story":main._on_action("story_next","");return
 	if main.phase=="boss_exit":main.finish_boss_exit();return
 	if main.phase=="stage_clear":
@@ -140,5 +141,5 @@ func _process(_dt):
 	if main.ui.opening.visible:
 		main.ui.opening.set_playback_paused(opened or modal_open() or not main.window_focused)
 	if not is_instance_valid(skip_button):return
-	var usable=not opened and not modal_open() and main.phase!="story"
+	var usable=not opened and not modal_open() and main.phase!="story" and not main.ui.opening.visible
 	skip_button.visible=usable;test_button.visible=usable

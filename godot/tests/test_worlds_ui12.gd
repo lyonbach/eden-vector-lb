@@ -28,15 +28,24 @@ func tests():
    check(main.ui.screens.exploration.visible,"Colored panel trim cannot intercept native Explore touch")
    await process_frame;await process_frame
    var body=main.ui.widgets.expedition_help
-   check(body.size.y>=100 and body.get_content_height()>body.size.y,"Long mission instructions have a usable scrolling area")
-   await swipe(body)
-   check(body.get_v_scroll_bar().value>0,"New mission instructions scroll with a real finger gesture: "+locale)
+   check(body.size.y>=100,"Mission instructions have a usable reading area")
+   if body.get_content_height()>body.size.y:
+    await swipe(body)
+    check(body.get_v_scroll_bar().value>0,"Mission instructions scroll with a real finger gesture: "+locale)
    body.get_v_scroll_bar().value=body.get_v_scroll_bar().max_value;await process_frame
-   check(body.text.contains(ExpeditionText.t("reward_title")),"Reward and permanent module explanation remain reachable")
+   check(body.text.contains(ExpeditionText.t("brief_reward")),"Reward and permanent module explanation remain reachable")
    tap(main.ui.widgets.expedition_launch)
    check(main.phase=="story" and main.ui.widgets.story_map.visible and main.ui.widgets.story_art.clip_contents,"Mission briefing shows the matching site illustration")
    var text=main.ui.widgets.story_body
-   check(text.text.contains(ExpeditionText.t("scan_goal")%[5,int(main.run.exploration.activity.min_duration)]),"Briefing explains the exact five-sample objective")
+   var activity: Dictionary=main.run.exploration.activity
+   check(text.text.contains(ExpeditionText.t("brief_survey")%[5,int(activity.min_duration),int(activity.duration)]),"Briefing explains the exact five-sample objective and timing")
+   if size==Vector2i(844,390) and locale=="en":
+    main.story_payload.text="Old briefing"
+    main.save_game()
+    Loc.configure("ru")
+    check(main.load_game() and text.text.begins_with(MissionBriefing.opening_line(activity))
+     and main.ui.widgets.story_page.text==Loc.t("SEFER GÜNLÜĞÜ"),"Loading regenerates a briefing and its heading in the current language")
+    Loc.configure(locale);main.show_story_page();main.ui.localize_visible()
    main.finish_story();main.world.set_physics_process(false);main.ui.update_hud(main.run,main.world)
    check(main.ui.widgets.route.text.contains(ExpeditionText.t("biome_"+ExpeditionBiomes.for_world(main.world).kind)),"Flight HUD identifies its actual biome")
    check(main.ui.widgets.objective.text.contains("0/5"),"Flight HUD shows the real objective count")

@@ -21,6 +21,8 @@ const MOVIES = {
 	"nera_voice": ["res://assets/cinematics/nera_voice.ogv", "res://data/cinematics/nera_voice_subtitles.json"],
 	"nera_legacy": ["res://assets/cinematics/nera_legacy.ogv", "res://data/cinematics/nera_legacy_subtitles.json"],
 	"fifty_galaxies": ["res://assets/cinematics/fifty_galaxies.ogv", "res://data/cinematics/fifty_galaxies_subtitles.json"],
+	"archive_first_lock": ["res://assets/cinematics/archive_first_lock.ogv", "res://data/cinematics/archive_first_lock_subtitles.json"],
+	"orbit_reply": ["res://assets/cinematics/orbit_reply.ogv", "res://data/cinematics/orbit_reply_subtitles.json"],
 }
 
 var player: VideoStreamPlayer

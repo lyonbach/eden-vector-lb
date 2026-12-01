@@ -12,6 +12,21 @@ const SCORE_NUMBER_WIDTH := 136.0
 const SCORE_COLUMN_GAP := 18.0
 const StationAlerts = preload("res://scripts/station_notices.gd")
 const NoticeCue = preload("res://scripts/notice_pulse.gd")
+const HangarSchematic = preload("res://scripts/hangar_schematic.gd")
+const Atlas = preload("res://scripts/atlas_ui.gd")
+const ATLAS_SCREENS := [
+	"menu", "hangar", "operations", "exploration", "discovery", "new_game", "confirm_new",
+	"fleet", "settings", "help", "records", "profiles", "profile_delete", "scores", "saves", "cinematic_archive",
+]
+const HANGAR_REGIONS := {
+	"weapons": ["primary", "wings"], "speed": ["primary"], "maneuver": ["engine"],
+	"modules": ["core"], "support": ["missile", "magnet"], "maintenance": ["shield", "hull"],
+	"refit": ["core", "hull"],
+}
+const HANGAR_TABS := {
+	"weapons": "SİLAHLAR", "speed": "ATIŞ", "maneuver": "MANEVRA", "modules": "MODÜL",
+	"support": "DESTEK", "maintenance": "BAKIM", "refit": "REFİT",
+}
 var root: Control
 var screens: Dictionary = {}
 var widgets: Dictionary = {}
@@ -85,8 +100,8 @@ func layout_opening() -> void:
 	opening_skip.position = Vector2(safe.end.x - 150 * factor, safe.position.y + 14 * factor)
 	opening_skip.scale = Vector2.ONE * factor
 
-func show_cinematic(movie: String, preferences: Dictionary, focused: bool) -> bool:
-	opening_skip.text = Loc.t("ATLA")
+func show_cinematic(movie: String, preferences: Dictionary, focused: bool, replay: bool = false) -> bool:
+	opening_skip.text = ExpeditionText.t("back") if replay else Loc.t("ATLA")
 	return opening.begin(Loc.locale, preferences.music, preferences.sound, not focused,
 		preferences.get("music_volume", 1.0), preferences.get("sound_volume", 1.0), movie)
 
@@ -101,27 +116,41 @@ func text(parent: Control, value: String, rect: Rect2, size: int = 16, color: Co
 	var label = Label.new(); label.text = value; label.position = rect.position; label.size = rect.size; label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.clip_text = true;label.clip_contents=true;label.set_meta("layout_size",rect.size)
 	label.add_theme_font_size_override("font_size", size); label.add_theme_color_override("font_color", color)
-	label.add_theme_font_override("font", bold_font if bold else normal_font)
+	var use_atlas := Atlas.applies(parent)
+	label.add_theme_font_override("font", (Atlas.display() if bold else Atlas.BODY) if use_atlas else (bold_font if bold else normal_font))
 	label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	parent.add_child(label); localized_nodes.append(label); return label
+
+func atlas_numbers(parent: Control, value: String, rect: Rect2, size: int, color: Color = Atlas.SUBTLE) -> Label:
+	var label := text(parent, value, rect, size, color)
+	label.add_theme_font_override("font", Atlas.NUMBERS)
+	return label
 
 func button(parent: Control, value: String, rect: Rect2, command: String, argument: String = "", primary: bool = false) -> Button:
 	var accent:Color={"exploration":Color("b8a2ef"),"operations":Color("edbb78"),"fleet":Color("91c4ed"),"gear_upgrade":Color("b8a2ef"),"gear_equip":Color("b8a2ef"),"expedition_start":Color("baa6f0")}.get(command,MINT)
 	var b = TouchActionButton.new(); b.clip_text = true; b.text = value; b.position = rect.position; b.size = rect.size
-	b.add_theme_font_size_override("font_size", 17 if phone else 14); b.add_theme_font_override("font", bold_font)
-	b.add_theme_color_override("font_color", Color("0a2922") if primary else TEXT)
-	b.add_theme_color_override("font_hover_color", Color("082219") if primary else MINT)
-	b.add_theme_color_override("font_pressed_color", Color("082219") if primary else MINT)
-	b.add_theme_color_override("font_disabled_color", Color("607a85"))
-	b.add_theme_stylebox_override("normal", style(accent if primary else Color("0d202bdc").lerp(Color(accent,.86),.075), accent if primary else Color(accent,.32)))
-	b.add_theme_stylebox_override("hover", style(Color("a3ffdf") if primary else Color("183b42"), MINT))
-	b.add_theme_stylebox_override("pressed", style(Color("5cc9aa") if primary else Color("23504e"), MINT))
-	b.add_theme_stylebox_override("disabled", style(Color("13242b"), Color("738a8e22")))
-	b.add_theme_stylebox_override("focus", style(Color.TRANSPARENT, MINT, 2))
+	var use_atlas := Atlas.applies(parent)
+	if use_atlas:
+		b.add_theme_font_size_override("font_size", 20 if phone else 21)
+		b.add_theme_font_override("font", Atlas.display())
+		Atlas.style_button(b, primary)
+	else:
+		b.add_theme_font_size_override("font_size", 17 if phone else 14)
+		b.add_theme_font_override("font", bold_font)
+		b.add_theme_color_override("font_color", Color("0a2922") if primary else TEXT)
+		b.add_theme_color_override("font_hover_color", Color("082219") if primary else MINT)
+		b.add_theme_color_override("font_pressed_color", Color("082219") if primary else MINT)
+		b.add_theme_color_override("font_disabled_color", Color("607a85"))
+		b.add_theme_stylebox_override("normal", style(accent if primary else Color("0d202bdc").lerp(Color(accent,.86),.075), accent if primary else Color(accent,.32)))
+		b.add_theme_stylebox_override("hover", style(Color("a3ffdf") if primary else Color("183b42"), MINT))
+		b.add_theme_stylebox_override("pressed", style(Color("5cc9aa") if primary else Color("23504e"), MINT))
+		b.add_theme_stylebox_override("disabled", style(Color("13242b"), Color("738a8e22")))
+		b.add_theme_stylebox_override("focus", style(Color.TRANSPARENT, MINT, 2))
 	if phone:
 		b.custom_minimum_size.y = 56
-		for state in ["normal", "hover", "pressed", "disabled", "focus"]:
-			b.get_theme_stylebox(state).set_content_margin_all(6)
+		if not use_atlas:
+			for state in ["normal", "hover", "pressed", "disabled", "focus"]:
+				b.get_theme_stylebox(state).set_content_margin_all(6)
 	b.pressed.connect(func(): b.release_focus(); action.emit(command, argument))
 	b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	parent.add_child(b); b.size=rect.size; localized_nodes.append(b); return b
@@ -132,12 +161,24 @@ func close_button(parent: Control, command: String) -> Button:
 	return close
 
 func box(parent: Control, rect: Rect2, bg: Color = Color("0b1925f5")) -> Panel:
-	var p = Panel.new(); p.position = rect.position; p.size = rect.size;p.clip_contents=true; p.add_theme_stylebox_override("panel", style(bg)); parent.add_child(p)
-	var trim=PanelTrim.new();trim.accent=Color.from_hsv(fposmod(.45+rect.position.x*.0003,.9),.4,.85);p.add_child(trim);trim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var p = Panel.new(); p.position = rect.position; p.size = rect.size; p.clip_contents = true
+	var use_atlas := Atlas.applies(parent)
+	p.add_theme_stylebox_override("panel", Atlas.panel(Atlas.GLASS.lerp(bg, .30)) if use_atlas else style(bg))
+	parent.add_child(p)
+	var trim = PanelTrim.new()
+	trim.accent = Atlas.COPPER if use_atlas else Color.from_hsv(fposmod(.45 + rect.position.x * .0003, .9), .4, .85)
+	p.add_child(trim)
+	trim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	return p
 
 func screen(key: String, dim: bool = false) -> Control:
 	var control = Control.new(); control.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); control.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if key in ATLAS_SCREENS:
+		control.set_meta("atlas_ui", true)
+		var theme := Theme.new()
+		theme.default_font = Atlas.BODY
+		theme.default_font_size = 16
+		control.theme = theme
 	root.add_child(control); screens[key] = control
 	if dim:
 		var shade = ColorRect.new(); shade.color = Color(0.015, 0.03, 0.05, 0.91); shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); control.add_child(shade)
@@ -166,7 +207,7 @@ func build() -> void:
 	build_new_game(s)
 	build_menu(s); build_hud(s); build_hangar(s); build_pause(s); build_result(s); build_help(s); build_galaxy_clear(s); build_fleet(s); build_new_confirmation(s); build_story(s); build_loss(s); build_operations(s); build_settings(s); build_records(s)
 	build_exploration(s); build_discovery(s); build_saves(s); build_gameover(s)
-	build_profiles(s); build_profile_delete(s); build_scores(s)
+	build_profiles(s); build_profile_delete(s); build_scores(s); build_cinematic_archive(s)
 	for label in screens.hud.find_children("*","Label",true,false):
 		label.add_theme_color_override("font_outline_color",Color("030912")); label.add_theme_constant_override("outline_size",2)
 		label.add_theme_color_override("font_shadow_color",Color("030912")); label.add_theme_constant_override("shadow_offset_y",1)
@@ -197,6 +238,8 @@ func rebuild() -> void:
 	var keep_ending = screens.gameover_story.visible
 	var keep_profiles = screens.profiles.visible
 	var keep_scores = screens.scores.visible
+	var keep_archive = screens.cinematic_archive.visible
+	var archive_scroll: int = widgets.cinematic_rows.get_parent().scroll_vertical
 	var delete_name: String = widgets.delete_player_name.text if screens.profile_delete.visible else ""
 	var profile_draft: String = widgets.player_input.text
 	if screens.has("saves") and screens.saves.visible and widgets.has("save_names"):
@@ -213,66 +256,100 @@ func rebuild() -> void:
 		action.emit("profiles", "")
 		if not delete_name.is_empty(): show_profile_delete(delete_name)
 	if keep_scores: action.emit("scores", "")
+	if keep_archive:
+		action.emit("story_replay", "")
+		widgets.cinematic_rows.get_parent().set_deferred("scroll_vertical", archive_scroll)
 	if keep_settings: show_settings()
 
 func build_menu(s: Vector2) -> void:
-	if phone:
-		build_phone_menu(s)
-		return
-	var menu = screen("menu")
-	logo(menu, Vector2(92, 30), 44)
-	text(menu, "GALAXY\nM I N E R", Rect2(151, 30, 220, 60), 22, TEXT, true)
-	text(menu, "GALAXY MINER PROJECT   /   17.813", Rect2(s.x * 0.36, 42, 580, 30), 12, MUTED)
-	button(menu, "AYARLAR", Rect2(s.x - 635, 30, 110, 44), "settings")
-	button(menu, "HİKÂYE", Rect2(s.x - 510, 30, 110, 44), "story_replay")
-	button(menu, "UÇUŞ REHBERİ  ↗", Rect2(s.x - 385, 30, 190, 44), "help")
-	button(menu, "KAPTAN SİCİLİ", Rect2(s.x - 175, 30, 152, 44), "records")
-	text(menu, "────   İNSANLIĞIN SON KEŞİF GÖREVİ", Rect2(100, 145, 700, 30), 13, MINT)
-	title_logo(menu, Rect2(90, 178, 590, 300))
-	text(menu, "Dünya geride kaldı. Umut, henüz keşfedilmedi.\nGemini seç. Kaynakları topla. Yeni bir yol aç.", Rect2(100, 492, 710, 60), 18, MUTED)
-	widgets.start_button = button(menu, "SEFERE BAŞLA     →", Rect2(100, 575, 200, 60), "start", "", true)
-	widgets.continue_button = button(menu, "OTURUMA DEVAM", Rect2(315, 575, 220, 60), "continue")
-	widgets.manual_load = button(menu, "SEFER KAYDINI YÜKLE", Rect2(550, 575, 220, 60), "load_manual")
-	button(menu, "FİLO / GEMİLER", Rect2(785, 575, 190, 60), "fleet")
-	if profiles_enabled:
-		button(menu, "PROFİLLER", Rect2(990, 575, 150, 60), "profiles")
-		button(menu, "SKOR TABLOSU", Rect2(1155, 575, 220, 60), "scores")
-		text(menu, "AKTİF PROFİL", Rect2(990, 644, 170, 24), 13, MUTED)
-		widgets.player_name = text(menu, "", Rect2(1165, 640, 235, 30), 18, MINT, true)
-		widgets.player_name.set_meta("verbatim", true)
-	text(menu, "W A S D  /  OKLAR   HAREKET    ·    OTOMATİK ATEŞ", Rect2(100, 642, 700, 28), 12, MUTED)
-	widgets.hero_ship=text(menu,"",Rect2(100,s.y-198,s.x-200,104),21,MINT)
-	widgets.hero_ship.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	text(menu, ExpeditionText.t("current_run"), Rect2(100, s.y - 242, 500, 28), 12, MINT)
-	text(menu, "100 GALAKSİ   /   1.000 STAGE", Rect2(100, s.y - 48, 700, 25), 11, MUTED)
-	text(menu, Loc.t("V.1.0  ·  GALAKSİ SEFERİ").replace("1.0",str(ProjectSettings.get_setting("application/config/version"))), Rect2(s.x - 300, s.y - 48, 230, 25), 11, MUTED)
+	var menu := screen("menu")
+	var body := Atlas.menu_body(s, phone)
+	var ship_frame := Atlas.menu_ship_frame(s, phone)
+	var inset := body.position.x
+	var header_height := 66.0 if phone else 86.0
+	atlas_band(menu, Rect2(0, 0, s.x, header_height), false)
+	var emblem_size := 42.0 if phone else 54.0
+	logo(menu, Vector2(inset, (header_height - emblem_size) * .5), emblem_size)
+	var brand := text(menu, "GALAXY MINER", Rect2(inset + emblem_size + 10, 0, 190, header_height), 23 if phone else 30, Atlas.INK, true)
+	brand.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 
-func build_phone_menu(s: Vector2) -> void:
-	var menu = screen("menu")
-	logo(menu, Vector2(17, 12), 42)
-	text(menu, "GALAXY MINER", Rect2(70, 16, 230, 32), 20, TEXT, true)
-	button(menu, "AYARLAR", Rect2(s.x - 498, 10, 128, 56), "settings")
-	button(menu, "HİKÂYE", Rect2(s.x - 360, 10, 94, 56), "story_replay")
-	button(menu, "REHBER", Rect2(s.x - 256, 10, 94, 56), "help")
-	button(menu, "KAPTAN SİCİLİ", Rect2(s.x - 152, 10, 132, 56), "records")
-	title_logo(menu, Rect2(18, 77, 286, 142))
-	text(menu, "İNSANLIĞIN SON KEŞİF GÖREVİ / 17.813", Rect2(325, 81, s.x - 345, 24), 11, MINT)
-	text(menu, "KARANLIĞIN ÖTESİNDE\nBİR GELECEK.", Rect2(325, 111, minf(540, s.x - 345), 70), 27, TEXT, true)
-	text(menu, "Gemini seç. Madenleri topla. İnsanlık için bir yol aç.", Rect2(325, 187, s.x - 345, 28), 13, MUTED)
-	var menu_width = (s.x - 74) / 4
-	widgets.start_button = button(menu, "YENİ SEFER", Rect2(22, 232, menu_width, 56), "start", "", true)
-	widgets.continue_button = button(menu, "OTURUMA DEVAM", Rect2(32 + menu_width, 232, menu_width, 56), "continue")
-	widgets.manual_load = button(menu, "KAYDI YÜKLE", Rect2(42 + menu_width * 2, 232, menu_width, 56), "load_manual")
-	button(menu, "FİLO", Rect2(52 + menu_width * 3, 232, menu_width, 56), "fleet")
-	widgets.hero_ship = text(menu,"",Rect2(22,295,s.x-44,90),17,MINT)
-	widgets.hero_ship.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	var top_width := minf(body.size.x * .67, 630.0)
+	var top_item := (top_width - 27.0) * .25
+	var pilot_log := ExpeditionText.t("pilot_log_short") if phone else "KAPTAN SİCİLİ"
+	var nav := [["HİKÂYE", "story_replay"], ["REHBER", "help"], [pilot_log, "records"], ["AYARLAR", "settings"]]
+	var nav_height := 56.0 if phone else 48.0
+	for index in nav.size():
+		var x := body.end.x - top_width + index * (top_item + 9.0)
+		button(menu, nav[index][0], Rect2(x, (header_height - nav_height) * .5, top_item, nav_height), nav[index][1])
+
+	var content_width := ship_frame.position.x - inset - (15.0 if phone else 38.0)
+	var action_width := minf(content_width, 440.0)
+	var stack_height := minf(body.size.y, 550.0)
+	var y := body.position.y + (body.size.y - stack_height) * .5
+	var logo_height := stack_height * (.33 if phone else .40)
+	title_logo(menu, Rect2(inset, y, minf(content_width, logo_height * 1.50), logo_height))
+	var title_height := stack_height * (.22 if phone else .25)
+	var lead := text(menu, ExpeditionText.t("menu_mission"), Rect2(inset, y + logo_height + 4.0, content_width, title_height), 28 if phone else 54, Atlas.INK, true)
+	lead.set_meta("verbatim", true)
+	lead.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lead.add_theme_constant_override("line_spacing", 0)
+	widgets.menu_headline = lead
+	var action_y := y + logo_height + title_height + (9.0 if phone else 15.0)
+	var action_height := 56.0 if phone else 64.0
+	widgets.continue_button = button(menu, "OTURUMA DEVAM", Rect2(inset, action_y, action_width, action_height), "continue", "", true)
+	widgets.start_button = button(menu, "YENİ SEFER", Rect2(inset, action_y + action_height + 8.0, action_width, action_height), "start")
+	for control: Button in [widgets.continue_button, widgets.start_button]:
+		control.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		control.add_theme_font_size_override("font_size", 24 if phone else 30)
+		for state in ["normal", "hover", "pressed", "hover_pressed", "disabled", "focus"]:
+			control.get_theme_stylebox(state).content_margin_left = 15.0
+
+	var caption_width := minf(290.0, ship_frame.size.x * .56)
+	var caption := Panel.new()
+	caption.position = Vector2(ship_frame.end.x - caption_width - 13.0, ship_frame.end.y - (42.0 if phone else 49.0))
+	caption.size = Vector2(caption_width, 32.0 if phone else 37.0)
+	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	caption.add_theme_stylebox_override("panel", Atlas.button_frame(Color("0b141ded"), Color("67707c"), Atlas.COPPER))
+	menu.add_child(caption)
+	widgets.menu_model = atlas_numbers(caption, "", Rect2(12, 0, caption_width - 24, caption.size.y), 14 if phone else 17, Atlas.INK)
+	widgets.menu_model.set_meta("verbatim", true)
+	var info_h := 43.0 if phone else 52.0
+	widgets.hero_ship = text(menu, "", Rect2(ship_frame.position.x + 15.0, ship_frame.position.y + 14.0, ship_frame.size.x - 28.0, info_h), 15 if phone else 18, Atlas.SUBTLE)
+	widgets.hero_ship.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	widgets.hero_ship.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	widgets.hero_ship.set_meta("verbatim", true)
+
+	var footer_height := 65.0 if phone else 82.0
+	atlas_band(menu, Rect2(0, s.y - footer_height, s.x, footer_height), true)
+	var footer_y := s.y - footer_height + (footer_height - 56.0) * .5
+	var footer_items := [["KAYDI YÜKLE", "load_manual"], ["FİLO", "fleet"]]
 	if profiles_enabled:
-		button(menu, "PROFİLLER", Rect2(22, 385, 146, 56), "profiles")
-		button(menu, "SKOR TABLOSU", Rect2(178, 385, 178, 56), "scores")
-		text(menu, "AKTİF PROFİL", Rect2(370, 388, s.x - 392, 20), 11, MUTED)
-		widgets.player_name = text(menu, "", Rect2(370, 408, s.x - 398, 25), 17, MINT, true)
+		footer_items.append_array([["PROFİLLER", "profiles"], ["SKOR TABLOSU", "scores"]])
+	var footer_width := minf(body.size.x * .77, 700.0)
+	var link_width := (footer_width - (footer_items.size() - 1) * 9.0) / footer_items.size()
+	for index in footer_items.size():
+		var link := button(menu, footer_items[index][0], Rect2(inset + index * (link_width + 9.0), footer_y, link_width, 56), footer_items[index][1])
+		if index == 0:
+			widgets.manual_load = link
+	if profiles_enabled:
+		var profile_left := inset + footer_width + 13.0
+		var profile_width := maxf(40.0, body.end.x - profile_left)
+		var profile := text(menu, "AKTİF PROFİL", Rect2(profile_left, footer_y + 4.0, profile_width, 20), 13 if phone else 16, Atlas.SUBTLE)
+		profile.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		widgets.player_name = text(menu, "", Rect2(profile_left, footer_y + 25.0, profile_width, 28), 20 if phone else 24, Atlas.COPPER, true)
+		widgets.player_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		widgets.player_name.set_meta("verbatim", true)
-	text(menu, Loc.t("1.0 / UZMAN FİLO").replace("1.0",str(ProjectSettings.get_setting("application/config/version"))), Rect2(s.x - 190, 434, 170, 16), 10, MUTED)
+
+func atlas_band(parent: Control, rect: Rect2, top_line: bool) -> void:
+	var band := Panel.new()
+	band.position = rect.position
+	band.size = rect.size
+	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var frame := Atlas.panel(Color("0b121bee"), Atlas.FRAME, 0.0)
+	frame.set_border_width_all(0)
+	frame.set_border_width(SIDE_TOP if top_line else SIDE_BOTTOM, 1)
+	band.add_theme_stylebox_override("panel", frame)
+	parent.add_child(band)
 
 func build_hud(s: Vector2) -> void:
 	if phone:
@@ -338,76 +415,194 @@ func build_phone_hud(s: Vector2) -> void:
 	widgets.salvage_finish=button(hud,"DEVAM →",Rect2(s.x-190,s.y-139,172,48),"finish_salvage");widgets.salvage_finish.hide()
 
 func build_hangar(s: Vector2) -> void:
-	var overlay = screen("hangar", true)
-	var size = s if phone else Vector2(minf(s.x - 100, 1380), minf(s.y - 80, 760))
-	var panel = box(overlay, Rect2((s - size) * 0.5, size))
-	var margin = 18.0 if phone else 36.0
-	var width = size.x - margin * 2
-	widgets.station_kicker = text(panel, "●  GÜVENLİ BÖLGE / BAKIM VE DONANIM", Rect2(margin, 5 if phone else 22, width, 24), 11 if phone else 13, MINT)
-	widgets.station_title = text(panel, "", Rect2(margin, 29 if phone else 54, width, 36 if phone else 55), 27 if phone else 40, TEXT, true)
-	widgets.station_description = text(panel, "", Rect2(margin, 113, width, 30), 16, MUTED)
-	widgets.station_description.visible = not phone
+	var overlay := screen("hangar", true)
+	var size := s if phone else Vector2(minf(s.x - 76, 1472), minf(s.y - 62, 796))
+	var panel := box(overlay, Rect2((s - size) * .5, size), Color("131e28"))
+	var margin := 14.0 if phone else 27.0
+	var width := size.x - margin * 2.0
+	var cargo_width := minf(width * .44, 446.0)
+	var title_width := width - cargo_width - 14.0
+	widgets.station_title = text(panel, "", Rect2(margin, 3 if phone else 15, title_width, 38 if phone else 58), 30 if phone else 48, Atlas.INK, true)
+	widgets.station_description = atlas_numbers(panel, "", Rect2(margin, 39 if phone else 72, title_width, 21 if phone else 26), 13 if phone else 17)
+	widgets.station_description.set_meta("verbatim", true)
 	for i in Catalog.MINERALS.size():
-		var key = Catalog.MINERALS.keys()[i]
-		widgets["hangar_" + key] = text(panel, "", Rect2(margin + i * width / 4, 66 if phone else 157, width / 4, 28), 16 if phone else 20, Catalog.MINERALS[key].color)
-	var tab_y = 100.0 if phone else 209.0
-	var keys = ["weapons", "speed", "maneuver", "modules", "support", "maintenance", "refit"]
-	var names = ["SİLAHLAR", "ATIŞ", "MANEVRA", "MODÜL", "DESTEK", "BAKIM", "REFİT"]
+		var key: String = Catalog.MINERALS.keys()[i]
+		var mineral_color: Color = Catalog.MINERALS[key].color
+		var chip_width := cargo_width / float(Catalog.MINERALS.size())
+		var chip := Panel.new()
+		chip.position = Vector2(size.x - margin - cargo_width + i * chip_width, 13 if phone else 33)
+		chip.size = Vector2(chip_width - 5.0, 33.0 if phone else 42.0)
+		chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		chip.add_theme_stylebox_override("panel", Atlas.panel(Atlas.GLASS, Color(mineral_color, .33), 0.0))
+		panel.add_child(chip)
+		var amount := atlas_numbers(chip, "", Rect2(Vector2.ZERO, chip.size), 15 if phone else 19, mineral_color)
+		amount.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		amount.set_meta("verbatim", true)
+		widgets["hangar_" + key] = amount
+
+	var tab_y := 63.0 if phone else 111.0
+	var body_y := tab_y + 62.0 if phone else tab_y
+	var footer_y := size.y - (64.0 if phone else 81.0)
+	var body_height := footer_y - body_y - (9.0 if phone else 14.0)
+	var gap := 9.0 if phone else 14.0
+	var nav_width := 0.0 if phone else clampf(width * .172, 175.0, 232.0)
+	var work_left := margin if phone else margin + nav_width + gap
+	var work_width := size.x - margin - work_left
+	var details_width := work_width * (.58 if phone else .445)
+	var schematic_width := work_width - details_width - gap
+
+	var bay := HangarSchematic.new()
+	bay.position = Vector2(work_left, body_y)
+	bay.size = Vector2(schematic_width, body_height)
+	bay.clip_contents = true
+	panel.add_child(bay)
+	widgets.hangar_schematic = bay
+	var bay_pad := 12.0 if phone else 18.0
+	widgets.station_ship = atlas_numbers(bay, "", Rect2(bay_pad, 9, schematic_width - bay_pad * 2, 24), 15 if phone else 18, Atlas.INK)
+	widgets.station_ship.set_meta("verbatim", true)
+	widgets.station_system = text(bay, "", Rect2(bay_pad, body_height - 33, schematic_width - bay_pad * 2, 24), 17 if phone else 20, Atlas.COPPER, true)
+	widgets.station_system.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	widgets.station_system.set_meta("verbatim", true)
+
+	var keys := HANGAR_TABS.keys()
+	var tab_width := (width - gap * (keys.size() - 1)) / keys.size() if phone else nav_width
+	var tab_height := 56.0 if phone else minf(67.0, (body_height - 7.0 * (keys.size() - 1)) / keys.size())
 	for i in keys.size():
-		hangar_tabs[keys[i]] = button(panel, names[i], Rect2(margin + i * (width + 10) / keys.size(), tab_y, (width - 10 * (keys.size()-1)) / keys.size(), 56), "hangar_tab", keys[i])
-		var page = Control.new(); page.position = Vector2(margin, tab_y + 66); page.size = Vector2(width, size.y - tab_y - (138 if phone else 171)); panel.add_child(page); hangar_pages[keys[i]] = page
-	var titles = ["ANA SİLAH", "KALKAN MATRİSİ", "GÖVDE BAKIMI", "GÜDÜMLÜ FÜZE", "YAN SİLAH YUVASI", "MADEN MAGNETİ", "REAKTÖR KALİBRASYONU", "GÖVDE REFİTİ", "ATIŞ TEMPOSU", "SİLAH KILAVUZU"]
-	var pages = ["weapons", "maintenance", "maintenance", "support", "weapons", "support", "refit", "refit", "speed", "speed"]
-	var columns = [0, 0, 1, 0, 1, 1, 0, 1, 0, 1]
-	var commands = ["upgrade_weapon", "upgrade_shield", "repair_hull", "upgrade_missile", "upgrade_side", "upgrade_magnet", "upgrade_reactor", "upgrade_refit", "upgrade_speed", "calibrate_weapon"]
+		var key: String = keys[i]
+		var at := Vector2(margin + i * (tab_width + gap), tab_y) if phone else Vector2(margin, tab_y + i * (tab_height + 7.0))
+		var tab := button(panel, HANGAR_TABS[key], Rect2(at, Vector2(tab_width, tab_height)), "hangar_tab", key)
+		if not phone:
+			tab.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			tab.add_theme_font_size_override("font_size", 25)
+		hangar_tabs[key] = tab
+		var page := Control.new()
+		page.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		page.position = Vector2(work_left + schematic_width + gap, body_y)
+		page.size = Vector2(details_width, body_height)
+		panel.add_child(page)
+		hangar_pages[key] = page
+
+	var titles := ["ANA SİLAH", "KALKAN MATRİSİ", "GÖVDE BAKIMI", "GÜDÜMLÜ FÜZE", "YAN SİLAH YUVASI", "MADEN MAGNETİ", "REAKTÖR KALİBRASYONU", "GÖVDE REFİTİ", "ATIŞ TEMPOSU", "SİLAH KILAVUZU"]
+	var pages := ["weapons", "maintenance", "maintenance", "support", "weapons", "support", "refit", "refit", "speed", "speed"]
+	var slots := [0, 0, 1, 0, 1, 1, 0, 1, 0, 1]
+	var commands := PackedStringArray(["upgrade_weapon", "upgrade_shield", "repair_hull", "upgrade_missile", "upgrade_side", "upgrade_magnet", "upgrade_reactor", "upgrade_refit", "upgrade_speed", ""])
+	var secondary := PackedStringArray(["switch_weapon", "recharge", "buy_kit", "", "switch_side", "", "", "", "", ""])
 	for i in titles.size():
 		var page: Control = hangar_pages[pages[i]]
-		var card_size = Vector2((width - 14) * 0.5, page.size.y)
-		var card = box(page, Rect2(Vector2(columns[i] * (card_size.x + 14), 0), card_size), Color("08141dd0"))
-		var stripe = ColorRect.new(); stripe.color = [Color("79edcb"), Color("86baff"), Color("ffac7e"), Color("e69dff"), Color("79edcb"), Color("ff8bc8"), Color("efcd75"), Color("8bb2e8"), Color("f4d274"), Color("f4d274")][i]; stripe.position = Vector2.ZERO; stripe.size = Vector2(3, card_size.y); stripe.mouse_filter = Control.MOUSE_FILTER_IGNORE; card.add_child(stripe)
-		var inset = 10.0 if phone else 22.0
-		var inner = card_size.x - inset * 2
-		text(card, "%02d / %s" % [i + 1, titles[i]], Rect2(inset, 4 if phone else 13, inner, 18 if phone else 25), 10 if phone else 12, MINT)
-		widgets["card_title_%d" % i] = text(card, "", Rect2(inset, 23 if phone else 48, inner, 26 if phone else 36), 21 if phone else 27, TEXT, true)
-		var detail = story_text(card,Rect2(inset,50 if phone else 98,inner,36 if phone else 67),14 if phone else 16)
-		detail.add_theme_color_override("default_color",MUTED);widgets["card_detail_%d" % i]=detail
-		if i==9:detail.size.y=maxf(detail.size.y,card_size.y-detail.position.y-80)
-		if i!=9:widgets[commands[i]] = button(card, "", Rect2(inset, card_size.y - 126, inner, 56), commands[i])
-		var secondary = Rect2(inset, card_size.y - 64, inner, 56)
+		var card := hangar_card(page, slots[i])
+		var has_action := not commands[i].is_empty()
+		var has_secondary := not secondary[i].is_empty()
+		var layout := hangar_card_layout(card, has_action, has_secondary)
+		var caption_width: float = layout.copy_width
 		if i in [0, 4, 8]:
-			var icon = WeaponIcon.new(); icon.position = Vector2(card_size.x - 74, 12); icon.size = Vector2(54, 34); icon.mouse_filter = Control.MOUSE_FILTER_IGNORE; card.add_child(icon); widgets["weapon_icon_%d" % i] = icon
-		match i:
-			0: widgets.switch_weapon = button(card, "", secondary, "switch_weapon")
-			2: widgets.buy_kit = button(card, "", secondary, "buy_kit")
-			4: widgets.switch_side = button(card, "", secondary, "switch_side")
-			1: widgets.recharge = button(card, "", secondary, "recharge")
-			3: text(card, "DESTEK → FÜZE TAK / 3 KADEME", secondary, 12, MUTED)
-			5: text(card, "DAHA AZ KAYIP / DAHA RAHAT MANEVRA", secondary, 11 if phone else 12, MUTED)
-			6: text(card, "HER KADEME +%2,5 TEMEL ATEŞ GÜCÜ", secondary, 11 if phone else 12, MUTED)
-			8: text(card, "HIZ VE GÜÇ AYRI GELİŞİR", secondary, 12, MUTED)
-			9: text(card, "SİLAH DEĞİŞSE DE SEVİYELER KALIR", secondary, 11, MINT)
-			7: text(card, "MEVCUT GÖVDEYLE İLERLEME SEÇENEĞİ", secondary, 11 if phone else 12, MUTED)
-	var footer_y = size.y - (64 if phone else 88)
-	var save_w=170.0 if phone else 190.0
-	var earth_w=130.0 if phone else 140.0
-	var explore_w=minf(210,width*.24)
-	var depart_x=margin+save_w+earth_w+explore_w+30
-	add_save_button(panel,Rect2(margin,footer_y,save_w,56))
-	widgets.operations_button=button(panel,"DÜNYA / SEFER",Rect2(margin+save_w+10,footer_y,earth_w,56),"operations")
-	widgets.next_route=text(panel,"",Rect2(margin,footer_y,0,0),12,MUTED)
-	widgets.explore_button=button(panel,ExpeditionText.t("expedition"),Rect2(margin+save_w+earth_w+20,footer_y,explore_w,56),"exploration")
-	widgets.depart_button=button(panel,"ROTAYA DEVAM  →",Rect2(depart_x,footer_y,size.x-margin-depart_x,56 if phone else 64),"depart","",true)
+			var icon := WeaponIcon.new()
+			icon.position = Vector2(caption_width - 29.0, 5 if phone else 12)
+			icon.size = Vector2(38, 23) if phone else Vector2(50, 30)
+			icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			card.add_child(icon)
+			widgets["weapon_icon_%d" % i] = icon
+			caption_width -= 42.0
+		text(card, titles[i], Rect2(layout.inset, 4 if phone else 15, caption_width, 19 if phone else 25), 14 if phone else 17, Atlas.COPPER, true)
+		widgets["card_title_%d" % i] = text(card, "", layout.title, 22 if phone else 32, Atlas.INK, true)
+		var detail := story_text(card, layout.detail, 16 if phone else 20)
+		detail.add_theme_color_override("default_color", Atlas.SUBTLE)
+		widgets["card_detail_%d" % i] = detail
+		if has_action:
+			widgets[commands[i]] = button(card, "", layout.action, commands[i])
+		if has_secondary:
+			var secondary_rect: Rect2 = layout.secondary
+			var switches_weapon := secondary[i] in ["switch_weapon", "switch_side"]
+			if switches_weapon:
+				var switch_size := Vector2(minf(secondary_rect.size.x, 178.0), 56.0 if phone else 38.0)
+				secondary_rect = Rect2(secondary_rect.end.x - switch_size.x, secondary_rect.get_center().y - switch_size.y * .5, switch_size.x, switch_size.y)
+			var secondary_button := button(card, "", secondary_rect, secondary[i])
+			if switches_weapon:
+				Atlas.style_weapon_switch(secondary_button, phone)
+				secondary_button.set_meta("verbatim", true)
+			widgets[secondary[i]] = secondary_button
+
+	var footer_width := width - 30.0
+	var save_w := footer_width * .18
+	var earth_w := footer_width * .19
+	var explore_w := footer_width * .24
+	var depart_x := margin + save_w + earth_w + explore_w + 30.0
+	atlas_band(panel, Rect2(0, footer_y - 4.0, size.x, size.y - footer_y + 4.0), true)
+	add_save_button(panel, Rect2(margin, footer_y + 2.0, save_w, 56))
+	widgets.operations_button = button(panel, ExpeditionText.t("aid_menu"), Rect2(margin + save_w + 10, footer_y + 2.0, earth_w, 56), "operations")
+	widgets.operations_button.set_meta("verbatim", true)
+	widgets.explore_button = button(panel, ExpeditionText.t("expedition"), Rect2(margin + save_w + earth_w + 20, footer_y + 2.0, explore_w, 56), "exploration")
+	widgets.depart_button = button(panel, "ROTAYA DEVAM  →", Rect2(depart_x, footer_y + 2.0, size.x - margin - depart_x, 56 if phone else 64), "depart", "", true)
 	build_module_page(hangar_pages.modules)
 	build_maneuver_page(hangar_pages.maneuver)
-	for key in hangar_tabs: attach_notice(key, hangar_tabs[key])
+	bind_hangar_system(["upgrade_weapon", "switch_weapon"], "primary", titles[0])
+	bind_hangar_system(["upgrade_side", "switch_side"], "wings", titles[4])
+	bind_hangar_system(["upgrade_speed"], "primary", titles[8])
+	bind_hangar_system(["upgrade_engine"], "engine", "MANEVRA")
+	bind_hangar_system(["weapon_mod", "upgrade_signature"], "core", "MODÜL")
+	bind_hangar_system(["upgrade_missile"], "missile", titles[3])
+	bind_hangar_system(["upgrade_magnet"], "magnet", titles[5])
+	bind_hangar_system(["upgrade_shield", "recharge"], "shield", titles[1])
+	bind_hangar_system(["repair_hull", "buy_kit"], "hull", titles[2])
+	bind_hangar_system(["upgrade_reactor"], "core", titles[6])
+	bind_hangar_system(["upgrade_refit"], "hull", titles[7])
+	for key in hangar_tabs:
+		attach_notice(key, hangar_tabs[key])
 	attach_notice("exploration", widgets.explore_button)
 	attach_notice("operations", widgets.operations_button)
 	select_hangar_tab(hangar_tab)
 
+func hangar_card(page: Control, slot: int) -> Panel:
+	var gap := 7.0 if phone else 12.0
+	var height := (page.size.y - gap) * .5
+	return box(page, Rect2(0, slot * (height + gap), page.size.x, height), Atlas.STEEL)
+
+func hangar_card_layout(card: Control, has_action: bool, paired: bool = false) -> Dictionary:
+	var inset := 9.0 if phone else 20.0
+	var width := card.size.x - inset * 2.0
+	var title_y := 19.0 if phone else 38.0
+	var detail_y := 45.0 if phone else 79.0
+	var button_height := 56.0
+	var button_y := card.size.y - button_height - inset
+	var action := Rect2(inset, button_y, width, button_height)
+	var secondary := Rect2()
+	var copy_width := width
+	var detail_end := button_y - 7.0 if has_action else card.size.y - inset
+	if has_action and phone:
+		copy_width = width * .55 - 7.0
+		var button_left := inset + copy_width + 7.0
+		var stack_height := button_height * 2.0 + 4.0 if paired else button_height
+		action = Rect2(button_left, (card.size.y - stack_height) * .5, card.size.x - inset - button_left, button_height)
+		secondary = Rect2(action.position + Vector2(0, button_height + 4.0), action.size)
+		detail_end = card.size.y - 5.0
+	elif paired:
+		action.size.x = (width - 8.0) * .5
+		secondary = Rect2(action.end.x + 8.0, button_y, action.size.x, button_height)
+	return {
+		"inset": inset, "copy_width": copy_width,
+		"title": Rect2(inset, title_y, copy_width, detail_y - title_y),
+		"detail": Rect2(inset, detail_y, copy_width, maxf(16.0, detail_end - detail_y)),
+		"action": action, "secondary": secondary,
+	}
+
+func bind_hangar_system(controls: Array, region: String, label: String) -> void:
+	for key in controls:
+		var control: Button = widgets[key]
+		var focus_system := func(): show_hangar_system([region], label)
+		control.mouse_entered.connect(focus_system)
+		control.focus_entered.connect(focus_system)
+		control.pressed.connect(focus_system)
+
+func show_hangar_system(regions: Array, label: String) -> void:
+	widgets.hangar_schematic.highlight(regions, Atlas.COPPER)
+	var caption: Label = widgets.station_system
+	caption.set_meta("system_label", label)
+	caption.text = Loc.t(label)
+	localize_visible()
+
 func attach_notice(key: String, button_node: Button) -> void:
 	var cue = NoticeCue.new(); button_node.add_child(cue); notice_cues[key] = cue
 	if key == "exploration": cue.tint = Color("c5a6ff")
-	elif key in hangar_tabs: cue.tint = MINT
+	elif key in hangar_tabs: cue.tint = Atlas.COPPER
 
 func refresh_station_notices(run: RunState) -> void:
 	attention_run = run
@@ -426,9 +621,8 @@ func select_hangar_tab(key: String) -> void:
 	hangar_tab = key
 	for id in hangar_pages:
 		hangar_pages[id].visible = id == key
-		hangar_tabs[id].add_theme_color_override("font_color", MINT if id == key else MUTED)
-		hangar_tabs[id].add_theme_stylebox_override("normal", style(Color("183b42") if id == key else Color("0d202bdc"), MINT if id == key else Color("8db6c039")))
-		if phone: hangar_tabs[id].get_theme_stylebox("normal").set_content_margin_all(6)
+		Atlas.style_button(hangar_tabs[id], false, id == key)
+	show_hangar_system(HANGAR_REGIONS[key], HANGAR_TABS[key])
 	if attention_run != null and phase == "hangar": read_station_notice(attention_run, key)
 
 func build_pause(s: Vector2) -> void:
@@ -626,17 +820,13 @@ func select_ship(id: String) -> void:
 		var card: Button = ship_cards[key]
 		var chosen = key == id
 		var accent = Catalog.ship_spec(key).accent
-		var background = Color("10232f").lerp(accent, .22) if chosen else Color("0d1c27cc")
-		var border = accent if chosen else Color("8db6c039")
-		var frame = style(background, border, 4 if chosen else 1)
-		if chosen:
-			frame.shadow_color = Color(accent, .28)
-			frame.shadow_size = 7
-			frame.shadow_offset = Vector2.ZERO
+		var background := Color("31251e").lerp(accent, .095) if chosen else Atlas.STEEL
+		var border := Atlas.COPPER if chosen else Atlas.FRAME
+		var frame := Atlas.button_frame(background, border, border if chosen else Color.TRANSPARENT)
 		card.add_theme_stylebox_override("normal", frame)
 		card.add_theme_stylebox_override("pressed", frame)
 		card.add_theme_stylebox_override("hover_pressed", frame)
-		card.add_theme_stylebox_override("hover", style(background.lightened(.08), border.lightened(.12), 4 if chosen else 2))
+		card.add_theme_stylebox_override("hover", Atlas.button_frame(background.lightened(.08), border.lightened(.12), border))
 		card.set_pressed_no_signal(chosen)
 	var spec = Catalog.ship_spec(id); var specialty = ShipDoctrine.profile(spec)
 	widgets.new_ship_detail.text = "%s · %s / %d HIZ · %d KALKAN · ATEŞ ×%.2f" % [spec.title,specialty.title,spec.speed,ceilf(spec.shield*.45),spec.weapon_power]
@@ -697,36 +887,40 @@ func update_hud(run: RunState, world: FlightWorld) -> void:
 	widgets.missile_hud.text = side + "\n" + missile + "\nMAGNET %s / %dm" % [Catalog.ROMAN[run.magnet_level] if run.magnet_level > 0 else "BAZ", int(run.magnet_radius())]
 
 func purchase_button(key: String, label: String, cost: Dictionary, allowed: bool) -> void:
-	widgets[key].text = "%s\n%s" % [label, Catalog.cost_text(cost)] if not cost.is_empty() else "TAMAMLANDI"
+	var price := Catalog.cost_text(cost)
+	widgets[key].text = ("TAMAMLANDI" if cost.is_empty() else label) if price.is_empty() else label + "\n" + price
 	widgets[key].disabled = not allowed
 
 func update_hangar(run: RunState) -> void:
 	widgets.station_title.text = Campaign.route(run.galaxy, run.stage, maxi(0, run.route - 1)).station
 	widgets.explore_button.text=ExpeditionText.t("signal_found") if not ExpeditionLog.offer(run).is_empty() else ExpeditionText.t("expedition")
-	widgets.station_description.text = Campaign.position_text(run.galaxy, run.stage) + " · BAKIM %d/3 · SEFER KAYDI MANUEL" % run.route
+	var position_label := Loc.t(Campaign.position_text(run.galaxy, run.stage))
+	widgets.station_description.text = position_label + " · %s %d/3" % [Loc.t("BAKIM"), run.route]
 	if run.route == 0:
 		widgets.station_title.text = "SEFER HANGARI"
-		widgets.station_description.text = Campaign.position_text(run.galaxy, run.stage) + " · ÖNCEKİ SEFERDEN DEVAM"
+		widgets.station_description.text = position_label
+	widgets.hangar_schematic.set_ship(run.ship())
+	widgets.station_ship.text = run.ship().title
+	widgets.station_system.text = Loc.t(str(widgets.station_system.get_meta("system_label", "")))
 	for key in Catalog.MINERALS:
-		widgets["hangar_" + key].text = "%d  %s" % [run.cargo.get(key, 0), Catalog.MINERALS[key].title]
+		var mineral: Dictionary = Catalog.MINERALS[key]
+		widgets["hangar_" + key].text = "%s %s" % [mineral.symbol, Catalog.amount_text(run.cargo.get(key, 0))]
 	var stats = run.weapon_stats()
 	var color: Color = Armory.COLORS[run.weapon_id]
 	update_module_page(run)
 	update_maneuver_page(run)
 	widgets.card_title_0.text = "%s / GÜÇ %d/%d" % [run.weapon().title, run.level, Armory.MAX_POWER]
-	widgets.card_title_0.add_theme_font_size_override("font_size", (16 if phone else 21) if run.weapon_id == "hybrid" else (21 if phone else 27))
 	widgets.card_title_0.add_theme_color_override("font_color", color)
 	widgets.card_detail_0.text = run.weapon().description + ("\n" + Armory.research_help(run) if run.weapon_id != "hybrid" else "")
 	purchase_button("upgrade_weapon", "GÜÇ +1", run.weapon_cost(), run.upgrade_lock().is_empty() and run.affordable(run.weapon_cost()))
 	if not run.upgrade_lock().is_empty(): widgets.upgrade_weapon.text = run.upgrade_lock()
-	widgets.switch_weapon.text = "SONRAKİ: %s" % run.weapon_for(run.next_weapon_id()).title
-	widgets.card_title_8.add_theme_font_size_override("font_size", (16 if phone else 21) if run.weapon_id == "hybrid" else (21 if phone else 27))
+	var switch_label := ExpeditionText.t("change_weapon")
+	widgets.switch_weapon.text = switch_label
 	widgets.card_title_8.text = "%s / HIZ %d/%d" % [run.weapon().title, run.speed_level, Armory.MAX_SPEED]
 	widgets.card_detail_8.text = "%.2f sn/atış · %d atış yönü\nArıza %d/3 · Hangarda bakım yap." % [stats.interval, stats.rays, run.weapon_fault]
 	purchase_button("upgrade_speed", "ATIŞ HIZI +1", run.speed_cost(), run.speed_lock().is_empty() and run.affordable(run.speed_cost()))
 	if not run.speed_lock().is_empty(): widgets.upgrade_speed.text = run.speed_lock()
 	widgets.card_title_9.text = "GÜÇ + HIZ"
-	widgets.card_detail_9.text = "Güç: hasar ve yayılım. Hız: atış aralığı. İleri kademeler kobalt ister."
 	widgets.card_detail_9.text = "Güç: hasar ve yayılım.\nHız: daha sık atış.\nKademeleri tek tek geliştir."
 	for index in [0, 8]: widgets["weapon_icon_%d" % index].configure(run.weapon_id,run.ship().generation)
 	widgets.weapon_icon_4.weapon_id = run.side_id; widgets.weapon_icon_4.queue_redraw()
@@ -748,10 +942,11 @@ func update_hangar(run: RunState) -> void:
 	widgets.card_title_4.text = "%s / %s" % [run.side_weapon().title, Catalog.ROMAN[run.side_level] if run.side_level > 0 else "BOŞ"]
 	widgets.card_detail_4.text = run.side_weapon().description
 	if phone: widgets.card_detail_4.text = "Kanatlardan hızlı, açılı Pulse atışları." if run.side_id == "pulse" else "Yana açılı ışınlar. III. seviyede iki hedefi deler."
+	widgets.card_detail_4.text += "\nSİLAH DEĞİŞSE DE SEVİYELER KALIR"
 	purchase_button("upgrade_side", "SİLAHI TAK" if run.side_level == 0 else "GELİŞTİR → %s" % Catalog.ROMAN[mini(3, run.side_level + 1)], run.side_cost(), run.side_lock().is_empty() and run.affordable(run.side_cost()))
 	if not run.side_lock().is_empty() and run.side_level < 3:
 		widgets.upgrade_side.text = "KİLİTLİ\n" + run.side_lock()
-	widgets.switch_side.text = "%s SEÇ%s" % [Catalog.SIDE_WEAPONS[["pulse", "laser", "plasma"][(["pulse", "laser", "plasma"].find(run.side_id) + 1) % 3]].title, " / SEVİYE KORUNUR"]
+	widgets.switch_side.text = switch_label
 	widgets.card_title_5.text = "ALAN %dm / %s" % [int(run.magnet_radius()), Catalog.ROMAN[run.magnet_level] if run.magnet_level > 0 else "BAZ"]
 	widgets.card_detail_5.text = "Madenleri daha uzaktan çeker. Her kademede alan +35m."
 	purchase_button("upgrade_magnet", "MAGNET GELİŞTİR", run.magnet_cost(), run.magnet_lock().is_empty() and run.affordable(run.magnet_cost()))
@@ -764,7 +959,6 @@ func update_hangar(run: RunState) -> void:
 	widgets.card_detail_7.text = "Her refit +%.1f gövde. %s uzmanlığı, eski geminle ilerlerken de korunur." % [run.doctrine().refit,run.doctrine().title]
 	purchase_button("upgrade_refit", "GÖVDEYİ GÜÇLENDİR", run.refit_cost(), run.hull_refit < run.refit_limit() and run.affordable(run.refit_cost()))
 	if run.hull_refit >= run.refit_limit(): widgets.upgrade_refit.text = "GALAKSİ KADEMESİ TAMAM"
-	widgets.next_route.text = "STAGE %02d · %s" % [run.stage + 1, run.route_spec().title]
 	hangar_tabs.maintenance.text = "BAKIM · !" if run.hull < run.max_hull() else "BAKIM"
 	attention_run = run
 	if phase == "hangar": read_station_notice(run, hangar_tab)
@@ -805,7 +999,6 @@ func update_preferences(options: Dictionary) -> void:
 
 func _process(dt: float) -> void:
 	toast_left -= dt; banner_left -= dt; comms_left -= dt
-	if widgets.has("station_kicker"): widgets.station_kicker.visible = not (phase == "hangar" and toast_left > 0)
 	if widgets.has("comms_panel"): widgets.comms_panel.visible = comms_left > 0 and phase in ["flight", "boss_exit"]
 	if widgets.has("toast"): widgets.toast.visible = toast_left > 0
 	if widgets.has("banner"):
@@ -833,15 +1026,16 @@ func build_story(s: Vector2) -> void:
 	add_save_button(overlay, Rect2(margin, s.y - margin - 60, 190, 56))
 	button(overlay, "ATLA", Rect2(left + available * 0.64, s.y - margin - 60, available * 0.36, 56), "story_skip")
 
-func show_story(page: Dictionary, index: int, count: int) -> void:
+func show_story(page: Dictionary) -> void:
 	widgets.story_art.texture = Story.IMAGES[page.image]
 	widgets.story_map.hide()
-	widgets.story_page.text = "GALAXY MINER / GÖREV ARŞİVİ · %d / %d" % [index, count]
+	widgets.story_page.text = "SEFER GÜNLÜĞÜ"
 	widgets.story_title.text = page.title; widgets.story_body.text = page.text
 	widgets.story_body.scroll_to_line(0)
 
 func add_save_button(parent: Control, rect: Rect2) -> void:
 	var b = button(parent, ExpeditionText.t("save_label")+("" if phone else " / F5"), rect, "manual_save")
+	b.set_meta("verbatim", true)
 	b.add_theme_color_override("font_color", Color("ffd08a")); save_buttons.append(b)
 
 func update_save_state(allowed: bool, available: bool) -> void:
@@ -853,26 +1047,22 @@ func story_text(parent: Control, rect: Rect2, font_size: int) -> RichTextLabel:
 	body.add_theme_font_size_override("normal_font_size",font_size); body.add_theme_color_override("default_color",TEXT); parent.add_child(body);TextDragScroll.attach(body); return body
 
 func build_module_page(page: Control) -> void:
-	var width = (page.size.x - 14) * .5
-	var p = box(page, Rect2(0,0,width,page.size.y), Color("101d30"))
-	widgets.mod_title = text(p, "", Rect2(12, 8, width - 24, 32), 18 if phone else 23, Color("ffc885"), true)
-	widgets.mod_title.clip_text = true
-	widgets.mod_description = story_text(p, Rect2(12, 44, width - 24, page.size.y - 116), 14 if phone else 17)
-	widgets.weapon_mod = button(p, "", Rect2(12, page.size.y - 64, width - 24, 56), "weapon_mod")
-	p = box(page, Rect2(width+14,0,width,page.size.y), Color("142537"))
-	widgets.sig_title = text(p, "", Rect2(12, 8, width - 24, 32), 18 if phone else 23, MINT, true); widgets.sig_title.clip_text = true
-	widgets.sig_detail = story_text(p, Rect2(12, 44, width - 24, page.size.y - 116), 14 if phone else 17)
-	widgets.upgrade_signature = button(p, "", Rect2(12,page.size.y - 64,width - 24,56), "upgrade_signature")
+	build_special_hangar_card(page, 0, "MODÜL", "mod_title", "mod_description", "weapon_mod")
+	build_special_hangar_card(page, 1, "ÖZEL ÇEKİRDEK", "sig_title", "sig_detail", "upgrade_signature")
 
 func build_maneuver_page(page: Control) -> void:
-	var width = (page.size.x - 14) * .5
-	var p = box(page,Rect2(0,0,width,page.size.y),Color("102633"))
-	widgets.engine_title = text(p,"",Rect2(12,10,width-24,30),20 if phone else 27,MINT,true)
-	widgets.engine_detail = story_text(p,Rect2(12,47,width-24,page.size.y-120),14 if phone else 18)
-	widgets.upgrade_engine = button(p,"",Rect2(12,page.size.y-64,width-24,56),"upgrade_engine")
-	p = box(page,Rect2(width+14,0,width,page.size.y),Color("152332"))
-	widgets.doctrine_title = text(p,"",Rect2(12,10,width-24,30),20 if phone else 27,TEXT,true)
-	widgets.doctrine_detail = story_text(p,Rect2(12,47,width-24,page.size.y-59),14 if phone else 18)
+	build_special_hangar_card(page, 0, "MANEVRA", "engine_title", "engine_detail", "upgrade_engine")
+	build_special_hangar_card(page, 1, "GÖVDE", "doctrine_title", "doctrine_detail")
+
+func build_special_hangar_card(page: Control, slot: int, caption: String, title_key: String, detail_key: String, command: String = "") -> void:
+	var card := hangar_card(page, slot)
+	var layout := hangar_card_layout(card, not command.is_empty())
+	text(card, caption, Rect2(layout.inset, 4 if phone else 15, layout.copy_width, 19 if phone else 25), 14 if phone else 17, Atlas.COPPER, true)
+	widgets[title_key] = text(card, "", layout.title, 22 if phone else 32, Atlas.INK, true)
+	widgets[detail_key] = story_text(card, layout.detail, 16 if phone else 20)
+	widgets[detail_key].add_theme_color_override("default_color", Atlas.SUBTLE)
+	if not command.is_empty():
+		widgets[command] = button(card, "", layout.action, command)
 
 func update_maneuver_page(run: RunState) -> void:
 	var d = run.doctrine()
@@ -896,28 +1086,44 @@ func update_module_page(run: RunState) -> void:
 	widgets.sig_detail.text = run.ship().description if run.ship().generation > 0 else "İlk geminle devam edebilirsin. Bütün temel silahlar 120 güç / 100 hıza kadar gelişir. Yeni araştırma kademeleri son galaksiye dek açılır; reaktör ve refit de devam eder."
 	widgets.upgrade_signature.text = "ÇEKİRDEK +1\n" + Catalog.cost_text(run.signature_cost())
 	widgets.upgrade_signature.disabled = not run.signature_lock().is_empty() or not run.affordable(run.signature_cost())
-	if not run.signature_lock().is_empty(): widgets.upgrade_signature.text = "TEMEL SİLAH AR-GE’Sİ\nG120 / H100" if run.ship().generation == 0 else run.signature_lock()
+	if not run.signature_lock().is_empty(): widgets.upgrade_signature.text = "G120 / H100" if run.ship().generation == 0 else run.signature_lock()
 
 func build_operations(s: Vector2) -> void:
 	var overlay = screen("operations",true)
 	var size = Vector2(minf(1100,s.x-24),438 if phone else 700)
 	var p = box(overlay,Rect2((s-size)*.5,size))
-	widgets.ops_title = text(p,"",Rect2(22,12,size.x-160,34),20 if phone else 28,MINT,true); widgets.ops_title.clip_text = true
-	button(p,"KAPAT",Rect2(size.x-125,10,103,56),"operations_close")
-	var art = TextureRect.new(); art.position = Vector2(22,76); art.size = Vector2(size.x*.38,size.y-160); art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED; p.add_child(art); widgets.ops_art = art
-	widgets.ops_body = story_text(p,Rect2(size.x*.42,76,size.x*.58-22,size.y-160),16 if phone else 20)
-	widgets.send_aid = button(p,"",Rect2(22,size.y-70,size.x-44,56),"send_aid","",true)
+	var amber := Color("edbb78")
+	text(p,"DÜNYA / SEFER",Rect2(22,8,size.x-160,20),12,amber,true)
+	widgets.ops_title = text(p,"",Rect2(22,28,size.x-160,36),21 if phone else 30,TEXT,true)
+	button(p,ExpeditionText.t("back"),Rect2(size.x-125,10,103,56),"operations_close")
+	var art := TextureRect.new()
+	art.position = Vector2(22,76)
+	art.size = Vector2(size.x*.41,size.y-98)
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.add_child(art)
+	widgets.ops_art = art
+	var right := art.position.x + art.size.x + 16.0
+	var briefing := box(p, Rect2(right, 76, size.x - right - 22, size.y - 98), Color("16202e"))
+	var inner := briefing.size.x - 28.0
+	widgets.ops_count = text(briefing,"",Rect2(14,10,inner,36 if phone else 50),20 if phone else 30,amber,true)
+	var details_top := 54.0 if phone else 73.0
+	widgets.ops_body = story_text(briefing,Rect2(14,details_top,inner,briefing.size.y-details_top-84),17 if phone else 21)
+	widgets.send_aid = button(briefing,"",Rect2(14,briefing.size.y-70,inner,56),"send_aid","",true)
 
 func show_operations(run: RunState) -> void:
 	read_station_notice(run, "operations")
 	var chapter = CampaignStory.chapter(run); var stats = run.chapter_stats(chapter)
-	widgets.ops_title.text = "BÖLÜM %d / %s" % [chapter+1,Story.CHAPTERS[chapter][0]]
+	widgets.ops_title.text = Story.CHAPTER_TITLES[chapter]
 	widgets.ops_art.texture = Story.IMAGES[CampaignStory.ARCS[chapter].image]
-	widgets.ops_body.text=ExpeditionText.t("request_help")+"\n\n"+Loc.t("BÖLÜM %d / %s") % [chapter+1,Story.CHAPTERS[chapter][0]]+"\n"+Loc.t("DÜNYA’YA YARDIM / %d KARGO") % stats.aid
+	widgets.ops_count.text = ExpeditionText.t("aid_count") % stats.aid
+	widgets.ops_body.text = ExpeditionText.t("request_help")
 	widgets.ops_body.scroll_to_line(0)
 	widgets.send_aid.text=ExpeditionText.t("delivered") if run.aid_sent() else ExpeditionText.t("dispatch")+" · "+Catalog.cost_text(run.aid_cost())
 	widgets.send_aid.disabled = run.aid_sent() or not run.affordable(run.aid_cost())
 	screens.operations.show()
+	localize_visible()
 
 func build_loss(s: Vector2) -> void:
 	var overlay = screen("loss", true)
@@ -1036,7 +1242,6 @@ func update_difficulty(mode: String) -> void:
 	new_game_mode=Difficulty.valid(mode)
 	difficulty_page=Difficulty.ORDER.find(new_game_mode)/4
 	refresh_difficulty_page()
-	widgets.start_button.text="YENİ · %s" % Difficulty.rules(new_game_mode).title
 
 func refresh_difficulty_page() -> void:
 	if not widgets.has("difficulty_heading"):return
@@ -1134,6 +1339,34 @@ func open_player_panel(key: String) -> void:
 	root.move_child(overlay, root.get_child_count()-1)
 	overlay.show()
 	localize_visible()
+
+func build_cinematic_archive(s: Vector2) -> void:
+	var overlay := screen("cinematic_archive", true)
+	var size := Vector2(minf(s.x - 24, 860), minf(s.y - 20, 550))
+	var panel := box(overlay, Rect2((s - size) * .5, size))
+	text(panel, "SİNEMATİK ARŞİVİ", Rect2(22, 13, size.x - 130, 48), 27, MINT, true)
+	close_button(panel, "archive_close")
+	widgets.cinematic_rows = scroll_rows(panel, Rect2(22, 77, size.x - 44, size.y - 93))
+
+func show_cinematic_archive(films: Array[Dictionary]) -> void:
+	var rows: VBoxContainer = widgets.cinematic_rows
+	clear_rows(rows)
+	var width: float = rows.get_parent().size.x - 18
+	var position_width := minf(224, width * .31)
+	var button_width := minf(126, width * .21)
+	for film in films:
+		var row := Panel.new()
+		row.custom_minimum_size.y = 62
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_theme_stylebox_override("panel", style(Color("102330")))
+		rows.add_child(row)
+		var title_width := width - position_width - button_width - 24
+		text(row, film.title, Rect2(12, 7, title_width - 12, 48), 19, TEXT, true)
+		var place := text(row, film.location, Rect2(title_width + 5, 7, position_width, 48), 16, MINT)
+		place.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		button(row, "İZLE", Rect2(width - button_width - 6, 3, button_width, 56), "archive_watch", film.id)
+	open_player_panel("cinematic_archive")
+	root.move_child(screens.notifications, root.get_child_count() - 1)
 
 func build_profiles(s: Vector2) -> void:
 	var overlay = screen("profiles", true)
@@ -1260,9 +1493,18 @@ func localize_visible() -> void:
 			var f=node.get_theme_font("font")
 			var original=int(node.get_meta("original_font_size",node.get_theme_font_size("font_size")))
 			node.set_meta("original_font_size",original)
-			var widest=0.0
-			for line in result.split("\n"): widest=maxf(widest,f.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,original).x)
-			var fit=mini(original,maxi(11 if phone else 10,int(original*(node.size.x-(14 if node is Button else 2))/maxf(1,widest))))
+			var lines: PackedStringArray = result.split("\n")
+			var widest := 0.0
+			for line in lines:
+				widest = maxf(widest, f.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, original).x)
+			var available: Vector2 = node.size - Vector2(2.0, 0.0)
+			if node is Button:
+				available -= node.get_theme_stylebox("normal").get_minimum_size()
+			var fit := mini(original, maxi(11 if phone else 10, int(original * available.x / maxf(1.0, widest))))
+			if Atlas.applies(node) and lines.size() > 1:
+				var spacing: int = node.get_theme_constant("line_spacing") if node is Label else 0
+				while fit > 11 and f.get_height(fit) * lines.size() + spacing * (lines.size() - 1) > available.y:
+					fit -= 1
 			node.add_theme_font_size_override("font_size",fit)
 
 func build_new_game(s: Vector2) -> void:
@@ -1334,12 +1576,16 @@ func show_new_game(mode: String,ids:Array=[],preferred:String="") -> void:
 	root.move_child(screens.new_game,root.get_child_count()-1);screens.new_game.show();localize_visible()
 
 func update_campaign_preview(data: Dictionary) -> void:
-	if not data.get("run") is Dictionary:
-		widgets.hero_ship.text=ExpeditionText.t("no_run");return
-	var state: Dictionary=data.run
-	var id=str(state.get("ship_id","kestrel"))
-	widgets.hero_ship.text=ExpeditionText.t("current_run")+"\n"+ExpeditionText.t("slot_info") % [Catalog.ship_spec(id).title,int(state.get("galaxy",0))+1,int(state.get("stage",0))+1,int(state.get("credits",0))]
-	if float(state.get("hull",0))<=0:widgets.hero_ship.text+="\n"+Loc.t("GEMİ KAYBEDİLDİ")
+	var has_run := data.get("run") is Dictionary
+	Atlas.style_button(widgets.start_button, not has_run)
+	Atlas.style_button(widgets.continue_button, has_run)
+	widgets.hero_ship.text = ""
+	if not has_run:
+		return
+	var state: Dictionary = data.run
+	widgets.hero_ship.text = Loc.t(Campaign.position_text(int(state.get("galaxy", 0)), int(state.get("stage", 0))))
+	if float(state.get("hull", 0)) <= 0:
+		widgets.hero_ship.text += "\n" + Loc.t("GEMİ KAYBEDİLDİ")
 
 func build_saves(s: Vector2) -> void:
 	var overlay=screen("saves",true)
@@ -1508,8 +1754,7 @@ func build_discovery(s:Vector2) -> void:
 	text(p,ExpeditionText.t("signal_found"),Rect2(22,14,size.x-44,34),24,Color("c7afff"),true)
 	widgets.discovery_title=text(p,"",Rect2(22,54,size.x-44,54),20,TEXT,true);widgets.discovery_title.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	widgets.discovery_map=BiomeCard.new();widgets.discovery_map.position=Vector2(22,118);widgets.discovery_map.size=Vector2(size.x*.33,110);p.add_child(widgets.discovery_map)
-	var body=story_text(p,Rect2(size.x*.38,118,size.x*.62-22,size.y-196),16)
-	body.text=ExpeditionText.t("signal_choice")
+	widgets.discovery_body=story_text(p,Rect2(size.x*.38,118,size.x*.62-22,size.y-196),16)
 	button(p,ExpeditionText.t("explore_now"),Rect2(22,size.y-68,(size.x-54)*.5,56),"discovery_accept","",true)
 	button(p,ExpeditionText.t("stay_route"),Rect2(32+(size.x-54)*.5,size.y-68,(size.x-54)*.5,56),"discovery_decline")
 
@@ -1517,5 +1762,7 @@ func show_discovery(state:RunState) -> void:
 	var offer=ExpeditionLog.offer(state)
 	if offer.is_empty():return
 	widgets.discovery_title.text=MissionBriefing.title(offer,state.galaxy)
+	widgets.discovery_body.text=MissionBriefing.opening_line(offer)+"\n\n"+ExpeditionText.t("signal_choice")
+	widgets.discovery_body.scroll_to_line(0)
 	widgets.discovery_map.event=offer;widgets.discovery_map.galaxy=state.galaxy;widgets.discovery_map.queue_redraw()
 	root.move_child(screens.discovery,root.get_child_count()-1);screens.discovery.show()

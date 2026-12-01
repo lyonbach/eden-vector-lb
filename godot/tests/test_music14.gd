@@ -118,7 +118,8 @@ func tests():
  var launch_cursor:float=game.audio.current_launch_position()
  check(launch_cursor>=23.8,"Launch Sequence reached its test playback position")
  game.complete_route()
- check(game.phase=="hangar" and game.audio.track=="hangar","The hangar plays the station music")
+ check(game.phase=="hangar" and game.audio.track==MusicCatalog.STATION and game.audio.music.stream.get_length()>195.0,
+  "The hangar plays the extended Lost Signal recording")
  var checkpoint:Dictionary=SaveStore.read("active")
  check(absf(checkpoint.launch_music.position-launch_cursor)<.3,"The saved flight position survives the station transition")
  game._on_action("depart","")

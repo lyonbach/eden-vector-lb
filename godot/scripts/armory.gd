@@ -73,4 +73,4 @@ static func unlocked_tier(progress: int, speed: bool = false) -> int:
 static func research_help(state) -> String:
 	var names = {"pulse":["Hızlı kapasitör","Güçlü sekme","Çift sekme"],"laser":["Delme +1","Delme +2","Delme +3"],"plasma":["Uzun zincir","Çift zincir","Üçlü zincir"],"magma":["Geniş patlama","Uzun mayın","Sıcak şok"],"microwave":["Geniş dalga","Yavaşlatıcı dalga","Derin delme"],"hybrid":["Özel çekirdek","Özel çekirdek","Özel çekirdek"]}
 	var reached = int(state.level >= 50) + int(state.level >= 80) + int(state.level >= 110)
-	return "AR-GE: " + names[state.weapon_id][reached-1] if reached > 0 else "Sonraki AR-GE: G50 / " + names[state.weapon_id][0]
+	return Loc.t("AR-GE: ") + Loc.t(names[state.weapon_id][reached-1]) if reached > 0 else Loc.t("Sonraki AR-GE: G50 / ") + Loc.t(names[state.weapon_id][0])

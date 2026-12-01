@@ -12,6 +12,7 @@ const STAGE_CINEMATICS = {
 	Vector2i(3, 1): "mining_cost",
 	Vector2i(4, 1): "colony_lights",
 }
+const TRANSMISSION_CINEMATICS = {2: "living_nebula"}
 const COLONY_TRANSPORT_REPLY = "Atlas, ilk nakil gemimiz geçti."
 const COLONY_RELAY_KEY = "4:2"
 const CHAPTER_CINEMATICS = {
@@ -20,6 +21,8 @@ const CHAPTER_CINEMATICS = {
 	29: "nera_voice",
 	39: "nera_legacy",
 	49: "fifty_galaxies",
+	59: "archive_first_lock",
+	69: "orbit_reply",
 }
 const INTRO = [
 	{"title": "17.813 · SON DÜNYA", "text": "Büyük savaşlar Dünya’yı yaşanamaz hâle getirdi. İnsanlığın %97’si savaşlarda, kaynak kıtlığında ve zehirli atmosferde kayboldu. Hayatta kalanlar, gökyüzüne son kez umutla bakıyor.", "image": 0},
@@ -27,17 +30,17 @@ const INTRO = [
 	{"title": "YÜZ GALAKSİLİK YOL", "text": "Geçitleri koruyan kaptanlar, yabancı yaşam ve karanlık kuşaklar yolunu kesecek. Duraklarda kaynaklarını dikkatle kullan. Kaybettiğin gövdeyi onarmak da yeni silahlar kadar pahalı. İnsanlığın son umudu artık senin ellerinde.", "image": 2}
 ]
 
-const CHAPTERS = [
-	["SON DÜNYANIN İZLERİ", "Dünya’nın çevresindeki enkazdan çıkış yolu arıyoruz. Kaynak kadar, hayatta kalan her insan da önemli. İlk haberleşme rölesi, beklediğimizden çok daha uzakta bir insan sinyali yakaladı."],
-	["KARANTİNA FİLOSU", "Yüzyıllardır emir bekleyen savunma makineleri hâlâ geçitleri kapatıyor. Kimlikleri değişmiş, görevleri değişmemiş. İnsan gemilerini tanımayı bırakan bu ağı aşmalıyız."],
-	["YAŞAYAN BULUTSU", "Gaz bulutlarının içindeki hareketlilik bir arıza değil. Maden damarlarının çevresinde gelişen yaşam, keşif filomuzu kendi dünyasına girmiş bir yabancı olarak görüyor."],
-	["KAYIP KOLONİNİN SESİ", "Eski bir insan kolonisinin sinyali bulundu. Bizi kurtarmaya geleceklerini sanırken, onların da bizim kadar yardıma muhtaç olduğunu öğrendik."],
-	["YILDIZ FIRTINASI", "Birbirini izleyen yıldız patlamaları, bilinen rotaları değiştiriyor. Filonun ağır gemileri aynı yolu izleyemiyor. Önce güvenli geçitleri işaretlemeliyiz."],
-	["MADEN SAVAŞLARI", "Kıtlığın yalnızca Dünya’ya ait olmadığını öğrendik. Karteller gemilerimizi ve taşıdığımız madenleri izliyor. Bazı yolların bedeli, geri dönmek kadar ağır."],
-	["UNUTULMUŞ ARŞİV", "Yaşanabilir dünyaların koordinatlarını taşıyan eski bir arşiv bulundu. Veriler parçalanmış; her yeni kayıt insanlığın evine biraz daha yaklaştırıyor."],
-	["FİLONUN BEDELİ", "Uzayan sefer Dünya’daki zamanı tüketiyor. Atlas filosu parçalarını sökerek keşif gemilerini ayakta tutuyor. Artık her kurtarma, sonrakinin mümkün olup olmayacağını belirliyor."],
-	["SON GEÇİTLER", "Yeni yurdun atmosferi doğrulandı. Ama aramızdaki son geçitler, keşif çağından kalma güçlü muhafızlar tarafından korunuyor. Filonun tamamı arkamızda bekliyor."],
-	["YENİ BİR SABAH", "Yolculuğun sonuna yaklaştık. Dünya’ya gönderilecek son koordinatlar hazırlanıyor. Şimdi yalnızca kendi gemimizi değil, arkamızdaki bütün insanları karşıya geçireceğiz."]
+const CHAPTER_TITLES = [
+	"SON DÜNYANIN İZLERİ",
+	"KARANTİNA FİLOSU",
+	"YAŞAYAN BULUTSU",
+	"KAYIP KOLONİNİN SESİ",
+	"YILDIZ FIRTINASI",
+	"MADEN SAVAŞLARI",
+	"UNUTULMUŞ ARŞİV",
+	"FİLONUN BEDELİ",
+	"SON GEÇİTLER",
+	"YENİ BİR SABAH",
 ]
 const ENDING = [
 	{"title": "SON GEÇİT AÇILDI", "text": "Son muhafızın ışıkları söndüğünde, telsizde ilk kez düşman sesi duyulmadı. Atlas filosu karanlıktan birer birer çıktı; gövdeleri yara içindeydi ama motorları hâlâ yanıyordu. Önümüzdeki dünyada sıvı su, solunabilir atmosfer ve verimli toprak vardı. Yüz galaksi boyunca toplanan her mineral, kurtarılan her kapsül ve onarılan her gemi bizi bu ana taşımıştı. Keşif görevi tamamlandı. Şimdi insanlığın geri kalanını eve getirme zamanıydı.", "image": 3},
@@ -47,9 +50,11 @@ const ENDING = [
 
 static func transmission(galaxy: int, state = null) -> Dictionary:
 	var index = clampi(galaxy / 10, 0, 9)
-	var chapter = CHAPTERS[index]
-	var arc = CampaignStory.ARCS[index]
-	var text = "BÖLÜM %d · %s\n\n%s\n\n%s" % [index + 1, chapter[0], arc.open if galaxy % 10 == 0 else chapter[1], Scenario.region_help(galaxy)]
+	var text = Scenario.region_help(galaxy)
+	if galaxy == 2:
+		text = "Kuşağı geçtik. Bulutsudaki canlılar bir öncünün etrafında toplanıyor. Atlas nakli alt koridora yönlendirdi. Keşif ekibi, sürüyü takip edin ve nakille aranızdaki mesafeyi koruyun."
+	elif galaxy % 10 == 0:
+		text = CHAPTER_TITLES[index] + "\n\n" + CampaignStory.ARCS[index].open + "\n\n" + text
 	if state != null:
 		var stats = state.chapter_stats(index)
 		text += "\n\nSEFER KAYDI: %d yardım · %d kapsül · %d konvoy · %d röle. Dünya / Sefer ekranından kaynak gönderebilirsin." % [stats.aid, stats.rescue, stats.escort, stats.relay]
@@ -71,7 +76,7 @@ static func stage_cinematic(galaxy: int, completed_stage: int) -> String:
 	return STAGE_CINEMATICS.get(Vector2i(galaxy, completed_stage), "")
 
 static func transmission_cinematic(galaxy: int) -> String:
-	return "living_nebula" if galaxy == 2 else ""
+	return TRANSMISSION_CINEMATICS.get(galaxy, "")
 
 static func chapter_cinematic(galaxy: int) -> String:
 	return CHAPTER_CINEMATICS.get(galaxy, "")
@@ -93,11 +98,7 @@ static func stage_event(galaxy: int, stage: int) -> Dictionary:
 		"4:1": ["KOLONİNİN IŞIKLARI", "Atlas güç ünitesini koloninin karakoluna ulaştırdı. Yerleşim aydınlandı ve verici yeniden çalışıyor. Koloninin sesinin Dünya’ya ulaşması için yörünge rölesini devreye almalıyız.", 4]
 	}
 	var key = "%d:%d" % [galaxy, stage]
-	if not events.has(key):
-		if galaxy >= 10 and stage == 4 and galaxy % 10 in [0,4,9]:
-			var arc = CampaignStory.ARCS[clampi(galaxy / 10,0,9)]
-			return {"title": "ATLAS / " + CHAPTERS[galaxy / 10][0], "text": arc.clue + "\n\n" + Scenario.region_help(galaxy), "image": arc.image}
-		return {}
+	if not events.has(key): return {}
 	return {"title": events[key][0], "text": events[key][1], "image": events[key][2]}
 
 static func intro_page(index: int) -> Dictionary:

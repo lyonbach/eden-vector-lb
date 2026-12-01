@@ -18,6 +18,9 @@ func check(condition: bool, description: String) -> void:
 	failures += 1
 	push_error("FAIL " + description)
 
+func archive_ids(game) -> Array:
+	return CinematicArchive.entries(int(game.profile.get("cinematic_progress", 0))).map(func(film): return film.id)
+
 func wait_until(condition: Callable, seconds: float) -> void:
 	var deadline := Time.get_ticks_msec() + roundi(seconds * 1000.0)
 	while not condition.call() and Time.get_ticks_msec() < deadline:
@@ -43,14 +46,19 @@ func test() -> void:
 		game._on_action("language", locale)
 		game._on_action("settings_close", "")
 		game._on_action("story_replay", "")
-		check(cinematic.visible and cinematic.player.is_playing(), "Hikâye starts the video in " + locale)
-		check(game.ui.opening_skip.text == Loc.t("ATLA"), "The touch button is localized in " + locale)
+		check(game.ui.screens.cinematic_archive.visible and game.ui.widgets.cinematic_rows.get_child_count() == 1,
+			"A new profile sees only the opening in " + locale)
+		game._on_action("archive_watch", "pod_map")
+		check(not cinematic.visible, "A direct request cannot play a locked film in " + locale)
+		game._on_action("archive_watch", "opening")
+		check(cinematic.visible and cinematic.player.is_playing(), "The archive starts the video in " + locale)
+		check(game.ui.opening_skip.text == ExpeditionText.t("back"), "The touch button is localized in " + locale)
 		check(cinematic.lines.size() == 16 and cinematic.text_at(2.0) != "" and cinematic.text_at(58.0) != "",
 			"All narrator and radio captions are available in " + locale)
 		check(cinematic.text_at(1.5) == "" and cinematic.text_at(5.35) == "", "Cues end in silence")
 		tested_lines.append(cinematic.text_at(2.0))
 		game.ui.opening_skip.pressed.emit()
-		check(game.phase == "menu" and not cinematic.visible and SaveStore.read("active") == existing,
+		check(game.phase == "menu" and game.ui.screens.cinematic_archive.visible and not cinematic.visible and SaveStore.read("active") == existing,
 			"Skipping menu replay leaves the voyage untouched")
 	check(tested_lines.size() == 6 and Array(tested_lines).count(tested_lines[0]) == 1,
 		"The displayed captions use the active language")
@@ -59,9 +67,10 @@ func test() -> void:
 		game.preferences.music = settings[0]
 		game.preferences.sound = settings[1]
 		game._on_action("story_replay", "")
+		game._on_action("archive_watch", "opening")
 		check(cinematic.player.audio_track == settings[2] and (cinematic.player.volume > 0) == (settings[0] or settings[1]),
 			"Movie selects the mix that matches both audio toggles")
-		game.finish_story()
+		game.ui.opening_skip.pressed.emit()
 
 	game.start_run()
 	var run_id: String = game.run.run_id
@@ -117,6 +126,9 @@ func test() -> void:
 	await test_chapter_cinematic(game, cinematic, 29, "nera_voice", "A faint human signal", 32.0, 38.6)
 	await test_chapter_cinematic(game, cinematic, 39, "nera_legacy", "Nera's evacuation route", 19.0, 38.6)
 	await test_chapter_cinematic(game, cinematic, 49, "fifty_galaxies", "shelter screens now show", 18.0, 43.6)
+	await test_chapter_cinematic(game, cinematic, 59, "archive_first_lock", "the first lock", 14.0, 38.6)
+	await test_chapter_cinematic(game, cinematic, 69, "orbit_reply", "confirmed liquid water", 17.5, 38.6)
+	await test_archive(game, cinematic, test_panel)
 	test_panel.queue_free()
 	game.audio.stop_all()
 	game.queue_free()
@@ -130,7 +142,10 @@ func test_pod_map(game, cinematic: OpeningCinematic) -> void:
 	game.run.stage = 1
 	game.run.stage_resolved = true
 	game.set_phase("stage_clear")
+	game.save_game()
+	check(not archive_ids(game).has("pod_map"), "The pod movie stays locked until the Stage 3 transition")
 	game.next_stage()
+	check(archive_ids(game).has("pod_map"), "Entering the movie's real story transition unlocks it")
 	check(game.phase == "story" and game.run.stage == 2 and not game.world.active and game.audio.track.is_empty()
 		and cinematic.visible and cinematic.player.stream.resource_path == "res://assets/cinematics/pod_map.ogv",
 		"Continuing from Lost Pod plays the campaign movie before Stage 3")
@@ -350,8 +365,10 @@ func test_living_nebula(game, cinematic: OpeningCinematic) -> void:
 	game.next_galaxy("keep")
 	check(game.story_kind == "belt_warning" and game.run.in_belt and not cinematic.visible,
 		"The G002 exit still shows the asteroid belt warning")
+	check(not archive_ids(game).has("living_nebula"), "The arrival movie stays hidden during the asteroid belt")
 	game.complete_story()
 	game.complete_route()
+	check(archive_ids(game).has("living_nebula"), "Crossing the belt unlocks the arrival movie")
 	check(game.phase == "story" and game.run.galaxy == 2 and game.run.stage == 0
 		and game.run.belt_completed and not game.run.in_belt and not game.world.active
 		and cinematic.visible and cinematic.movie_id == "living_nebula" and game.audio.track.is_empty(),
@@ -362,8 +379,9 @@ func test_living_nebula(game, cinematic: OpeningCinematic) -> void:
 	var cargo: Dictionary = game.run.cargo.duplicate(true)
 	game.cinematic_enabled = false
 	game.set_phase("menu")
+	Loc.configure("en")
 	check(game.load_game() and game.phase == "story" and not cinematic.visible
-		and not game.ui.widgets.story_body.text.is_empty(), "The arrival retains its written fallback")
+		and game.ui.widgets.story_body.text.contains("lower corridor"), "The arrival fallback describes the same transport route as the film")
 	game.cinematic_enabled = true
 	var captions: Dictionary = {}
 	for locale in Loc.LANGUAGES:
@@ -517,7 +535,10 @@ func test_chapter_cinematic(game, cinematic: OpeningCinematic, galaxy: int, movi
 	var report := CampaignStory.aid_report(game.run, chapter)
 	var cargo: Dictionary = game.run.cargo.duplicate(true)
 	game.set_phase("boss_exit")
+	game.save_game()
+	check(not archive_ids(game).has(movie), "The finale remains locked during the boss exit: " + movie)
 	game.complete_boss_exit()
+	check(archive_ids(game).has(movie), "The finale becomes available at its story transition: " + movie)
 	check(game.phase == "story" and game.story_index == 0 and cinematic.movie_id == movie
 		and cinematic.visible and not game.world.active and game.audio.track.is_empty(),
 		"The final boss starts %s before the aid report and next journey" % movie)
@@ -560,6 +581,54 @@ func test_chapter_cinematic(game, cinematic: OpeningCinematic, galaxy: int, movi
 	game.next_galaxy("current")
 	check(game.run.in_belt and game.story_kind == "belt_warning" and not cinematic.visible,
 		"The next journey starts at the existing asteroid belt warning")
+
+func test_archive(game, cinematic: OpeningCinematic, test_panel = null) -> void:
+	var ids := archive_ids(game)
+	check(ids.size() >= 17 and ids[0] == "opening" and ids[-1] == "orbit_reply",
+		"Movies through G070 are listed in campaign order")
+	var active_path := SaveStore.folder().path_join("active.sav")
+	var profile_path := SaveStore.folder().path_join("profile.sav")
+	var saved := FileAccess.get_sha256(active_path)
+	var progress := FileAccess.get_sha256(profile_path)
+	game.set_phase("menu")
+	Loc.configure("en")
+	game._on_action("story_replay", "")
+	await process_frame
+	var rows: VBoxContainer = game.ui.widgets.cinematic_rows
+	var scroll: ScrollContainer = rows.get_parent()
+	check(rows.get_child(1).get_child(1).text == "G001 · Stage 02 → 03", "The row displays the localized campaign location")
+	var point := scroll.get_global_transform_with_canvas() * (scroll.size * Vector2(.35, .78))
+	var down := InputEventScreenTouch.new()
+	down.position = point; down.pressed = true
+	root.push_input(down, true)
+	for i in 12:
+		var drag := InputEventScreenDrag.new()
+		drag.position = point - Vector2(0, 14 * (i + 1)); drag.relative = Vector2(0, -14)
+		root.push_input(drag, true)
+		await process_frame
+	down = InputEventScreenTouch.new(); down.position = point - Vector2(0, 168)
+	root.push_input(down, true)
+	check(scroll.scroll_vertical > 0 and not cinematic.visible, "Dragging over archive titles scrolls without starting a movie")
+	scroll.scroll_vertical = int(scroll.get_v_scroll_bar().max_value)
+	await process_frame
+	var watch: Button = rows.get_child(-1).get_child(2)
+	var at := watch.get_global_transform_with_canvas() * (watch.size * .5)
+	for pressed in [true, false]:
+		var tap := InputEventScreenTouch.new(); tap.position = at; tap.pressed = pressed
+		root.push_input(tap, true)
+	check(cinematic.visible and cinematic.movie_id == "orbit_reply" and cinematic.text_at(17.5).contains("reserve power"),
+		"A touch replays the chosen film with the selected subtitle language")
+	if cinematic.visible and test_panel != null:
+		test_panel.toggle()
+		check(cinematic.player.paused, "Test help pauses archive replays as well as campaign movies")
+		test_panel.toggle()
+		check(not cinematic.player.paused, "Closing test help resumes the archive replay")
+	if cinematic.visible: await play_ending(cinematic, 38.6)
+	check(game.phase == "menu" and game.ui.screens.cinematic_archive.visible and not cinematic.visible,
+		"Natural replay ending returns to the archive (%s, archive=%s, player=%s, paused=%s)" %
+		[game.phase, game.ui.screens.cinematic_archive.visible, cinematic.visible, cinematic.player.paused])
+	check(FileAccess.get_sha256(active_path) == saved and FileAccess.get_sha256(profile_path) == progress,
+		"Replaying an archive movie preserves the voyage and profile files byte for byte")
 
 func test_colony_transport(game) -> void:
 	var reply := load("res://assets/audio/colony_transport.ogg") as AudioStreamOggVorbis

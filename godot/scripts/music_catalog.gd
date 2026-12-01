@@ -1,8 +1,9 @@
 class_name MusicCatalog
 extends RefCounted
 const LAUNCH := "launch_sequence"
+const STATION := "lost_signal_hangar"
 const FLIGHT_PLAYLIST=["sector_0","digital_dojo","sector_1","sector_7_glitch","sector_2","hyperspace","sector_3","sector_4","sector_5"]
-const IDS=["menu","hangar","boss","belt","sector_0","sector_1","sector_2","sector_3","sector_4","sector_5","digital_dojo","sector_7_glitch","hyperspace","boss_battle_mode","escape","unknown_planet","unknown_planet_boss","particles","anomaly","lost_signal","lightyears_away","dark_caves",LAUNCH,"the_lone_miner"]
+const IDS=["menu","hangar","boss","belt","sector_0","sector_1","sector_2","sector_3","sector_4","sector_5","digital_dojo","sector_7_glitch","hyperspace","boss_battle_mode","escape","unknown_planet","unknown_planet_boss","particles","anomaly","lost_signal","lightyears_away","dark_caves",LAUNCH,"the_lone_miner",STATION]
 static func path(id:String) -> String:
 	return "res://assets/audio/music_ogg/"+(id if IDS.has(id) else "menu")+".ogg"
 

@@ -11,31 +11,32 @@ static func title(event: Dictionary,galaxy: int) -> String:
 	if event.type not in ["surface","cave"]:return str(event.name)+" / "+ExpeditionText.t(event.type)
 	return str(event.name)+" / "+ExpeditionText.t("biome_"+ExpeditionBiomes.profile(event,galaxy).kind)
 
+static func opening_line(event: Dictionary) -> String:
+	return ExpeditionText.t("brief_signal_" + str(event.type))
+
 static func body(state,event: Dictionary) -> String:
-	var target=ExpeditionBiomes.target_count(event)
-	var minimum=int(ExpeditionBiomes.minimum_time(event))
-	var limit=int(event.duration)
-	var goal="";var method="";var danger=""
+	var paragraphs: PackedStringArray = [opening_line(event)]
+	var minimum := ceili(ExpeditionBiomes.minimum_time(event))
 	match str(event.type):
-		"surface","cave":
-			goal=ExpeditionText.t("scan_goal")%[target,minimum]
-			method=ExpeditionText.t("scan_method")%limit
-			danger=ExpeditionText.t(event.type+"_danger")
-			if int(event.get("challenge",0))>=1:danger+="\n"+ExpeditionText.t("challenge_help")
+		"surface", "cave":
+			var survey := ExpeditionText.t("brief_survey") % [ExpeditionBiomes.target_count(event), minimum, int(event.duration)]
+			paragraphs.append(survey + " " + ExpeditionText.t("brief_terrain_" + event.type))
 		"rescue":
-			var dest=destination(state)
-			goal=ExpeditionText.t("rescue_goal")%[captain(state),dest/10+1,dest%10+1]
-			method=ExpeditionText.t("rescue_method")%minimum
-			danger=ExpeditionText.t("friendly_danger")
+			paragraphs.append(ExpeditionText.t("brief_rescue") % [captain(state), minimum])
 		"probe":
-			goal=ExpeditionText.t("probe_goal")%limit
-			method=ExpeditionText.t("probe_help")
-			danger=ExpeditionText.t("friendly_danger")
-	var reward=ExpeditionBiomes.reward(event,state.galaxy)
-	var reward_detail = ExpeditionText.t("gear_unknown_reward")
-	if reward in ExpeditionLog.available_gears(state):
-		reward_detail = ExpeditionText.t(reward) + "\n" + ExpeditionText.t(reward + "_help")
-	return ExpeditionText.t("objective_title")+"\n"+goal+"\n\n"+ExpeditionText.t("method_title")+"\n"+method+"\n\n"+ExpeditionText.t("danger_title")+"\n"+danger+"\n\n"+ExpeditionText.t("reward_title")+" · +1 XENIT\n"+reward_detail+"\n\n"+ExpeditionText.t("salvage_help")
+			paragraphs.append(ExpeditionText.t("brief_probe"))
+	var reward := ExpeditionBiomes.reward(event,state.galaxy)
+	var detail := ExpeditionText.t("brief_blueprint")
+	if ExpeditionLog.available_gears(state).has(reward):
+		detail = ExpeditionText.t("brief_known_gear") % [ExpeditionText.t(reward), ExpeditionText.t(reward + "_help")]
+	paragraphs.append(ExpeditionText.t("brief_reward") + " " + detail)
+	if event.type == "rescue":
+		var dest := destination(state)
+		var follow := ExpeditionText.t("brief_rescue_occupied")
+		if state.exploration.passenger.is_empty():
+			follow = ExpeditionText.t("brief_rescue_follow") % [dest / 10 + 1, dest % 10 + 1]
+		paragraphs.append(follow)
+	return "\n\n".join(paragraphs)
 
 static func status(world) -> String:
 	var e:Dictionary=world.run.exploration.activity

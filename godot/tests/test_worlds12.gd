@@ -26,8 +26,15 @@ func tests():
     geometries[p.id]=true
    for locale in ExpeditionText.LOCALES:
     Loc.configure(locale);var body=MissionBriefing.body(state,event)
-    check(body.contains(ExpeditionText.t("objective_title")) and body.contains(ExpeditionText.t("danger_title")) and body.contains(ExpeditionText.t("reward_title")),"Brief has actionable objectives, danger and gear explanation: "+locale)
-    check(not body.contains("%d") and not body.contains("%s"),"All destination/count placeholders are resolved: "+locale)
+    var expected: String
+    if event.type=="rescue":
+     expected=ExpeditionText.t("brief_rescue")%[MissionBriefing.captain(state),int(event.min_duration)]
+     check(body.contains("+2 ") and body.contains("G%03d"%(MissionBriefing.destination(state)/10+1)),"Rescue names the actual colony and its follow-up reward: "+locale)
+    else:
+     expected=ExpeditionText.t("brief_survey")%[event.target,int(event.min_duration),int(event.duration)]
+     check(body.contains(ExpeditionText.t("brief_terrain_"+event.type)),"Survey explains its actual collision hazards: "+locale)
+    check(body.begins_with(MissionBriefing.opening_line(event)) and body.contains(expected) and body.contains(ExpeditionText.t("brief_reward")),"Brief embeds real objectives and Xenite use in the narrative: "+locale)
+    check(not body.contains("%d") and not body.contains("%s") and not body.contains(ExpeditionText.t(ExpeditionBiomes.reward(event,g))),"Brief resolves placeholders and withholds the undiscovered module: "+locale)
   for cave in [false,true]:
    for biome in 6:
     var p=ExpeditionBiomes.profile({"type":"cave" if cave else "surface","biome":biome,"seed":Campaign.encounter_seed(g,biome,7)},g)
@@ -46,6 +53,16 @@ func tests():
     check(valid,"No sealed cave or unreachable surface lane: G%d/%s/%d"%[g+1,"cave" if cave else "surface",biome])
     check(smooth,"Terrain cannot jump into a ship between physics steps: G%d/%s/%d"%[g+1,"cave" if cave else "surface",biome])
  check(kinds.size()==12 and geometries.size()==200,"The campaign actually uses all twelve biome families and 200 survey maps")
+ for locale in ExpeditionText.LOCALES:
+  Loc.configure(locale)
+  var state=RunState.create();state.galaxy=2;state.route=2;state.stage=1
+  state.exploration.passenger={"name":"Ada Voss"}
+  var rescue=MissionBriefing.body(state,ExpeditionLog.offer(state))
+  check(rescue.contains(ExpeditionText.t("brief_rescue_occupied")) and not rescue.contains("+2 "),"Brief does not promise an escort bonus when the slot is occupied: "+locale)
+  var probe={"type":"probe","duration":36.0}
+  check(MissionBriefing.body(state,probe).contains(ExpeditionText.t("brief_probe")),"Earth cargo briefing explains the cost of losing the probe: "+locale)
+  ExpeditionLog.unlock(state,"broadside")
+  check(MissionBriefing.body(state,probe).contains(ExpeditionText.t("broadside_help")),"The briefing explains an already known reward: "+locale)
  Loc.configure("tr")
  for g in [0,10,20,49,99]:
   for kind in ["surface","cave"]:

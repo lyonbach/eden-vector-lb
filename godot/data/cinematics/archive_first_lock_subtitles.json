@@ -1,0 +1,58 @@
+{
+  "timings": [
+    [
+      0.92,
+      6.722
+    ],
+    [
+      11.38,
+      16.79
+    ],
+    [
+      20.64,
+      23.205
+    ],
+    [
+      31.94,
+      37.242
+    ]
+  ],
+  "languages": {
+    "tr": [
+      "Depo düştü. Yükü geri alıyoruz.\nVericilerimizdeki borç işaretlerini siliyoruz.",
+      "Defter bizi eski bir keşif arşivine götürüyor.\nKoordinatlar parçalara ayrılmış.",
+      "Her parça başka bir kasada kilitli.",
+      "Kasalardan biri yanıt veriyor.\nKeşif ekibi, bizi ilk kilide götürün."
+    ],
+    "en": [
+      "The depot is down. Cargo is coming back.\nWe’re clearing the debt tags from our beacons.",
+      "The ledger points to an old survey archive.\nThe coordinates are split.",
+      "Each fragment is sealed\nin a different vault.",
+      "One vault is responding.\nScouts, take us to the first lock."
+    ],
+    "it": [
+      "Il deposito è caduto. Recuperiamo il carico.\nCancelliamo i contrassegni di debito dai nostri radiofari.",
+      "Il registro indica un vecchio archivio di ricognizione.\nLe coordinate sono divise in frammenti.",
+      "Ogni frammento è custodito\nin un caveau diverso.",
+      "Un caveau sta rispondendo.\nRicognitori, portateci alla prima serratura."
+    ],
+    "de": [
+      "Das Depot ist gefallen. Wir holen die Fracht zurück.\nWir löschen die Schuldmarken unserer Sender.",
+      "Das Logbuch weist auf ein altes Erkundungsarchiv.\nDie Koordinaten sind aufgeteilt.",
+      "Jedes Fragment ist in einer anderen\nKammer eingeschlossen.",
+      "Eine Kammer antwortet.\nSpäher, bringt uns zur ersten Schleuse."
+    ],
+    "es": [
+      "El depósito ha caído. Recuperamos la carga.\nBorramos las marcas de deuda de nuestras balizas.",
+      "El registro señala un antiguo archivo de exploración.\nLas coordenadas están divididas.",
+      "Cada fragmento está sellado\nen una cámara distinta.",
+      "Una cámara está respondiendo.\nExploradores, llévennos a la primera esclusa."
+    ],
+    "ru": [
+      "Склад пал. Мы возвращаем груз.\nСтираем долговые метки с наших маяков.",
+      "Из журнала узнали о старом архиве разведки.\nКоординаты разбиты на части.",
+      "Каждый фрагмент запечатан\nв отдельном хранилище.",
+      "Одно хранилище отвечает.\nРазведчики, ведите нас к первому шлюзу."
+    ]
+  }
+}

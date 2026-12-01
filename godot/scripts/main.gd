@@ -45,7 +45,9 @@ func _ready() -> void:
 		get_window().size = Vector2i(1280, 590)
 	get_tree().auto_accept_quit = false
 	if profiles_enabled: PlayerProfiles.cleanup()
-	profile = CampaignProfile.normalize({} if profiles_enabled else SaveStore.read("profile"))
+	var saved_profile := {} if profiles_enabled else SaveStore.read("profile")
+	profile = CampaignProfile.normalize(saved_profile)
+	if not profiles_enabled: profile.cinematic_progress = CinematicArchive.restore_progress(saved_profile, "", true)
 	var saved_preferences = SaveStore.read("preferences")
 	for key in ["sound", "haptics", "parallax", "shake"]: preferences[key] = bool(saved_preferences.get(key, true))
 	preferences.music = bool(saved_preferences.get("music", preferences.sound))
@@ -126,7 +128,6 @@ func set_phase(next: String) -> void:
 	audio.suspend(next == "paused" or not window_focused)
 	haptics.suspend(next in ["paused", "menu", "story", "hangar"] or not window_focused)
 	if next == "menu":
-		painter.selected_ship = selected_ship
 		audio.set_track("menu", leaving_cinematic)
 		update_continue_label()
 		ui.update_settings()
@@ -135,7 +136,8 @@ func set_phase(next: String) -> void:
 		ui.select_ship(selected_ship)
 		ui.show_player_name(player_name)
 	elif next == "hangar":
-		audio.set_track("hangar", leaving_cinematic); ui.update_hangar(run)
+		audio.set_track(MusicCatalog.STATION, true)
+		ui.update_hangar(run)
 	elif next == "flight":
 		audio.set_track(MusicCatalog.flight(run,world.boss_spawned,audio.launch_finished), leaving_cinematic)
 	elif next == "story":
@@ -218,6 +220,15 @@ func load_game(slot: String = "active") -> bool:
 		run.stage = 1; run.route = 0; run.route_time = 0; run.cleared_stages = maxi(1, run.cleared_stages)
 		world.reset_field(); saved_phase = "hangar"
 	story_index = clampi(int(data.get("story_index", 0)), 0, 2); story_kind = str(data.get("story_kind", "intro")); story_target = str(data.get("story_target", "flight")); story_payload = data.get("story_payload", {}).duplicate()
+	if saved_phase == "story" and story_kind == "chapter":
+		var pages = CampaignStory.resolution(run, false)
+		if not pages.is_empty():
+			story_payload["pages"] = pages
+			story_index = mini(story_index, pages.size() - 1)
+	elif saved_phase == "story" and story_kind == "event" and run.galaxy >= 10:
+		if str(story_payload.get("title", "")).begins_with("ATLAS / ") and Story.stage_event(run.galaxy, run.stage - 1).is_empty():
+			# An old save can still be paused on one of the removed repeat messages.
+			saved_phase = "flight"
 	if not saved_phase in ["flight", "paused", "hangar", "boss_exit", "stage_clear", "galaxy_clear", "victory", "defeat", "game_over", "story"]: saved_phase = "flight"
 	if saved_phase == "boss_exit": outcome_left = .75 if run.stage==9 else 2.5
 	set_phase("paused" if saved_phase == "flight" else saved_phase)
@@ -427,7 +438,7 @@ func _on_action(command: String, argument: String) -> void:
 		"scores_close": ui.screens.scores.hide()
 		"ship":
 			if phase!="menu" or not ui.screens.new_game.visible or not profile.ships.has(argument): return
-			selected_ship = argument; painter.selected_ship = argument; ui.select_ship(argument)
+			selected_ship = argument; show_menu_ship(argument); ui.select_ship(argument)
 		"start":
 			if phase == "menu": ui.show_new_game(selected_difficulty,profile.ships,selected_ship)
 		"new_ship_page":
@@ -442,13 +453,25 @@ func _on_action(command: String, argument: String) -> void:
 				ui.localize_visible()
 		"confirm_start": start_run()
 		"story_next", "story_skip":
+			if phase == "menu" and ui.opening.visible:
+				ui.opening.stop_playback()
+				audio.set_track("menu", true)
+				return
 			if phase != "story": return
 			var chapter_movie := story_kind == "chapter" and ui.opening.visible
 			if (command == "story_next" or chapter_movie) and story_index < story_page_count() - 1:
 				story_index += 1; set_phase("story"); save_game()
 			else: finish_story()
 		"story_replay":
-			if phase == "menu": start_intro("menu")
+			if phase == "menu": show_cinematic_archive()
+		"archive_watch":
+			if phase != "menu" or not ui.screens.cinematic_archive.visible or ui.opening.visible: return
+			if not CinematicArchive.entries(int(profile.get("cinematic_progress", 0))).any(func(film): return film.id == argument): return
+			if cinematic_enabled and ui.show_cinematic(argument, preferences, window_focused, true): audio.set_track("")
+			elif argument == "opening": start_intro("menu")
+			else: ui.toast("VİDEO AÇILAMADI")
+		"archive_close":
+			if phase == "menu" and not ui.opening.visible: ui.screens.cinematic_archive.hide()
 		"cancel_start": ui.screens.confirm_new.hide()
 		"next_stage": next_stage()
 		"next_galaxy": next_galaxy(argument)
@@ -470,7 +493,7 @@ func _on_action(command: String, argument: String) -> void:
 			if replacement_fleet and phase == "defeat":
 				ui.select_replacement_ship(fleet_ids()[fleet_index])
 			elif phase == "menu" and not fleet_preview:
-				selected_ship = fleet_ids()[fleet_index]; painter.selected_ship = selected_ship; ui.select_ship(selected_ship)
+				selected_ship = fleet_ids()[fleet_index]; show_menu_ship(selected_ship); ui.select_ship(selected_ship)
 			else: return
 			close_fleet()
 		"fleet_close": close_fleet()
@@ -623,10 +646,12 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	match key:
 		KEY_ESCAPE, KEY_P:
 			if key == KEY_ESCAPE and phase == "story" and ui.opening.visible: finish_story()
+			elif key == KEY_ESCAPE and phase == "menu" and ui.opening.visible: _on_action("story_skip", "")
 			elif ui.screens.settings.visible:ui.screens.settings.hide()
 			elif ui.screens.profile_delete.visible:_on_action("profile_delete_cancel","")
 			elif ui.screens.profiles.visible:_on_action("profiles_close","")
 			elif ui.screens.scores.visible:ui.screens.scores.hide()
+			elif ui.screens.cinematic_archive.visible: _on_action("archive_close", "")
 			elif ui.screens.discovery.visible:_on_action("discovery_decline","")
 			elif ui.screens.saves.visible:ui.screens.saves.hide()
 			elif ui.screens.exploration.visible:ui.screens.exploration.hide()
@@ -696,6 +721,7 @@ func finish_story() -> void:
 
 func complete_story() -> void:
 	set_phase(story_target)
+	if story_target == "menu": show_cinematic_archive()
 	if run != null and story_target != "menu":
 		save_game(true)
 		if story_target == "flight": show_route_banner()
@@ -705,14 +731,18 @@ func story_page_count() -> int:
 
 func show_story_page() -> void:
 	var page = Story.intro_page(story_index) if story_kind == "intro" else Story.ending_page(story_index, run) if story_kind == "ending" else story_payload.pages[story_index] if story_kind == "chapter" else story_payload if story_kind in ["event", "belt_warning","expedition_brief","expedition_result","arrival"] else Story.transmission(run.galaxy, run)
-	if story_kind=="expedition_result" and story_payload.has("after_event"):
+	if story_kind=="expedition_brief" and ExpeditionLog.active(run):
+		page=story_payload.duplicate()
+		page.title=MissionBriefing.title(run.exploration.activity,run.galaxy)
+		page.text=MissionBriefing.body(run,run.exploration.activity)
+	elif story_kind=="expedition_result" and story_payload.has("after_event"):
 		page=story_payload.duplicate(true)
 		page.title=ExpeditionText.t("success" if story_payload.after_success else "failure")
 		page.text=MissionAftermath.result(run,story_payload.after_event,story_payload.after_success,story_payload.after_before)
 	elif story_kind=="arrival" and story_payload.has("after_arrival"):
 		page=story_payload.duplicate(true);page.title=ExpeditionText.t("rescue")
 		page.text=MissionAftermath.arrival(run,story_payload.after_arrival,story_payload.after_before)
-	ui.show_story(page, story_index + 1, story_page_count())
+	ui.show_story(page)
 	if story_kind=="expedition_brief" and ExpeditionLog.active(run):ui.show_site_illustration(world)
 
 func snapshot_data() -> Dictionary:
@@ -755,6 +785,9 @@ func show_profiles() -> void:
 	var players = PlayerProfiles.rows()
 	ui.show_profiles(players, player_id, players.is_empty() and PlayerProfiles.has_legacy_progress())
 
+func show_cinematic_archive() -> void:
+	ui.show_cinematic_archive(CinematicArchive.entries(int(profile.get("cinematic_progress", 0))))
+
 func hide_profile_keyboard() -> void:
 	if DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD):
 		DisplayServer.virtual_keyboard_hide()
@@ -772,6 +805,7 @@ func activate_player(player: Dictionary) -> void:
 	selected_ship = "kestrel"
 	var saved = {} if player_id.is_empty() else SaveStore.read("profile", player_id)
 	profile = CampaignProfile.normalize(saved)
+	if not player_id.is_empty(): profile.cinematic_progress = CinematicArchive.restore_progress(saved, player_id, false)
 	var options = {} if player_id.is_empty() else SaveStore.read("preferences", player_id)
 	selected_difficulty = Difficulty.allowed(Difficulty.preference(options),profile)
 	pending_player_deletion = ""
@@ -784,12 +818,20 @@ func update_continue_label() -> void:
 	ui.update_campaign_preview(active)
 	ui.widgets.continue_button.disabled = active.is_empty()
 	var id = str(active.get("run",{}).get("ship_id",""))
-	if phase=="menu" and Catalog.valid_ship(id):painter.selected_ship=id
-	ui.widgets.continue_button.text = "DEVAM · " + Catalog.ship_spec(id).title if Catalog.valid_ship(id) else "DEVAM"
+	if phase == "menu":
+		show_menu_ship(id if Catalog.valid_ship(id) else selected_ship)
+	ui.widgets.continue_button.text = "OTURUMA DEVAM"
+
+func show_menu_ship(id: String) -> void:
+	painter.selected_ship = id
+	ui.widgets.menu_model.text = Catalog.ship_spec(id).title
 
 func record_progress() -> void:
 	if run == null or (profiles_enabled and player_id.is_empty()): return
 	PilotLog.observe(profile,run)
+	if not run.practice or not profiles_enabled:
+		var reached := CinematicArchive.checkpoint(run.galaxy, run.stage, run.stage_resolved, run.in_belt, phase, story_kind)
+		profile.cinematic_progress = maxi(int(profile.get("cinematic_progress", 0)), reached)
 	SaveStore.write("profile",profile,player_id)
 
 func fleet_ids() -> Array:

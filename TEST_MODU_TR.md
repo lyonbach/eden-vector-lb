@@ -1,4 +1,4 @@
-# Galaxy Miner 1.9.20 — F6 hızlı ilerleme testi
+# Galaxy Miner 1.9.21 — F6 hızlı ilerleme testi
 
 GitHub’da `codex/cinematics-1-9-20` dalını seç, **Code → Download ZIP** ile projeyi indir ve ZIP’i aç. Özel depoya erişebilen bir GitHub hesabı ve Godot 4.7.2 gerekir.
 
@@ -6,7 +6,7 @@ GitHub’da `codex/cinematics-1-9-20` dalını seç, **Code → Download ZIP** i
 - Windows: **GalaxyMiner-F6-Test.bat** dosyasını aç. Godot çalıştırıcısını proje köküne **Godot.exe** adıyla koy veya PATH üzerinde `godot` olarak bulundur.
 - Diğer sistemler: proje kökünden `godot --path godot --script res://tools/flow_test_session.gd`.
 
-Pencere başlığında **Galaxy Miner 1.9.20 — Akış Testi / F6** görünmeli. İlk kullanımda gerekirse Godot editöründe `godot/project.godot` projesini içe aktar.
+Pencere başlığında **Galaxy Miner 1.9.21 — Akış Testi / F6** görünmeli. İlk kullanımda gerekirse Godot editöründe `godot/project.godot` projesini içe aktar.
 
 ## Kontroller
 
@@ -37,6 +37,8 @@ Mac’te **play-godot.command**, Windows’ta **GalaxyMiner-Windows.bat** normal
 G010, G020, G030, G040 ve G050’nin son boss karşılaşmasından sonra bölüm sinematiği oynar. Film bittiğinde veya atlandığında kişisel yardım raporuna dönülür.
 
 Açılış sinematiği test modunda yeni sefer başında da oynar. HİKÂYE menüsünden tekrar izleyebilirsin. İlk galakside 3., 6. ve 10. bölümler başlamadan önce birer sinematik daha oynar. İkinci galakside Orvex’in İşareti Kayıp Kapsül’ün sonunda, Uzakta Bir Koloni Atlas Konvoyu’nun sonunda ve Karantina Kodu son Haberleşme Rölesi’nin sonunda oynar. Orvex yenilince galaksi tamamlama ekranında koloninin telsiz cevabı duyulur. Asteroid kuşağı bitince Canlı Bulutsu oynar ve G003 hangarı açılır. G004’te 2. bölümü bitirince Damarın Bedeli oynar, ardından ilk Maden Karteli görevi başlar. G005’te 2. bölüm tamamlandığında, Haberleşme Rölesi görevinden önce Koloninin Işıkları oynar. F6/ATLA videoyu geçer. F2 paneli videoyu duraklatır.
+
+G010 ile G070 arasındaki her onuncu galaksinin finalinde bölüm sinematiği oynar. Arşivin İlk Kilidi G060’ta, Yörüngeden Gelen Yanıt G070’te açılır.
 
 ## Kilitli ileri zorluklar
 

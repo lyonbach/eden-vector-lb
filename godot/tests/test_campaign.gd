@@ -227,8 +227,11 @@ func test_story_pacing(main) -> void:
 	main.next_stage()
 	check(main.phase == "flight" and main.run.stage == 3 and not main.ui.opening.visible,
 		"The relay result continues directly to the next mission without a movie")
-	check(Story.stage_event(4, 4).is_empty() and Story.stage_event(9, 4).is_empty()
-		and not Story.stage_event(14, 4).is_empty(), "Only first-chapter discovery repeats are removed")
+	var repeated_discoveries := 0
+	for galaxy in range(10, Campaign.GALAXIES):
+		if not Story.stage_event(galaxy, 4).is_empty(): repeated_discoveries += 1
+	check(repeated_discoveries == 0 and not Story.stage_event(0, 4).is_empty(),
+		"Repeated discoveries are removed while the authored stage transitions remain")
 	var state := RunState.create()
 	state.galaxy = 4
 	check(CampaignStory.resolution(state)[0].text.contains("kendi vericisiyle"), "G005 accounts for a skipped relay")
@@ -240,6 +243,25 @@ func test_story_pacing(main) -> void:
 	check(pages.size() == 2 and pages[0].text.contains("sivil nakil") and pages[1].text == CampaignStory.aid_report(state, 0),
 		"G010 pairs a new civilian transport outcome with the existing personalized aid report")
 	check(state.story_state.outcomes["0"] == pages[0].text + "\n\n" + pages[1].text, "Both chapter pages are recorded in the voyage log")
+	check(not pages[1].title.contains("BÖLÜM") and Story.transmission(10).text.contains("ilk nakli yolda")
+		and Story.transmission(11).text == Scenario.region_help(11), "Only a chapter arrival brings its new story and the aid report has a distinct title")
+	state.galaxy = 54
+	check(CampaignStory.resolution(state)[0].text.contains("sevkiyat izi") and Story.chapter_cinematic(59) == "archive_first_lock",
+		"The freight lead precedes the archive reveal")
+	state.galaxy = 64
+	check(CampaignStory.resolution(state)[0].text.contains("olabileceğine") and Story.chapter_cinematic(69) == "orbit_reply",
+		"The archive supplies a lead until the orbital film confirms the measurements")
+	state.galaxy = 69
+	check(CampaignStory.resolution(state)[0].text.contains("doğruladı") and Story.transmission(70).text.contains("motoru konvoya"),
+		"The confirmed atmosphere and donated engine carry forward into the next route")
+	var old_snapshot: Dictionary = main.snapshot_data()
+	state.galaxy = 14; state.stage = 5
+	old_snapshot.run = state.serialize()
+	old_snapshot.phase = "story"; old_snapshot.story_kind = "event"; old_snapshot.story_target = "flight"
+	old_snapshot.story_index = 0; old_snapshot.story_payload = {"title":"ATLAS / KARANTİNA FİLOSU", "text":"Eski tekrar", "image":0}
+	SaveStore.write("active", old_snapshot, main.player_id)
+	check(main.load_game() and main.phase == "paused" and main.run.galaxy == 14 and main.run.stage == 5,
+		"Loading a removed story repeat resumes the same stage without replaying the old message")
 
 func check_unresolved(state: RunState, first: bool) -> void:
 	if first: check(not state.advance_stage() and not state.advance_galaxy(), "Unresolved boss encounters cannot advance the campaign")

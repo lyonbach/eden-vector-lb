@@ -66,12 +66,19 @@ func tests() -> void:
 	check(SaveStore.read("manual", mert) == saved and SaveSlots.rows(mert)[2].name == "Mert’s checkpoint", "Manual saves and their names migrate")
 	play("continue")
 	check(game.run.ship_id == "aegis" and game.run.score == 275 and game.run.fleet_risk, "Older saves retain their historical fleet rules")
+	game.run.stage = 2
 	game.save_game()
 	play("menu")
+	play("story_replay")
+	check(game.ui.widgets.cinematic_rows.get_child_count() == 2, "The first pilot can see the story point reached in their own campaign")
+	play("archive_close")
 
 	var nova = create_player("Nova")
 	check(nova != mert and game.run == null and game.world.run == null and game.selected_difficulty == "standard", "Switching clears live pilot state and loads the new default")
 	check(not game.has_manual_save() and SaveStore.read("active", nova).is_empty() and game.profile.best_score == 0, "New pilot has no inherited progress or saves")
+	play("story_replay")
+	check(game.ui.widgets.cinematic_rows.get_child_count() == 1, "A new pilot does not inherit the first pilot's unlocked films")
+	play("archive_close")
 	play("profiles")
 	game.ui.widgets.player_input.text = " nOvA "
 	play("profile_create")
@@ -113,6 +120,12 @@ func tests() -> void:
 	play("load_named", "2")
 	check(game.run != null and game.run.score == 275 and SaveSlots.rows(mert)[0].data.is_empty() and game.ui.save_name_drafts.is_empty(), "Returning to the first pilot restores their own save and clears old slot drafts")
 	play("menu")
+	play("story_replay")
+	check(game.ui.widgets.cinematic_rows.get_child_count() == 2, "Loading an older named save does not relock a film already reached by this pilot")
+	play("archive_close")
+	var legacy_unlocks := CinematicArchive.entries(CinematicArchive.restore_progress({"stages": 20}, "legacy-test", false))
+	check(legacy_unlocks.any(func(film): return film.id == "quarantine_code")
+		and not legacy_unlocks.any(func(film): return film.id == "living_nebula"), "Legacy progress never infers an untraveled asteroid belt")
 
 	for index in Difficulty.ORDER.size():
 		var mode = Difficulty.ORDER[index]
@@ -153,6 +166,8 @@ func tests() -> void:
 	check(game.player_id.is_empty() and game.ui.screens.profiles.visible and PlayerProfiles.leaderboard().is_empty(), "Deleting the active pilot returns to the picker and clears their score")
 	var fresh = create_player("Mert")
 	check(fresh != mert and SaveStore.read("active", fresh).is_empty(), "Reusing a deleted nickname never resurfaces its previous save")
+	play("story_replay")
+	check(game.ui.widgets.cinematic_rows.get_child_count() == 1, "Reusing a deleted nickname never restores its old film archive")
 	game.queue_free()
 	await process_frame
 

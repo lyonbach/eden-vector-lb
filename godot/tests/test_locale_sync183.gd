@@ -19,6 +19,11 @@ func test() -> void:
 	world.set_physics_process(false); world.set_process(false)
 	for locale in Loc.LANGUAGES:
 		Loc.configure(locale)
+		ui.set_phase("menu")
+		ui.rebuild()
+		ui.localize_visible()
+		await process_frame
+		check(ui.widgets.menu_headline.text == ExpeditionText.t("menu_mission") and ui.widgets.menu_headline.get_visible_line_count() == 2, locale + " fits both lines of the Atlas menu headline")
 		for i in headings.size():
 			var source = "%02d / %s" % [i + 1, headings[i]]
 			check(Loc.t(source) == "%02d / %s" % [i + 1, Loc.t(headings[i])], locale + " translates numbered hangar heading " + source)
@@ -34,6 +39,8 @@ func test() -> void:
 		ui.set_phase("flight"); ui.update_hud(run, world); ui.localize_visible()
 		check(ui.widgets.objective.text == Loc.t("HESAPLAŞMA") + " · " + Loc.t("BOSS’U ETKİSİZ HÂLE GETİR"), locale + " boss HUD follows selected language")
 		ui.set_phase("hangar"); ui.update_hangar(run)
+		ui.select_hangar_tab("weapons")
+		check(ui.widgets.switch_weapon.text == ExpeditionText.t("change_weapon") and ui.widgets.switch_side.text == ExpeditionText.t("change_weapon"), locale + " names both weapon-switch controls explicitly")
 		for key in ui.hangar_pages:
 			ui.select_hangar_tab(key); ui.localize_visible()
 			for node in ui.hangar_pages[key].find_children("*", "Label", true, false):

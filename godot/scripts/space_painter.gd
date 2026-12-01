@@ -12,11 +12,13 @@ var stars: Array = []
 var light: GradientTexture2D
 var shade: GradientTexture2D
 var damage_gradient: GradientTexture2D
+var menu_plume: Texture2D
 var fireball = preload("res://assets/fx/fireball-v1.png")
 var player_thrust := 0.34
 const Passage = preload("res://scripts/rock_passage.gd")
 const Encounters = preload("res://scripts/encounter_visuals.gd")
 const Fittings = preload("res://scripts/ship_fittings.gd")
+const Atlas = preload("res://scripts/atlas_ui.gd")
 const ENEMY_VISUAL_SCALE := 1.16
 const ROCK_IMPACT_SCALE := 1.55
 const FLYBY_DUST_COUNT := 25
@@ -60,6 +62,7 @@ func _ready() -> void:
 	damage_gradient.gradient = edge
 	damage_gradient.width = 4; damage_gradient.height = 64
 	damage_gradient.fill_from = Vector2.ZERO; damage_gradient.fill_to = Vector2.DOWN
+	menu_plume = make_menu_plume()
 
 func _process(dt: float) -> void:
 	if mode != "paused": clock += dt
@@ -410,10 +413,43 @@ static func exhaust_strength(horizontal_speed: float) -> float:
 	var speed = clampf(horizontal_speed, -1, 1)
 	return lerpf(.34, .82 if speed >= 0 else .12, absf(speed))
 
+static func make_menu_plume() -> Texture2D:
+	var size := Vector2i(160, 40)
+	var image := Image.create_empty(size.x, size.y, false, Image.FORMAT_RGBA8)
+	for x in size.x:
+		var distance := 1.0 - float(x) / (size.x - 1)
+		var spread := lerpf(.26, .69, sqrt(distance))
+		var decay := exp(-distance * 3.8) * (1.0 - smoothstep(.57, 1.0, distance))
+		for y in size.y:
+			var offset := (float(y) + .5) / size.y * 2.0 - 1.0
+			var density := exp(-pow(offset / spread, 2.0) * 2.0)
+			var filament := .89 + .11 * sin(distance * 45.0 + offset * 9.0)
+			image.set_pixel(x, y, Color(1, 1, 1, density * decay * filament))
+	return ImageTexture.create_from_image(image)
+
+func draw_menu_exhaust(engine: Vector2, tint: Color, alpha: float) -> void:
+	var beat := clock * 9.0 + engine.y * .09
+	var length := 99.0 + sin(beat) * 6.0 + sin(beat * 1.63) * 3.0
+	var drift := sin(beat * .62) * 1.8
+	var exhaust := Color("7dceff").lerp(tint, .39)
+	var throat := Color("d8f4ff").lerp(tint, .15)
+	glow(engine - Vector2(8, 0), 19, exhaust, alpha * .36)
+	draw_texture_rect(menu_plume, Rect2(engine.x - length, engine.y - 15 + drift, length + 4, 30), false, Color(exhaust, alpha * .56))
+	draw_texture_rect(menu_plume, Rect2(engine.x - length * .71, engine.y - 7.5 - drift * .35, length * .71 + 4, 15), false, Color(throat, alpha * .62))
+	draw_texture_rect(menu_plume, Rect2(engine.x - 30, engine.y - 3, 34, 6), false, Color("f4fcff", alpha * .92))
+	for i in 4:
+		var age := fposmod(clock * (1.6 + i * .18) + .31 * i + engine.y * .013, 1.0)
+		var at := engine - Vector2(15 + age * length, sin(i * 4.1 + age * 3.0) * (2 + age * 7))
+		var lightness := sin(age * PI) * (1.0 - age) * alpha * .38
+		draw_texture_rect(menu_plume, Rect2(at.x - 10 - age * 9, at.y - 2, 14 + age * 9, 4), false, Color(exhaust, lightness))
+
 func ship(id: String, at: Vector2, scale_factor: float, rotation: float, alpha: float = 1.0, thrust: float = .34) -> void:
 	var spec: ShipSpec = Catalog.ship_spec(id)
 	draw_set_transform(at, rotation, Vector2.ONE * scale_factor)
 	for engine in (HumanFleet.engines(id) if spec.art.resource_path.ends_with("_v2.webp") else [Vector2(-106,-27),Vector2(-106,27)]):
+		if mode == "menu":
+			draw_menu_exhaust(engine, spec.accent, alpha)
+			continue
 		var side=signf(engine.y);var y=engine.y;var rear=engine.x
 		var length = 35 + 103 * thrust + sin(clock * 42 + side) * (2.5 + thrust * 4)
 		var width = 6 + 6 * thrust
@@ -436,7 +472,7 @@ func draw_space(size: Vector2) -> void:
 	var region = galaxy % 6
 	var course = current_course()
 	var orbital = parallax_enabled and course.landmark == "wreck" and mode in ["flight", "boss_exit", "paused"]
-	var background: Texture2D = backgrounds[3 if orbital else course.image]
+	var background: Texture2D = backgrounds[0 if mode == "menu" else (3 if orbital else course.image)]
 	# Composed orbital scenes and Dyson scenes start from an empty star field.
 	var source = Rect2(Vector2.ZERO, background.get_size())
 	if orbital or course.landmark == "dyson": source.size.x *= .43
@@ -467,10 +503,31 @@ func draw_space(size: Vector2) -> void:
 	if parallax_enabled and mode in ["flight", "boss_exit", "paused"] and world != null and world.run != null:
 		draw_flybys(size, travel, galaxy, world.run.in_belt)
 	if mode == "menu":
-		draw_texture_rect(shade, Rect2(Vector2.ZERO, Vector2(size.x * 0.72, size.y)), false)
-		var phone = ViewportLayout.phone_mode()
-		ship(selected_ship, Vector2(size.x * (0.84 if phone else 0.755), size.y * (0.37 if phone else 0.455) + sin(clock * 0.6) * 6), 1.6 if phone else 2.4, -0.12)
+		draw_menu_deck(size)
 		return
+
+func draw_menu_deck(size: Vector2) -> void:
+	var compact := ViewportLayout.phone_mode()
+	var safe := ViewportLayout.safe_rect(get_viewport())
+	var scale := ViewportLayout.ui_scale(safe, compact)
+	var frame := Atlas.menu_ship_frame(safe.size / scale, compact)
+	frame = Rect2(safe.position + frame.position * scale, frame.size * scale)
+	draw_texture_rect(shade, Rect2(Vector2.ZERO, Vector2(size.x * .69, size.y)), false)
+	draw_rect(frame, Color("0a141c46"))
+	draw_rect(frame, Color("936f586b"), false, 1.5, true)
+	var grid := frame.grow(-11.0 * scale)
+	var grid_color := Color("d8a87f20")
+	var grid_step := 34.0 * scale
+	for column in range(1, int(grid.size.x / grid_step) + 1):
+		var x := grid.position.x + column * grid_step
+		draw_line(Vector2(x, grid.position.y), Vector2(x, grid.end.y), grid_color, 1.0)
+	for row in range(1, int(grid.size.y / grid_step) + 1):
+		var y := grid.position.y + row * grid_step
+		draw_line(Vector2(grid.position.x, y), Vector2(grid.end.x, y), grid_color, 1.0)
+	var center := frame.get_center() + Vector2(frame.size.x * .026, sin(clock * .70) * 4.0 * scale)
+	draw_line(Vector2(grid.position.x, center.y), Vector2(grid.end.x, center.y), Color("d8a87f42"), 1.0, true)
+	var ship_scale := minf(frame.size.x / 425.0, frame.size.y / 255.0)
+	ship(selected_ship, center, ship_scale, -0.045)
 
 
 func draw_explosion(blast: Dictionary) -> void:

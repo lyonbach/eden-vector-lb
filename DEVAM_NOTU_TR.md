@@ -1,5 +1,17 @@
 # Galaxy Miner — Devam notu
 
+## 1 Aralık 2026 — 1.9.21 build 56
+
+Atlas Endüstriyel ana menü ve hangar, altı dilli silah değiştirme düğmeleri, uzun Lost Signal kaydı ve profile bağlı Sinematik Arşivi aynı sürümde. G060 ve G070 dahil açılışla birlikte 17 sinematik yer alıyor. Normal oyun ve F6 testi aynı oyun kaynağını kullanıyor. [F6 kılavuzu](TEST_MODU_TR.md)
+
+## 30 Kasım 2026 — Yörüngeden Gelen Yanıt
+
+*Yörüngeden Gelen Yanıt*, ortak Godot projesinde G070’in son boss karşılaşmasından sonra oynar. Film doğal olarak bittiğinde veya atlandığında kişisel yardım raporu açılır. Ardından gemi seçimi ve G071’e giden asteroid kuşağı gelir. [Onaylı Warmth in the Void V3](<Videolar ve Animasyonlar/17 - Yorungeden Gelen Yanit/Yorungeden-Gelen-Yanit-Warmth-In-The-Void-V3.mp4>) ve [oyun kopyası](godot/assets/cinematics/orbit_reply.ogv) 40 saniyedir. Oyun kopyası üç ses kanalı ve altı dil altyazı içerir. [Son Sıçramadan Önce çekim planı](<Videolar ve Animasyonlar/18 - Son Sicramadan Once/00 - Komutlar.md>) G080 finali için hazırlandı.
+
+## 30 Kasım 2026 — Arşivin İlk Kilidi
+
+*Arşivin İlk Kilidi*, ortak Godot projesinde G060’ın son boss karşılaşmasından sonra oynar. Film bitince veya atlanınca kişisel yardım raporu açılır. Ardından gemi seçimi ve G061’e giden asteroid kuşağı gelir. [Onaylı Sub-Hazard MP4](<Videolar ve Animasyonlar/16 - Arsivin Ilk Kilidi/Arsivin-Ilk-Kilidi-Sub-Hazard.mp4>) ve [oyun kopyası](godot/assets/cinematics/archive_first_lock.ogv) 40 saniyedir. Oyun kopyasında üç ses kanalı ve altı dilde altyazı var. [Yörüngeden Gelen Yanıt çekim planı](<Videolar ve Animasyonlar/17 - Yorungeden Gelen Yanit/00 - Komutlar.md>) G070 finali için hazırlandı.
+
 ## 30 Kasım 2026 — 1.9.20 build 55
 
 Bu sürüm, açılış dahil 15 sinematikle G050 finaline kadar gelen yeni hikâye sahnelerini içerir. G010, G020, G030, G040 ve G050’de son boss karşılaşmasının ardından film oynar. Doğal bitiş ve atlama, kişisel yardım raporuna ve sonraki galaksiye giden mevcut akışa döner.

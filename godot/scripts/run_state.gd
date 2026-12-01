@@ -116,7 +116,10 @@ func total_progress() -> int:
 func route_spec() -> Dictionary:
 	if ExpeditionLog.active(self):
 		var event: Dictionary = exploration.activity
-		return {"title":ExpeditionText.t(event.type),"duration":float(event.duration),"color":Color("c5a6ff"),"station":"ATLAS","objective":ExpeditionText.t("probe") if event.type=="probe" else ExpeditionText.t("scans") % 0,"subtitle":ExpeditionText.t(event.type+"_help")}
+		var objective := ExpeditionText.t("scans") % [0, ExpeditionBiomes.target_count(event)]
+		if event.type == "rescue": objective = ExpeditionText.t("rescue_scan")
+		if event.type == "probe": objective = ExpeditionText.t("probe")
+		return {"title":ExpeditionText.t(event.type),"duration":float(event.duration),"color":Color("c5a6ff"),"station":"ATLAS","objective":objective,"subtitle":ExpeditionText.t(event.type+"_help")}
 	if in_belt: return {"title": "GEÇİT KUŞAĞI", "duration": 32.0 + minf(12, galaxy * 0.4), "color": Color("ff9a7d"), "station": "GEÇİT HANGARI", "objective": "ATEŞ KAPALI · SADECE MANEVRA", "subtitle": "Silahlar güvenlik kilidinde. Boş koridorları izle; kuşağı geçince hangarda bakım yap."}
 	return Campaign.route(galaxy, stage, route)
 

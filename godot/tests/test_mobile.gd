@@ -113,6 +113,13 @@ func run_tests() -> void:
 	main.set_phase("hangar"); main.ui.select_hangar_tab("weapons")
 	tap(main.ui.widgets.upgrade_side)
 	check(main.run.side_level == 1, "Touch hangar purchase installs the actual side module once")
+	var unspent: Dictionary = main.run.cargo.duplicate()
+	var previous_weapon: String = main.run.weapon_id
+	var previous_side: String = main.run.side_id
+	tap(main.ui.widgets.switch_weapon)
+	tap(main.ui.widgets.switch_side)
+	check(main.run.weapon_id != previous_weapon and main.run.side_id != previous_side and main.run.cargo == unspent, "Dedicated weapon switches change the selected weapons without spending upgrade minerals")
+	check(main.run.side_bank.has(previous_side), "Switching the side weapon keeps its installed tier in the bank")
 	tap(main.ui.hangar_tabs.support)
 	check(main.ui.hangar_pages.support.visible and not main.ui.hangar_pages.weapons.visible, "Touch changes equipment tabs without purchasing anything")
 	main.ui.rebuild()

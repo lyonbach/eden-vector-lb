@@ -2,9 +2,13 @@
 
 Godot 4.7.2 / GDScript. Mobil yatay arcade uzay keşfi:100 galaksi ×10 stage, madencilik, gemiye özel silahlar, ücretli geliştirme/tamir, bosslar ve isteğe bağlı yüzey/mağara/kurtarma görevleri.
 
+**1.9.21 Atlas Endüstriyel.** Ana menü ve hangar yenilendi. Hangarda seçilen sistem aktif geminin üzerinde aydınlanır. Ana silah ve yan silah ayrı **Silahı değiştir** düğmelerinden seçilir. Hangarda uzun Lost Signal kaydı çalar. Açılış dahil 17 oyun içi sinematik altı dilde altyazı taşır. F6 akış testi aynı Godot kaynağından çalışır.
+
 **1.9.17 kaptan diyalogları.** 100 kaptanın ayrı birer giriş repliği ve son sözü var. Tehdit ve geri çekilme konuşmaları karşılaşmaya göre değişir. Son sözler sonuç ekranlarında da okunabilir. Altı dilin her birinde 2.000 farklı boss repliği bulunur.
 
 **1.9.20 sinematikleri.** *Dünya’dan Cevap*, *Son Emir*, *Nera’nın Sesi*, *Nera’nın Emaneti* ve *Elli Galaksi Sonra* sırasıyla G010, G020, G030, G040 ve G050’nin son boss karşılaşmasından sonra, kişisel yardım raporundan önce oynar. *Koloninin Işıkları*, G005’te ilk Atlas Konvoyu ile Haberleşme Rölesi arasındaki 2→3 geçişinde oynar. *Damarın Bedeli*, G004’te ilk Zengin Damar ile Maden Karteli arasındaki 2→3 geçişinde oynar. *Canlı Bulutsu*, ikinci galaksiden sonraki asteroid kuşağı geçilince, G003 hangarından önce oynar. İkinci galakside *Orvex’in İşareti*, *Uzakta Bir Koloni* ve *Karantina Kodu* sırasıyla 3., 6. ve 10. bölümler başlamadan önce oynar. Orvex yenilince koloni, ilk nakil gemisinin geçtiğini telsizden bildirir. İlk galakside *Kapsüldeki Harita*, *Atlas’tan Haber* ve *Geçidin Ötesinde* sırasıyla 3., 6. ve 10. bölümler başlamadan önce oynar. Açılış dahil 15 film altı dilde altyazı içerir.
+
+**G060 ve G070 sinematikleri.** Güncel Godot kaynaklarında *Arşivin İlk Kilidi* ve *Yörüngeden Gelen Yanıt* sırasıyla G060 ve G070’in son boss karşılaşmasından sonra, kişisel yardım raporundan önce oynar. İki film de 40 saniyedir ve altı dilde altyazı içerir.
 
 **1.9.11 mağara görüşü ve yüzey canlıları.** Daha geniş far açısı ve yumuşak yansıma mağara zeminiyle tavanını görünür kılar. Altı yüzey canlısı, bacaklarına, yüzgeçlerine ve gövdesine uygun hareket kullanır.
 
@@ -44,7 +48,7 @@ Unknown Planet gezegen yüzeyi görevlerinde, Particles mağara keşiflerinde, U
 
 Yeni sefere başlarken ilk hikâye videosu oynar. Altyazılar seçilen altı dilden birinde gösterilir. Oyuncu profillerinin kayıtları ve ilerlemeleri ayrıdır. Skor tablosu, ayrı müzik/ses düğmeleri ve dört zorluk seviyesi bulunur. [1.8.0 değişiklik notları](godot/REVISION_1_8_0_TR.md).
 
-**Normal oyun.** Mac’te `play-godot.command`, Windows’ta `GalaxyMiner-Windows.bat` kullan. Godot’ta `godot/project.godot` dosyasını doğrudan da açabilirsin. İlk açılışta bir oyuncu profili oluştur veya seç. Yeni seferin başında video oynar. Ana menüdeki Hikâye düğmesiyle tekrar izlenebilir.
+**Normal oyun.** Mac’te `play-godot.command`, Windows’ta `GalaxyMiner-Windows.bat` kullan. Godot’ta `godot/project.godot` dosyasını doğrudan da açabilirsin. İlk açılışta bir oyuncu profili oluştur veya seç. Ana menüdeki **Hikâye** bölümünden açılışı ve o profilde ulaştığın sinematikleri tekrar izleyebilirsin. Arşivde her filmin oynadığı galaksi ve geçiş yazıyor.
 
 **Hızlı ilerleme testi:** Mac’te `GalaxyMiner-F6-Test.command`, Windows’ta `GalaxyMiner-F6-Test.bat`. **F6** kalan uçuşu tahmini ortalama maden ve aşınmayla tamamlar. Gerçek hangarda geliştirmeleri kendin yaparsın. **F2** test yardımı/kayıt menüsüdür. Bu mod ayrı test kaydı kullanır. Yeni seferde açılış sinematiği de oynar. F6 veya Atla düğmesi videoyu geçer. F2 yardım paneli videoyu duraklatır.
 

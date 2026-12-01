@@ -6753,5 +6753,208 @@
     "at": [
       "godot/scripts/game_ui.gd"
     ]
+  },
+  {
+    "id": 956,
+    "source": "Meridyen’in ilk nakli yolda. Orvex’in geçidi açıldı ama ilerideki devriyeler karantina emrine uymaya devam ediyor. Atlas, sivil gemileri koridorun bu ucunda topluyor. Komuta rölelerine ulaşınca emrin kaynağını ve ağı nereden kapatabileceğimizi öğreneceğiz.",
+    "at": [
+      "godot/scripts/campaign_story.gd"
+    ]
+  },
+  {
+    "id": 957,
+    "source": "Ele geçirilen yük kayıtları, karantina sırasında tahliye rotalarının maden karşılığı satıldığını gösteriyor. Kartelin ana deposuna giden bir sevkiyat izi bulduk. Atlas, çalınan yükü geri almak ve bu rotaların kaynağını öğrenmek için depoyu takip edecek.",
+    "at": [
+      "godot/scripts/campaign_story.gd"
+    ]
+  },
+  {
+    "id": 958,
+    "source": "Kartelin ana deposu düştü. Atlas çalınan yükü geri aldı ve filo vericilerindeki borç işaretlerini sildi. Depodaki defter eski bir keşif arşivini gösteriyor. Koordinatlar ayrı kasalara bölünmüş. Bir kasa sinyalimize cevap verdi. İlk kilide gidiyoruz.",
+    "at": [
+      "godot/scripts/campaign_story.gd"
+    ]
+  },
+  {
+    "id": 959,
+    "source": "İlk kasa sinyalimize yanıt verdi. Aradığımız koordinatların yalnızca bir parçası orada. Atlas, diğer kayıtları bulmak için röleleri dinleyecek. Sinyali toplarken savunman açıkta kalacak. Ölçümler tamamlanana kadar nakilleri bu rotaya sokamayız.",
+    "at": [
+      "godot/scripts/campaign_story.gd"
+    ]
+  },
+  {
+    "id": 960,
+    "source": "Arşiv parçaları aynı gezegeni işaret ediyor. Eski ölçümlerde sıvı su ve dengeli bir atmosfer olabileceğine dair izler var. Verileri doğrulamak için önce yörüngeye bir sonda göndereceğiz. Atlas, teyit gelene kadar nakilleri bekletecek.",
+    "at": [
+      "godot/scripts/campaign_story.gd"
+    ]
+  },
+  {
+    "id": 961,
+    "source": "Arşiv tamamlandı. Yörünge sondası sıvı suyu ve dengeli atmosferi doğruladı. Meridyen yedek güçle çalışıyor. Atlas bir bakım gemisinin motorunu söktü ve konvoyu yeniden uçurmak için o parçayı bize emanet etti.",
+    "at": [
+      "godot/scripts/campaign_story.gd"
+    ]
+  },
+  {
+    "id": 962,
+    "source": "Yeni yurdun yörünge ölçümleri elimizde. Şimdi Atlas’ın ayırdığı motoru konvoya ulaştırıp nakilleri uçuracak parçaları tamamlamamız gerekiyor. Meridyen yedek güçte. Aileleri son geçitlere getirebilmek için açık ikmal duraklarına ihtiyacımız var.",
+    "at": [
+      "godot/scripts/campaign_story.gd"
+    ]
+  },
+  {
+    "id": 963,
+    "source": "Meridyen’den gecikmeli bir mesaj geldi. Sığınaklar, Atlas’ın acil stoklarından ve ulaştırabildiğimiz kargolardan kalan parçalarla çalışıyor. Konvoyun yakıt hesabı tamamlandı. İkmal hattı açık kalırsa son geçitlere kadar ulaşabilecek.",
+    "at": [
+      "godot/scripts/campaign_story.gd"
+    ]
+  },
+  {
+    "id": 964,
+    "source": "Kuşağı geçtik. Bulutsudaki canlılar bir öncünün etrafında toplanıyor. Atlas nakli alt koridora yönlendirdi. Keşif ekibi, sürüyü takip edin ve nakille aranızdaki mesafeyi koruyun.",
+    "at": [
+      "godot/scripts/story.gd"
+    ]
+  },
+  {
+    "id": 965,
+    "source": "Son duraklardan Dünya’ya ek yardım ulaşmadı. Atlas acil stoklarını kullandı. Meridyen’in bazı alanları kapatıldı ve aileler ortak sığınağa taşındı. Bir sonraki ikmal durağından yardım gönderebilirsin.",
+    "at": [
+      "godot/scripts/campaign_story.gd"
+    ]
+  },
+  {
+    "id": 966,
+    "source": "DÜNYA’DAN MESAJ",
+    "at": [
+      "godot/scripts/campaign_story.gd"
+    ]
+  },
+  {
+    "id": 967,
+    "source": "SEFER GÜNLÜĞÜ",
+    "at": [
+      "godot/scripts/game_ui.gd"
+    ]
+  },
+  {
+    "id": 968,
+    "source": "Açtığın koridordan artık sivil nakil gemileri geçebiliyor. Meridyen’deki ilk aileler nakle bindi ve gemi yola çıktı. Atlas açık hatta onlara eşlik ederken keşif filosu bir sonraki geçidi tarayacak.",
+    "at": [
+      "godot/scripts/campaign_story.gd"
+    ]
+  },
+  {
+    "id": 969,
+    "source": "Atlas konvoyu sürünün göç koridorundan çıkardı. Bulutsu sınırında bir enkaz vericisinden insan sesi geliyor. Nera kolonisi yeraltına sığınmış ve rölesi tükenmek üzere. Atlas çağrıyı aldığımızı bildirdi. Şimdi vericinin yerini bulacağız.",
+    "at": [
+      "godot/scripts/campaign_story.gd"
+    ]
+  },
+  {
+    "id": 970,
+    "source": "SİNEMATİK ARŞİVİ",
+    "at": [
+      "godot/scripts/game_ui.gd"
+    ]
+  },
+  {
+    "id": 971,
+    "source": "İZLE",
+    "at": [
+      "godot/scripts/game_ui.gd"
+    ]
+  },
+  {
+    "id": 972,
+    "source": "VİDEO AÇILAMADI",
+    "at": [
+      "godot/scripts/main.gd"
+    ]
+  },
+  {
+    "id": 973,
+    "source": "Açılış",
+    "at": [
+      "godot/scripts/cinematic_archive.gd"
+    ]
+  },
+  {
+    "id": 974,
+    "source": "SEFER BAŞLANGICI",
+    "at": [
+      "godot/scripts/cinematic_archive.gd"
+    ]
+  },
+  {
+    "id": 975,
+    "source": "G%03d · Bölüm %02d → %02d",
+    "at": [
+      "godot/scripts/cinematic_archive.gd"
+    ]
+  },
+  {
+    "id": 976,
+    "source": "G%03d · VARIŞ",
+    "at": [
+      "godot/scripts/cinematic_archive.gd"
+    ]
+  },
+  {
+    "id": 977,
+    "source": "G%03d · GALAKSİ FİNALİ",
+    "at": [
+      "godot/scripts/cinematic_archive.gd"
+    ]
+  },
+  {
+    "id": 978,
+    "source": "Dünya’dan Cevap",
+    "at": [
+      "godot/scripts/cinematic_archive.gd"
+    ]
+  },
+  {
+    "id": 979,
+    "source": "Son Emir",
+    "at": [
+      "godot/scripts/cinematic_archive.gd"
+    ]
+  },
+  {
+    "id": 980,
+    "source": "Nera’nın Sesi",
+    "at": [
+      "godot/scripts/cinematic_archive.gd"
+    ]
+  },
+  {
+    "id": 981,
+    "source": "Nera’nın Emaneti",
+    "at": [
+      "godot/scripts/cinematic_archive.gd"
+    ]
+  },
+  {
+    "id": 982,
+    "source": "Elli Galaksi Sonra",
+    "at": [
+      "godot/scripts/cinematic_archive.gd"
+    ]
+  },
+  {
+    "id": 983,
+    "source": "Arşivin İlk Kilidi",
+    "at": [
+      "godot/scripts/cinematic_archive.gd"
+    ]
+  },
+  {
+    "id": 984,
+    "source": "Yörüngeden Gelen Yanıt",
+    "at": [
+      "godot/scripts/cinematic_archive.gd"
+    ]
   }
 ]

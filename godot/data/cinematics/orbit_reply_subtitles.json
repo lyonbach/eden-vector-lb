@@ -1,0 +1,48 @@
+{
+  "timings": [
+    [
+      4.2,
+      10.718
+    ],
+    [
+      15.55,
+      20.123
+    ],
+    [
+      27.35,
+      33.268
+    ]
+  ],
+  "languages": {
+    "tr": [
+      "Sonda yörüngede. Sıvı su doğrulandı.\nAtmosfer dengeli.",
+      "Atlas, yedek güçle çalışıyoruz.\nNe kadar sonra yola çıkabiliriz?",
+      "Bu motoru kendi bakım gemilerimizden birinden söktük.\nKeşif ekibi, parçayı konvoya ulaştırın."
+    ],
+    "en": [
+      "The probe is in orbit. Liquid water confirmed.\nThe atmosphere is stable.",
+      "Atlas, we’re down to reserve power.\nHow long until we can leave?",
+      "We took that engine off one of our own repair ships.\nScouts, get it to the convoy."
+    ],
+    "it": [
+      "La sonda è in orbita. Acqua liquida confermata.\nL’atmosfera è stabile.",
+      "Atlas, siamo a corto di energia. Usiamo le riserve.\nQuanto manca alla partenza?",
+      "Abbiamo tolto quel motore da una nostra nave officina.\nRicognitori, portatelo al convoglio."
+    ],
+    "de": [
+      "Die Sonde ist im Orbit. Flüssiges Wasser bestätigt.\nDie Atmosphäre ist stabil.",
+      "Atlas, wir laufen auf Reservestrom.\nWie lange noch bis zum Aufbruch?",
+      "Der Motor stammt von einem unserer Reparaturschiffe.\nSpäher, bringt ihn zum Konvoi."
+    ],
+    "es": [
+      "La sonda está en órbita. Confirmamos agua líquida.\nLa atmósfera es estable.",
+      "Atlas, funcionamos con energía de reserva.\n¿Cuánto falta para que podamos partir?",
+      "Sacamos ese motor de una de nuestras naves taller.\nExploradores, llévenlo al convoy."
+    ],
+    "ru": [
+      "Зонд на орбите. Жидкая вода подтверждена.\nАтмосфера стабильна.",
+      "«Атлас», мы на резервном питании.\nКак скоро мы сможем вылететь?",
+      "Мы сняли этот двигатель со своего ремонтного судна.\nРазведчики, доставьте его конвою."
+    ]
+  }
+}

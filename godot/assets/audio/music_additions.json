@@ -87,6 +87,16 @@
       "ogg_sha256": "2bd766af94f6f6d2048b7a7a9846f6cdc349950f05a9e0df124da1ae6fca8bfb"
     },
     {
+      "id": "lost_signal_hangar",
+      "source_file": "Lost signal.m4a",
+      "source_sha256": "effd272a66f9dde5ab330e8a0b3dad0279d9009c67cfc0ae01b09404cdc8d392",
+      "frames": 9562248,
+      "sample_rate": 48000,
+      "channels": 2,
+      "vorbis_quality": 4,
+      "ogg_sha256": "2fab2c7a0230b62394bcb89da1cddbadc24ba91055991ef07cbd5aaf5c6f1fef"
+    },
+    {
       "id": "dark_caves",
       "source_file": "Dark Caves.wav",
       "frames": 5477760,
