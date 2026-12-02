@@ -1,6 +1,6 @@
 # Eden Vector · Godot
 
-Motor Godot 4.7.2 ve Compatibility. Proje dosyası `project.godot`. Güncel sürüm 1.9.23, build 58.
+Motor Godot 4.7.2 ve Compatibility. Proje dosyası `project.godot`. Güncel sürüm 1.9.24, build 59.
 
 ## Çalıştırma
 
