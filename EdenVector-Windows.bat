@@ -9,7 +9,7 @@ echo Put the official Godot 4.7.2 executable here as Godot.exe, or add godot to 
 pause
 exit /b 1
 :run
-"%GM_ENGINE%" --headless --editor --path "%~dp0godot" --import --quit
+"%GM_ENGINE%" --headless --editor --path "%~dp0godot" --import
 if errorlevel 1 exit /b 1
 "%GM_ENGINE%" --path "%~dp0godot" %*
 exit /b %errorlevel%

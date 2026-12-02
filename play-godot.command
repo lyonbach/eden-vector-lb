@@ -14,5 +14,5 @@ if [[ -z "$task_engine" ]]; then
   read 'task_reply?Kapatmak için Enter: '
   exit 1
 fi
-"$task_engine" --headless --editor --path "$task_project" --import --quit
+"$task_engine" --headless --editor --path "$task_project" --import
 exec "$task_engine" --path "$task_project" "$@"
