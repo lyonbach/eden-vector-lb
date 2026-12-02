@@ -8,7 +8,7 @@ func preview() -> void:
 	var main = load("res://scenes/main.tscn").instantiate(); root.add_child(main); current_scene = main
 	root.close_requested.connect(main.request_quit)
 	await process_frame; await process_frame
-	DisplayServer.window_set_title("Galaxy Miner 0.7 · Yeni Yurt / Görsel Kontrol")
+	DisplayServer.window_set_title("Eden Vector 0.7 · Yeni Yurt / Görsel Kontrol")
 	main.start_run(); main.finish_story(); main.run.route = 1; main.run.stage = 3; main.run.cleared_stages = 3
 	main.world.invulnerable = 1000; main.world.set_physics_process(false); main.world.set_process(false)
 	main.ui.widgets.banner.hide(); main.ui.banner_left = 0; main.ui.clear_comms()

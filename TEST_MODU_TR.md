@@ -1,12 +1,12 @@
-# Galaxy Miner 1.9.21 — F6 hızlı ilerleme testi
+# Eden Vector — F6 hızlı ilerleme testi
 
-GitHub’da `codex/cinematics-1-9-20` dalını seç, **Code → Download ZIP** ile projeyi indir ve ZIP’i aç. Özel depoya erişebilen bir GitHub hesabı ve Godot 4.7.2 gerekir.
+GitHub’daki `main` dalını **Code → Download ZIP** ile indir ve ZIP’i aç. Özel depoya erişebilen bir GitHub hesabı ve Godot 4.7.2 gerekir.
 
-- Mac: kökteki **GalaxyMiner-F6-Test.command** dosyasına çift tıkla. Godot.app Applications, Desktop veya Downloads klasöründe olabilir.
-- Windows: **GalaxyMiner-F6-Test.bat** dosyasını aç. Godot çalıştırıcısını proje köküne **Godot.exe** adıyla koy veya PATH üzerinde `godot` olarak bulundur.
+- Mac: kökteki **EdenVector-F6-Test.command** dosyasına çift tıkla. Godot.app Applications, Desktop veya Downloads klasöründe olabilir.
+- Windows: **EdenVector-F6-Test.bat** dosyasını aç. Godot çalıştırıcısını proje köküne **Godot.exe** adıyla koy veya PATH üzerinde `godot` olarak bulundur.
 - Diğer sistemler: proje kökünden `godot --path godot --script res://tools/flow_test_session.gd`.
 
-Pencere başlığında **Galaxy Miner 1.9.21 — Akış Testi / F6** görünmeli. İlk kullanımda gerekirse Godot editöründe `godot/project.godot` projesini içe aktar.
+Pencere başlığında oyun sürümü ve **Akış Testi / F6** görünmeli. İlk kullanımda gerekirse Godot editöründe `godot/project.godot` projesini içe aktar.
 
 ## Kontroller
 
@@ -32,7 +32,7 @@ Toplu kalibrasyon düğmesi kaldırıldı; güç ve atış hızı ayrı gelişti
 
 F6 kayıt alanı `user://galaxy_miner_flow13_test` olarak korunur ve normal oyun kayıtlarından ayrıdır. Ekonomiyi sıfırdan denemek için önce mevcut test seferini bir yuvaya kaydet, sonra F2 üzerinden yeni sefer aç.
 
-Mac’te **play-godot.command**, Windows’ta **GalaxyMiner-Windows.bat** normal oyunu açar. Normal ve F6 aynı oyun düzeltmelerini kullanır. F6 testi bilgisayarda çalışır.
+Mac’te **play-godot.command**, Windows’ta **EdenVector-Windows.bat** normal oyunu açar. Normal ve F6 aynı oyun düzeltmelerini kullanır. F6 testi bilgisayarda çalışır.
 
 G010, G020, G030, G040 ve G050’nin son boss karşılaşmasından sonra bölüm sinematiği oynar. Film bittiğinde veya atlandığında kişisel yardım raporuna dönülür.
 

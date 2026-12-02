@@ -1,6 +1,12 @@
-# Galaxy Miner
+# Eden Vector
+
+<img src="godot/assets/branding/eden-vector-logo.png" width="460" alt="Eden Vector">
 
 Godot 4.7.2 / GDScript. Mobil yatay arcade uzay keşfi:100 galaksi ×10 stage, madencilik, gemiye özel silahlar, ücretli geliştirme/tamir, bosslar ve isteğe bağlı yüzey/mağara/kurtarma görevleri.
+
+**1.9.23 Eden Vector.** Oyun adı, logo, uygulama ikonu ve açılış filmi yenilendi. Mevcut kayıtlar ve profiller aynı konumdan yüklenir.
+
+**1.9.22 hangardan dönüş.** Hangardaki **Ana Menü** düğmesi seferi etkin profile kaydeder. Ana menüden profil değiştirilebilir veya aynı profilde **Devam Et** ile hangara dönülebilir.
 
 **1.9.21 Atlas Endüstriyel.** Ana menü ve hangar yenilendi. Hangarda seçilen sistem aktif geminin üzerinde aydınlanır. Ana silah ve yan silah ayrı **Silahı değiştir** düğmelerinden seçilir. Hangarda uzun Lost Signal kaydı çalar. Açılış dahil 17 oyun içi sinematik altı dilde altyazı taşır. F6 akış testi aynı Godot kaynağından çalışır.
 
@@ -48,9 +54,9 @@ Unknown Planet gezegen yüzeyi görevlerinde, Particles mağara keşiflerinde, U
 
 Yeni sefere başlarken ilk hikâye videosu oynar. Altyazılar seçilen altı dilden birinde gösterilir. Oyuncu profillerinin kayıtları ve ilerlemeleri ayrıdır. Skor tablosu, ayrı müzik/ses düğmeleri ve dört zorluk seviyesi bulunur. [1.8.0 değişiklik notları](godot/REVISION_1_8_0_TR.md).
 
-**Normal oyun.** Mac’te `play-godot.command`, Windows’ta `GalaxyMiner-Windows.bat` kullan. Godot’ta `godot/project.godot` dosyasını doğrudan da açabilirsin. İlk açılışta bir oyuncu profili oluştur veya seç. Ana menüdeki **Hikâye** bölümünden açılışı ve o profilde ulaştığın sinematikleri tekrar izleyebilirsin. Arşivde her filmin oynadığı galaksi ve geçiş yazıyor.
+**Normal oyun.** Mac’te `play-godot.command`, Windows’ta `EdenVector-Windows.bat` kullan. Godot’ta `godot/project.godot` dosyasını doğrudan da açabilirsin. İlk açılışta bir oyuncu profili oluştur veya seç. Ana menüdeki **Hikâye** bölümünden açılışı ve o profilde ulaştığın sinematikleri tekrar izleyebilirsin. Arşivde her filmin oynadığı galaksi ve geçiş yazıyor.
 
-**Hızlı ilerleme testi:** Mac’te `GalaxyMiner-F6-Test.command`, Windows’ta `GalaxyMiner-F6-Test.bat`. **F6** kalan uçuşu tahmini ortalama maden ve aşınmayla tamamlar. Gerçek hangarda geliştirmeleri kendin yaparsın. **F2** test yardımı/kayıt menüsüdür. Bu mod ayrı test kaydı kullanır. Yeni seferde açılış sinematiği de oynar. F6 veya Atla düğmesi videoyu geçer. F2 yardım paneli videoyu duraklatır.
+**Hızlı ilerleme testi:** Mac’te `EdenVector-F6-Test.command`, Windows’ta `EdenVector-F6-Test.bat`. **F6** kalan uçuşu tahmini ortalama maden ve aşınmayla tamamlar. Gerçek hangarda geliştirmeleri kendin yaparsın. **F2** test yardımı/kayıt menüsüdür. Bu mod ayrı test kaydı kullanır. Yeni seferde açılış sinematiği de oynar. F6 veya Atla düğmesi videoyu geçer. F2 yardım paneli videoyu duraklatır.
 
 - [Godot proje rehberi](godot/README_TR.md)
 - [Kampanya/hikâye](godot/CAMPAIGN_TR.md)
@@ -60,4 +66,4 @@ Yeni sefere başlarken ilk hikâye videosu oynar. Altyazılar seçilen altı dil
 
 Kaynaklar `godot/scripts`, görseller/sesler `godot/assets`, yerelleştirmeler `godot/data/locales`, otomatik kontroller `godot/tests`, geliştirme araçları `godot/tools` altındadır. Eski tarayıcı prototipi ayrı tarihsel kaynak olarak korunur; ana geliştirme Godot projesidir.
 
-**Arkadaşınla F6 testi.** Bu dalın ZIP dosyasını indir. Mac’te `GalaxyMiner-F6-Test.command`, Windows’ta `GalaxyMiner-F6-Test.bat` dosyasını aç. [Kurulum ve kullanım](TEST_MODU_TR.md)
+**Arkadaşınla F6 testi.** Bu dalın ZIP dosyasını indir. Mac’te `EdenVector-F6-Test.command`, Windows’ta `EdenVector-F6-Test.bat` dosyasını aç. [Kurulum ve kullanım](TEST_MODU_TR.md)

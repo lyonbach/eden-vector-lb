@@ -1,10 +1,10 @@
-# Galaxy Miner — Android hazırlığı
+# Eden Vector — Android hazırlığı
 
 ## Sürüm durumu
 
-**1.5.0 / build 21** Android test APK’si oluşturuldu ve imzası doğrulandı. Çıktı yerel olarak `exports/android/GalaxyMiner-1.5.0-test.apk` altındadır; üretilen APK dosyaları kaynak deposuna alınmaz. Bu tur fiziksel Android cihaz testi yapılmadı. Önceki mobil paketler ayrıca korunur.
+**1.9.23 / build 58** için yerel çıktı `exports/android/EdenVector-1.9.23-test.apk`. Yeni ad ve ikonla mevcut Android kurulumu üzerine güncellemek için önceki imza ve uygulama kimliği korunur.
 
-Bilgisayarda hızlı test **GalaxyMiner-F6-Test.command** (Mac) veya **GalaxyMiner-F6-Test.bat** (Windows) ile açılır. F6 kalan uçuşu tahmini ortalama kaynak/aşınmayla ilerletir; F2 yardım/kayıt menüsüdür. Normal oyun **play-godot.command**. [1.5 değişiklikleri](REVISION_1_5_TR.md), [F6 rehberi](../TEST_MODU_TR.md).
+Bilgisayarda hızlı test **EdenVector-F6-Test.command** (Mac) veya **EdenVector-F6-Test.bat** (Windows) ile açılır. F6 kalan uçuşu tahmini ortalama kaynak/aşınmayla ilerletir; F2 yardım/kayıt menüsüdür. Normal oyun **play-godot.command**. [1.5 değişiklikleri](REVISION_1_5_TR.md), [F6 rehberi](../TEST_MODU_TR.md).
 
 ## Genel dışa aktarma adımları
 

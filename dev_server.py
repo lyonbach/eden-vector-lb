@@ -22,13 +22,13 @@ class GameHandler(SimpleHTTPRequestHandler):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Galaxy Miner yerel oyun sunucusu')
+    parser = argparse.ArgumentParser(description='Eden Vector yerel oyun sunucusu')
     parser.add_argument('--port', type=int, default=8765)
     parser.add_argument('--host', default='127.0.0.1')
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
     server = ThreadingHTTPServer((args.host, args.port), partial(GameHandler, directory=str(root)))
-    print(f'Galaxy Miner hazır: http://{args.host}:{args.port}', flush=True)
+    print(f'Eden Vector hazır: http://{args.host}:{args.port}', flush=True)
     print('Durdurmak için Ctrl+C.', flush=True)
     try:
         server.serve_forever()

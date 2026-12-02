@@ -1,16 +1,10 @@
-1.3 Akış dalı bilgisayar testidir. Tek başlatıcı GalaxyMiner-Test.command; F6 ortalama uçuş, F2 yardım/kayıt. Yeni telefon paketi bu turda yayımlanmadı.
+# Eden Vector — Arkadaşlarla deneme
 
-1.2 Dünyalar dalı bilgisayar testidir; yeni telefon paketi yayımlanmadı. Geçici F2 atlasının kullanımı `godot/REVISION_1_2_TR.md` içindedir.
-
-1.1 Keşif dalı şu an bilgisayar denemesidir. Aşağıdaki telefon paylaşım dosyaları son doğrulanmış 1.0.4 sürümüdür; 1.1 için yeni APK bu turda yayımlanmadı.
-
-# Galaxy Miner — Arkadaşlarla deneme
-
-Güncel deneme:1.0.4/build14. Android APK, GitHub sürümünün ekindedir. Depo özel olduğundan sürüm sayfası herkese açık bir indirme bağlantısı değildir.
+Güncel deneme Eden Vector 1.9.23, build 58. GitHub deposu özel. Android denemesi için yerel APK kullanılabilir.
 
 ## Android
 
-`godot/exports/android/GalaxyMiner-1.0.4-test.apk` dosyasını indirip özel bir dosya paylaşım bağlantısıyla arkadaşına gönderebilirsin. Kaynak kodunu paylaşmak gerekmez. Telefonda APK'yi açıp kurulumu tamamlar. Android dosyayı açan tarayıcı/dosya uygulaması için bu kaynaktan kurulum izni isteyebilir. Sonraki güncellemeler aynı uygulama kimliği ve imza ile mevcut kurulumun üzerine yapılır; oyunu kaldırmadan güncellemek kayıtları korur.
+`godot/exports/android/EdenVector-1.9.23-test.apk` dosyasını indirip özel bir dosya paylaşım bağlantısıyla arkadaşına gönderebilirsin. Kaynak kodunu paylaşmak gerekmez. Telefonda APK'yi açıp kurulumu tamamlar. Android dosyayı açan tarayıcı/dosya uygulaması için bu kaynaktan kurulum izni isteyebilir. Sonraki güncellemeler aynı uygulama kimliği ve imza ile mevcut kurulumun üzerine yapılır; oyunu kaldırmadan güncellemek kayıtları korur.
 
 Android7.0+, ARMv7/ARM64 ve OpenGL ES3.0 gerekir. Bu bir geliştirme/test paketidir. Fiziksel Android geri bildirimi henüz alınmadı. [Android'in resmi dosyadan dağıtım açıklaması](https://developer.android.com/distribute/marketing-tools/alternative-distribution).
 

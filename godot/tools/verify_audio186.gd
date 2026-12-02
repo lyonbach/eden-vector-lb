@@ -19,7 +19,7 @@ func validate():
  if DisplayServer.get_name()=="headless":push_error("Run this native audio verifier without --headless; use --audio-driver Dummy for silent capture.");quit(2);return
  DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://../artifacts/revision186"))
  SaveStore.directory_override="res://tests/.tmp/native186";main=load("res://scenes/main.tscn").instantiate();main.profiles_enabled=false;main.cinematic_enabled=false;main.animate_transitions=false;root.add_child(main);main.set_process(false);main.painter.set_process(false);main.world.set_process(false);main.world.set_physics_process(false)
- var phone=OS.get_cmdline_user_args().has("--phone-preview");DisplayServer.window_set_title("Galaxy Miner · Ses ve menü doğrulama");DisplayServer.window_set_size(Vector2i(844,390) if phone else Vector2i(1280,720));await process_frame
+ var phone=OS.get_cmdline_user_args().has("--phone-preview");DisplayServer.window_set_title("Eden Vector · Ses ve menü doğrulama");DisplayServer.window_set_size(Vector2i(844,390) if phone else Vector2i(1280,720));await process_frame
  if not OS.get_cmdline_user_args().has("--ui-only"):
   var ids=["kestrel","aegis","ravager"]
   for i in range(1,101):ids.append("relic_%03d"%i)

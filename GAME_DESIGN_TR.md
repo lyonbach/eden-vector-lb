@@ -1,6 +1,6 @@
 > **Güncel uygulama: Godot 0.6.** Resimli giriş, özgün synthwave müzik, Pulse/Laser/Plasma/Magma/Microwave/Prizma, 30 güç + 24 hız kademesi, kobalt, mineral karşılığı tamir, geçici silah arızası, özel asteroidler ve ateşsiz kuşak eklendi. Güncel kurallar [0.6 sürüm notunda](./godot/REVISION_06_TR.md). Aşağıdaki metin önceki tasarım kararlarını da içerir; seviye ve tamir kurallarında 0.6 rehberi geçerlidir.
 
-# Galaxy Miner — Oyun Tasarım Taslağı
+# Eden Vector — Oyun Tasarım Taslağı
 
 Sürüm: 0.2 · Tarih: 31 Ekim 2026
 
@@ -27,11 +27,11 @@ Kullanıcının referansı: [PROJECT-X (AMIGA - FULL GAME)](https://www.youtube.
 
 Videonun yaklaşık 05:40, 16:56 ve 45:08 noktalarındaki görsel oynanış örnekleri incelendi. Yatay ilerleyiş, ekran içinde serbest manevra, farklı çevreler, belirgin mermiler ve patlamalar referans alınabilir. Bu inceleme videonun tamamını izleme veya seslerini dinleme anlamına gelmez.
 
-Galaxy Miner'ın kendi kimliği madencilik, bakım durakları ve insanlık için keşif yapma fikri etrafında kurulacak. Gemi çizimleri, müzik, efektler, arayüz ve bölüm düzenleri özgün hazırlanacak.
+Eden Vector'ın kendi kimliği madencilik, bakım durakları ve insanlık için keşif yapma fikri etrafında kurulacak. Gemi çizimleri, müzik, efektler, arayüz ve bölüm düzenleri özgün hazırlanacak.
 
 ## 3. Hikâye ve kazanma hedefi
 
-Yıl **17.813**. Büyük savaşların, kaynak tükenmesinin ve zehirli atmosferin ardından Dünya yaşanamaz durumdadır. İnsanlığın yüzde 97'si yok olmuştur. Hayatta kalanlar son üretim tesislerini birleştirerek **Galaxy Miner Projesi**ni başlatır.
+Yıl **17.813**. Büyük savaşların, kaynak tükenmesinin ve zehirli atmosferin ardından Dünya yaşanamaz durumdadır. İnsanlığın yüzde 97'si yok olmuştur. Hayatta kalanlar son üretim tesislerini birleştirerek **Eden Vector Projesi**ni başlatır.
 
 İlk bakışta maden aramak için yola çıkan bu gemilerin gerçek görevi daha büyüktür: İnsanlığın kalan nüfusunu taşıyabilecek bir göç filosuna kaynak, güvenli geçiş rotası ve yaşanabilir bir dünya bulmak.
 
@@ -312,4 +312,4 @@ Bunlar ilk taslağı oluşturmayı engellemez; üretimde ilgili aşama geldiğin
 - Tam kampanyanın içerik miktarı ve testlerle ölçülen süresi.
 - Oyunun dağıtım ve gelir modeli. Oynanış ekonomisi gerçek para satın alımı varsayımına dayanmıyor.
 
-İlk üretim açısından en önemli sonuç: Galaxy Miner'ın çekirdeği, **iyi hissettiren yatay uçuş ile madencilikten doğan gemi geliştirme kararlarının birleşimi** olmalıdır. Diğer içerikler bu çekirdek eğlenceli bulunduğunda büyütülür.
+İlk üretim açısından en önemli sonuç: Eden Vector'ın çekirdeği, **iyi hissettiren yatay uçuş ile madencilikten doğan gemi geliştirme kararlarının birleşimi** olmalıdır. Diğer içerikler bu çekirdek eğlenceli bulunduğunda büyütülür.

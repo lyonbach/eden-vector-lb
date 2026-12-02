@@ -2,7 +2,7 @@ extends SceneTree
 # Runs production movement, collisions, weapons, pickups and phase transitions.
 # This scripted pilot is not evidence of human difficulty or retention.
 class AuditMain extends "res://scripts/main.gd":
- func save_game(_checkpoint:bool=false) -> void:pass
+ func save_game(_checkpoint:bool=false) -> bool:return true
 
 var main
 var frames=0

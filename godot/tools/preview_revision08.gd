@@ -6,7 +6,7 @@ class FleetSheet extends Node2D:
 	func _draw() -> void:
 		var size=get_viewport_rect().size; var font=ThemeDB.fallback_font
 		draw_rect(Rect2(Vector2.ZERO,size),Color("07121e"))
-		draw_string(font,Vector2(28,30),"GALAXY MINER 0.8 / ÖZGÜN FİLO / %d–%d" % [page*20+1,(page+1)*20],HORIZONTAL_ALIGNMENT_LEFT,-1,20,Color("8bf4d6"))
+		draw_string(font,Vector2(28,30),"EDEN VECTOR 0.8 / ÖZGÜN FİLO / %d–%d" % [page*20+1,(page+1)*20],HORIZONTAL_ALIGNMENT_LEFT,-1,20,Color("8bf4d6"))
 		var cell=Vector2(size.x/4,(size.y-55)/5)
 		for i in entries.size():
 			var at=Vector2(i%4*cell.x,int(i/4)*cell.y+52)
@@ -20,7 +20,7 @@ func _initialize() -> void:
 func preview() -> void:
 	var main=load("res://scenes/main.tscn").instantiate(); root.add_child(main); current_scene=main
 	await process_frame; await process_frame
-	DisplayServer.window_set_title("Galaxy Miner 0.8 / Görsel Kontrol")
+	DisplayServer.window_set_title("Eden Vector 0.8 / Görsel Kontrol")
 	main.start_run(); main.finish_story(); main.world.set_physics_process(false); main.world.set_process(false)
 	var sheet=FleetSheet.new(); root.add_child(sheet); main.ui.root.hide()
 	if not ViewportLayout.phone_mode():

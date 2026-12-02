@@ -95,7 +95,7 @@ func _ready() -> void:
 	music=music_slots[0]
 	music.finished.connect(repeat_music)
 	# Limit explosion/SFX peaks without processing the music signal.
-	sfx_bus_name="Galaxy Miner SFX %d"%get_instance_id()
+	sfx_bus_name="Eden Vector SFX %d"%get_instance_id()
 	AudioServer.add_bus();var bus=AudioServer.bus_count-1
 	AudioServer.set_bus_name(bus,sfx_bus_name);AudioServer.set_bus_send(bus,"Master")
 	sfx_limiter=AudioEffectHardLimiter.new();sfx_limiter.ceiling_db=-6.0;sfx_limiter.release=.12

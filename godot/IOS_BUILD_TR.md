@@ -1,4 +1,4 @@
-# Galaxy Miner — iPhone hazırlığı
+# Eden Vector — iPhone hazırlığı
 
 ## Sürüm durumu
 
@@ -6,7 +6,7 @@
 
 ## Bilgisayarda dene
 
-**GalaxyMiner-F6-Test.command** ayrı F6 test seferini açar. Windows için **GalaxyMiner-F6-Test.bat** vardır. Normal oyun **play-godot.command**. Telefon oranında bilgisayar önizlemesi için `./play-godot.command -- --phone-preview` kullanılabilir. Gerçek cihazda sistemin güvenli alanı uygulanır. [1.5 notları](REVISION_1_5_TR.md), [F6 rehberi](../TEST_MODU_TR.md).
+**EdenVector-F6-Test.command** ayrı F6 test seferini açar. Windows için **EdenVector-F6-Test.bat** vardır. Normal oyun **play-godot.command**. Telefon oranında bilgisayar önizlemesi için `./play-godot.command -- --phone-preview` kullanılabilir. Gerçek cihazda sistemin güvenli alanı uygulanır. [1.5 notları](REVISION_1_5_TR.md), [F6 rehberi](../TEST_MODU_TR.md).
 
 ## iOS dışa aktarma
 
@@ -16,7 +16,7 @@ Projede Godot **4.7.2.stable** kullanılır. Motorla aynı sürümün resmi iOS 
 
 1. Godot'un **Manage Export Templates / Dışa Aktarma Şablonlarını Yönet** ekranından motorla aynı sürümün şablonlarını yükle.
 2. **Project → Export → iOS** altında kendi Apple **Team ID** değerini seç ve Bundle Identifier'ı eşleştir. Depodaki Team ID ve imzalama seçimi boş bırakılır.
-3. **Export Project** ile Git dışında tutulan bir çıktı klasörüne `GalaxyMiner` adıyla Xcode projesi üret. Dosya adında boşluk kullanma.
+3. **Export Project** ile Git dışında tutulan bir çıktı klasörüne `EdenVector` adıyla Xcode projesi üret. Dosya adında boşluk kullanma.
 4. Xcode'da üretilen `.xcodeproj` dosyasını aç. **Signing & Capabilities** altında uygun Team'i seç; bağlı iPhone'u hedefle ve çalıştır. Apple hesabına giriş veya sözleşme kabulünü hesap sahibi tamamlar.
 
 Sertifikalar, profiller, cihaz kimlikleri ve üretilen Xcode dosyaları Git'e alınmamalıdır. Güncellemeden önce mevcut uygulama kayıtlarını yedekle. Paket içeriğinde masaüstü test ve hile araçlarının bulunmadığını kontrol et.

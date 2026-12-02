@@ -1,4 +1,4 @@
-# Galaxy Miner — Güncel yol haritası
+# Eden Vector — Güncel yol haritası
 
 1 Kasım 2026. Godot **0.6 / Yeni Ufuk**, ilk hedef iPhone.
 

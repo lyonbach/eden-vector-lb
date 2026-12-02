@@ -1,4 +1,14 @@
-# Galaxy Miner — Devam notu
+# Eden Vector — Devam notu
+
+## 2 Aralık 2026 — 1.9.23 build 58
+
+Eden Vector adı, rota amblemi, logo ve uygulama ikonları normal oyun, F6 ve tarayıcı prototipinde kullanılıyor. Onaylı açılış sinematiği üç ses kanalı ve altı dilde güncellenmiş altyazılarıyla pakette. Mobil uygulama kimliği ve masaüstündeki kayıt klasörü mevcut kayıtlarla uyumlu.
+
+## 2 Aralık 2026 — 1.9.22 build 57
+
+Hangardaki **Ana Menü** düğmesi seferi etkin profile kaydedip ana menüye döner. Kayıt başarısız olursa oyuncu hangarda kalır. Profil değiştirme ve aynı hangara geri dönüş testleri geçti.
+
+İmzalı [iPhone uygulaması](godot/exports/iphone1922/GalaxyMiner.app) mevcut uygulamanın üzerine kuruldu ve cihazda 1.9.22 build 57 olarak başlatıldı. Açılıştan önce güncelleme öncesi ve sonrası 17 kayıt ve profil dosyasının SHA-256 değerleri eşleşti. [Yerel kayıt yedeği](artifacts/backups/iphone-pre-1.9.22.RMq7IS) saklandı.
 
 ## 1 Aralık 2026 — 1.9.21 build 56
 

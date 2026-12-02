@@ -11,12 +11,12 @@ const TEXT = {
 		"Капитан %s: «Ты нас вытащил. Спасибо, командир». "
 	],
 	"probe_thanks": [
-		"Dünya Kontrol: “Kargo sığınaklara ulaştı. Bu malzemeler hayat kurtaracak. Teşekkürler, Galaxy Miner.”",
-		"Earth Control: “Cargo received at the shelters. These supplies will save lives. Thank you, Galaxy Miner.”",
-		"Controllo Terra: «Carico ricevuto nei rifugi. Queste scorte salveranno vite. Grazie, Galaxy Miner.»",
-		"Erdkontrolle: „Fracht in den Schutzräumen angekommen. Diese Vorräte retten Leben. Danke, Galaxy Miner.“",
-		"Control Terrestre: «Carga recibida en los refugios. Estos suministros salvarán vidas. Gracias, Galaxy Miner.»",
-		"Центр Земли: «Груз доставлен в убежища. Эти запасы спасут жизни. Спасибо, Galaxy Miner». "
+		"Dünya Kontrol: “Kargo sığınaklara ulaştı. Bu malzemeler hayat kurtaracak. Teşekkürler, Eden Vector.”",
+		"Earth Control: “Cargo received at the shelters. These supplies will save lives. Thank you, Eden Vector.”",
+		"Controllo Terra: «Carico ricevuto nei rifugi. Queste scorte salveranno vite. Grazie, Eden Vector.»",
+		"Erdkontrolle: „Fracht in den Schutzräumen angekommen. Diese Vorräte retten Leben. Danke, Eden Vector.“",
+		"Control Terrestre: «Carga recibida en los refugios. Estos suministros salvarán vidas. Gracias, Eden Vector.»",
+		"Центр Земли: «Груз доставлен в убежища. Эти запасы спасут жизни. Спасибо, Eden Vector». "
 	],
 	"surface_thanks": [
 		"ATLAS Araştırma: “Numuneler ve yüzey kayıtları güvence altında. Bu keşif insanlık için yeni bir adım.”",

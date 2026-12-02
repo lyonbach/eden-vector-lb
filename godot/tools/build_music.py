@@ -1,4 +1,4 @@
-"""Galaxy Miner original synthwave/chiptune score. No recordings or external libraries.
+"""Eden Vector original synthwave/chiptune score. No recordings or external libraries.
 
 16-bar arrangements: shared memorable eight-note theme, six galaxy harmonies,
 four-on-the-floor kick, backbeat snare, syncopated bass, stereo arps and delay.

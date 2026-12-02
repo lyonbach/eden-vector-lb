@@ -186,12 +186,12 @@ func screen(key: String, dim: bool = false) -> Control:
 
 func logo(parent: Control, at: Vector2, size: float = 44) -> void:
 	var image = TextureRect.new(); image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	image.texture = preload("res://assets/branding/galaxy-miner-emblem-v1.png"); image.position = at; image.size = Vector2.ONE * size
+	image.texture = preload("res://assets/branding/eden-vector-emblem.png"); image.position = at; image.size = Vector2.ONE * size
 	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED; image.mouse_filter = Control.MOUSE_FILTER_IGNORE; parent.add_child(image)
 
 func title_logo(parent: Control, rect: Rect2) -> void:
 	var image = TextureRect.new(); image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	image.texture = preload("res://assets/branding/galaxy-miner-logo-v1.png"); image.position = rect.position; image.size = rect.size
+	image.texture = preload("res://assets/branding/eden-vector-logo.png"); image.position = rect.position; image.size = rect.size
 	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED; image.mouse_filter = Control.MOUSE_FILTER_IGNORE; parent.add_child(image)
 
 func meter(parent: Control, rect: Rect2, color: Color) -> ProgressBar:
@@ -270,7 +270,7 @@ func build_menu(s: Vector2) -> void:
 	atlas_band(menu, Rect2(0, 0, s.x, header_height), false)
 	var emblem_size := 42.0 if phone else 54.0
 	logo(menu, Vector2(inset, (header_height - emblem_size) * .5), emblem_size)
-	var brand := text(menu, "GALAXY MINER", Rect2(inset + emblem_size + 10, 0, 190, header_height), 23 if phone else 30, Atlas.INK, true)
+	var brand := text(menu, "EDEN VECTOR", Rect2(inset + emblem_size + 10, 0, 190, header_height), 23 if phone else 30, Atlas.INK, true)
 	brand.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 
 	var top_width := minf(body.size.x * .67, 630.0)
@@ -287,7 +287,7 @@ func build_menu(s: Vector2) -> void:
 	var stack_height := minf(body.size.y, 550.0)
 	var y := body.position.y + (body.size.y - stack_height) * .5
 	var logo_height := stack_height * (.33 if phone else .40)
-	title_logo(menu, Rect2(inset, y, minf(content_width, logo_height * 1.50), logo_height))
+	title_logo(menu, Rect2(inset, y, minf(content_width, logo_height * 2.65), logo_height))
 	var title_height := stack_height * (.22 if phone else .25)
 	var lead := text(menu, ExpeditionText.t("menu_mission"), Rect2(inset, y + logo_height + 4.0, content_width, title_height), 28 if phone else 54, Atlas.INK, true)
 	lead.set_meta("verbatim", true)
@@ -521,16 +521,22 @@ func build_hangar(s: Vector2) -> void:
 				secondary_button.set_meta("verbatim", true)
 			widgets[secondary[i]] = secondary_button
 
-	var footer_width := width - 30.0
+	var footer_gap := 8.0
+	var footer_width := width - footer_gap * 4.0
+	var menu_w := footer_width * .16
 	var save_w := footer_width * .18
-	var earth_w := footer_width * .19
-	var explore_w := footer_width * .24
-	var depart_x := margin + save_w + earth_w + explore_w + 30.0
+	var earth_w := footer_width * .18
+	var explore_w := footer_width * .22
+	var save_x := margin + menu_w + footer_gap
+	var earth_x := save_x + save_w + footer_gap
+	var explore_x := earth_x + earth_w + footer_gap
+	var depart_x := explore_x + explore_w + footer_gap
 	atlas_band(panel, Rect2(0, footer_y - 4.0, size.x, size.y - footer_y + 4.0), true)
-	add_save_button(panel, Rect2(margin, footer_y + 2.0, save_w, 56))
-	widgets.operations_button = button(panel, ExpeditionText.t("aid_menu"), Rect2(margin + save_w + 10, footer_y + 2.0, earth_w, 56), "operations")
+	widgets.hangar_main_menu = button(panel, "ANA MENÜ", Rect2(margin, footer_y + 2.0, menu_w, 56), "menu")
+	add_save_button(panel, Rect2(save_x, footer_y + 2.0, save_w, 56))
+	widgets.operations_button = button(panel, ExpeditionText.t("aid_menu"), Rect2(earth_x, footer_y + 2.0, earth_w, 56), "operations")
 	widgets.operations_button.set_meta("verbatim", true)
-	widgets.explore_button = button(panel, ExpeditionText.t("expedition"), Rect2(margin + save_w + earth_w + 20, footer_y + 2.0, explore_w, 56), "exploration")
+	widgets.explore_button = button(panel, ExpeditionText.t("expedition"), Rect2(explore_x, footer_y + 2.0, explore_w, 56), "exploration")
 	widgets.depart_button = button(panel, "ROTAYA DEVAM  →", Rect2(depart_x, footer_y + 2.0, size.x - margin - depart_x, 56 if phone else 64), "depart", "", true)
 	build_module_page(hangar_pages.modules)
 	build_maneuver_page(hangar_pages.maneuver)

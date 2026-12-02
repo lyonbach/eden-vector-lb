@@ -1,12 +1,12 @@
-# Galaxy Miner · Godot 1.8.6
+# Eden Vector · Godot
 
-Motor: Godot 4.7.2, Compatibility, GDScript. Proje: `project.godot`. Sürüm 1.8.6/build 34.
+Motor Godot 4.7.2 ve Compatibility. Proje dosyası `project.godot`. Güncel sürüm 1.9.23, build 58.
 
 ## Çalıştırma
 
 Normal oyun için proje kökündeki **play-godot.command** dosyasını aç veya Godot editöründe projeyi içe aktar. Her oyuncunun profil, sefer ve isimli kayıtları ayrıdır. Açılış sinematiği seçilen dilin altyazılarıyla oynar.
 
-Hızlı deneme için **GalaxyMiner-F6-Test.command** (Mac) veya **GalaxyMiner-F6-Test.bat** (Windows) kullanılır. F6 kalan uçuşu tahmini ortalama maden/aşınmayla tamamlar; gerçek hangarda ücretli geliştirme/tamir yaparsın. F2 yardım panelidir. Test kayıtları `user://galaxy_miner_flow13_test` altında normal kayıtlardan ayrıdır. [Test rehberi](../TEST_MODU_TR.md).
+Hızlı deneme için **EdenVector-F6-Test.command** (Mac) veya **EdenVector-F6-Test.bat** (Windows) kullanılır. F6 kalan uçuşu tahmini ortalama maden/aşınmayla tamamlar; gerçek hangarda ücretli geliştirme/tamir yaparsın. F2 yardım panelidir. Test kayıtları `user://galaxy_miner_flow13_test` altında normal kayıtlardan ayrıdır. [Test rehberi](../TEST_MODU_TR.md).
 
 ## İçerik
 

@@ -26,7 +26,7 @@ const CHAPTER_CINEMATICS = {
 }
 const INTRO = [
 	{"title": "17.813 · SON DÜNYA", "text": "Büyük savaşlar Dünya’yı yaşanamaz hâle getirdi. İnsanlığın %97’si savaşlarda, kaynak kıtlığında ve zehirli atmosferde kayboldu. Hayatta kalanlar, gökyüzüne son kez umutla bakıyor.", "image": 0},
-	{"title": "GALAXY MINER PROJESİ", "text": "Kalan kaynaklarla üç keşif gemisi inşa edildi. Görevin: asteroidlerden maden topla, gemini geliştir ve insanlığın yaşayabileceği yeni bir dünya bul. Her mineral, Dünya’da bekleyenler için bir gün daha demek.", "image": 1},
+	{"title": "EDEN VECTOR PROJESİ", "text": "Kalan kaynaklarla üç keşif gemisi inşa edildi. Görevin: asteroidlerden maden topla, gemini geliştir ve insanlığın yaşayabileceği yeni bir dünya bul. Her mineral, Dünya’da bekleyenler için bir gün daha demek.", "image": 1},
 	{"title": "YÜZ GALAKSİLİK YOL", "text": "Geçitleri koruyan kaptanlar, yabancı yaşam ve karanlık kuşaklar yolunu kesecek. Duraklarda kaynaklarını dikkatle kullan. Kaybettiğin gövdeyi onarmak da yeni silahlar kadar pahalı. İnsanlığın son umudu artık senin ellerinde.", "image": 2}
 ]
 
@@ -44,7 +44,7 @@ const CHAPTER_TITLES = [
 ]
 const ENDING = [
 	{"title": "SON GEÇİT AÇILDI", "text": "Son muhafızın ışıkları söndüğünde, telsizde ilk kez düşman sesi duyulmadı. Atlas filosu karanlıktan birer birer çıktı; gövdeleri yara içindeydi ama motorları hâlâ yanıyordu. Önümüzdeki dünyada sıvı su, solunabilir atmosfer ve verimli toprak vardı. Yüz galaksi boyunca toplanan her mineral, kurtarılan her kapsül ve onarılan her gemi bizi bu ana taşımıştı. Keşif görevi tamamlandı. Şimdi insanlığın geri kalanını eve getirme zamanıydı.", "image": 3},
-	{"title": "DÜNYA’YA SON MESAJ", "text": "Dünya, burası Galaxy Miner filosu. Koordinatlar doğrulandı. Yeni bir yurt bulduk. Mesaj, zehirli bulutların altındaki son sığınaklara ulaştığında insanlar ekranların başında toplandı. Bazıları giden pilotların adlarını hatırlıyordu; çocuklar ise Dünya’nın bir zamanlar mavi olduğunu yalnızca hikâyelerden biliyordu. Artık onlara anlatılacak yeni bir hikâye vardı. Kurtarma gemileri hazırlanmaya başladı. Geride bırakılanlar unutulmadı; yolculuk, hayatta kalan herkes için açılmıştı.", "image": 0},
+	{"title": "DÜNYA’YA SON MESAJ", "text": "Dünya, burası Eden Vector filosu. Koordinatlar doğrulandı. Yeni bir yurt bulduk. Mesaj, zehirli bulutların altındaki son sığınaklara ulaştığında insanlar ekranların başında toplandı. Bazıları giden pilotların adlarını hatırlıyordu; çocuklar ise Dünya’nın bir zamanlar mavi olduğunu yalnızca hikâyelerden biliyordu. Artık onlara anlatılacak yeni bir hikâye vardı. Kurtarma gemileri hazırlanmaya başladı. Geride bırakılanlar unutulmadı; yolculuk, hayatta kalan herkes için açılmıştı.", "image": 0},
 	{"title": "İLK GÜNÜN ŞAFAĞI", "text": "İlk yerleşimin ışıkları kıyıda yandığında savaş gemilerinin silahları sustu. Hangar, bu kez savaşa hazırlık için değil, yeni gelen aileleri karşılamak için açıldı. Geminin çizilmiş zırhı sökülmedi; ilk meydanın yanında, yolun nereden başladığını hatırlatmak için bırakıldı. İnsanlık kaybettiklerini geri getiremedi. Ama gelecek kuşaklara yaşayabilecekleri bir gökyüzü bıraktı. Sefer defterinin son satırına yalnızca şu yazıldı: Vardık. Bundan sonrasını birlikte kuracağız.", "image": 4}
 ]
 

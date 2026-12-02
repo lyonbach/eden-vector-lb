@@ -6,7 +6,7 @@ class RosterSheet extends Node2D:
 	func _draw():
 		var area=get_viewport_rect().size;var font=ThemeDB.fallback_font
 		draw_rect(Rect2(Vector2.ZERO,area),Color("07121e"))
-		draw_string(font,Vector2(24,29),"GALAXY MINER 0.9 / "+("KAPTANLAR" if portraits else "BOSS FİLOSU")+" / %d–%d" % [page*20+1,(page+1)*20],HORIZONTAL_ALIGNMENT_LEFT,-1,20,Color("8ae9d3"))
+		draw_string(font,Vector2(24,29),"EDEN VECTOR 0.9 / "+("KAPTANLAR" if portraits else "BOSS FİLOSU")+" / %d–%d" % [page*20+1,(page+1)*20],HORIZONTAL_ALIGNMENT_LEFT,-1,20,Color("8ae9d3"))
 		var cell=Vector2(area.x/5,(area.y-50)/4)
 		for i in items.size():
 			var origin=Vector2(i%5*cell.x,int(i/5)*cell.y+47)
@@ -21,7 +21,7 @@ func preview():
 	var main=load("res://scenes/main.tscn").instantiate();root.add_child(main);current_scene=main
 	await process_frame;await process_frame
 	main.start_run();main.finish_story();main.world.set_physics_process(false)
-	DisplayServer.window_set_title("Galaxy Miner 0.9 / Kaptanlar ve Bosslar")
+	DisplayServer.window_set_title("Eden Vector 0.9 / Kaptanlar ve Bosslar")
 	var sheet=RosterSheet.new();root.add_child(sheet);main.ui.root.hide()
 	if not ViewportLayout.phone_mode():
 		for portraits in [true,false]:

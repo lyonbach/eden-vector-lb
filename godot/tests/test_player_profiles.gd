@@ -67,8 +67,17 @@ func tests() -> void:
 	play("continue")
 	check(game.run.ship_id == "aegis" and game.run.score == 275 and game.run.fleet_risk, "Older saves retain their historical fleet rules")
 	game.run.stage = 2
-	game.save_game()
-	play("menu")
+	game.run.route = 1
+	game.set_phase("hangar")
+	var test_save_directory := SaveStore.directory_override
+	SaveStore.directory_override = test_save_directory.path_join("players.sav")
+	tap(game.ui.widgets.hangar_main_menu)
+	check(game.phase == "hangar", "The game stays at the station if the active session cannot be saved")
+	SaveStore.directory_override = test_save_directory
+	tap(game.ui.widgets.hangar_main_menu)
+	var station_save := SaveStore.read("active", mert)
+	check(game.phase == "menu" and station_save.phase == "hangar" and station_save.run.stage == 2 and station_save.run.route == 1,
+		"Main Menu saves the current pilot at the station before leaving")
 	play("story_replay")
 	check(game.ui.widgets.cinematic_rows.get_child_count() == 2, "The first pilot can see the story point reached in their own campaign")
 	play("archive_close")
@@ -116,6 +125,10 @@ func tests() -> void:
 	await process_frame
 	tap(game.ui.widgets.profile_rows.get_child(0).get_child(0))
 	check(game.player_id == mert, "A touch on a profile row selects the named pilot")
+	play("continue")
+	check(game.phase == "hangar" and game.run.stage == 2 and game.run.route == 1,
+		"Switching back to the first pilot resumes at the exact station")
+	tap(game.ui.widgets.hangar_main_menu)
 	play("load_manual")
 	play("load_named", "2")
 	check(game.run != null and game.run.score == 275 and SaveSlots.rows(mert)[0].data.is_empty() and game.ui.save_name_drafts.is_empty(), "Returning to the first pilot restores their own save and clears old slot drafts")

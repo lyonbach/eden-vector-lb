@@ -194,13 +194,14 @@ func show_route_banner() -> void:
 		ui.banner(str(run.exploration.activity.name),ExpeditionText.t(run.exploration.activity.type),"");return
 	ui.banner(Campaign.position_text(run.galaxy, run.stage), ExpeditionText.t("dyson_region") if CosmicRegions.dyson(run.galaxy) else Campaign.stage_name(run.stage), ExpeditionText.t("dyson_warning") if CosmicRegions.dyson(run.galaxy) else run.route_spec().subtitle)
 
-func save_game(_checkpoint: bool = false) -> void:
-	if run == null or phase == "menu" or (profiles_enabled and player_id.is_empty()): return
-	if phase == "story" and story_target == "menu": return
+func save_game(_checkpoint: bool = false) -> bool:
+	if run == null or phase == "menu" or (profiles_enabled and player_id.is_empty()): return false
+	if phase == "story" and story_target == "menu": return false
 	record_progress()
-	var snapshot = snapshot_data()
-	if not SaveStore.write("active", snapshot, player_id):
-		ui.toast("KAYIT YAZILAMADI · DOSYA ERİŞİMİNİ KONTROL ET")
+	if SaveStore.write("active", snapshot_data(), player_id):
+		return true
+	ui.toast("KAYIT YAZILAMADI · DOSYA ERİŞİMİNİ KONTROL ET")
+	return false
 
 func load_game(slot: String = "active") -> bool:
 	if profiles_enabled and player_id.is_empty(): return false
@@ -512,7 +513,7 @@ func _on_action(command: String, argument: String) -> void:
 		"pause": pause_game()
 		"resume": resume_game()
 		"menu":
-			save_game(); set_phase("menu")
+			if save_game(): set_phase("menu")
 		"depart":
 			if phase != "hangar": return
 			if ExpeditionLog.needs_choice(run):ui.show_discovery(run);return
@@ -678,7 +679,7 @@ func capture() -> void:
 	var folder = "user://screenshots"
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(folder))
 	var image = get_viewport().get_texture().get_image()
-	var error = image.save_png(folder.path_join("galaxy-miner-%d.png" % Time.get_unix_time_from_system()))
+	var error = image.save_png(folder.path_join("eden-vector-%d.png" % Time.get_unix_time_from_system()))
 	ui.toast("EKRAN GÖRÜNTÜSÜ KAYDEDİLDİ" if error == OK else "EKRAN GÖRÜNTÜSÜ KAYDEDİLEMEDİ")
 
 func _notification(what: int) -> void:

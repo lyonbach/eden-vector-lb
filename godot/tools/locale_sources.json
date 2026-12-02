@@ -3808,7 +3808,7 @@
   },
   {
     "id": 540,
-    "source": "GALAXY MINER PROJESİ",
+    "source": "EDEN VECTOR PROJESİ",
     "at": [
       "godot/scripts/story.gd:7"
     ]
@@ -3990,7 +3990,7 @@
   },
   {
     "id": 566,
-    "source": "Dünya, burası Galaxy Miner filosu. Koordinatlar doğrulandı. Yeni bir yurt bulduk. Mesaj, zehirli bulutların altındaki son sığınaklara ulaştığında insanlar ekranların başında toplandı. Bazıları giden pilotların adlarını hatırlıyordu; çocuklar ise Dünya’nın bir zamanlar mavi olduğunu yalnızca hikâyelerden biliyordu. Artık onlara anlatılacak yeni bir hikâye vardı. Kurtarma gemileri hazırlanmaya başladı. Geride bırakılanlar unutulmadı; yolculuk, hayatta kalan herkes için açılmıştı.",
+    "source": "Dünya, burası Eden Vector filosu. Koordinatlar doğrulandı. Yeni bir yurt bulduk. Mesaj, zehirli bulutların altındaki son sığınaklara ulaştığında insanlar ekranların başında toplandı. Bazıları giden pilotların adlarını hatırlıyordu; çocuklar ise Dünya’nın bir zamanlar mavi olduğunu yalnızca hikâyelerden biliyordu. Artık onlara anlatılacak yeni bir hikâye vardı. Kurtarma gemileri hazırlanmaya başladı. Geride bırakılanlar unutulmadı; yolculuk, hayatta kalan herkes için açılmıştı.",
     "at": [
       "godot/scripts/story.gd:25"
     ]
@@ -4285,7 +4285,7 @@
   },
   {
     "id": 607,
-    "source": "GALAXY MINER PROJECT   /   17.813",
+    "source": "EDEN VECTOR PROJECT   /   17.813",
     "at": [
       "godot/scripts/game_ui.gd:143"
     ]
@@ -4414,7 +4414,7 @@
   },
   {
     "id": 625,
-    "source": "GALAXY MINER",
+    "source": "EDEN VECTOR",
     "at": [
       "godot/scripts/game_ui.gd:176"
     ]
@@ -5604,7 +5604,7 @@
   },
   {
     "id": 793,
-    "source": "GALAXY MINER / GÖREV ARŞİVİ · %d / %d",
+    "source": "EDEN VECTOR / GÖREV ARŞİVİ · %d / %d",
     "at": [
       "godot/scripts/game_ui.gd:672"
     ]

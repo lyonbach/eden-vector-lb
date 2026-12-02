@@ -8,7 +8,7 @@ func preview() -> void:
 	var main = load("res://scenes/main.tscn").instantiate(); root.add_child(main); current_scene = main
 	root.close_requested.connect(main.request_quit)
 	await process_frame; await process_frame
-	DisplayServer.window_set_title("Galaxy Miner 1.0 · Yeni Ufuk / Ayrı Deneme Kaydı")
+	DisplayServer.window_set_title("Eden Vector 1.0 · Yeni Ufuk / Ayrı Deneme Kaydı")
 	main.start_run()
 	if OS.get_cmdline_user_args().has("--capture-revision"):
 		await capture("story-earth")

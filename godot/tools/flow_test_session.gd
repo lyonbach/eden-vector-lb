@@ -9,5 +9,5 @@ func launch():
  if not main.load_game():main.set_phase("menu")
  var panel=load("res://tools/flow_test_panel.gd").new();panel.main=main;root.add_child(panel)
  root.close_requested.connect(main.request_quit)
- DisplayServer.window_set_title("Galaxy Miner %s — Akış Testi / F6" % ProjectSettings.get_setting("application/config/version", "1.8.0"))
+ DisplayServer.window_set_title("%s %s — Akış Testi / F6" % [ProjectSettings.get_setting("application/config/name"), ProjectSettings.get_setting("application/config/version")])
  panel.toggle()

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5bwkhary5cwj"
-path="res://.godot/imported/galaxy-miner-logo-v1.png-24a55abec2b372cc6f313d963533a2bf.ctex"
+uid="uid://dkwfxfpsgy422"
+path="res://.godot/imported/eden-vector-logo.png-f87482653b6fa79fbe6f56e67887157e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/branding/galaxy-miner-logo-v1.png"
-dest_files=["res://.godot/imported/galaxy-miner-logo-v1.png-24a55abec2b372cc6f313d963533a2bf.ctex"]
+source_file="res://assets/branding/eden-vector-logo.png"
+dest_files=["res://.godot/imported/eden-vector-logo.png-f87482653b6fa79fbe6f56e67887157e.ctex"]
 
 [params]
 
