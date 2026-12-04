@@ -43,7 +43,10 @@ func test() -> void:
 					var tag := "%s %s %d %s" % [locale, BossRoster.NAMES[galaxy], stage + 1, "arrival" if arriving else "departure"]
 					check(not line.is_empty() and not line.contains("{") and not observed.has(line),
 						"Every authored encounter has a distinct rendered line: " + tag)
-					check(fits(radio, line, 11), "Line fits in the compact radio UI: " + tag)
+					radio.text = line
+					game.ui.fit_comms()
+					check(radio.get_visible_line_count() == radio.get_line_count() and game.ui.widgets.comms_panel.size.y <= 112,
+						"Entire line fits at the larger radio font size: " + tag)
 					observed[line] = true
 					var key := Vector3i(galaxy, stage, int(arriving))
 					var translations: Dictionary = appearances.get(key, {})

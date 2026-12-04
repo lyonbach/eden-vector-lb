@@ -1,10 +1,10 @@
 # Eden Vector — Arkadaşlarla deneme
 
-Güncel deneme Eden Vector 1.9.24, build 59. GitHub deposu özel. Android denemesi için yerel APK kullanılabilir.
+Güncel deneme Eden Vector 1.9.26, build 61. GitHub deposu özel. Android denemesi için yerel APK kullanılabilir.
 
 ## Android
 
-`godot/exports/android/EdenVector-1.9.24-test.apk` dosyasını özel bir dosya paylaşım bağlantısıyla arkadaşına gönderebilirsin. Android, dosyayı açan tarayıcı veya dosya uygulaması için kurulum izni isteyebilir. Oyunu kaldırmadan güncellemek mevcut kayıtları korur.
+`godot/exports/android/EdenVector-1.9.26-test.apk` dosyasını özel bir dosya paylaşım bağlantısıyla arkadaşına gönderebilirsin. Android, dosyayı açan tarayıcı veya dosya uygulaması için kurulum izni isteyebilir. Oyunu kaldırmadan güncellemek mevcut kayıtları korur.
 
 Android7.0+, ARMv7/ARM64 ve OpenGL ES3.0 gerekir. Bu bir geliştirme/test paketidir. Fiziksel Android geri bildirimi henüz alınmadı. [Android'in resmi dosyadan dağıtım açıklaması](https://developer.android.com/distribute/marketing-tools/alternative-distribution).
 

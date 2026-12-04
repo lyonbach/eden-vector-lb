@@ -10,6 +10,7 @@ const MUTED = Color("8da6b2")
 const SCORE_DIFFICULTY_WIDTH := 165.0
 const SCORE_NUMBER_WIDTH := 136.0
 const SCORE_COLUMN_GAP := 18.0
+const NOTIFICATION_LABELS := ["toast", "mission_receipt", "banner_kicker", "banner_title", "banner_subtitle", "comms_name", "comms_line"]
 const StationAlerts = preload("res://scripts/station_notices.gd")
 const NoticeCue = preload("res://scripts/notice_pulse.gd")
 const HangarSchematic = preload("res://scripts/hangar_schematic.gd")
@@ -37,6 +38,7 @@ var normal_font: SystemFont
 var bold_font: SystemFont
 var toast_left: float = 0.0
 var banner_left: float = 0.0
+var mission_receipt_left: float = 0.0
 var phone: bool = false
 var hangar_tab: String = "weapons"
 var hangar_pages: Dictionary = {}
@@ -211,26 +213,59 @@ func build() -> void:
 	for label in screens.hud.find_children("*","Label",true,false):
 		label.add_theme_color_override("font_outline_color",Color("030912")); label.add_theme_constant_override("outline_size",2)
 		label.add_theme_color_override("font_shadow_color",Color("030912")); label.add_theme_constant_override("shadow_offset_y",1)
-	var notifications = screen("notifications")
-	var toast_width = minf(860, s.x - 32)
-	var toast_panel = Control.new(); toast_panel.position = Vector2((s.x - toast_width) * 0.5, 122 if phone else 142); toast_panel.size = Vector2(toast_width, 44); notifications.add_child(toast_panel)
-	toast_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	widgets.toast = toast_panel; widgets.toast_text = notification_text(toast_panel, "", Rect2(12, 0, toast_width - 24, 44), 14 if phone else 16, MINT); widgets.toast_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	widgets.toast_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var banner_width = minf(1000, s.x - 32)
-	var banner = Control.new(); banner.position = Vector2((s.x - banner_width) * 0.5, 124 if phone else 165); banner.size = Vector2(banner_width, 66); banner.mouse_filter = Control.MOUSE_FILTER_IGNORE; notifications.add_child(banner); widgets.banner = banner
-	widgets.banner_kicker = notification_text(banner, "", Rect2(0, 0, banner_width, 18), 10 if phone else 12, MINT); widgets.banner_kicker.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	widgets.banner_title = notification_text(banner, "", Rect2(0, 19, banner_width, 26), 19 if phone else 24, TEXT, true); widgets.banner_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	widgets.banner_subtitle = notification_text(banner, "", Rect2(0, 46, banner_width, 20), 12 if phone else 14, TEXT); widgets.banner_subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var notifications := screen("notifications")
+	var message_width := minf(900.0, s.x - 48.0)
+	var message_rect := Rect2((s.x - message_width) * .5, 0, message_width, 0)
+	widgets.toast = notification_text(notifications, message_rect, 18 if phone else 19, MINT)
+	widgets.mission_receipt = notification_text(notifications, message_rect, 19 if phone else 20, MINT)
+	var banner_width := minf(1020.0, s.x - 48.0)
+	var banner := Control.new()
+	banner.position.x = (s.x - banner_width) * .5
+	banner.size.x = banner_width
+	banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	notifications.add_child(banner)
+	widgets.banner = banner
+	var line_rect := Rect2(0, 0, banner_width, 0)
+	widgets.banner_kicker = notification_text(banner, line_rect, 13 if phone else 15, MINT)
+	widgets.banner_title = notification_text(banner, line_rect, 23 if phone else 26, TEXT, true)
+	widgets.banner_subtitle = notification_text(banner, line_rect, 19 if phone else 20, TEXT)
 	build_comms(notifications, s)
-	toast_panel.hide(); banner.hide(); set_phase(phase)
+	set_phase(phase)
 
-func notification_text(parent: Control, value: String, rect: Rect2, size: int, color: Color, bold: bool = false) -> Label:
-	var label = text(parent, value, rect, size, color, bold)
+func notification_text(parent: Control, rect: Rect2, font_size: int, color: Color, bold := false, alignment := HORIZONTAL_ALIGNMENT_CENTER) -> Label:
+	var label := text(parent, "", rect, font_size, color, bold)
+	# These labels grow vertically instead of shrinking translated text to a fixed box.
+	localized_nodes.erase(label)
+	label.horizontal_alignment = alignment
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_constant_override("line_spacing", 1)
 	label.add_theme_color_override("font_shadow_color", Color("030912"))
 	label.add_theme_constant_override("shadow_offset_x", 1); label.add_theme_constant_override("shadow_offset_y", 2)
 	label.add_theme_color_override("font_outline_color", Color("030912dc")); label.add_theme_constant_override("outline_size", 3)
 	return label
+
+func fit_notification(label: Label) -> float:
+	var lines := label.get_line_count()
+	var height := 0.0
+	if not label.text.is_empty():
+		height = lines * label.get_line_height() + maxi(0, lines - 1) * label.get_theme_constant("line_spacing") + 4
+	label.size.y = height
+	return height
+
+func fit_banner() -> void:
+	var bottom := 0.0
+	for label: Label in [widgets.banner_kicker, widgets.banner_title, widgets.banner_subtitle]:
+		label.position.y = bottom
+		bottom += fit_notification(label)
+	widgets.banner.size.y = bottom
+
+func fit_comms() -> void:
+	widgets.comms_line.position.y = fit_notification(widgets.comms_name)
+	widgets.comms_panel.size.y = maxf(widgets.comms_portrait.size.y + 8, widgets.comms_line.position.y + fit_notification(widgets.comms_line))
+
+func reading_time(message: String, minimum: float, maximum := 13.0) -> float:
+	return clampf(1.4 + message.strip_edges().length() / 14.0, minimum, maximum)
 
 func rebuild() -> void:
 	var keep_new_game=screens.has("new_game") and screens.new_game.visible
@@ -242,12 +277,22 @@ func rebuild() -> void:
 	var archive_scroll: int = widgets.cinematic_rows.get_parent().scroll_vertical
 	var delete_name: String = widgets.delete_player_name.text if screens.profile_delete.visible else ""
 	var profile_draft: String = widgets.player_input.text
+	var notices := {}
+	for key in NOTIFICATION_LABELS: notices[key] = widgets[key].text
+	var portrait := {"identity": widgets.comms_portrait.identity, "color": widgets.comms_portrait.accent}
 	if screens.has("saves") and screens.saves.visible and widgets.has("save_names"):
 		for i in widgets.save_names.size():save_name_drafts[i]=widgets.save_names[i].text
 	layout_root()
 	for child in root.get_children():
 		root.remove_child(child); child.queue_free()
 	localized_nodes.clear(); save_buttons.clear(); screens.clear(); widgets.clear(); ship_cards.clear(); hangar_pages.clear(); hangar_tabs.clear(); notice_cues.clear(); build(); select_ship(selected)
+	for key in NOTIFICATION_LABELS: widgets[key].text = notices[key]
+	widgets.comms_portrait.configure(portrait)
+	fit_banner()
+	fit_comms()
+	fit_notification(widgets.toast)
+	fit_notification(widgets.mission_receipt)
+	layout_notifications()
 	if keep_ending: screens.gameover_story.show()
 	action.emit("refresh", "")
 	if keep_new_game:show_new_game(new_game_mode,[],selected)
@@ -792,31 +837,46 @@ func show_clear(run: RunState) -> void:
 		widgets.new_ship_stats.text = "GÖVDE %d / KALKAN %d\nGÜÇ ×%.2f · %s" % [reward.hull + run.hull_refit * ShipDoctrine.profile(reward).refit, ShipDoctrine.shield_capacity(reward,run.shield_level), reward.weapon_power + mini(run.reactor_level,ShipDoctrine.profile(reward).reactor) * 0.025, SignatureArsenal.profile(reward.generation).title]
 
 func build_comms(parent: Control, s: Vector2) -> void:
-	var width = minf(510, s.x - 70)
-	var height = 70.0 if phone else 86.0
-	var p = Control.new(); p.position = Vector2(s.x - width - 20, 128 if phone else 185); p.size = Vector2(width, height); parent.add_child(p)
+	var width := minf(650.0 if phone else 690.0, s.x - 48.0)
+	var portrait_size := 54.0 if phone else 64.0
+	var p := Control.new()
+	p.position.x = s.x - width - 24.0
+	p.size.x = width
+	parent.add_child(p)
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var portrait = BossPortrait.new(); portrait.position = Vector2(8, 8); portrait.size = Vector2.ONE * (height - 16); portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE; p.add_child(portrait)
+	var portrait := BossPortrait.new()
+	portrait.position.y = 4.0
+	portrait.size = Vector2.ONE * portrait_size
+	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.add_child(portrait)
 	widgets.comms_portrait = portrait; widgets.comms_panel = p
-	widgets.comms_name = notification_text(p, "", Rect2(height, 0, width - height - 8, 20), 11 if phone else 13, Color("efb384"), true)
-	widgets.comms_line = notification_text(p, "", Rect2(height, 21, width - height - 8, height - 21), 14 if phone else 17, TEXT)
-	widgets.comms_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	widgets.comms_line.set_meta("verbatim", true)
-	p.hide()
+	var text_left := portrait_size + 12.0
+	var line_rect := Rect2(text_left, 0, width - text_left, 0)
+	widgets.comms_name = notification_text(p, line_rect, 15 if phone else 17, Color("efb384"), true, HORIZONTAL_ALIGNMENT_LEFT)
+	widgets.comms_line = notification_text(p, line_rect, 19 if phone else 21, TEXT, false, HORIZONTAL_ALIGNMENT_LEFT)
 
 func show_comms(spec: Dictionary, speaker: String, line: String) -> void:
 	widgets.comms_portrait.configure(spec); widgets.comms_name.text = speaker; widgets.comms_line.text = line
-	comms_left = 4.6; banner_left = 0; widgets.banner.hide(); widgets.comms_panel.show()
+	comms_left = reading_time(speaker + " " + line, 6.0)
+	fit_comms()
+	layout_notifications()
 
 func clear_comms() -> void:
-	comms_left = 0; widgets.comms_panel.hide()
+	comms_left = 0
+	layout_notifications()
+
+func clear_notifications(keep_receipt := false) -> void:
+	toast_left = 0
+	banner_left = 0
+	comms_left = 0
+	if not keep_receipt: mission_receipt_left = 0
+	layout_notifications()
 
 func set_phase(next: String) -> void:
 	phase = next
 	for key in screens:
 		screens[key].visible = key == next or key == "notifications" or (key == "hud" and next in ["flight", "paused", "hangar", "result", "boss_exit"])
-	if next != "flight":
-		banner_left = 0; widgets.banner.hide()
+	layout_notifications()
 
 func select_ship(id: String) -> void:
 	selected = id
@@ -982,15 +1042,47 @@ func show_result(won: bool, run: RunState) -> void:
 		widgets.result_description.text = "%s: “%s”\n\n%s" % [captain, farewell, widgets.result_description.text]
 
 func toast(message: String) -> void:
-	widgets.toast_text.add_theme_font_size_override("font_size",16 if not phone or phase!="hangar" else 14)
-	widgets.toast_text.text = message; toast_left = 2.4
-	widgets.toast.position.y = (3 if phone else 54) if phase == "hangar" else (202 if phone else 278) if comms_left > 0 else (195 if phone else 239) if banner_left > 0 else 122 if phone else 142
-	widgets.toast_text.size.y = 24 if phase == "hangar" else 44
-	widgets.toast.show()
+	widgets.toast.text = Loc.t(message)
+	toast_left = reading_time(widgets.toast.text, 3.5, 10.0)
+	fit_notification(widgets.toast)
+	layout_notifications()
 
-func banner(kicker: String, title: String, subtitle: String, seconds := 2.5) -> void:
-	widgets.banner_kicker.text = kicker; widgets.banner_title.text = title; widgets.banner_subtitle.text = subtitle
-	banner_left = seconds; widgets.banner.show()
+func show_mission_receipt(message: String) -> void:
+	widgets.mission_receipt.text = message
+	mission_receipt_left = reading_time(message, 7.0)
+	fit_notification(widgets.mission_receipt)
+	layout_notifications()
+
+func banner(kicker: String, title: String, subtitle: String, minimum := 4.5) -> void:
+	widgets.banner_kicker.text = Loc.t(kicker)
+	widgets.banner_title.text = Loc.t(title)
+	widgets.banner_subtitle.text = Loc.t(subtitle)
+	banner_left = reading_time(" ".join([widgets.banner_title.text, widgets.banner_subtitle.text]), minimum)
+	fit_banner()
+	layout_notifications()
+
+func layout_notifications() -> void:
+	var flying := phase == "flight"
+	var at_station := phase == "hangar"
+	widgets.banner.visible = banner_left > 0 and flying
+	widgets.comms_panel.visible = comms_left > 0 and (flying or phase == "boss_exit")
+	widgets.toast.visible = toast_left > 0 and phase != "paused"
+	widgets.mission_receipt.visible = mission_receipt_left > 0 and (flying or at_station)
+	var y := 120.0 if phone else 162.0
+	for panel: Control in [widgets.banner, widgets.comms_panel]:
+		if panel.visible:
+			panel.position.y = y
+			y += panel.size.y + 6.0
+	if widgets.toast.visible:
+		widgets.toast.position.y = (3.0 if phone else 54.0) if at_station else y
+		y += widgets.toast.size.y + 6.0
+	if widgets.mission_receipt.visible:
+		if at_station:
+			# Keep the hangar header, tabs and launch actions clear.
+			var bay: Control = widgets.hangar_schematic
+			y = bay.position.y + bay.get_parent().position.y + 39.0
+		widgets.mission_receipt.position.y = y
+	widgets.banner.modulate.a = clampf(banner_left / .65, 0, 1)
 
 func update_preferences(options: Dictionary) -> void:
 	widgets.music.text = "MÜZİK: AÇIK" if options.music else "MÜZİK: KAPALI"
@@ -1004,12 +1096,16 @@ func update_preferences(options: Dictionary) -> void:
 		widgets[key + "_value"].text = "%d%%" % level
 
 func _process(dt: float) -> void:
-	toast_left -= dt; banner_left -= dt; comms_left -= dt
-	if widgets.has("comms_panel"): widgets.comms_panel.visible = comms_left > 0 and phase in ["flight", "boss_exit"]
-	if widgets.has("toast"): widgets.toast.visible = toast_left > 0
-	if widgets.has("banner"):
-		widgets.banner.visible = banner_left > 0
-		widgets.banner.modulate.a = clampf(banner_left, 0, 1)
+	if phase == "paused": return
+	toast_left = maxf(0, toast_left - dt)
+	banner_left = maxf(0, banner_left - dt)
+	comms_left = maxf(0, comms_left - dt)
+	mission_receipt_left = maxf(0, mission_receipt_left - dt)
+	if (widgets.banner.visible and banner_left == 0) or (widgets.toast.visible and toast_left == 0) \
+		or (widgets.comms_panel.visible and comms_left == 0) or (widgets.mission_receipt.visible and mission_receipt_left == 0):
+		layout_notifications()
+	elif widgets.banner.visible:
+		widgets.banner.modulate.a = clampf(banner_left / .65, 0, 1)
 
 func build_story(s: Vector2) -> void:
 	var overlay = screen("story", true)

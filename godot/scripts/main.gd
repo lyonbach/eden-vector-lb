@@ -83,6 +83,7 @@ func _ready() -> void:
 	world.defeat.connect(_on_defeat)
 	world.sound.connect(audio.effect)
 	world.notice.connect(_on_notice)
+	world.mission_receipt.connect(ui.show_mission_receipt)
 	world.comms.connect(_on_comms)
 	world.tactile.connect(haptics.request)
 	ui.update_preferences(preferences)
@@ -94,7 +95,7 @@ func _on_station_notice_read(_key: String) -> void:
 	# Persist a read marker even if iOS later retires the app in the hangar.
 	save_game()
 
-func set_phase(next: String) -> void:
+func set_phase(next: String, keep_mission_receipt := false) -> void:
 	var entering_ending = phase == "flight" and next == "game_over"
 	var colony_result := phase == "boss_exit" and next == "galaxy_clear" and run != null and run.galaxy == 1
 	var relay_result := phase == "boss_exit" and next == "stage_clear" and run != null and not Story.stage_radio_reply(run).is_empty()
@@ -127,8 +128,10 @@ func set_phase(next: String) -> void:
 	painter.mode = next
 	ui.set_phase("result" if next in ["victory", "stage_clear"] else "loss" if next in ["defeat", "game_over"] else next)
 	if next in ["hangar", "story", "menu", "stage_clear", "galaxy_clear", "victory", "defeat", "game_over"]:
-		ui.toast_left = 0; ui.banner_left = 0; ui.widgets.toast.hide(); ui.widgets.banner.hide(); ui.clear_comms()
-	if next=="boss_exit":ui.toast_left=0;ui.widgets.toast.hide()
+		ui.clear_notifications(keep_mission_receipt)
+	if next == "boss_exit":
+		ui.toast_left = 0
+		ui.widgets.toast.hide()
 	audio.suspend(next == "paused" or not window_focused)
 	haptics.suspend(next in ["paused", "menu", "story", "hangar"] or not window_focused)
 	if next == "menu":
@@ -201,7 +204,7 @@ func show_route_banner(first_departure := false) -> void:
 		ui.banner(str(run.exploration.activity.name),ExpeditionText.t(run.exploration.activity.type),"");return
 	if first_departure:
 		ui.banner(Campaign.position_text(run.galaxy, run.stage), Campaign.stage_name(run.stage),
-			"Atlas · " + ExpeditionText.t("atlas_first_briefing"), 8.0)
+			"Atlas · " + ExpeditionText.t("atlas_first_briefing"), 10.0)
 		return
 	ui.banner(Campaign.position_text(run.galaxy, run.stage), ExpeditionText.t("dyson_region") if CosmicRegions.dyson(run.galaxy) else Campaign.stage_name(run.stage), ExpeditionText.t("dyson_warning") if CosmicRegions.dyson(run.galaxy) else run.route_spec().subtitle)
 
@@ -296,7 +299,7 @@ func complete_route() -> void:
 	SaveStore.write("profile", profile, player_id)
 	run.route += 1; run.route_time = 0
 	world.reset_field()
-	set_phase("hangar"); save_game(true); audio.effect("upgrade")
+	set_phase("hangar", true); save_game(true); audio.effect("upgrade")
 	var arrival_before=MissionAftermath.capture(run)
 	var arrival=ExpeditionLog.arrive(run)
 	if not arrival.is_empty():custom_story("arrival",ExpeditionText.t("rescue"),MissionAftermath.arrival(run,arrival,arrival_before),4,"hangar",{"after_arrival":arrival,"after_before":arrival_before})

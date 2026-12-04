@@ -162,4 +162,5 @@ static func arrival(state,name: String,before: Dictionary) -> String:
 	return t("arrival_thanks")%name+"\n\n"+receipt(state,before)
 
 static func quick(state,kind: String,before: Dictionary) -> String:
-	return (t("quick_thanks") if kind in ["rescue","escort","relay"] else Loc.t("GÖREV TAMAMLANDI"))+"\n"+receipt(state,before)
+	var outcome := t("quick_thanks") if kind in ["rescue", "escort", "relay"] else Loc.t("GÖREV TAMAMLANDI")
+	return outcome + "\n" + receipt(state, before).replace("\n", " · ")

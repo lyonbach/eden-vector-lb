@@ -13,6 +13,7 @@ signal route_finished
 signal victory
 signal defeat
 signal notice(message: String)
+signal mission_receipt(message: String)
 signal sound(name: String)
 signal comms(speaker: String, line: String)
 signal tactile(kind: String)
@@ -895,7 +896,8 @@ func complete_mission() -> void:
 		run.mission_records[key] = true; run.collect("ferrite", 12 * run.mineral_yield()); run.collect("crystal", 8 * run.mineral_yield())
 		if mission.type=="rescue":run.award_credit()
 		run.record_story_task(mission.type)
-	notice.emit(MissionAftermath.quick(run,mission.type,reward_before)); sound.emit("upgrade")
+	mission_receipt.emit(MissionAftermath.quick(run, mission.type, reward_before))
+	sound.emit("upgrade")
 
 func mission_label() -> String:
 	if ExpeditionLog.active(run):

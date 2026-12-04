@@ -51,9 +51,48 @@ func tests() -> void:
 	at = main.ui.widgets.comms_line.get_global_rect().get_center(); touch(5, true, at)
 	check(main.world.dragging and main.phase == "flight", "Captain dialogue cannot capture the flight finger")
 	touch(5, false, at)
-	check(main.ui.widgets.comms_panel.size.y <= 86 and main.ui.widgets.banner.size.y <= 66, "Transient messages stay compact on the flight screen")
-	main.run.route = 1; main.run.cleared_stages = 1; main.run.cargo = {"ferrite":1000,"crystal":1000,"iridium":1000,"cobalt":1000}
-	main.set_phase("hangar"); main.ui.select_hangar_tab("weapons"); main.ui.toast("DONANIM GÜNCELLENDİ")
+	var ui: GameUI = main.ui
+	var stay_compact := true
+	for locale in Loc.LANGUAGES:
+		Loc.configure(locale)
+		main.show_route_banner(true)
+		var briefing: Label = ui.widgets.banner_subtitle
+		stay_compact = stay_compact and ui.widgets.banner.size.y <= 106
+		check(briefing.text == "Atlas · " + ExpeditionText.t("atlas_first_briefing")
+			and briefing.get_theme_font_size("font_size") >= 19 and ui.banner_left >= 10.0
+			and briefing.get_visible_line_count() == briefing.get_line_count(),
+			locale + " Atlas briefing has time to read and fits at full size")
+	Loc.configure("tr")
+	main.show_route_banner(true)
+	ui.show_comms(Campaign.boss(0), "VARKON", BossDialogue.arrival(0, 0))
+	check(stay_compact and ui.widgets.comms_line.get_visible_line_count() == ui.widgets.comms_line.get_line_count()
+		and ui.comms_left >= 6.0 and ui.widgets.comms_panel.position.y >= ui.widgets.banner.get_rect().end.y,
+		"Captain dialogue has its own reading time and leaves the route briefing visible")
+	ui._process(5)
+	check(ui.widgets.banner.visible and ui.widgets.comms_panel.visible and not ui.widgets.toast.visible,
+		"Briefing and radio still show after a short notice expires")
+	var reading_left := ui.banner_left
+	main.set_phase("paused")
+	ui._process(20)
+	main.set_phase("flight")
+	ui.rebuild()
+	check(ui.widgets.banner.visible and ui.banner_left == reading_left
+		and ui.widgets.banner_subtitle.text.begins_with("Atlas · "),
+		"Pause and viewport rebuild keep the briefing and its remaining reading time")
+	ui.clear_notifications()
+	main.world.mission = {"type": "rescue", "done": false}
+	main.world.complete_mission()
+	ui.toast("HIZLI ENKAZ · KIRMIZI HATTI BOŞALT")
+	var reward: Label = ui.widgets.mission_receipt
+	check(reward.visible and reward.text.contains(MissionAftermath.t("quick_thanks"))
+		and reward.get_visible_line_count() == reward.get_line_count()
+		and reward.position.y >= ui.widgets.toast.get_rect().end.y and ui.mission_receipt_left >= 7.0,
+		"A mission thank-you and its full reward stay visible alongside an urgent warning")
+	main.run.route = 0; main.run.cleared_stages = 1; main.run.cargo = {"ferrite":1000,"crystal":1000,"iridium":1000,"cobalt":1000}
+	main._on_route_finished()
+	main.ui.select_hangar_tab("weapons"); main.ui.toast("DONANIM GÜNCELLENDİ")
+	check(reward.visible and ui.widgets.toast.visible and not reward.get_rect().intersects(ui.widgets.toast.get_rect()),
+		"Entering the hangar preserves the mission receipt separately from station notices")
 	tap(main.ui.widgets.upgrade_side)
 	check(main.run.side_level == 1 and main.run.cargo.ferrite < 1000, "A hangar purchase still works once while a message is visible")
 	var field = ParallaxField.new()
