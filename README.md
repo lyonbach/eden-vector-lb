@@ -4,6 +4,8 @@
 
 Godot 4.7.2 / GDScript. Mobil yatay arcade uzay keşfi:100 galaksi ×10 stage, madencilik, gemiye özel silahlar, ücretli geliştirme/tamir, bosslar ve isteğe bağlı yüzey/mağara/kurtarma görevleri.
 
+**1.9.25 sinematikler.** Açılış anlatımı, G080 ve G090 sinematikleri, iki filmlik G100 finali ve Game Over sahnesi güncel. Altyazılar, kayıt dönüşü ve Sinematik Arşivi mevcut sefer akışına bağlıdır.
+
 **1.9.24 metal logo.** Titanyum yazı, turkuaz ışıklı rota amblemi ve kehribar hedef yıldızı. Uygulama ikonları, açılış ekranı ve fragmanlar yeni amblemi kullanır.
 
 **1.9.23 Eden Vector.** Oyun adı, logo, uygulama ikonu ve açılış filmi yenilendi. Mevcut kayıtlar ve profiller aynı konumdan yüklenir.

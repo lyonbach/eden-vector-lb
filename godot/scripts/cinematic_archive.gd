@@ -3,6 +3,7 @@ extends RefCounted
 
 # Each galaxy has ten stage starts and one arrival at its final result.
 const STRIDE := Campaign.STAGES + 1
+const FINALE_POSITION := Campaign.GALAXIES * STRIDE - 1
 const CHAPTER_FILM_TITLES := {
 	"earth_reply": "Dünya’dan Cevap",
 	"last_order": "Son Emir",
@@ -11,6 +12,8 @@ const CHAPTER_FILM_TITLES := {
 	"fifty_galaxies": "Elli Galaksi Sonra",
 	"archive_first_lock": "Arşivin İlk Kilidi",
 	"orbit_reply": "Yörüngeden Gelen Yanıt",
+	"before_final_jump": "Son Sıçramadan Önce",
+	"new_home_sun": "Yeni Yurdun Güneşi",
 }
 
 static func position(galaxy: int, stage: int) -> int:
@@ -18,12 +21,13 @@ static func position(galaxy: int, stage: int) -> int:
 
 static func checkpoint(galaxy: int, stage: int, final_resolved: bool, in_belt: bool, phase: String, story_kind: String) -> int:
 	var final_passed := final_resolved and stage == Campaign.STAGES - 1 and (
-		in_belt or phase in ["galaxy_clear", "victory"] or (phase == "story" and story_kind in ["chapter", "ending", "belt_warning"]))
+		in_belt or phase in ["galaxy_clear", "victory"] or (phase == "story" and story_kind in ["chapter", "ending", "campaign_finale", "belt_warning"]))
 	return position(galaxy, stage + int(final_passed))
 
 static func restore_progress(saved_profile: Dictionary, player_id: String, allow_practice: bool) -> int:
+	if Difficulty.completed(saved_profile): return FINALE_POSITION
 	if saved_profile.has("cinematic_progress"):
-		return clampi(int(saved_profile.cinematic_progress), 0, Campaign.GALAXIES * STRIDE - 1)
+		return clampi(int(saved_profile.cinematic_progress), 0, FINALE_POSITION)
 	# A completed stage alone does not prove the player entered the next one.
 	var last_cleared := clampi(maxi(int(saved_profile.get("stages", 0)),
 		int(saved_profile.get("galaxies", 0)) * Campaign.STAGES), 1, Campaign.GALAXIES * Campaign.STAGES) - 1
@@ -61,4 +65,10 @@ static func entries(progress: int) -> Array[Dictionary]:
 			films.append({"id": id, "title": CHAPTER_FILM_TITLES.get(id, Story.CHAPTER_TITLES[galaxy / 10]),
 				"location": Loc.t("G%03d · GALAKSİ FİNALİ") % (galaxy + 1), "position": reached})
 	films.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.position < b.position)
+	if progress >= FINALE_POSITION:
+		var location := Loc.t("G%03d · GALAKSİ FİNALİ") % Campaign.GALAXIES
+		for id: String in Story.FINALE_CINEMATICS:
+			if OpeningCinematic.MOVIES.has(id):
+				var title := Story.ENDING[2].title if id == Story.FINALE_CINEMATICS[0] else "Light Years Away"
+				films.append({"id": id, "title": title, "location": location, "position": FINALE_POSITION})
 	return films

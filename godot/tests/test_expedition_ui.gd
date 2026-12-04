@@ -55,6 +55,9 @@ func tests():
    check(main.phase=='paused' and SaveStore.read('active').run.run_id==main.run.run_id,'Loading a named slot also updates Continue: '+locale)
    main.run.credits=0;main.run.shield=0;main.run.hull=1;main.set_phase('flight');main.world.invulnerable=0
    main.world.hurt(100)
+   if main.cinematic_enabled:
+    check(main.ui.opening.movie_id=='game_over','The final loss starts the narrated ending: '+locale)
+    tap(main.ui.opening_skip)
    check(main.phase=='game_over' and main.ui.screens.gameover_story.visible,'Losing the ship with no credits triggers the ending: '+locale)
    layout(main.ui,'gameover_story',str(size)+'/'+locale+'/ending')
    check(main.ui.widgets.gameover_reason.text==ExpeditionText.t('ending_no_credits') and main.audio.track.is_empty(),'The credits ending gives the correct reason without menu music: '+locale)

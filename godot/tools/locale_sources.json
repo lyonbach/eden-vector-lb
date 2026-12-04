@@ -6956,5 +6956,19 @@
     "at": [
       "godot/scripts/cinematic_archive.gd"
     ]
+  },
+  {
+    "id": 985,
+    "source": "Son Sıçramadan Önce",
+    "at": [
+      "godot/scripts/cinematic_archive.gd"
+    ]
+  },
+  {
+    "id": 986,
+    "source": "Yeni Yurdun Güneşi",
+    "at": [
+      "godot/scripts/cinematic_archive.gd"
+    ]
   }
 ]

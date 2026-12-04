@@ -94,6 +94,7 @@ func tests() -> void:
 	main.ui.screens.saves.hide();main.run.fleet_risk=true;main.run.lost_ships=["kestrel","aegis"];main.run.ship_id="ravager";main.run.hull=1;main.run.credits=2
 	main.world.begin(main.run);main.set_phase("flight");main.world.invulnerable=0;main.run.shield=0;main.world.hurt(100000)
 	check(main.phase=="game_over" and main.run.credits==2 and ExpeditionLog.no_fleet(main.run,main.profile.ships),"Optional fleet risk ends a campaign when all owned hulls are lost")
+	if main.ui.opening.visible: main.ui.opening_skip.pressed.emit()
 	check(main.ui.screens.gameover_story.visible and main.ui.widgets.replacement.disabled,"Game Over has an illustrated ending and cannot sell an unavailable hull")
 	check(main.load_game("manual_1") and main.run.lost_ships.is_empty(),"Loading an earlier slot restores its living fleet")
 	setup();ExpeditionLog.unlock(main.run,"wingmate");main.run.exploration.xenite=100;main.run.cleared_stages=999

@@ -1,0 +1,48 @@
+{
+  "timings": [
+    [
+      1.43,
+      6.447
+    ],
+    [
+      14.06,
+      18.475
+    ],
+    [
+      23.39,
+      27.675
+    ]
+  ],
+  "languages": {
+    "en": [
+      "For the first time, we saw the sun\nrise over our new home.",
+      "Atlas, the first transports are through.\nThe rest are right behind us.",
+      "Wormhole closing.\nKeep the transports back."
+    ],
+    "tr": [
+      "Yeni yurdumuzda güneşin\ndoğuşunu ilk kez gördük.",
+      "Atlas, ilk nakiller geçti.\nDiğerleri hemen arkamızda.",
+      "Solucan deliği kapanıyor.\nNakilleri geride tutun."
+    ],
+    "it": [
+      "Per la prima volta vedemmo sorgere\nil sole sulla nostra nuova casa.",
+      "Atlas, i primi trasporti sono passati.\nGli altri sono subito dietro di noi.",
+      "Il wormhole si sta chiudendo.\nTenete indietro i trasporti."
+    ],
+    "de": [
+      "Zum ersten Mal sahen wir die Sonne\nüber unserer neuen Heimat aufgehen.",
+      "Atlas, die ersten Transporter sind durch.\nDie übrigen folgen dicht hinter uns.",
+      "Das Wurmloch schließt sich.\nHaltet die Transportschiffe zurück."
+    ],
+    "es": [
+      "Por primera vez vimos salir el sol\nsobre nuestro nuevo hogar.",
+      "Atlas, los primeros transportes han pasado.\nEl resto viene justo detrás.",
+      "El agujero de gusano se cierra.\nMantengan atrás los transportes."
+    ],
+    "ru": [
+      "Впервые мы увидели восход солнца\nнад нашим новым домом.",
+      "«Атлас», первые транспорты прошли.\nОстальные следуют за нами.",
+      "Червоточина закрывается.\nДержите транспорты позади."
+    ]
+  }
+}

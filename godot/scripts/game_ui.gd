@@ -988,9 +988,9 @@ func toast(message: String) -> void:
 	widgets.toast_text.size.y = 24 if phase == "hangar" else 44
 	widgets.toast.show()
 
-func banner(kicker: String, title: String, subtitle: String) -> void:
+func banner(kicker: String, title: String, subtitle: String, seconds := 2.5) -> void:
 	widgets.banner_kicker.text = kicker; widgets.banner_title.text = title; widgets.banner_subtitle.text = subtitle
-	banner_left = 2.5; widgets.banner.show()
+	banner_left = seconds; widgets.banner.show()
 
 func update_preferences(options: Dictionary) -> void:
 	widgets.music.text = "MÜZİK: AÇIK" if options.music else "MÜZİK: KAPALI"
@@ -1686,54 +1686,46 @@ func show_exploration(run: RunState,index: int) -> void:
 
 func build_gameover(s: Vector2) -> void:
 	var overlay = screen("gameover_story")
-	var night = Color("090b12")
+	overlay.set_meta("atlas_ui", true)
+	var night = Color("090b10")
 	var viewport_size = get_viewport().get_visible_rect().size / root.scale
 	var safe_inset = root.position / root.scale
-	var backdrop = ColorRect.new()
-	backdrop.color = night
-	backdrop.position = -safe_inset
-	backdrop.size = viewport_size
-	overlay.add_child(backdrop)
 	var image = TextureRect.new()
-	image.texture = Story.IMAGES[5]
-	image.flip_h = true
+	image.texture = preload("res://assets/story/meridyen-shelter.webp")
 	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	image.position = -safe_inset
-	image.size = Vector2(s.x * .66 + safe_inset.x, viewport_size.y)
-	image.self_modulate = Color(.78, .75, .78)
+	image.size = viewport_size
 	image.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	overlay.add_child(image)
 	var gradient = Gradient.new()
-	gradient.colors = PackedColorArray([Color(night, 0), night])
+	gradient.offsets = PackedFloat32Array([0.0, .37, .55, .72, 1.0])
+	gradient.colors = PackedColorArray([night, Color(night, .95), Color(night, .73), Color(night, .16), Color(night, .1)])
 	var texture = GradientTexture2D.new()
 	texture.gradient = gradient
 	var shade = TextureRect.new()
 	shade.texture = texture
 	shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	shade.position = Vector2(s.x * .29, -safe_inset.y)
-	shade.size = Vector2(s.x * .37 + 1.0, viewport_size.y)
+	shade.position = -safe_inset
+	shade.size = viewport_size
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	overlay.add_child(shade)
 
-	var left = s.x * .49
-	var width = s.x - left - 22
-	var top = maxf(10.0, (s.y - 422.0) * .48)
-	var warning = Color("f39b89")
-	text(overlay, ExpeditionText.t("ending_channel"), Rect2(left, top, width, 25), 13, warning, true)
-	var title = text(overlay, ExpeditionText.t("game_over"), Rect2(left, top + 30, width, 76), 38 if phone else 55, TEXT, true)
+	var left = clampf(s.x * .065, 24.0, 105.0)
+	var width = minf(510.0, s.x * .49)
+	var top = maxf(14.0, (s.y - 290.0) * .5)
+	var title = text(overlay, ExpeditionText.t("game_over"), Rect2(left, top, width, 82), 46 if phone else 62, Atlas.INK, true)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	widgets.gameover_reason = text(overlay, "", Rect2(left, top + 108, width, 31), 15, warning, true)
-	widgets.gameover_text = story_text(overlay, Rect2(left, top + 146, width, 105), 18 if phone else 23)
-	widgets.gameover_score = text(overlay, "", Rect2(left, top + 260, width, 27), 16, MUTED, true)
+	widgets.gameover_reason = text(overlay, "", Rect2(left, top + 87, width, 36), 18, Atlas.COPPER, true)
+	widgets.gameover_reason.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	widgets.gameover_score = text(overlay, "", Rect2(left, top + 130, width, 27), 18, Atlas.SUBTLE, true)
 	var half = (width - 10) * .5
-	widgets.gameover_load = button(overlay, "KAYDI YÜKLE", Rect2(left, top + 296, half, 56), "load_manual", "", true)
-	button(overlay, "YENİ SEFER", Rect2(left + half + 10, top + 296, half, 56), "loss_start")
-	button(overlay, "ANA MENÜ", Rect2(left, top + 362, width, 56), "menu")
+	widgets.gameover_load = button(overlay, "KAYDI YÜKLE", Rect2(left, top + 174, half, 56), "load_manual", "", true)
+	button(overlay, "YENİ SEFER", Rect2(left + half + 10, top + 174, half, 56), "loss_start")
+	button(overlay, "ANA MENÜ", Rect2(left, top + 240, width, 50), "menu")
 
 func show_gameover(run: RunState, manual_available: bool, animate: bool = false) -> void:
 	widgets.gameover_reason.text = ExpeditionText.t("ending_no_credits" if run.credits <= 0 else "no_fleet")
-	widgets.gameover_text.text = ExpeditionText.t("game_over_help")
 	widgets.gameover_score.text = "PUAN %06d" % Difficulty.score_for(run)
 	widgets.gameover_load.disabled = not manual_available
 	var overlay: Control = screens.gameover_story

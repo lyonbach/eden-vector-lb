@@ -1,0 +1,148 @@
+{
+  "timings": [
+    [
+      3.035,
+      6.72
+    ],
+    [
+      12.05,
+      15.54
+    ],
+    [
+      15.72,
+      19.55
+    ],
+    [
+      25.84,
+      28.715
+    ],
+    [
+      28.77,
+      31.2
+    ],
+    [
+      35.76,
+      39.64
+    ],
+    [
+      43.05,
+      45.174
+    ],
+    [
+      45.99,
+      48.44
+    ],
+    [
+      49.14,
+      51.714
+    ],
+    [
+      55.15,
+      58.482
+    ],
+    [
+      68.7,
+      72.803
+    ],
+    [
+      79.855,
+      82.02
+    ],
+    [
+      82.53999999999999,
+      85.262
+    ]
+  ],
+  "languages": {
+    "tr": [
+      "Son muhafız düştüğünde\neve giden yol açıldı.",
+      "Nakiller birer birer geçti.",
+      "Dünya’da hâlâ haberimizi\nbekleyenler vardı.",
+      "Dünya, burası Eden Vector filosu.",
+      "Koordinatlar doğrulandı.\nYeni bir yurt bulduk.",
+      "Sizi duyuyoruz, Atlas.\nKanalı açık tutun.",
+      "Biz de gökyüzüne baktık.",
+      "Yuvamızın kıymetini bilmedik.",
+      "Açgözlülüğümüzle onu küle çevirdik.",
+      "Evren bize bir şans daha verdi.",
+      "Umarım çocuklarımız bu yuvayı\nterk etmek zorunda kalmaz.",
+      "Vardık.",
+      "Bundan sonrasını birlikte kuracaktık."
+    ],
+    "en": [
+      "When the last warden fell,\nthe way home opened.",
+      "One by one, the transports came through.",
+      "On Earth, people were still waiting\nto hear if we had made it.",
+      "Earth, this is the Eden Vector fleet.",
+      "Coordinates confirmed.\nWe found a home.",
+      "We hear you, Atlas.\nKeep the channel open.",
+      "So we looked to the sky.",
+      "We took our home for granted.",
+      "We let greed turn it to ash.",
+      "The universe gave us another chance.",
+      "I hope our children\nnever have to leave this one.",
+      "We had arrived.",
+      "We would build the rest together."
+    ],
+    "de": [
+      "Als der letzte Wächter fiel,\nöffnete sich der Weg nach Hause.",
+      "Die Transportschiffe kamen\neins nach dem anderen hindurch.",
+      "Auf der Erde warteten sie noch\nauf Nachricht von uns.",
+      "Erde, hier spricht die Eden-Vector-Flotte.",
+      "Koordinaten bestätigt.\nWir haben eine Heimat gefunden.",
+      "Wir hören euch, Atlas.\nHaltet den Kanal offen.",
+      "Also blickten wir zum Himmel.",
+      "Wir hielten unsere Heimat\nfür selbstverständlich.",
+      "Wir ließen zu, dass Gier\nsie zu Asche machte.",
+      "Das Universum gab uns\neine zweite Chance.",
+      "Ich hoffe, unsere Kinder müssen\ndiese Heimat nie verlassen.",
+      "Wir waren angekommen.",
+      "Den Rest würden wir gemeinsam aufbauen."
+    ],
+    "es": [
+      "Cuando cayó el último guardián,\nse abrió el camino a casa.",
+      "Los transportes cruzaron uno a uno.",
+      "En la Tierra aún esperaban\nnoticias nuestras.",
+      "Tierra, aquí la flota Eden Vector.",
+      "Coordenadas confirmadas.\nEncontramos un hogar.",
+      "Los oímos, Atlas.\nMantengan abierto el canal.",
+      "Así que miramos al cielo.",
+      "Dimos nuestro hogar por sentado.",
+      "Dejamos que la codicia\nlo redujera a cenizas.",
+      "El universo nos dio otra oportunidad.",
+      "Espero que nuestros hijos\njamás tengan que dejar este hogar.",
+      "Habíamos llegado.",
+      "Construiríamos juntos lo que faltaba."
+    ],
+    "it": [
+      "Quando cadde l’ultimo guardiano,\nsi aprì la via di casa.",
+      "I trasporti passarono uno dopo l’altro.",
+      "Sulla Terra aspettavano ancora\nnostre notizie.",
+      "Terra, qui è la flotta Eden Vector.",
+      "Coordinate confermate.\nAbbiamo trovato una nuova casa.",
+      "Vi sentiamo, Atlas.\nTenete aperto il canale.",
+      "Così guardammo il cielo.",
+      "Davamo per scontata la nostra casa.",
+      "Lasciammo che l’avidità\nla riducesse in cenere.",
+      "L’universo ci ha dato un’altra possibilità.",
+      "Spero che i nostri figli non debbano\nmai lasciare questa casa.",
+      "Eravamo arrivati.",
+      "Avremmo costruito il resto insieme."
+    ],
+    "ru": [
+      "Когда пал последний страж,\nоткрылся путь домой.",
+      "Транспортные корабли\nпроходили один за другим.",
+      "На Земле всё ещё ждали\nвестей от нас.",
+      "Земля, говорит флот Eden Vector.",
+      "Координаты подтверждены.\nМы нашли новый дом.",
+      "Слышим вас, Атлас.\nНе закрывайте канал.",
+      "И мы взглянули на небо.",
+      "Мы считали свой дом чем-то само собой\nразумеющимся.",
+      "Мы позволили жадности\nпревратить его в пепел.",
+      "Вселенная дала нам ещё один шанс.",
+      "Надеюсь, нашим детям никогда\nне придётся покидать этот дом.",
+      "Мы добрались.",
+      "Остальное мы построим вместе."
+    ]
+  }
+}

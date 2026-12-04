@@ -111,6 +111,8 @@ func test() -> void:
 	await play_ending(cinematic, 68.25)
 	check(game.phase == "flight" and not cinematic.visible and SaveStore.read("active").phase == "flight",
 		"The natural end starts flight and saves the new checkpoint")
+	check(game.ui.widgets.banner_subtitle.text == "Atlas · " + ExpeditionText.t("atlas_first_briefing")
+		and game.ui.banner_left > 7.0, "The first departure gives the player's selected language time to read the Atlas briefing")
 	await test_pod_map(game, cinematic)
 	await test_atlas_news(game, cinematic)
 	await test_beyond_gate(game, cinematic)
@@ -128,7 +130,11 @@ func test() -> void:
 	await test_chapter_cinematic(game, cinematic, 49, "fifty_galaxies", "shelter screens now show", 18.0, 43.6)
 	await test_chapter_cinematic(game, cinematic, 59, "archive_first_lock", "the first lock", 14.0, 38.6)
 	await test_chapter_cinematic(game, cinematic, 69, "orbit_reply", "confirmed liquid water", 17.5, 38.6)
+	await test_chapter_cinematic(game, cinematic, 79, "before_final_jump", "ancient wardens", 29.4, 34.9)
+	await test_chapter_cinematic(game, cinematic, 89, "new_home_sun", "The outer defenses fall", 24.0, 28.9)
 	await test_archive(game, cinematic, test_panel)
+	await test_campaign_finale(game, cinematic)
+	await test_game_over(game, cinematic)
 	test_panel.queue_free()
 	game.audio.stop_all()
 	game.queue_free()
@@ -584,8 +590,8 @@ func test_chapter_cinematic(game, cinematic: OpeningCinematic, galaxy: int, movi
 
 func test_archive(game, cinematic: OpeningCinematic, test_panel = null) -> void:
 	var ids := archive_ids(game)
-	check(ids.size() >= 17 and ids[0] == "opening" and ids[-1] == "orbit_reply",
-		"Movies through G070 are listed in campaign order")
+	check(ids.size() >= 19 and ids[0] == "opening" and ids[-2] == "before_final_jump" and ids[-1] == "new_home_sun",
+		"Movies through G090 are listed in campaign order")
 	var active_path := SaveStore.folder().path_join("active.sav")
 	var profile_path := SaveStore.folder().path_join("profile.sav")
 	var saved := FileAccess.get_sha256(active_path)
@@ -616,19 +622,93 @@ func test_archive(game, cinematic: OpeningCinematic, test_panel = null) -> void:
 	for pressed in [true, false]:
 		var tap := InputEventScreenTouch.new(); tap.position = at; tap.pressed = pressed
 		root.push_input(tap, true)
-	check(cinematic.visible and cinematic.movie_id == "orbit_reply" and cinematic.text_at(17.5).contains("reserve power"),
+	check(cinematic.visible and cinematic.movie_id == "new_home_sun" and cinematic.text_at(24.0).contains("Wormhole closing"),
 		"A touch replays the chosen film with the selected subtitle language")
 	if cinematic.visible and test_panel != null:
 		test_panel.toggle()
 		check(cinematic.player.paused, "Test help pauses archive replays as well as campaign movies")
 		test_panel.toggle()
 		check(not cinematic.player.paused, "Closing test help resumes the archive replay")
-	if cinematic.visible: await play_ending(cinematic, 38.6)
+	if cinematic.visible: await play_ending(cinematic, 28.9)
 	check(game.phase == "menu" and game.ui.screens.cinematic_archive.visible and not cinematic.visible,
 		"Natural replay ending returns to the archive (%s, archive=%s, player=%s, paused=%s)" %
 		[game.phase, game.ui.screens.cinematic_archive.visible, cinematic.visible, cinematic.player.paused])
 	check(FileAccess.get_sha256(active_path) == saved and FileAccess.get_sha256(profile_path) == progress,
 		"Replaying an archive movie preserves the voyage and profile files byte for byte")
+
+func test_campaign_finale(game, cinematic: OpeningCinematic) -> void:
+	check(not archive_ids(game).has("first_day_dawn") and not archive_ids(game).has("lightyears_credits"),
+		"The two finale movies stay locked until G100 ends")
+	game.run = RunState.create()
+	game.run.galaxy = Campaign.GALAXIES - 1
+	game.run.stage = Campaign.STAGES - 1
+	game.run.route = Campaign.LEGS - 1
+	game.run.story_state["aid"] = {"0": true}
+	game.world.begin(game.run)
+	game.set_phase("flight")
+	game._on_victory()
+	game.finish_boss_exit()
+	var finale_save := SaveStore.read("active")
+	var wins := int(game.profile.wins)
+	check(game.run.campaign_complete and game.profile.ships.has("relic_100")
+		and cinematic.visible and cinematic.movie_id == "first_day_dawn" and finale_save.story_index == 0,
+		"G100 saves the reward and opens the story finale")
+	var last_titles := archive_ids(game).slice(-2)
+	check(last_titles == Story.FINALE_CINEMATICS, "The completed archive lists the story finale and credits in order")
+	for locale in Loc.LANGUAGES:
+		cinematic.load_subtitles(locale, OpeningCinematic.MOVIES.first_day_dawn[1])
+		check(cinematic.lines.size() == 13 and not cinematic.text_at(50.0).is_empty(),
+			"Dawn of the First Day shows all dialogue cues in " + locale)
+	if cinematic.visible:
+		await wait_until(func(): return cinematic.player.stream_position > .15, 7.0)
+		cinematic.player.stream_position = 92.2
+		await wait_until(func(): return cinematic.movie_id == "lightyears_credits", 12.0)
+	check(cinematic.visible and cinematic.movie_id == "lightyears_credits" and SaveStore.read("active").story_index == 1,
+		"The natural end of the story video opens and saves the credits")
+	game.preferences.music = false
+	game.preferences.sound = true
+	game.set_phase("menu")
+	check(game.load_game() and cinematic.movie_id == "lightyears_credits"
+		and cinematic.player.audio_track == 0 and cinematic.player.volume == 0.0 and cinematic.lines.is_empty(),
+		"Reloading resumes the credits and honors the music setting")
+	game._on_action("story_skip", "")
+	check(game.phase == "story" and not cinematic.visible and SaveStore.read("active").story_index == 2
+		and game.ui.widgets.story_body.text.contains("1 aid shipments"),
+		"Skipping the credits saves and shows the personal voyage record")
+	game._on_action("story_next", "")
+	check(game.phase == "victory" and int(game.profile.wins) == wins and SaveStore.read("active").phase == "victory",
+		"The report leads to the saved victory without awarding it a second time")
+	SaveStore.write("active", finale_save)
+	game.set_phase("menu")
+	check(game.load_game() and cinematic.movie_id == "first_day_dawn", "An interrupted story finale reopens at the first film")
+	game._on_action("story_skip", "")
+	check(cinematic.movie_id == "lightyears_credits", "The first skip advances to the credits")
+	if cinematic.visible: await play_ending(cinematic, 164.3)
+	check(not cinematic.visible and game.story_index == 2, "The natural end of the credits also opens the record")
+
+func test_game_over(game, cinematic: OpeningCinematic) -> void:
+	game.preferences.music = true
+	game.preferences.sound = false
+	game.run = RunState.create()
+	game.world.begin(game.run)
+	game.set_phase("flight")
+	game.run.credits = 1
+	game.run.hull = 0
+	game._on_defeat()
+	check(game.phase == "defeat" and not cinematic.visible, "A replaceable loss goes straight to the replacement screen")
+	game.set_phase("flight")
+	game.run.credits = 0
+	game._on_defeat()
+	check(cinematic.visible and cinematic.movie_id == "game_over" and cinematic.player.audio_track == 2
+		and game.audio.track.is_empty(), "Game Over plays its music-only mix with effects muted")
+	check(SaveStore.read("active").phase == "game_over" and not game.ui.screens.gameover_story.visible,
+		"The terminal loss is saved before the narration ends")
+	if cinematic.visible and not cinematic.timings.is_empty():
+		await play_ending(cinematic, float(cinematic.timings.back()[1]))
+	check(not cinematic.visible and game.ui.screens.gameover_story.visible,
+		"The natural end opens the illustrated results and recovery actions")
+	check(game.load_game() and game.phase == "game_over" and not cinematic.visible
+		and game.ui.screens.gameover_story.visible, "Reloading a terminal loss opens its results directly")
 
 func test_colony_transport(game) -> void:
 	var reply := load("res://assets/audio/colony_transport.ogg") as AudioStreamOggVorbis

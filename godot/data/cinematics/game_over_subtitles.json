@@ -1,0 +1,78 @@
+{
+  "timings": [
+    [
+      1.06,
+      4.25
+    ],
+    [
+      4.25,
+      6.32
+    ],
+    [
+      7.75,
+      11.78
+    ],
+    [
+      11.78,
+      14.55
+    ],
+    [
+      16.125,
+      18.775
+    ],
+    [
+      18.775,
+      20.245
+    ]
+  ],
+  "languages": {
+    "en": [
+      "One by one, the scout ships fell silent.",
+      "Then we lost the last signal.",
+      "On Earth, the families at the shelter waited by the radio,",
+      "as the last air filters began to fail.",
+      "We looked to the sky one last time.",
+      "No one answered."
+    ],
+    "tr": [
+      "Keşif gemileri birer birer sustu.",
+      "Son geminin de sinyali kesildi.",
+      "Dünya’da aileler sığınakta telsizin başında bekliyordu.",
+      "Son hava filtreleri de arızalanmaya başlamıştı.",
+      "Gökyüzüne son bir kez baktık.",
+      "Kimse cevap vermedi."
+    ],
+    "de": [
+      "Ein Aufklärungsschiff nach dem anderen verstummte.",
+      "Dann verloren wir auch das letzte Signal.",
+      "Auf der Erde warteten die Familien im Schutzraum am Funkgerät.",
+      "Die letzten Luftfilter begannen auszufallen.",
+      "Wir blickten ein letztes Mal zum Himmel.",
+      "Niemand antwortete."
+    ],
+    "it": [
+      "Una dopo l’altra, le navi da ricognizione tacquero.",
+      "Poi perdemmo anche l’ultimo segnale.",
+      "Sulla Terra, le famiglie nel rifugio aspettavano accanto alla radio.",
+      "Gli ultimi filtri dell’aria cominciavano a cedere.",
+      "Guardammo il cielo un’ultima volta.",
+      "Nessuno rispose."
+    ],
+    "es": [
+      "Una a una, las naves exploradoras enmudecieron.",
+      "Entonces perdimos la última señal.",
+      "En la Tierra, las familias esperaban junto a la radio en el refugio.",
+      "Los últimos filtros de aire empezaron a fallar.",
+      "Miramos al cielo por última vez.",
+      "Nadie respondió."
+    ],
+    "ru": [
+      "Корабли разведки замолкали один за другим.",
+      "Затем пропал последний сигнал.",
+      "На Земле семьи ждали у рации в убежище.",
+      "Последние воздушные фильтры начали выходить из строя.",
+      "Мы в последний раз взглянули на небо.",
+      "Никто не ответил."
+    ]
+  }
+}

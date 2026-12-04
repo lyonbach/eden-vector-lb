@@ -1,0 +1,48 @@
+{
+  "timings": [
+    [
+      2.64,
+      5.16
+    ],
+    [
+      7.09,
+      11.04
+    ],
+    [
+      28.68,
+      33.72
+    ]
+  ],
+  "languages": {
+    "tr": [
+      "Yedek motor çalışıyor.\nFilo hazır.",
+      "Atlas, rotayı aldık.\nTahliye gemilerimiz yola çıktı.",
+      "Keşif ekibi, geçit muhafızı uyandı.\nNakilleri gerimizde tutun."
+    ],
+    "en": [
+      "Replacement drive is online.\nThe fleet is ready.",
+      "Atlas, we have your route.\nOur evacuation ships are underway.",
+      "Scouts, the gate warden is awake.\nKeep the transports behind us."
+    ],
+    "it": [
+      "Il motore sostitutivo è in linea.\nLa flotta è pronta.",
+      "Atlas, abbiamo la rotta.\nLe nostre navi d’evacuazione sono partite.",
+      "Ricognitori, il guardiano si è svegliato.\nTenete i trasporti dietro di noi."
+    ],
+    "de": [
+      "Der Ersatzantrieb läuft.\nDie Flotte ist bereit.",
+      "Atlas, wir haben eure Route.\nUnsere Evakuierungsschiffe sind unterwegs.",
+      "Aufklärer, der Torwächter ist erwacht.\nHaltet die Transportschiffe hinter uns."
+    ],
+    "es": [
+      "El motor de repuesto está en marcha.\nLa flota está lista.",
+      "Atlas, recibimos su ruta.\nLas naves de evacuación ya van en camino.",
+      "Exploradores, el guardián se ha despertado.\nQue los transportes se queden detrás."
+    ],
+    "ru": [
+      "Запасной двигатель работает.\nФлот готов.",
+      "«Атлас», маршрут получен.\nНаши эвакуационные корабли уже в пути.",
+      "Разведчики, страж врат пробудился.\nДержите транспорты позади нас."
+    ]
+  }
+}

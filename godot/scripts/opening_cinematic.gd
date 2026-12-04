@@ -23,6 +23,11 @@ const MOVIES = {
 	"fifty_galaxies": ["res://assets/cinematics/fifty_galaxies.ogv", "res://data/cinematics/fifty_galaxies_subtitles.json"],
 	"archive_first_lock": ["res://assets/cinematics/archive_first_lock.ogv", "res://data/cinematics/archive_first_lock_subtitles.json"],
 	"orbit_reply": ["res://assets/cinematics/orbit_reply.ogv", "res://data/cinematics/orbit_reply_subtitles.json"],
+	"before_final_jump": ["res://assets/cinematics/before_final_jump.ogv", "res://data/cinematics/before_final_jump_subtitles.json"],
+	"new_home_sun": ["res://assets/cinematics/new_home_sun.ogv", "res://data/cinematics/new_home_sun_subtitles.json"],
+	"first_day_dawn": ["res://assets/cinematics/first_day_dawn.ogv", "res://data/cinematics/first_day_dawn_subtitles.json"],
+	"lightyears_credits": ["res://assets/cinematics/lightyears_credits.ogv", ""],
+	"game_over": ["res://assets/cinematics/game_over.ogv", "res://data/cinematics/game_over_subtitles.json"],
 }
 
 var player: VideoStreamPlayer
@@ -84,8 +89,12 @@ func begin(locale: String, music: bool, effects: bool, paused: bool, music_volum
 	# The one video container carries the full mix, dialogue/effects, and score.
 	music = music and music_volume > 0.0
 	effects = effects and effects_volume > 0.0
-	player.audio_track = 0 if music == effects else 1 if effects else 2
-	player.volume = (music_volume + effects_volume) * .5 if music and effects else music_volume if music else effects_volume if effects else 0.0
+	if movie == "lightyears_credits":
+		player.audio_track = 0
+		player.volume = music_volume if music else 0.0
+	else:
+		player.audio_track = 0 if music == effects else 1 if effects else 2
+		player.volume = (music_volume + effects_volume) * .5 if music and effects else music_volume if music else effects_volume if effects else 0.0
 	player.stream = stream
 	player.paused = paused
 	player.play()
@@ -102,6 +111,7 @@ func begin(locale: String, music: bool, effects: bool, paused: bool, music_volum
 func load_subtitles(locale: String, path := SUBTITLES_PATH) -> void:
 	timings = []
 	lines = []
+	if path.is_empty(): return
 	var data = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else null
 	if not data is Dictionary or not data.get("timings") is Array or not data.get("languages") is Dictionary:
 		return

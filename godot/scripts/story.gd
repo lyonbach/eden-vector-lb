@@ -23,7 +23,10 @@ const CHAPTER_CINEMATICS = {
 	49: "fifty_galaxies",
 	59: "archive_first_lock",
 	69: "orbit_reply",
+	79: "before_final_jump",
+	89: "new_home_sun",
 }
+const FINALE_CINEMATICS := ["first_day_dawn", "lightyears_credits"]
 const INTRO = [
 	{"title": "17.813 · SON DÜNYA", "text": "Büyük savaşlar Dünya’yı yaşanamaz hâle getirdi. İnsanlığın %97’si savaşlarda, kaynak kıtlığında ve zehirli atmosferde kayboldu. Hayatta kalanlar, gökyüzüne son kez umutla bakıyor.", "image": 0},
 	{"title": "EDEN VECTOR PROJESİ", "text": "Kalan kaynaklarla üç keşif gemisi inşa edildi. Görevin: asteroidlerden maden topla, gemini geliştir ve insanlığın yaşayabileceği yeni bir dünya bul. Her mineral, Dünya’da bekleyenler için bir gün daha demek.", "image": 1},
@@ -66,11 +69,23 @@ static func belt_warning(state) -> Dictionary:
 static func ending_page(index: int, state) -> Dictionary:
 	var page = ENDING[index].duplicate()
 	if index == 1:
-		var aid = 0; var rescues = 0; var convoys = 0
-		for chapter in 10:
-			var stats = state.chapter_stats(chapter); aid += stats.aid; rescues += stats.rescue; convoys += stats.escort
-		page.text += "\n\nSEFERİN DÜNYA’DAKİ İZİ: %d yardım kargosu, %d kurtarma kapsülü, %d korunan konvoy. Bu kayıtlar yeni yurdun ilk arşivine işlendi." % [aid, rescues, convoys]
+		page.text += "\n\n" + ending_record(state).text
 	return page
+
+static func ending_record(state: RunState) -> Dictionary:
+	var aid := 0
+	var rescues := 0
+	var convoys := 0
+	for chapter in 10:
+		var stats := state.chapter_stats(chapter)
+		aid += int(stats.aid)
+		rescues += int(stats.rescue)
+		convoys += int(stats.escort)
+	return {
+		"title": ENDING[2].title,
+		"text": "SEFERİN DÜNYA’DAKİ İZİ: %d yardım kargosu, %d kurtarma kapsülü, %d korunan konvoy. Bu kayıtlar yeni yurdun ilk arşivine işlendi." % [aid, rescues, convoys],
+		"image": ENDING[2].image,
+	}
 
 static func stage_cinematic(galaxy: int, completed_stage: int) -> String:
 	return STAGE_CINEMATICS.get(Vector2i(galaxy, completed_stage), "")

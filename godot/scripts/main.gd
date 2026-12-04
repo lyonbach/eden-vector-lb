@@ -111,6 +111,10 @@ func set_phase(next: String) -> void:
 			movie = Story.transmission_cinematic(run.galaxy)
 		elif story_kind == "chapter" and story_index == 0 and run != null and run.stage == Campaign.STAGES - 1 and run.stage_resolved:
 			movie = Story.chapter_cinematic(run.galaxy)
+		elif story_kind == "campaign_finale" and story_index < Story.FINALE_CINEMATICS.size() and run != null and run.campaign_complete:
+			movie = Story.FINALE_CINEMATICS[story_index]
+	elif entering_ending and cinematic_enabled:
+		movie = "game_over"
 	var leaving_cinematic := ui.opening.visible and movie.is_empty()
 	if leaving_cinematic:
 		ui.opening.stop_playback()
@@ -145,6 +149,9 @@ func set_phase(next: String) -> void:
 			audio.set_track("")
 		else:
 			if story_kind == "opening": story_kind = "intro"
+			if story_kind == "campaign_finale":
+				if story_index == 0: story_kind = "ending"
+				else: story_index = Story.FINALE_CINEMATICS.size()
 			audio.set_track("hangar", leaving_cinematic)
 			show_story_page()
 	elif next in ["defeat", "game_over"]:
@@ -152,8 +159,8 @@ func set_phase(next: String) -> void:
 		var can_load = has_manual_save()
 		ui.show_loss(run, ExpeditionLog.fleet(run, profile.ships), can_load)
 		if next == "game_over":
-			ui.show_gameover(run, can_load, entering_ending and animate_transitions)
-			if entering_ending: audio.effect("radio")
+			if movie.is_empty() or not ui.show_cinematic(movie, preferences, window_focused):
+				ui.show_gameover(run, can_load, entering_ending and animate_transitions)
 	elif next == "victory":
 		audio.set_track("menu"); ui.show_result(next == "victory", run)
 	elif next in ["stage_clear", "galaxy_clear"]:
@@ -188,10 +195,14 @@ func start_intro(target: String) -> void:
 	story_payload.clear()
 	set_phase("story")
 
-func show_route_banner() -> void:
+func show_route_banner(first_departure := false) -> void:
 	ui.clear_comms()
 	if ExpeditionLog.active(run):
 		ui.banner(str(run.exploration.activity.name),ExpeditionText.t(run.exploration.activity.type),"");return
+	if first_departure:
+		ui.banner(Campaign.position_text(run.galaxy, run.stage), Campaign.stage_name(run.stage),
+			"Atlas · " + ExpeditionText.t("atlas_first_briefing"), 8.0)
+		return
 	ui.banner(Campaign.position_text(run.galaxy, run.stage), ExpeditionText.t("dyson_region") if CosmicRegions.dyson(run.galaxy) else Campaign.stage_name(run.stage), ExpeditionText.t("dyson_warning") if CosmicRegions.dyson(run.galaxy) else run.route_spec().subtitle)
 
 func save_game(_checkpoint: bool = false) -> bool:
@@ -315,7 +326,9 @@ func finish_boss_exit() -> void:
 func complete_boss_exit() -> void:
 	if run.campaign_complete:
 		CampaignStory.resolution(run)
-		story_kind = "ending"; story_index = 0; story_target = "victory"; set_phase("story")
+		story_kind = "campaign_finale" if cinematic_enabled else "ending"
+		story_index = 0; story_target = "victory"; story_payload.clear()
+		set_phase("story")
 	elif run.stage == Campaign.STAGES - 1:
 		var pages = CampaignStory.resolution(run)
 		if pages.is_empty(): set_phase("galaxy_clear")
@@ -454,13 +467,16 @@ func _on_action(command: String, argument: String) -> void:
 				ui.localize_visible()
 		"confirm_start": start_run()
 		"story_next", "story_skip":
+			if phase == "game_over" and ui.opening.movie_id == "game_over":
+				set_phase("game_over")
+				return
 			if phase == "menu" and ui.opening.visible:
 				ui.opening.stop_playback()
 				audio.set_track("menu", true)
 				return
 			if phase != "story": return
-			var chapter_movie := story_kind == "chapter" and ui.opening.visible
-			if (command == "story_next" or chapter_movie) and story_index < story_page_count() - 1:
+			var movie_with_next_page := story_kind in ["chapter", "campaign_finale"] and ui.opening.visible
+			if (command == "story_next" or movie_with_next_page) and story_index < story_page_count() - 1:
 				story_index += 1; set_phase("story"); save_game()
 			else: finish_story()
 		"story_replay":
@@ -647,7 +663,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	match key:
 		KEY_ESCAPE, KEY_P:
 			if key == KEY_ESCAPE and phase == "story" and ui.opening.visible: finish_story()
-			elif key == KEY_ESCAPE and phase == "menu" and ui.opening.visible: _on_action("story_skip", "")
+			elif key == KEY_ESCAPE and phase in ["menu", "game_over"] and ui.opening.visible: _on_action("story_skip", "")
 			elif ui.screens.settings.visible:ui.screens.settings.hide()
 			elif ui.screens.profile_delete.visible:_on_action("profile_delete_cancel","")
 			elif ui.screens.profiles.visible:_on_action("profiles_close","")
@@ -725,12 +741,16 @@ func complete_story() -> void:
 	if story_target == "menu": show_cinematic_archive()
 	if run != null and story_target != "menu":
 		save_game(true)
-		if story_target == "flight": show_route_banner()
+		if story_target == "flight": show_route_banner(story_kind in ["opening", "intro"])
 
 func story_page_count() -> int:
+	if story_kind == "campaign_finale": return Story.FINALE_CINEMATICS.size() + 1
 	return 3 if story_kind in ["intro", "ending"] else story_payload.get("pages", []).size() if story_kind == "chapter" else 1
 
 func show_story_page() -> void:
+	if story_kind == "campaign_finale":
+		ui.show_story(Story.ending_record(run))
+		return
 	var page = Story.intro_page(story_index) if story_kind == "intro" else Story.ending_page(story_index, run) if story_kind == "ending" else story_payload.pages[story_index] if story_kind == "chapter" else story_payload if story_kind in ["event", "belt_warning","expedition_brief","expedition_result","arrival"] else Story.transmission(run.galaxy, run)
 	if story_kind=="expedition_brief" and ExpeditionLog.active(run):
 		page=story_payload.duplicate()
