@@ -687,8 +687,18 @@ func test_campaign_finale(game, cinematic: OpeningCinematic) -> void:
 	check(not cinematic.visible and game.story_index == 2, "The natural end of the credits also opens the record")
 
 func test_game_over(game, cinematic: OpeningCinematic) -> void:
+	var headless_music: AudioStreamPlayer
+	if game.audio.music == null:
+		headless_music = AudioStreamPlayer.new()
+		game.audio.add_child(headless_music)
+		game.audio.music = headless_music
+		game.audio.music_slots.append(headless_music)
+		headless_music.finished.connect(game.audio.repeat_music)
+	var music: AudioStreamPlayer = game.audio.music
 	game.preferences.music = true
 	game.preferences.sound = false
+	game.audio.music_enabled = true
+	game.audio.music_volume = 1.0
 	game.run = RunState.create()
 	game.world.begin(game.run)
 	game.set_phase("flight")
@@ -699,16 +709,56 @@ func test_game_over(game, cinematic: OpeningCinematic) -> void:
 	game.set_phase("flight")
 	game.run.credits = 0
 	game._on_defeat()
-	check(cinematic.visible and cinematic.movie_id == "game_over" and cinematic.player.audio_track == 2
-		and game.audio.track.is_empty(), "Game Over plays its music-only mix with effects muted")
+	check(cinematic.visible and cinematic.movie_id == "game_over" and cinematic.player.audio_track == 1
+		and cinematic.player.volume == 0.0 and game.audio.track == MusicCatalog.GAME_OVER
+		and music.stream.resource_path == MusicCatalog.path("dark_caves"),
+		"Game Over plays Dark Caves through the music player with narration muted")
 	check(SaveStore.read("active").phase == "game_over" and not game.ui.screens.gameover_story.visible,
 		"The terminal loss is saved before the narration ends")
+	await wait_until(func(): return music.get_playback_position() >= SoundSystem.GAME_OVER_MUSIC_OFFSET, 2.0)
+	check(music.playing and music.get_playback_position() >= SoundSystem.GAME_OVER_MUSIC_OFFSET,
+		"The score starts at the cinematic's original musical cue")
+	music.seek(24.85)
+	await wait_until(func(): return music.get_playback_position() >= 24.85, 2.0)
 	if cinematic.visible and not cinematic.timings.is_empty():
 		await play_ending(cinematic, float(cinematic.timings.back()[1]))
-	check(not cinematic.visible and game.ui.screens.gameover_story.visible,
-		"The natural end opens the illustrated results and recovery actions")
+	check(not cinematic.visible and game.ui.screens.gameover_story.visible
+		and music.playing and music.get_playback_position() > 24.85,
+		"The natural film ending opens results without restarting or stopping the score")
 	check(game.load_game() and game.phase == "game_over" and not cinematic.visible
-		and game.ui.screens.gameover_story.visible, "Reloading a terminal loss opens its results directly")
+		and game.ui.screens.gameover_story.visible and music.get_playback_position() > 24.85,
+		"Reloading a terminal loss opens results without restarting the playing score")
+	game.set_phase("flight")
+	game._on_defeat()
+	await wait_until(func(): return music.get_playback_position() >= SoundSystem.GAME_OVER_MUSIC_OFFSET, 2.0)
+	music.seek(12.0)
+	await wait_until(func(): return music.get_playback_position() >= 12.0, 2.0)
+	game._on_action("story_skip", "")
+	check(not cinematic.visible and game.ui.screens.gameover_story.visible
+		and music.playing and music.get_playback_position() >= 12.0,
+		"Skipping the film opens the results immediately while Dark Caves continues")
+	music.seek(music.stream.get_length() - .15)
+	await wait_until(func(): return not music.playing, 2.0)
+	check(not music.playing and game.ui.screens.gameover_story.visible,
+		"Dark Caves rests after its own ending instead of repeating on the results")
+	game.preferences.music = false
+	game.preferences.sound = true
+	game.audio.music_enabled = false
+	game.set_phase("flight")
+	game._on_defeat()
+	check(cinematic.player.audio_track == 1 and cinematic.player.volume > 0.0 and music.stream_paused,
+		"Narration stays audible when only the music is turned off")
+	game._on_action("story_skip", "")
+	check(not cinematic.visible and game.ui.screens.gameover_story.visible and music.stream_paused,
+		"The results keep Dark Caves silent while music is disabled")
+	game.audio.music_enabled = true
+	game.set_phase("menu")
+	check(game.audio.track == "menu" and music.stream.resource_path == MusicCatalog.path("menu"),
+		"Leaving Game Over replaces its score with the main menu song")
+	if headless_music != null:
+		game.audio.music = null
+		game.audio.music_slots.erase(headless_music)
+		headless_music.queue_free()
 
 func test_colony_transport(game) -> void:
 	var reply := load("res://assets/audio/colony_transport.ogg") as AudioStreamOggVorbis

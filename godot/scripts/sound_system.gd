@@ -27,7 +27,8 @@ var effects_volume := 1.0:
 		update_effects_level()
 
 func music_level_db() -> float:
-	return MUSIC_DB + linear_to_db(maxf(music_volume, .0001)) + music_transition_db
+	var base_db := GAME_OVER_MUSIC_DB if track == MusicCatalog.GAME_OVER else MUSIC_DB
+	return base_db + linear_to_db(maxf(music_volume, .0001)) + music_transition_db
 
 func update_music_pause() -> void:
 	var silent := paused or not music_enabled or music_volume <= 0.0
@@ -52,6 +53,8 @@ var slot_names:Array[String]=[""]
 var playing_track=""
 var paused=false
 const MUSIC_DB=-8.0
+const GAME_OVER_MUSIC_DB := -13.8
+const GAME_OVER_MUSIC_OFFSET := 4.6
 const CINEMATIC_MUSIC_START_DB := -20.0
 const CINEMATIC_MUSIC_FADE_SECONDS := 1.1
 const BLAST_GAIN_DB := 1.5
@@ -147,7 +150,9 @@ func set_track(name:String, fade_in: bool = false, fade_delay: float = 0.0) -> v
 	if stream==null:return
 	music.stream=stream;playing_track=name;slot_names[0]=name
 	music.pitch_scale=1.0;music.volume_db=music_level_db()
-	var offset := minf(launch_position, maxf(0.0, music.stream.get_length() - .02)) if name == MusicCatalog.LAUNCH else 0.0
+	var offset := 0.0
+	if name == MusicCatalog.LAUNCH: offset = minf(launch_position, maxf(0.0, music.stream.get_length() - .02))
+	elif name == MusicCatalog.GAME_OVER: offset = GAME_OVER_MUSIC_OFFSET
 	music.play(offset)
 	if fade_in:
 		fade_music_in(fade_delay)
@@ -184,6 +189,7 @@ func repeat_music() -> void:
 	if playing_track == MusicCatalog.LAUNCH:
 		launch_finished = true
 		return
+	if playing_track == MusicCatalog.GAME_OVER: return
 	music.play();update_music_pause()
 
 func current_launch_position() -> float:

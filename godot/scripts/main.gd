@@ -97,6 +97,7 @@ func _on_station_notice_read(_key: String) -> void:
 
 func set_phase(next: String, keep_mission_receipt := false) -> void:
 	var entering_ending = phase == "flight" and next == "game_over"
+	var leaving_game_over := phase == "game_over" and next != "game_over"
 	var colony_result := phase == "boss_exit" and next == "galaxy_clear" and run != null and run.galaxy == 1
 	var relay_result := phase == "boss_exit" and next == "stage_clear" and run != null and not Story.stage_radio_reply(run).is_empty()
 	if phase == "galaxy_clear" and next != "galaxy_clear":
@@ -135,7 +136,7 @@ func set_phase(next: String, keep_mission_receipt := false) -> void:
 	audio.suspend(next == "paused" or not window_focused)
 	haptics.suspend(next in ["paused", "menu", "story", "hangar"] or not window_focused)
 	if next == "menu":
-		audio.set_track("menu", leaving_cinematic)
+		audio.set_track("menu", leaving_cinematic or leaving_game_over)
 		update_continue_label()
 		ui.update_settings()
 		ui.update_difficulty_profile(profile,postgame_preview)
@@ -158,7 +159,7 @@ func set_phase(next: String, keep_mission_receipt := false) -> void:
 			audio.set_track("hangar", leaving_cinematic)
 			show_story_page()
 	elif next in ["defeat", "game_over"]:
-		audio.set_track("" if next == "game_over" else "menu")
+		audio.set_track(MusicCatalog.GAME_OVER if next == "game_over" else "menu")
 		var can_load = has_manual_save()
 		ui.show_loss(run, ExpeditionLog.fleet(run, profile.ships), can_load)
 		if next == "game_over":

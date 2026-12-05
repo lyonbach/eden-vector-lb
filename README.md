@@ -4,6 +4,8 @@
 
 Godot 4.7.2 / GDScript. Mobil yatay arcade uzay keşfi:100 galaksi ×10 stage, madencilik, gemiye özel silahlar, ücretli geliştirme/tamir, bosslar ve isteğe bağlı yüzey/mağara/kurtarma görevleri.
 
+**1.9.27 Game Over sesi.** Dark Caves, sinematikten sonuç ekranına aynı noktadan devam eder ve kendi sonunda durur.
+
 **1.9.26 oyun içi mesajlar.** Brifingler, telsiz konuşmaları ve uyarılar daha büyük yazıyla, metnin uzunluğuna uygun süreyle gösterilir. Görev teşekkürleri ve ödülleri uçuş uyarılarıyla birlikte okunabilir.
 
 **1.9.25 sinematikler.** Açılış anlatımı, G080 ve G090 sinematikleri, iki filmlik G100 finali ve Game Over sahnesi güncel. Altyazılar, kayıt dönüşü ve Sinematik Arşivi mevcut sefer akışına bağlıdır.

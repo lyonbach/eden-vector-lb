@@ -89,7 +89,11 @@ func begin(locale: String, music: bool, effects: bool, paused: bool, music_volum
 	# The one video container carries the full mix, dialogue/effects, and score.
 	music = music and music_volume > 0.0
 	effects = effects and effects_volume > 0.0
-	if movie == "lightyears_credits":
+	if movie == "game_over":
+		# The score uses the music player so it can carry into the results.
+		player.audio_track = 1
+		player.volume = effects_volume if effects else 0.0
+	elif movie == "lightyears_credits":
 		player.audio_track = 0
 		player.volume = music_volume if music else 0.0
 	else:
