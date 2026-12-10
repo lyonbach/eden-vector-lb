@@ -7,6 +7,7 @@ class QuietWorld extends FlightWorld:
  func explosion(_p:Vector2,_r:float,_heavy:bool=false,_effect:String="")->void:pass
 var w
 var rocks=[]
+const ORE_SAMPLE_GALAXIES = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,19,23,27,32]
 var enemy_bags={}
 var snapshots=[]
 const STYLES=[
@@ -22,7 +23,7 @@ func bag()->Array:
  for ore in w.minerals:values[["ferrite","crystal","iridium","cobalt"].find(ore.type)]+=int(ore.value)/w.run.mineral_yield()
  return values
 func calibrate():
- for g in 16:
+ for g in ORE_SAMPLE_GALAXIES:
   var s=RunState.create();s.galaxy=g;s.stage=4;w.begin(s);w.special_delay=100000;var pool=[]
   for i in 2048:
    clear();w.spawn_asteroid(900);var parent=w.entities.back();var radius=parent.r;w.destroy(parent,true)
@@ -35,26 +36,33 @@ func calibrate():
   for i in 1024:
    clear();w.spawn_drone("carrier" if kind=="carrier" else "drone");w.destroy(w.entities.back(),false);pool.append(bag())
   enemy_bags[kind]=pool
- print("CALIBRATED32768 real asteroid destructions+splits and3072 enemy payouts")
+ print("CALIBRATED40960 real asteroid destructions+splits and3072 enemy payouts")
 func can_spend(s,cost:Dictionary,style:Dictionary)->bool:
  if cost.is_empty():return false
  var reserve=ceili(s.max_hull()*float(style.reserve)*.6)
  return s.affordable(cost) and s.cargo.ferrite-cost.get("ferrite",0)>=reserve
 func service(s,style:Dictionary)->Dictionary:
- var before=s.cargo.duplicate();var repairs=0;var upgrades=0
+ var before=s.cargo.duplicate();var repairs=0;var upgrades=0;var missing=Catalog.inventory()
  if s.hull<s.max_hull() and not s.repair():repairs=1
  s.recharge()
  for cycle in 7:
   var purchased=0
   for action in ["weapon","speed","refit","shield","reactor","engine","missile","side","magnet","signature"]:
    var cost=s.call(action+"_cost") if action!="weapon" else s.weapon_cost()
+   var lock = "" if action in ["reactor","refit"] else str(s.call({"weapon":"upgrade_lock"}.get(action,action+"_lock")))
+   var open = not cost.is_empty() and lock.is_empty()
+   if action=="reactor": open = open and s.reactor_level < s.reactor_limit()
+   if action=="refit": open = open and s.hull_refit < s.refit_limit()
+   if cycle==0 and open:
+    for key in cost:
+     if s.cargo[key] < cost[key]:missing[key]+=1
    if can_spend(s,cost,style) and s.call("upgrade_"+action):purchased+=1;upgrades+=1
   if not s.mod_active() and can_spend(s,Scenario.mod_cost(s.weapon_id),style):
    if s.toggle_mod():purchased+=1;upgrades+=1
   for gear in ExpeditionLog.GEARS:
    if can_spend(s,ExpeditionLog.gear_cost(s,gear),style) and ExpeditionLog.upgrade_gear(s,gear):purchased+=1;upgrades+=1
   if purchased==0:break
- return {"upgrades":upgrades,"repair_shortfall":repairs,"spent":{ "ferrite":before.ferrite-s.cargo.ferrite,"crystal":before.crystal-s.cargo.crystal,"iridium":before.iridium-s.cargo.iridium,"cobalt":before.cobalt-s.cargo.cobalt}}
+ return {"missing":missing,"upgrades":upgrades,"repair_shortfall":repairs,"spent":{ "ferrite":before.ferrite-s.cargo.ferrite,"crystal":before.crystal-s.cargo.crystal,"iridium":before.iridium-s.cargo.iridium,"cobalt":before.cobalt-s.cargo.cobalt}}
 func power(s)->float:
  w.run=s;clear();w.fire_weapon();var damage=0.0
  for shot in w.shots:damage+=float(shot.damage)
@@ -89,7 +97,7 @@ func wear(s,style:Dictionary,random:RandomNumberGenerator,boss:bool=false,option
  return died
 func simulate(build:Array,mode:String,style:Dictionary,seed:int)->Dictionary:
  var s=RunState.create(build[0],{},mode);var random=RandomNumberGenerator.new();random.seed=seed
- var income=Catalog.inventory();var total_spent=Catalog.inventory();var shortfalls=0;var shops=0;var capped=0;var purchases=0;var last_purchase=0;var dry=0;var max_boss=0.0;var blocked=0;var result="complete";var records=[];var visits=0
+ var missing=Catalog.inventory();var income=Catalog.inventory();var total_spent=Catalog.inventory();var shortfalls=0;var shops=0;var capped=0;var purchases=0;var last_purchase=0;var dry=0;var max_boss=0.0;var blocked=0;var result="complete";var records=[];var visits=0
  for progress in 1000:
   s.galaxy=progress/10;s.stage=progress%10;s.cleared_stages=progress;ExpeditionLog.arrive(s)
   if s.stage==0 and build[2] and s.galaxy>0:s.equip_ship(Campaign.reward_id(s.galaxy-1))
@@ -107,7 +115,8 @@ func simulate(build:Array,mode:String,style:Dictionary,seed:int)->Dictionary:
    while t<duration:spawns+=1;t+=interval
    var giant_scheduled=EncounterRates.motherlode_time(s)>=0
    if giant_scheduled:spawns=maxi(0,spawns-1)
-   var pool=rocks[mini(15,s.galaxy)];var multiplier=2 if leg==1 and Scenario.mission(s.galaxy,s.stage)=="ore" else 1
+   var ore_sample = s.galaxy if s.galaxy < 16 else mini(19,16+(s.galaxy-16)/4)
+   var pool=rocks[ore_sample];var multiplier=2 if leg==1 and Scenario.mission(s.galaxy,s.stage)=="ore" else 1
    for i in roll_count(random,spawns,kill):award_bag(s,pool[random.randi_range(0,pool.size()-1)].ore,pickup,random,multiplier)
    var drone_interval=EncounterRates.drones(s);var waves=0;t=3.0 if Difficulty.rank(s)>0 else 22.0 if progress==0 and leg==0 else 7.0
    while t<duration:waves+=1;t+=drone_interval
@@ -121,9 +130,10 @@ func simulate(build:Array,mode:String,style:Dictionary,seed:int)->Dictionary:
    if leg<3:
     if progress==0 and leg==0:
      while s.weapon_id!=build[1]:s.switch_weapon()
+    Economy.award_maintenance_resupply(s)
     shops+=1
     var done=service(s,style);purchases+=done.upgrades;shortfalls+=done.repair_shortfall
-    for key in total_spent:total_spent[key]+=done.spent[key]
+    for key in total_spent:total_spent[key]+=done.spent[key];missing[key]+=done.missing[key]
     if done.upgrades>0:last_purchase=shops
     dry=maxi(dry,shops-last_purchase)
     if s.level>=Armory.unlocked_tier(s.total_progress()) and s.speed_level>=Armory.unlocked_tier(s.total_progress(),true):capped+=1
@@ -139,34 +149,40 @@ func simulate(build:Array,mode:String,style:Dictionary,seed:int)->Dictionary:
      if optional_service.upgrades>0:last_purchase=shops
      dry=maxi(dry,shops-last_purchase)
      if s.level>=Armory.unlocked_tier(s.total_progress()) and s.speed_level>=Armory.unlocked_tier(s.total_progress(),true):capped+=1
-     for key in total_spent:total_spent[key]+=optional_service.spent[key]
+     for key in total_spent:total_spent[key]+=optional_service.spent[key];missing[key]+=optional_service.missing[key]
     if s.stage in [0,4,8] and random.randf()<style.explore*.5 and can_spend(s,s.aid_cost(),style):
      var key=ExpeditionLog.contract_key(s)
      if ExpeditionLog.reserve_contract(s):ExpeditionLog.finish_contract(s,key,random.randf()<style.success)
   if result!="complete":break
   s.cleared_stages=progress+1
-  s.collect("ferrite",16*s.mineral_yield());s.collect("crystal",8*s.mineral_yield());s.collect("iridium",2*s.mineral_yield())
-  if s.stage==9:s.collect("cobalt",3*s.mineral_yield());s.award_credit()
+  Economy.award_stage_salvage(s)
+  if s.stage==9:s.award_credit()
   for key in income:income[key]+=s.cargo[key]-stage_before[key]
   if s.stage==9:
    var record={"galaxy":s.galaxy+1,"power":s.level,"speed":s.speed_level,"reactor":s.reactor_level,"refit":s.hull_refit,"shield":s.shield_level,"engine":s.engine_level,"ore":s.cargo.duplicate(),"boss_seconds_model":snappedf(max_boss,.1),"purchases":purchases,"cap_station_fraction":float(capped)/maxi(1,shops)}
    if s.galaxy in [0,4,9,24,49,74,99]:records.append(record)
-   if mode=="standard" and style.id=="regular" and (s.galaxy in [0,9,49,99]):snapshots.append({"galaxy":s.galaxy,"stage":s.stage,"run":s.serialize(),"build":build})
+   if style.id in ["regular","adept"] and build[0]=="kestrel" and build[1]=="pulse" and not build[2] and s.galaxy in [0,9,49,99]:
+    snapshots.append({"galaxy":s.galaxy,"stage":s.stage,"run":s.serialize(),"build":build,"mode":mode,"style":style.id})
   if s.stage==9 and s.galaxy<99:
    if wear(s,style,random):result="hull_lost";break
    shops+=1;var arrival_service=service(s,style);purchases+=arrival_service.upgrades;shortfalls+=arrival_service.repair_shortfall
+   for key in total_spent:total_spent[key]+=arrival_service.spent[key];missing[key]+=arrival_service.missing[key]
    if arrival_service.upgrades>0:last_purchase=shops
    dry=maxi(dry,shops-last_purchase)
    if s.level>=Armory.unlocked_tier(s.total_progress()) and s.speed_level>=Armory.unlocked_tier(s.total_progress(),true):capped+=1
- return {"difficulty":mode,"style":style.id,"start_ship":build[0],"weapon":build[1],"rotate":build[2],"result":result,"stages":s.cleared_stages,"purchases":purchases,"repair_shortfalls":shortfalls,"maximum_boss_seconds_model":max_boss,"boss_projections_above180":blocked,"cap_station_fraction":float(capped)/maxi(1,shops),"longest_no_upgrade_stations":dry,"optional_visits":visits,"ending_cargo":s.cargo,"ending_power":s.level,"ending_rate":s.speed_level,"checkpoints":records}
+ return {"missing":missing,"shops":shops,"difficulty":mode,"style":style.id,"start_ship":build[0],"weapon":build[1],"rotate":build[2],"result":result,"stages":s.cleared_stages,"purchases":purchases,"repair_shortfalls":shortfalls,"maximum_boss_seconds_model":max_boss,"boss_projections_above180":blocked,"cap_station_fraction":float(capped)/maxi(1,shops),"longest_no_upgrade_stations":dry,"optional_visits":visits,"ending_cargo":s.cargo,"ending_power":s.level,"ending_rate":s.speed_level,"checkpoints":records}
 func audit():
- DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://../artifacts/revision192"))
+ var args := OS.get_cmdline_user_args()
+ var output_dir := args[0] if not args.is_empty() else ProjectSettings.globalize_path("res://../artifacts/revision192")
+ var seed := int(args[1]) if args.size() > 1 else 19200
+ var builds := [BUILDS[0], BUILDS[1], BUILDS[5]] if "--short" in args else BUILDS
+ DirAccess.make_dir_recursive_absolute(output_dir)
  var started=Time.get_ticks_msec();w=QuietWorld.new();root.add_child(w);w.set_process(false);w.set_physics_process(false);w.set_process_input(false);w.set_process_unhandled_input(false);calibrate();var rows=[];var i=0
  for mode in Difficulty.ORDER:
   for style in STYLES:
-   for build in BUILDS:
-    var row=simulate(build,mode,style,19200+i*97);rows.append(row);i+=1
+   for build in builds:
+    var row=simulate(build,mode,style,seed+i*97);rows.append(row);i+=1
    print("CAMPAIGN AUDIT ",mode,"/",style.id," scenarios ",rows.size())
-   var out=FileAccess.open("res://../artifacts/revision192/economy-baseline.json",FileAccess.WRITE);out.store_string(JSON.stringify({"method":"144 seeded continuous 100-galaxy economic stress trajectories.32768 actual asteroid loot samples and3072 actual enemy payouts. Paid real upgrade/repair APIs; all systems, rare discoveries excluded. Explicit modeled aim/pickup/attrition, no artificial resurrection. Not a full human gameplay test.","seconds":(Time.get_ticks_msec()-started)/1000.0,"rows":rows},"  "));out.close()
- var out=FileAccess.open("res://../artifacts/revision192/combat-snapshots.json",FileAccess.WRITE);out.store_string(JSON.stringify(snapshots));out.close()
+   var out=FileAccess.open(output_dir+"/economy-balance.json",FileAccess.WRITE);out.store_string(JSON.stringify({"method":"Seeded 100-galaxy economy trajectories with 40,960 asteroid and 3,072 enemy loot samples. Actual shop and repair APIs. Modeled aiming, collection and hull wear. Each run stops at its first hull loss.","seconds":(Time.get_ticks_msec()-started)/1000.0,"rows":rows},"  "));out.close()
+ var out=FileAccess.open(output_dir+"/combat-snapshots.json",FileAccess.WRITE);out.store_string(JSON.stringify(snapshots));out.close()
  w.queue_free();await process_frame;Catalog.ship_cache.clear();SignatureArsenal.cache.clear();HumanFleet.clear_cache();print("CAMPAIGN192 COMPLETE ",rows.size()," scenarios");quit()

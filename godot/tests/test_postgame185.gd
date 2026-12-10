@@ -14,18 +14,24 @@ func tests():
  var profile=CampaignProfile.normalize({})
  check(Difficulty.ORDER.size()==8 and Difficulty.POSTGAME.size()==4,"Four base and four post-campaign tiers")
  for mode in Difficulty.ORDER:check(Difficulty.available(mode,profile)==(mode not in Difficulty.POSTGAME),"Fresh pilot availability "+mode)
- var practice=RunState.create();practice.practice=true;practice.galaxy=99;practice.stage=9;practice.cleared_stages=1000;practice.stage_resolved=true;practice.campaign_complete=true
+ var practice=RunState.create("kestrel",{},"hardest");practice.practice=true;practice.galaxy=99;practice.stage=9;practice.cleared_stages=1000;practice.stage_resolved=true;practice.campaign_complete=true
  CampaignProfile.claim(profile,practice);PilotLog.observe(profile,practice,true)
- check(not Difficulty.completed(profile),"Practice wins, hull unlocks and 1000 stages cannot grant postgame access")
+ check(not Difficulty.postgame_unlocked(profile),"A Hardest practice win, hull unlocks and 1000 stages cannot grant postgame access")
  var other=CampaignProfile.normalize({});var real=RunState.create();real.galaxy=99;real.stage=9;real.cleared_stages=1000;real.stage_resolved=true;real.campaign_complete=true
  PilotLog.observe(profile,real,true)
- for mode in Difficulty.POSTGAME:check(Difficulty.available(mode,profile) and not Difficulty.available(mode,other),"One real completion unlocks optional tiers only for its pilot "+mode)
+ check(Difficulty.completed(profile),"A Normal completion still counts for general campaign completion")
+ for mode in ["explorer","veteran","hardest"]:
+  var partial=CampaignProfile.normalize({"schema":4,"difficulty_records":{mode:{"stages":1000,"completed":mode!="hardest"}}})
+  check(not Difficulty.postgame_unlocked(partial),"Only a completed Hardest campaign grants access "+mode)
+ for mode in Difficulty.POSTGAME:
+  check(not Difficulty.available(mode,profile),"A Normal completion keeps this mode locked "+mode)
+  check(Difficulty.allowed(mode,profile)=="hardest","An obsolete postgame preference falls back to Hardest "+mode)
  var legacy=CampaignProfile.normalize({"schema":3,"total_score":4321,"best_score":1980,"difficulty_records":{"extreme":{"best":1980,"stages":1000,"completed":true,"bank":{"ferrite":17}}},"achievements":{"win_extreme":{"difficulty":"extreme","galaxy":100}}})
  check(legacy.total_score==4321 and legacy.difficulty_records.hardest.best==1980 and legacy.difficulty_records.hardest.bank.ferrite==17 and not legacy.difficulty_records.has("extreme"),"Old Extreme records retain their exact score, minerals and completion as Hardest")
  check(legacy.achievements.has("win_hardest") and not legacy.achievements.has("win_extreme") and legacy.achievements.win_hardest.difficulty=="hardest","Old Extreme badge migrates without granting the new Extreme badge")
- check(CampaignProfile.normalize(legacy)==legacy and Difficulty.completed(legacy),"Profile migration is idempotent and respects historical real completion")
+ check(CampaignProfile.normalize(legacy)==legacy and Difficulty.postgame_unlocked(legacy),"A historical Hardest completion remains valid after migration")
  var modern=CampaignProfile.normalize({"schema":4,"difficulty_records":{"extreme":{"best":2222,"completed":true}}})
- check(modern.difficulty_records.has("extreme") and not modern.difficulty_records.has("hardest"),"A new Extreme completion is never reinterpreted as the legacy tier")
+ check(modern.difficulty_records.has("extreme") and not Difficulty.postgame_unlocked(modern),"A modern Extreme completion keeps its record without granting Hardest access")
  check(Difficulty.preference({"difficulty":"extreme"})=="hardest" and Difficulty.preference({"difficulty":"extreme","difficulty_version":2})=="extreme","Preferences disambiguate old and new Extreme")
  var old=RunState.create("relic_099",{},"hardest").serialize();old.schema=8;old.difficulty_id="extreme";old.level=65;old.speed_level=50;old.cargo.ferrite=321
  var restored=RunState.restore(old)
@@ -59,10 +65,29 @@ func tests():
  Loc.configure("tr")
  var main=load("res://scenes/main.tscn").instantiate();main.profiles_enabled=false;main.cinematic_enabled=false;main.animate_transitions=false;root.add_child(main)
  main.world.set_process(false);main.world.set_physics_process(false);main._on_action("start","")
- main._on_action("difficulty_page","1");main._on_action("difficulty","impossible")
- check(main.selected_difficulty=="standard" and main.run==null and main.ui.widgets.difficulty_info.text==Loc.t(Difficulty.LOCK_HELP),"A locked mode explains its requirement and cannot be selected")
+ main.profile=profile;main._on_action("start","")
+ main._on_action("difficulty_page","1")
+ for locale in Loc.LANGUAGES:
+  Loc.configure(locale);main.ui.refresh_difficulty_page();main.ui.localize_visible()
+  check(main.ui.widgets.difficulty_info.text==Loc.t(Difficulty.LOCK_HELP),"Locked page explains the Hardest requirement in "+locale)
+  for mode in Difficulty.POSTGAME:
+   main._on_action("difficulty",mode)
+   check(main.selected_difficulty=="standard" and main.run==null,"Locked choice cannot be selected after a Normal win "+locale+mode)
+ Loc.configure("tr")
  main.selected_difficulty="extreme";main.start_run();check(main.run==null and SaveStore.read("active").is_empty(),"Direct start cannot bypass the completion gate or replace a save")
+ var existing=RunState.create("kestrel",{},"extreme")
+ existing.galaxy=2
+ main.world.begin(existing)
+ SaveStore.write("active",{"run":existing.serialize(),"world":main.world.snapshot(),"phase":"hangar"})
+ check(main.load_game() and main.run.galaxy==2 and main.run.difficulty_id=="extreme" and not Difficulty.postgame_unlocked(main.profile),"Existing upper-tier save can still be continued without unlocking new voyages")
+ main.run=RunState.create("kestrel",{},"hardest")
+ main.run.galaxy=99;main.run.stage=9;main.run.cleared_stages=999
+ main.world.begin(main.run);main.set_phase("flight");main._on_victory()
+ var persisted=CampaignProfile.normalize(SaveStore.read("profile"))
+ for mode in Difficulty.POSTGAME:
+  check(Difficulty.available(mode,persisted) and not Difficulty.available(mode,other),"Hardest victory persists this mode for its pilot only "+mode)
  main.profile=profile;main.set_phase("menu");main._on_action("start","");main._on_action("difficulty","impossible");main._on_action("start_selected","")
+ if main.ui.screens.confirm_new.visible:main._on_action("confirm_start","")
  check(main.run!=null and main.run.difficulty_id=="impossible" and main.run.total_progress()==0 and main.run.cargo.ferrite==12,"Unlocked new voyage starts fresh, without a hidden research or mineral bank")
  main.finish_story();main.set_phase("menu")
  for size in [Vector2i(1280,590),Vector2i(844,390)]:
@@ -80,6 +105,7 @@ func tests():
     check(visible==4 and button.get_rect().end.x<main.ui.widgets.difficulty_next.position.x,"Four touch-sized choices fit between navigation controls")
  main.profile=other;main.postgame_preview=true;main.ui.update_difficulty_profile(other,true);main.set_phase("menu");main._on_action("start","");main._on_action("difficulty","hell");main.start_run()
  check(main.run.difficulty_id=="hell" and main.run.practice,"Explicit F6 preview is playable but starts as practice")
- PilotLog.observe(other,main.run,true);check(not Difficulty.completed(other),"Preview cannot turn into a legitimate completion")
+ main.run.campaign_complete=true
+ PilotLog.observe(other,main.run,true);check(not Difficulty.completed(other) and not Difficulty.postgame_unlocked(other),"Preview cannot turn into a legitimate completion")
  main.queue_free();await process_frame;Catalog.ship_cache.clear();SignatureArsenal.cache.clear();HumanFleet.clear_cache();await process_frame
  print("POSTGAME185: %d passed, %d failed"%[passed,failed]);quit(1 if failed else 0)

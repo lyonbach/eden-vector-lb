@@ -30,7 +30,7 @@ Toplu kalibrasyon düğmesi kaldırıldı; güç ve atış hızı ayrı gelişti
 
 ## Kayıtlar ve normal oyun
 
-F6 kayıt alanı `user://galaxy_miner_flow13_test` olarak korunur ve normal oyun kayıtlarından ayrıdır. Ekonomiyi sıfırdan denemek için önce mevcut test seferini bir yuvaya kaydet, sonra F2 üzerinden yeni sefer aç.
+F6 kayıt alanı `user://eden_vector_flow13_test` olarak korunur ve normal oyun kayıtlarından ayrıdır. Ekonomiyi sıfırdan denemek için önce mevcut test seferini bir yuvaya kaydet, sonra F2 üzerinden yeni sefer aç.
 
 Mac’te **play-godot.command**, Windows’ta **EdenVector-Windows.bat** normal oyunu açar. Normal ve F6 aynı oyun düzeltmelerini kullanır. F6 testi bilgisayarda çalışır.
 
@@ -42,7 +42,7 @@ G010 ile G070 arasındaki her onuncu galaksinin finalinde bölüm sinematiği oy
 
 ## Kilitli ileri zorluklar
 
-Yeni seferde zorluk satırının sağındaki okla ikinci sayfaya geç. F6 penceresinde **Extreme, Insane, Hell, Impossible** kampanyayı bitirmeden seçilebilir. Bu seferler deneme olarak işaretlenir; gerçek bitirme, puan ve başarım kazandırmaz. Normal oyunda dört mod, ilgili profil 100 galaksiyi gerçekten tamamlayınca açılır. Seçilen zorluk sefer sırasında değiştirilemez.
+Yeni seferde zorluk satırının sağındaki okla ikinci sayfaya geç. F6 penceresinde **Extreme, Insane, Hell, Impossible** kampanyayı bitirmeden seçilebilir. Bu seferler deneme olarak işaretlenir; gerçek bitirme, puan ve başarım kazandırmaz. Normal oyunda dört mod, ilgili profil 100 galaksiyi En Zor (Hardest) zorlukta tamamlayınca açılır. Seçilen zorluk sefer sırasında değiştirilemez.
 
 [Test ve sürüm notları](godot/REVISION_1_9_5_TR.md). Önceki 1.9.4 dalı `codex/solid-obstacles-1-9-4` geri dönüş için korunur.
 

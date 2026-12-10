@@ -45,7 +45,16 @@ static func cost(state, speed: bool = false) -> Dictionary:
 	if tier >= 10: result.cobalt = result.get("cobalt", 0) + ceili((1 + tier / 8) * research_cost)
 	if not result.has("ferrite"):result.ferrite=ceili(8*(1+tier*.22)*research_cost*Economy.research_price(tier))
 	if not result.has("crystal"):result.crystal=ceili(5*(1+tier*.22)*research_cost*Economy.research_price(tier))
-	return Economy.fabrication(result,state)
+	var fabricated := Economy.fabrication(result, state)
+	# Advanced gun research uses cobalt in place of some common stock needed for repairs.
+	var substitution := smoothstep(35.0, 100.0, float(tier))
+	var ferrite := floori(fabricated.ferrite * .08 * substitution)
+	var crystal := floori(fabricated.crystal * .12 * substitution)
+	if ferrite + crystal > 0:
+		fabricated.ferrite -= ferrite
+		fabricated.crystal -= crystal
+		fabricated.cobalt = fabricated.get("cobalt", 0) + ceili((ferrite + crystal) * .25)
+	return fabricated
 
 static func angles(state) -> Array[float]:
 	var result: Array[float] = []

@@ -11,14 +11,13 @@ config_version=5
 [application]
 
 config/name="Eden Vector"
-config/version="1.9.27"
+config/version="1.9.28"
 config/description="İnsanlığın son keşif görevi."
-; Keep the desktop save directory introduced under the original display name.
 config/use_custom_user_dir.macos=true
 config/use_custom_user_dir.windows=true
 config/use_custom_user_dir.linuxbsd=true
-config/custom_user_dir_name="Godot/app_userdata/Galaxy Miner"
-config/custom_user_dir_name.linuxbsd="godot/app_userdata/Galaxy Miner"
+config/custom_user_dir_name="Godot/app_userdata/Eden Vector"
+config/custom_user_dir_name.linuxbsd="godot/app_userdata/Eden Vector"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://assets/branding/eden-vector-app-icon.png"

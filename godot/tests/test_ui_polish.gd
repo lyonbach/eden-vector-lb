@@ -22,7 +22,7 @@ func test() -> void:
 	main.world.set_physics_process(false)
 	main.world.set_process(false)
 	main.animate_transitions = false
-	main.profile.difficulty_records.standard={"completed":true}
+	main.profile.difficulty_records.hardest={"completed":true}
 	var key_pattern = RegEx.create_from_string("(?i)\\b(WASD|ESC|SPACEBAR|F[0-9]+)\\b|N /|R tamir")
 	var confirmation_copy = [
 		"YENİ SEFER BAŞLATILSIN MI?",
@@ -55,9 +55,9 @@ func test() -> void:
 			var chosen: Button = main.ui.ship_cards["aegis"]
 			check(chosen.button_pressed and not main.ui.ship_cards["kestrel"].button_pressed
 				and not main.ui.ship_cards["ravager"].button_pressed, "Exactly one ship card stays selected")
-			var selected_border = chosen.get_theme_stylebox("normal").border_width_left
-			check(selected_border > main.ui.ship_cards["kestrel"].get_theme_stylebox("normal").border_width_left
-				and chosen.get_theme_stylebox("hover_pressed").border_width_left == selected_border,
+			var frame = chosen.get_theme_stylebox("normal")
+			check(frame.edge.a > main.ui.ship_cards["kestrel"].get_theme_stylebox("normal").edge.a
+				and frame == chosen.get_theme_stylebox("hover_pressed"),
 				"The stronger selected frame persists while hovering over the chosen ship")
 			main._on_action("start_selected", "")
 			var confirmation: Control = main.ui.screens.confirm_new

@@ -50,6 +50,18 @@ static func pending(run) -> Dictionary:
 		result[key] = not str(current[key]).is_empty() and current[key] != seen.get(key, "")
 	return result
 
+static func available_upgrades(run) -> Dictionary:
+	return {
+		"weapons": run.upgrade_lock().is_empty() or run.side_lock().is_empty(),
+		"speed": run.speed_lock().is_empty(),
+		"maneuver": run.engine_lock().is_empty(),
+		"modules": run.signature_lock().is_empty() or (run.total_progress() >= 3 and not bool(run.weapon_mods.get(run.weapon_key(), false))),
+		"support": run.missile_lock().is_empty() or run.magnet_lock().is_empty(),
+		"maintenance": run.shield_lock().is_empty(),
+		"refit": run.reactor_level < run.reactor_limit() or run.hull_refit < run.refit_limit(),
+		"exploration": ExpeditionLog.available_gears(run).any(func(id): return ExpeditionLog.gear_lock(run, id).is_empty()),
+	}
+
 static func acknowledge(run, key: String) -> void:
 	initialize(run)
 	var current: Dictionary = stamps(run)

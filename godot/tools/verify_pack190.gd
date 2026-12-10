@@ -6,12 +6,12 @@ func check(ok:bool,label:String):
  if ok:passed+=1
  else:failed+=1;push_error(label)
 func test():
- SaveStore.directory_override="/private/tmp/galaxy-miner-pack190"
+ SaveStore.directory_override="/private/tmp/eden-vector-pack190"
  check(Difficulty.ORDER.size()==8,"Eight packaged difficulty tiers")
  check(Difficulty.rules("impossible").damage==2.50 and Difficulty.rules("impossible").health==3.60,"Final calibrated pressure values")
  var old=RunState.create("kestrel",{},"hardest").serialize();old.schema=8;old.difficulty_id="extreme"
  check(RunState.restore(old).difficulty_id=="hardest","Pack preserves legacy Extreme rules")
- var locked=CampaignProfile.normalize({});var cleared=CampaignProfile.normalize({"schema":4,"difficulty_records":{"standard":{"completed":true}}})
+ var locked=CampaignProfile.normalize({});var cleared=CampaignProfile.normalize({"schema":4,"difficulty_records":{"hardest":{"completed":true}}})
  for mode in Difficulty.POSTGAME:check(not Difficulty.available(mode,locked) and Difficulty.available(mode,cleared),"Pack gates postgame by pilot completion "+mode)
  for lang in Loc.LANGUAGES:
   Loc.configure(lang)

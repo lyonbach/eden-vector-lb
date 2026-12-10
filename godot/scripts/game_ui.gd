@@ -3,6 +3,7 @@ extends CanvasLayer
 
 signal action(name: String, argument: String)
 signal station_notice_read(key: String)
+signal weapon_trigger(missile: bool, held: bool)
 
 const MINT = Color("79edcb")
 const TEXT = Color("e5efeb")
@@ -153,7 +154,8 @@ func button(parent: Control, value: String, rect: Rect2, command: String, argume
 		if not use_atlas:
 			for state in ["normal", "hover", "pressed", "disabled", "focus"]:
 				b.get_theme_stylebox(state).set_content_margin_all(6)
-	b.pressed.connect(func(): b.release_focus(); action.emit(command, argument))
+	if not command.is_empty():
+		b.pressed.connect(func(): b.release_focus(); action.emit(command, argument))
 	b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	parent.add_child(b); b.size=rect.size; localized_nodes.append(b); return b
 
@@ -458,6 +460,17 @@ func build_phone_hud(s: Vector2) -> void:
 	widgets.repair_button = button(hud, "", Rect2(s.x - 224, s.y - 80, 96, 68), "repair_kit")
 	widgets.nova_button = button(hud, "", Rect2(s.x - 114, s.y - 80, 96, 68), "nova")
 	widgets.salvage_finish=button(hud,"DEVAM →",Rect2(s.x-190,s.y-139,172,48),"finish_salvage");widgets.salvage_finish.hide()
+	widgets.fire_button = manual_weapon_button(hud, "ATEŞ", Rect2(s.x - 115, s.y - 154, 97, 64), false)
+	widgets.missile_button = manual_weapon_button(hud, "FÜZE", Rect2(s.x - 197, s.y - 145, 72, 56), true)
+
+func manual_weapon_button(parent: Control, title: String, rect: Rect2, missile: bool) -> TouchActionButton:
+	var control := button(parent, title, rect, "", "", not missile) as TouchActionButton
+	control.hold_on_touch = true
+	control.focus_mode = Control.FOCUS_NONE
+	control.button_down.connect(func(): weapon_trigger.emit(missile, true))
+	control.button_up.connect(func(): weapon_trigger.emit(missile, false))
+	control.hide()
+	return control
 
 func build_hangar(s: Vector2) -> void:
 	var overlay := screen("hangar", true)
@@ -658,7 +671,10 @@ func attach_notice(key: String, button_node: Button) -> void:
 func refresh_station_notices(run: RunState) -> void:
 	attention_run = run
 	var unread: Dictionary = StationAlerts.pending(run)
-	for key in notice_cues: notice_cues[key].active = bool(unread.get(key, false))
+	var upgrades: Dictionary = StationAlerts.available_upgrades(run)
+	for key in notice_cues:
+		var upgrade_available := bool(upgrades.get(key, false))
+		notice_cues[key].active = upgrade_available or bool(unread.get(key, false))
 
 func read_station_notice(run: RunState, key: String) -> void:
 	var was_unread = bool(StationAlerts.pending(run).get(key, false))
@@ -732,6 +748,7 @@ func build_help(s: Vector2) -> void:
 	var entries=[
 		["GÖREVİN","Dünya'yı geride bırakan keşif filosuna yol aç. Asteroidlerden mineral topla, gemini geliştir ve 100 galaksinin sonunda insanlık için yeni bir yurda ulaş."],
 		["UÇUŞ VE ÇATIŞMA",ExpeditionText.t("touch_help") if phone else "Ekranın sol veya sağ boş alanında sürükle; bırakınca gemi yavaşlayarak durur. Bilgisayarda WASD veya oklar. Takılı silahlar otomatik ateş eder. Küçük kırmızı atışlardan kaçın; halkalı minerallere yaklaşarak topla."],
+		["OTOMATİK ATEŞ", "Ayarlardan otomatik ateşi kapatabilirsin. Sağdaki Ateş düğmesine basılı tut; takılıysa güdümlü füze için Füze düğmesini kullan." if phone else "Ayarlardan otomatik ateşi kapatabilirsin. Ateş ve füze tuşlarını oradan değiştir. Varsayılan tuşlar J ve K."],
 		["NOVA VE BAKIM",ExpeditionText.t("touch_maintenance") if phone else "Nova acil durum silahıdır; sayısı sınırlıdır. Saha tamiri bir kit ve mineral tüketir. Bilgisayarda N / boşluk Nova, R tamir, Esc duraklatma. Hangarda kalkan dolumu ve onarım da mineral ister."],
 		["İLERLEME","Her galakside 10 stage, her stage'de üç bakım durağı var. Son düşmanlar ve asteroidler temizlenince devam edilir. Boss ilk dokuz yenilgide kaçar; onuncu stage'de tamamen yok olur ve yeni gemi açılır."],
 		["GEMİNİ GELİŞTİR","Atış sekmesi silahın ateş temposunu, Manevra sekmesi geminin hızını artırır. İzci motor, Muhafız kalkan, Taarruz ateş gücünde üstündür. Araştırmalar gemi değişiminde korunur; her gövde kendi sınırına kadar kullanır. Füzeler Destek sekmesindedir."],
@@ -855,9 +872,10 @@ func build_comms(parent: Control, s: Vector2) -> void:
 	widgets.comms_name = notification_text(p, line_rect, 15 if phone else 17, Color("efb384"), true, HORIZONTAL_ALIGNMENT_LEFT)
 	widgets.comms_line = notification_text(p, line_rect, 19 if phone else 21, TEXT, false, HORIZONTAL_ALIGNMENT_LEFT)
 
-func show_comms(spec: Dictionary, speaker: String, line: String) -> void:
-	widgets.comms_portrait.configure(spec); widgets.comms_name.text = speaker; widgets.comms_line.text = line
-	comms_left = reading_time(speaker + " " + line, 6.0)
+func show_comms(spec: Dictionary, speaker: String, line: String, departure := false) -> void:
+	widgets.comms_portrait.configure(spec); widgets.comms_name.text = Loc.t(speaker); widgets.comms_line.text = line
+	comms_left = reading_time(widgets.comms_name.text + " " + line, 8.0, 16.0)
+	if departure: comms_left += 2.0
 	fit_comms()
 	layout_notifications()
 
@@ -900,6 +918,10 @@ func select_ship(id: String) -> void:
 func update_hud(run: RunState, world: FlightWorld) -> void:
 	if run == null:
 		return
+	if widgets.has("fire_button"):
+		var manual := phase == "flight" and not world.auto_fire and world.weapons_can_fire()
+		widgets.fire_button.visible = manual
+		widgets.missile_button.visible = manual and run.missile_level > 0
 	if not run.story_state.get("station_notices") is Dictionary: StationAlerts.initialize(run)
 	var route = run.route_spec()
 	widgets.route.text = "G%03d · STAGE %02d · %s" % [run.galaxy + 1, run.stage + 1, "BOSS" if run.route == 3 else "ROTA %d/3" % (run.route + 1)]
@@ -1084,12 +1106,18 @@ func layout_notifications() -> void:
 		widgets.mission_receipt.position.y = y
 	widgets.banner.modulate.a = clampf(banner_left / .65, 0, 1)
 
-func update_preferences(options: Dictionary) -> void:
+func update_preferences(options: Dictionary, binding := "") -> void:
 	widgets.music.text = "MÜZİK: AÇIK" if options.music else "MÜZİK: KAPALI"
 	widgets.sound.text = "SES EFEKTLERİ: AÇIK" if options.sound else "SES EFEKTLERİ: KAPALI"
 	widgets.haptics.text = "TİTREŞİM: " + ("AÇIK" if options.haptics else "KAPALI")
 	widgets.parallax.text = "DERİNLİK: " + ("AÇIK" if options.parallax else "KAPALI")
 	widgets.shake.text = "SARSINTI: AÇIK" if options.get("shake", true) else "SARSINTI: KAPALI"
+	widgets.auto_fire.text = Loc.t("OTOMATİK ATEŞ") + "\n" + Loc.t("AÇIK" if options.get("auto_fire", true) else "KAPALI")
+	for key in ["fire_key", "missile_key"]:
+		if not widgets.has(key): continue
+		var title := Loc.t("ATEŞ TUŞU" if key == "fire_key" else "FÜZE TUŞU")
+		var chosen := Loc.t("TUŞA BAS") if binding == key else OS.get_keycode_string(int(options.get(key, KEY_J if key == "fire_key" else KEY_K)))
+		widgets[key].text = "%s · %s" % [title, chosen]
 	for key in ["music_volume", "sound_volume"]:
 		var level := roundi(float(options.get(key, 1.0)) * 100.0)
 		widgets[key].set_value_no_signal(level)
@@ -1165,6 +1193,11 @@ func build_special_hangar_card(page: Control, slot: int, caption: String, title_
 	widgets[detail_key].add_theme_color_override("default_color", Atlas.SUBTLE)
 	if not command.is_empty():
 		widgets[command] = button(card, "", layout.action, command)
+	if command == "weapon_mod":
+		var state := text(card, "", Rect2(layout.action.position.x, layout.action.position.y - 20,
+			layout.action.size.x, 19), 13 if phone else 15, Atlas.SUBTLE, true)
+		state.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		widgets.mod_state = state
 
 func update_maneuver_page(run: RunState) -> void:
 	var d = run.doctrine()
@@ -1181,6 +1214,8 @@ func update_module_page(run: RunState) -> void:
 	if run.weapon_id == "pulse" and run.level >= 80: widgets.mod_description.text = widgets.mod_description.text.replace("%45","%55")
 	if run.weapon_id == "magma" and run.level >= 80: widgets.mod_description.text = widgets.mod_description.text.replace("6 mayın","8 mayın")
 	var installed = bool(run.weapon_mods.get(run.weapon_key(), false))
+	widgets.mod_state.text = ("AÇIK" if run.mod_active() else "KAPALI") if installed else "TAKILI DEĞİL"
+	widgets.mod_state.add_theme_color_override("font_color", MINT if run.mod_active() else Atlas.SUBTLE)
 	widgets.weapon_mod.text = ("MODÜLÜ KAPAT" if run.mod_active() else "MODÜLÜ ETKİNLEŞTİR") if installed else "MODÜLÜ TAK · " + Catalog.cost_text(Scenario.mod_cost(run.weapon_id))
 	widgets.weapon_mod.disabled = not installed and (run.total_progress() < 3 or not run.affordable(Scenario.mod_cost(run.weapon_id)))
 	if not installed and run.total_progress() < 3: widgets.weapon_mod.text = "3 TAMAMLANMIŞ STAGE GEREKİR"
@@ -1266,7 +1301,7 @@ func starter_readout(spec: ShipSpec) -> String:
 
 func build_settings(s: Vector2) -> void:
 	var overlay := screen("settings", true)
-	var panel_size := Vector2(minf(s.x - 24, 900), 405)
+	var panel_size := Vector2(minf(s.x - 24, 900), 405 if phone else 460)
 	var panel := box(overlay, Rect2((s - panel_size) * .5, panel_size))
 	text(panel, "AYARLAR", Rect2(22, 15, panel_size.x - 114, 42), 29, TEXT, true)
 	widgets.settings_close = close_button(panel, "settings_close")
@@ -1282,11 +1317,17 @@ func build_settings(s: Vector2) -> void:
 		i += 1
 	add_volume_slider(panel, "music", Rect2(right_x, 102, width, 56))
 	add_volume_slider(panel, "sound", Rect2(right_x, 209, width, 56))
-	var toggle_width := (panel_size.x - 60.0) / 3.0
-	var toggles := ["haptics", "parallax", "shake"]
+	var toggle_width := (panel_size.x - 68.0) / 4.0
+	var toggles := ["haptics", "parallax", "shake", "auto_fire"]
 	for index in toggles.size():
 		var key: String = toggles[index]
 		widgets[key] = button(panel, "", Rect2(22.0 + index * (toggle_width + 8.0), 326, toggle_width, 56), key)
+	widgets.auto_fire.set_meta("verbatim", true)
+	if not phone:
+		for index in 2:
+			var key := "fire_key" if index == 0 else "missile_key"
+			widgets[key] = button(panel, "", Rect2(22 + index * (width + 20), 388, width, 48), "bind_weapon_key", key)
+			widgets[key].set_meta("verbatim", true)
 
 func add_volume_slider(panel: Control, key: String, rect: Rect2) -> void:
 	widgets[key] = button(panel, "", rect, key)
@@ -1362,7 +1403,7 @@ func refresh_difficulty_page() -> void:
 	widgets.difficulty_heading.text=("YENİ SEFER ZORLUĞU" if difficulty_page==0 else "BİTİRME SONRASI")+" · %d/2"%(difficulty_page+1)
 	widgets.difficulty_prev.disabled=difficulty_page==0;widgets.difficulty_next.disabled=difficulty_page==1
 	var shown=new_game_mode if Difficulty.ORDER.find(new_game_mode)/4==difficulty_page else Difficulty.ORDER[difficulty_page*4]
-	widgets.difficulty_info.text=Difficulty.LOCK_HELP if difficulty_page==1 and not difficulty_preview and not Difficulty.completed(difficulty_profile) else Difficulty.rules(shown).description
+	widgets.difficulty_info.text=Difficulty.LOCK_HELP if difficulty_page==1 and not difficulty_preview and not Difficulty.postgame_unlocked(difficulty_profile) else Difficulty.rules(shown).description
 
 func shift_difficulty_page(direction: int) -> void:
 	difficulty_page=clampi(difficulty_page+direction,0,1);refresh_difficulty_page()

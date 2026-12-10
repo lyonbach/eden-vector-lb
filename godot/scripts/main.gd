@@ -5,7 +5,13 @@ var painter: SpacePainter
 var ui: GameUI
 var audio: SoundSystem
 var haptics: HapticFeedback
-var preferences: Dictionary = {"music": true, "sound": true, "haptics": true, "parallax": true, "shake": true, "music_volume": 1.0, "sound_volume": 1.0}
+const FIRE_KEYS := {"fire_key": KEY_J, "missile_key": KEY_K}
+const FLIGHT_SHORTCUTS := [KEY_NONE, KEY_W, KEY_A, KEY_S, KEY_D, KEY_UP, KEY_LEFT, KEY_DOWN, KEY_RIGHT,
+	KEY_ESCAPE, KEY_P, KEY_N, KEY_SPACE, KEY_R, KEY_F2, KEY_F5, KEY_F6, KEY_F11, KEY_F12,
+	KEY_ALT, KEY_CTRL, KEY_META, KEY_SHIFT, KEY_TAB, KEY_ENTER, KEY_KP_ENTER]
+var preferences: Dictionary = {"music": true, "sound": true, "haptics": true, "parallax": true, "shake": true,
+	"music_volume": 1.0, "sound_volume": 1.0, "auto_fire": true, "fire_key": KEY_J, "missile_key": KEY_K}
+var binding_weapon_key := ""
 var preference_save_timer: Timer
 var selected_difficulty: String = "standard"
 var postgame_preview:=false
@@ -49,7 +55,13 @@ func _ready() -> void:
 	profile = CampaignProfile.normalize(saved_profile)
 	if not profiles_enabled: profile.cinematic_progress = CinematicArchive.restore_progress(saved_profile, "", true)
 	var saved_preferences = SaveStore.read("preferences")
-	for key in ["sound", "haptics", "parallax", "shake"]: preferences[key] = bool(saved_preferences.get(key, true))
+	for key in ["sound", "haptics", "parallax", "shake", "auto_fire"]: preferences[key] = bool(saved_preferences.get(key, true))
+	for action_name in FIRE_KEYS:
+		var key := int(saved_preferences.get(action_name, FIRE_KEYS[action_name]))
+		if key not in FLIGHT_SHORTCUTS and not OS.get_keycode_string(key).is_empty():
+			preferences[action_name] = key
+	if preferences.fire_key == preferences.missile_key:
+		preferences.merge(FIRE_KEYS, true)
 	preferences.music = bool(saved_preferences.get("music", preferences.sound))
 	for key in ["music_volume", "sound_volume"]:
 		preferences[key] = clampf(float(saved_preferences.get(key, 1.0)), 0, 1)
@@ -65,6 +77,7 @@ func _ready() -> void:
 		selected_difficulty = Difficulty.allowed(Difficulty.preference(saved_preferences),profile)
 	preferences.language = Loc.locale
 	world = FlightWorld.new(); add_child(world)
+	world.auto_fire = preferences.auto_fire
 	painter = SpacePainter.new(); painter.world = world; add_child(painter)
 	painter.parallax_enabled = preferences.parallax
 	painter.shake_enabled = preferences.shake
@@ -78,6 +91,7 @@ func _ready() -> void:
 	ui = GameUI.new(); ui.profiles_enabled = profiles_enabled; add_child(ui)
 	ui.action.connect(_on_action)
 	ui.station_notice_read.connect(_on_station_notice_read)
+	ui.weapon_trigger.connect(world.set_weapon_trigger)
 	world.route_finished.connect(_on_route_finished)
 	world.victory.connect(_on_victory)
 	world.defeat.connect(_on_defeat)
@@ -86,7 +100,7 @@ func _ready() -> void:
 	world.mission_receipt.connect(ui.show_mission_receipt)
 	world.comms.connect(_on_comms)
 	world.tactile.connect(haptics.request)
-	ui.update_preferences(preferences)
+	ui.update_preferences(preferences, binding_weapon_key)
 	ui.select_ship(selected_ship)
 	set_phase("menu")
 	if profiles_enabled: show_profiles()
@@ -120,12 +134,15 @@ func set_phase(next: String, keep_mission_receipt := false) -> void:
 	var leaving_cinematic := ui.opening.visible and movie.is_empty()
 	if leaving_cinematic:
 		ui.opening.stop_playback()
+	if next != phase: binding_weapon_key = ""
 	replacement_fleet = false
 	phase = next
 	world.active = next == "flight"
 	world.effects_paused = next in ["paused", "menu", "story"]
 	if next=="boss_exit":world.calm_ordnance();audio.stop_weapons()
-	if not world.active: world.cancel_drag()
+	if not world.active:
+		world.cancel_drag()
+		world.clear_fire_input()
 	painter.mode = next
 	ui.set_phase("result" if next in ["victory", "stage_clear"] else "loss" if next in ["defeat", "game_over"] else next)
 	if next in ["hangar", "story", "menu", "stage_clear", "galaxy_clear", "victory", "defeat", "game_over"]:
@@ -246,8 +263,8 @@ func load_game(slot: String = "active") -> bool:
 			# An old save can still be paused on one of the removed repeat messages.
 			saved_phase = "flight"
 	if not saved_phase in ["flight", "paused", "hangar", "boss_exit", "stage_clear", "galaxy_clear", "victory", "defeat", "game_over", "story"]: saved_phase = "flight"
-	if saved_phase == "boss_exit": outcome_left = .75 if run.stage==9 else 2.5
 	set_phase("paused" if saved_phase == "flight" else saved_phase)
+	if saved_phase == "boss_exit": show_boss_departure()
 	if legacy: ui.toast("ÖNCEKİ SEFER KORUNDU · UZUN KAMPANYAYA DEVAM")
 	return true
 
@@ -298,9 +315,11 @@ func complete_route() -> void:
 	run.cleared_routes += 1
 	profile.routes = maxi(int(profile.get("routes", 0)), run.cleared_routes)
 	SaveStore.write("profile", profile, player_id)
+	var resupply := Economy.award_maintenance_resupply(run)
 	run.route += 1; run.route_time = 0
 	world.reset_field()
 	set_phase("hangar", true); save_game(true); audio.effect("upgrade")
+	ui.toast(Loc.t("BAKIM İKMALİ · %s") % Catalog.cost_text(resupply))
 	var arrival_before=MissionAftermath.capture(run)
 	var arrival=ExpeditionLog.arrive(run)
 	if not arrival.is_empty():custom_story("arrival",ExpeditionText.t("rescue"),MissionAftermath.arrival(run,arrival,arrival_before),4,"hangar",{"after_arrival":arrival,"after_before":arrival_before})
@@ -310,18 +329,21 @@ func _on_victory() -> void:
 	run.stage_resolved = true
 	run.cleared_stages = maxi(run.cleared_stages, run.galaxy * Campaign.STAGES + run.stage + 1)
 	run.cleared_routes += 1
-	run.collect("ferrite", 16 * run.mineral_yield())
-	run.collect("crystal", 8 * run.mineral_yield())
-	run.collect("iridium", 2 * run.mineral_yield())
-	if run.stage == Campaign.STAGES - 1: run.collect("cobalt", 3 * run.mineral_yield())
+	Economy.award_stage_salvage(run)
 	if run.stage == Campaign.STAGES - 1:run.award_credit()
 	run.campaign_complete = run.galaxy == Campaign.GALAXIES - 1 and run.stage == Campaign.STAGES - 1
 	profile.routes = maxi(int(profile.get("routes", 0)), run.cleared_routes)
 	CampaignProfile.claim(profile, run)
 	PilotLog.observe(profile,run,true)
 	SaveStore.write("profile", profile, player_id)
-	outcome_left = .75 if run.stage==9 else 2.8
-	set_phase("boss_exit"); save_game(true)
+	set_phase("boss_exit")
+	show_boss_departure()
+	save_game(true)
+
+func show_boss_departure() -> void:
+	var spec := Campaign.boss(run.galaxy)
+	_on_comms(spec.name, BossDialogue.departure(run.galaxy, run.stage), true)
+	outcome_left = ui.comms_left
 
 func finish_boss_exit() -> void:
 	if phase != "boss_exit" or not run.stage_resolved: return
@@ -358,8 +380,8 @@ func next_galaxy(choice: String) -> void:
 	run.in_belt = true; run.route_time = 0
 	world.reset_field(); story_kind = "belt_warning"; story_index = 0; story_payload = Story.belt_warning(run); story_target = "flight"; set_phase("story"); save_game(true)
 
-func _on_comms(speaker: String, line: String) -> void:
-	ui.show_comms(Campaign.boss(run.galaxy), speaker, line)
+func _on_comms(speaker: String, line: String, departure := false) -> void:
+	ui.show_comms(Campaign.boss(run.galaxy), speaker, line, departure)
 	audio.effect("radio")
 
 func _on_defeat() -> void:
@@ -415,7 +437,7 @@ func _on_action(command: String, argument: String) -> void:
 	if profiles_enabled and player_id.is_empty() and command not in [
 		"refresh", "profiles", "profile_create", "profile_select", "profile_delete_request",
 		"profile_delete_cancel", "profile_delete_confirm", "settings", "settings_close",
-		"language", "music", "sound", "haptics", "parallax", "shake", "music_volume", "sound_volume"
+		"language", "music", "sound", "haptics", "parallax", "shake", "music_volume", "sound_volume", "auto_fire", "bind_weapon_key"
 	]: return
 	match command:
 		"profiles":
@@ -585,8 +607,14 @@ func _on_action(command: String, argument: String) -> void:
 			ui.update_settings()
 			ui.show_settings()
 		"settings_close":
+			binding_weapon_key = ""
+			ui.update_preferences(preferences)
 			save_audio_preferences()
 			ui.screens.settings.hide()
+		"bind_weapon_key":
+			if ui.phone or not ui.screens.settings.visible or not FIRE_KEYS.has(argument): return
+			binding_weapon_key = argument
+			ui.update_preferences(preferences, binding_weapon_key)
 		"language":
 			if phase not in ["menu", "paused"] or not Loc.LANGUAGES.has(argument): return
 			Loc.configure(argument);preferences.language=argument;SaveStore.write("preferences",preferences)
@@ -617,7 +645,7 @@ func _on_action(command: String, argument: String) -> void:
 			else:
 				audio.effects_volume = preferences.sound_volume
 			preference_save_timer.start()
-		"music", "sound", "haptics", "parallax", "shake":
+		"music", "sound", "haptics", "parallax", "shake", "auto_fire":
 			preferences[command] = not preferences[command]
 			match command:
 				"music": audio.music_enabled = preferences.music
@@ -625,14 +653,17 @@ func _on_action(command: String, argument: String) -> void:
 				"haptics": haptics.enabled = preferences.haptics
 				"parallax": painter.parallax_enabled = preferences.parallax
 				"shake": painter.shake_enabled = preferences.shake
+				"auto_fire":
+					world.auto_fire = preferences.auto_fire
+					world.clear_fire_input()
 			SaveStore.write("preferences", preferences)
-			ui.update_preferences(preferences)
+			ui.update_preferences(preferences, binding_weapon_key)
 			ui.localize_visible()
 		"refresh":
 			update_continue_label()
 			ui.update_settings()
 			ui.update_difficulty(selected_difficulty)
-			ui.update_preferences(preferences)
+			ui.update_preferences(preferences, binding_weapon_key)
 			ui.show_player_name(player_name)
 			if run != null:
 				ui.update_hud(run, world)
@@ -661,6 +692,30 @@ func _process(dt: float) -> void:
 		var wanted_music=MusicCatalog.flight(run,world.boss_spawned,audio.launch_finished)
 		if audio.track!=wanted_music:audio.set_track(wanted_music)
 
+func _input(event: InputEvent) -> void:
+	if not event is InputEventKey or event.echo or not is_instance_valid(ui) or ui.phone: return
+	var key: int = event.physical_keycode if event.physical_keycode != KEY_NONE else event.keycode
+	if not binding_weapon_key.is_empty() and ui.screens.settings.visible:
+		if not event.pressed: return
+		get_viewport().set_input_as_handled()
+		if key == KEY_ESCAPE:
+			binding_weapon_key = ""
+		elif key in FLIGHT_SHORTCUTS or OS.get_keycode_string(key).is_empty():
+			ui.widgets[binding_weapon_key].text = Loc.t("BAŞKA TUŞA BAS")
+			return
+		else:
+			var other := "missile_key" if binding_weapon_key == "fire_key" else "fire_key"
+			if key == preferences[other]:
+				preferences[other] = preferences[binding_weapon_key]
+			preferences[binding_weapon_key] = key
+			binding_weapon_key = ""
+			SaveStore.write("preferences", preferences)
+		ui.update_preferences(preferences, binding_weapon_key)
+	elif phase == "flight" and not transition_busy and window_focused and not world.auto_fire:
+		if key == preferences.fire_key or key == preferences.missile_key:
+			world.set_weapon_trigger(key == preferences.missile_key, event.pressed)
+			get_viewport().set_input_as_handled()
+
 func _unhandled_key_input(event: InputEvent) -> void:
 	if transition_busy or not event is InputEventKey or not event.pressed or event.echo: return
 	var key = event.physical_keycode if event.physical_keycode != 0 else event.keycode
@@ -668,7 +723,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_ESCAPE, KEY_P:
 			if key == KEY_ESCAPE and phase == "story" and ui.opening.visible: finish_story()
 			elif key == KEY_ESCAPE and phase in ["menu", "game_over"] and ui.opening.visible: _on_action("story_skip", "")
-			elif ui.screens.settings.visible:ui.screens.settings.hide()
+			elif ui.screens.settings.visible:_on_action("settings_close", "")
 			elif ui.screens.profile_delete.visible:_on_action("profile_delete_cancel","")
 			elif ui.screens.profiles.visible:_on_action("profiles_close","")
 			elif ui.screens.scores.visible:ui.screens.scores.hide()

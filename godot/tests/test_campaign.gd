@@ -60,6 +60,7 @@ func run_tests() -> void:
 		else: state.campaign_complete = true
 	check(topology_valid and state.galaxy == 99 and state.stage == 9, "All 1,000 stage transitions stay within the campaign and reach galaxy 100 stage 10")
 	check(not state.advance_stage() and not state.advance_galaxy(), "The final campaign position cannot overflow into a 101st galaxy")
+	test_economy_curves()
 	state = RunState.create(); state.cargo = Catalog.inventory()
 	var before = state.serialize()
 	check(not state.upgrade_magnet() and state.serialize() == before, "Unaffordable magnet purchase is atomic")
@@ -114,6 +115,7 @@ func run_tests() -> void:
 	check(state.missile_stats().count == 2 and state.missile_stats().damage == 25, "Missile III adds a controlled two-missile salvo")
 	var main = load("res://scenes/main.tscn").instantiate(); root.add_child(main)
 	await process_frame
+	test_maintenance_resupply(main)
 	check(finish_stage(main, 0, 0) == 3 and main.phase == "boss_exit", "Real controller opens exactly three maintenance stops before stage one boss resolution")
 	check(not main.world.escape_actor.is_empty() and main.profile.stages >= 1, "Early boss survives as a retreating actor and records stage progress")
 	var escape_x = main.world.escape_actor.p.x; main.world.tick_effects(0.1)
@@ -203,6 +205,68 @@ func run_tests() -> void:
 	Catalog.ship_cache.clear()
 	print("CAMPAIGN TESTS: %d passed, %d failed" % [passed, failed])
 	call_deferred("finish")
+
+func test_economy_curves() -> void:
+	var state := RunState.create()
+	var total := 0
+	var composition_valid := true
+	var curves_valid := true
+	var viewport := Rect2(0, 0, 1280, 520)
+	for mode in Difficulty.ORDER:
+		state.difficulty_id = mode
+		state.galaxy = 0; state.stage = 0; state.route = 0
+		var start := Economy.maintenance_resupply(state)
+		var previous_boss := 0.0
+		var previous_rocks := PackedFloat64Array()
+		previous_rocks.resize(Campaign.STAGES)
+		var previous_belt := BeltCourse.profile(state, viewport)
+		for progress in Campaign.GALAXIES * Campaign.STAGES:
+			state.galaxy = progress / Campaign.STAGES
+			state.stage = progress % Campaign.STAGES
+			var boss := Campaign.boss_health(state.galaxy, state.stage) * Difficulty.boss_multiplier(state)
+			var rock := EncounterRates.asteroid_health(state, 45.0)
+			var belt := BeltCourse.profile(state, viewport)
+			curves_valid = curves_valid and boss > previous_boss and rock > previous_rocks[state.stage]
+			if state.stage > 0:
+				curves_valid = curves_valid and rock > previous_rocks[state.stage - 1]
+			curves_valid = curves_valid and belt.speed_min >= previous_belt.speed_min
+			curves_valid = curves_valid and belt.interval <= previous_belt.interval and belt.gap <= previous_belt.gap
+			previous_boss = boss; previous_rocks[state.stage] = rock; previous_belt = belt
+			var weights := Economy.ore_weights(state)
+			var chance := 0.0
+			for weight in weights.values():
+				chance += weight
+				composition_valid = composition_valid and weight > 0.0
+			composition_valid = composition_valid and is_equal_approx(chance, 1.0)
+			total += 1
+		var end := Economy.maintenance_resupply(state)
+		composition_valid = composition_valid and end.ferrite < start.ferrite and end.crystal < start.crystal
+	check(curves_valid, "Bosses and belts grow harder, and equivalent asteroid routes grow harder across %d positions and all eight modes" % total)
+	check(composition_valid and state.mineral_yield() == 6, "All four ores retain positive weights totaling one, maintenance support tapers, and late payouts stay bounded")
+	var normal := RunState.create("kestrel", {}, "standard")
+	var easy := RunState.create("kestrel", {}, "explorer")
+	normal.hull -= 50; easy.hull -= 50
+	check(easy.repair_cost().ferrite > 0 and easy.repair_cost().ferrite < normal.repair_cost().ferrite,
+		"Easy repairs still use ferrite at a lower rate than Normal")
+
+func test_maintenance_resupply(main) -> void:
+	main.run = RunState.create()
+	main.world.begin(main.run)
+	main.set_phase("flight")
+	var payout := Economy.maintenance_resupply(main.run)
+	var before: Dictionary = main.run.cargo.duplicate()
+	var mined: int = main.run.mined
+	var score: int = main.run.score
+	main.complete_route()
+	check(main.phase == "hangar" and main.run.cargo.ferrite == before.ferrite + payout.ferrite
+		and main.run.cargo.crystal == before.crystal + payout.crystal
+		and main.run.cargo.iridium == before.iridium and main.run.cargo.cobalt == before.cobalt
+		and main.run.mined == mined and main.run.score == score,
+		"Ordinary route resupply grants common ore once without adding mined ore or score")
+	var after: Dictionary = main.run.cargo.duplicate()
+	main.complete_route()
+	check(main.load_game() and main.phase == "hangar" and main.run.cargo == after,
+		"Repeated callback and checkpoint reload cannot duplicate common ore")
 
 func test_story_pacing(main) -> void:
 	finish_stage(main, 4, 2)

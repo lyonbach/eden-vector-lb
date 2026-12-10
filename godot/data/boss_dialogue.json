@@ -110,20 +110,20 @@
       "ship": "Veteran's Oath",
       "sector": "Caedor",
       "opening": [
-        "Sancakları indirin. Bu hesap iki pilot arasında.",
-        "Lower the banners. This is between two pilots.",
-        "Abbassate gli stendardi. È una questione tra due piloti.",
-        "Holt die Banner ein. Das ist eine Sache zwischen zwei Piloten.",
-        "Arriad los estandartes. Esto es entre dos pilotos.",
-        "Спустить знамёна. Это дело двух пилотов."
+        "Geçidi filom tutuyor. Bu savaşı büyütmeden bitirmek için seni düelloya çağırıyorum, Atlas.",
+        "My fleet holds the gate. I challenge you to a duel, Atlas, before this turns into a bigger war.",
+        "La mia flotta tiene il varco. Ti sfido a duello, Atlas, prima che la guerra si allarghi.",
+        "Meine Flotte hält das Tor. Ich fordere dich zum Duell, Atlas, bevor daraus ein größerer Krieg wird.",
+        "Mi flota controla el portal. Te reto a duelo, Atlas, antes de que la guerra se extienda.",
+        "Мой флот держит врата. «Атлас», вызываю тебя на дуэль, пока война не разрослась."
       ],
       "farewell": [
-        "Sancakları kaldırın. Pilot hak etti.",
-        "Raise the banners. The pilot earned it.",
-        "Alzate gli stendardi. Il pilota se l'è meritato.",
-        "Hisst die Banner. Der Pilot hat es verdient.",
-        "Izad los estandartes. El piloto se lo ha ganado.",
-        "Поднять знамёна. Пилот заслужил."
+        "Düello bitti. Geçidi Atlas'a açın. Bu pilot geçişi dövüşerek kazandı.",
+        "The duel is over. Open the gate for Atlas. This pilot won passage in combat.",
+        "Il duello è finito. Aprite il varco ad Atlas. Il pilota si è guadagnato il passaggio combattendo.",
+        "Das Duell ist vorbei. Öffnet Atlas das Tor. Dieser Pilot hat sich die Durchfahrt erkämpft.",
+        "El duelo ha terminado. Abrid el portal a Atlas. Este piloto se ganó el paso en combate.",
+        "Дуэль окончена. Откройте врата «Атласу». Этот пилот завоевал право пройти."
       ]
     },
     "ZORVA": {
@@ -131,20 +131,20 @@
       "ship": "Daywatch",
       "sector": "Soline",
       "opening": [
-        "Buraya giren her gölgeyi sayarım. Seninki kayıtsız.",
-        "I count every shadow that enters. Yours is unregistered.",
-        "Conto ogni ombra che entra. La tua non è registrata.",
-        "Ich zähle jeden eintretenden Schatten. Deiner ist nicht registriert.",
-        "Cuento cada sombra que entra. La tuya no está registrada.",
-        "Я считаю все тени на входе. Твоей нет в реестре."
+        "Bu geçidin komutanıyım. Atlas gemisinden bir geçiş kaydı almadım. Kimliğini bildir.",
+        "I command this gate. I have no transit record for your Atlas ship. Identify yourself.",
+        "Comando questo varco. Non ho un registro di transito per la tua nave Atlas. Identificati.",
+        "Ich befehlige dieses Tor. Für dein Atlas-Schiff liegt kein Eintrag vor. Identifiziere dich.",
+        "Estoy al mando de este portal. Tu nave de Atlas no está registrada. Identifícate.",
+        "Я командую этими вратами. Корабль «Атласа» в журнале не числится. Назови себя."
       ],
       "farewell": [
-        "Yeni gölge kaydedildi. Geçiş serbest.",
-        "New shadow logged. Passage authorized.",
-        "Nuova ombra registrata. Passaggio autorizzato.",
-        "Neuer Schatten erfasst. Durchlass genehmigt.",
-        "Nueva sombra registrada. Paso autorizado.",
-        "Новая тень учтена. Проход разрешён."
+        "Atlas geçiş kaydına işlendi. Kalan devriyeler, silahları indirin. Bu gemiyi bırakın.",
+        "Atlas is in the transit log. Remaining patrols, lower your weapons. Let this ship pass.",
+        "Atlas è nel registro di transito. Pattuglie rimaste, abbassate le armi. Fate passare la nave.",
+        "Atlas steht im Transitregister. Verbliebene Patrouillen, Waffen runter. Lasst das Schiff durch.",
+        "Atlas consta en el registro. Patrullas restantes, bajad las armas. Dejad pasar esa nave.",
+        "«Атлас» внесён в журнал. Оставшиеся патрули, опустить оружие. Пропустите корабль."
       ]
     },
     "VEYRA": {
@@ -236,20 +236,20 @@
       "ship": "Hush Prism",
       "sector": "Ais Var",
       "opening": [
-        "Bir buz çatlağının sesine benziyorsun. En tehlikelileri küçük başlar.",
-        "You sound like ice cracking. The dangerous cracks begin small.",
-        "Sembri il ghiaccio che si crepa. Le crepe pericolose iniziano piccole.",
-        "Du klingst wie brechendes Eis. Gefährliche Risse fangen klein an.",
-        "Suenas a hielo al quebrarse. Las grietas peligrosas empiezan pequeñas.",
-        "Ты звучишь как треск льда. Опасные трещины начинаются с малого."
+        "Buz kuşağında küçük bir çatlak gövdeyi parçalar. Sen bence filomuz için o çatlak olacaksın.",
+        "A small crack can tear a hull apart in the ice belt. I think you'll be that crack in our fleet.",
+        "Nella cintura di ghiaccio una crepa può distruggere uno scafo. Per la flotta, quella crepa sei tu.",
+        "Im Eisgürtel kann ein kleiner Riss einen Rumpf spalten. Für unsere Flotte bist du wohl dieser Riss.",
+        "Una grieta pequeña puede partir un casco en el cinturón de hielo. Creo que tú serás la de nuestra flota.",
+        "В ледяном поясе малая трещина губит корпус. Думаю, для нашего флота этой трещиной станешь ты."
       ],
       "farewell": [
-        "Çatlak sonunda ışığı içeri aldı.",
-        "The crack finally let the light in.",
-        "Alla fine la crepa ha lasciato entrare la luce.",
-        "Der Riss ließ endlich Licht herein.",
-        "Al fin la grieta dejó entrar la luz.",
-        "Трещина наконец впустила свет."
+        "Savunma hattımız kırıldı. Atlas, buz kuşağındaki geçit artık açık. Konvoyunu çıkar.",
+        "Our defense line broke. Atlas, the ice-belt passage is open now. Get your convoy through.",
+        "La nostra difesa è crollata. Atlas, il varco nella cintura di ghiaccio è aperto. Porta fuori il convoglio.",
+        "Unsere Linie ist gebrochen. Atlas, die Passage im Eisgürtel ist frei. Bring deinen Konvoi hindurch.",
+        "Cayó nuestra defensa. Atlas, el paso del cinturón de hielo está abierto. Saca a tu convoy.",
+        "Оборона прорвана. «Атлас», проход в ледяном поясе открыт. Выводи конвой."
       ]
     },
     "KHEZRA": {
@@ -278,20 +278,20 @@
       "ship": "Little Kiln",
       "sector": "Abarin",
       "opening": [
-        "Dışarıdan sıcak görünüyor. Buradakiler yıllardır donuyor.",
-        "It looks warm from outside. The people here have frozen for years.",
-        "Da fuori sembra caldo. Qui la gente gela da anni.",
-        "Von außen sieht es warm aus. Hier frieren die Menschen seit Jahren.",
-        "Parece cálido desde fuera. Aquí llevan años pasando frío.",
-        "Снаружи кажется, что здесь тепло. А мы мёрзнем годами."
+        "Kolonimizin ısısı tükendi. Son yakıtımız istasyonda. Atlas'ın oraya yaklaşmasına izin veremem.",
+        "Our colony lost heat. Our last fuel is at the station. I can't let Atlas approach it.",
+        "La colonia è al gelo. L'ultimo carburante è alla stazione. Non posso far avvicinare Atlas.",
+        "Unsere Kolonie friert. Unser letzter Treibstoff liegt in der Station. Atlas darf ihr nicht nahekommen.",
+        "La colonia se quedó sin calor. El último combustible está en la estación. Atlas no se acercará.",
+        "Колония осталась без тепла. Последнее топливо на станции. Я не подпущу «Атлас» к ней."
       ],
       "farewell": [
-        "Ocaktan uzaklaşın. Kimseyi içeri almayın.",
-        "Away from the kiln. Keep everyone out.",
-        "Lontano dal forno. Non fate entrare nessuno.",
-        "Weg vom Ofen. Lasst niemanden hinein.",
-        "Alejaos del horno. Que no entre nadie.",
-        "Отойдите от печи. Никого не впускать."
+        "Savaş bitti. İstasyondaki yakıtı koloniye götürün. Isıtma bir kez daha kesilmesin.",
+        "The fight is over. Take the station's fuel to the colony. Don't let the heat fail again.",
+        "Lo scontro è finito. Portate il carburante della stazione alla colonia. Non lasciateli al gelo.",
+        "Der Kampf ist vorbei. Bringt den Treibstoff der Station zur Kolonie. Die Heizung darf nicht wieder ausfallen.",
+        "Terminó el combate. Llevad el combustible de la estación a la colonia. Que no vuelvan a quedarse sin calor.",
+        "Бой окончен. Везите топливо со станции в колонию. Пусть тепло больше не отключается."
       ]
     },
     "RHYX": {
@@ -1517,20 +1517,20 @@
       "ship": "Forked Echo",
       "sector": "Ulara",
       "opening": [
-        "Sesimi iki kez duyacaksın. Hangisinin bana ait olduğunu bilmeyeceksin.",
-        "You'll hear me twice. You won't know which voice is mine.",
-        "Mi sentirai due volte. Non saprai quale voce è mia.",
-        "Du hörst mich zweimal. Welche Stimme mir gehört, wirst du nicht wissen.",
-        "Me oirás dos veces. No sabrás qué voz es la mía.",
-        "Ты услышишь меня дважды. Не узнаешь, какой голос мой."
+        "Telsizimi iki kez duyacaksın. Gemim sahte çağrılar yayınlayarak hedefini şaşırtır.",
+        "You'll hear my radio twice. My ship broadcasts decoy calls to throw off your aim.",
+        "Mi sentirai due volte alla radio. La mia nave invia falsi richiami per ingannare la tua mira.",
+        "Du hörst meinen Funkspruch zweimal. Mein Schiff sendet falsche Rufe, um dich vom Ziel abzubringen.",
+        "Oirás mi radio dos veces. Mi nave lanza llamadas falsas para desviar tu puntería.",
+        "Ты дважды услышишь мой голос. Корабль шлёт ложные вызовы, чтобы сбить твою наводку."
       ],
       "farewell": [
-        "İkinci ses gelirse ona cevap verme.",
-        "If the second voice comes, don't answer.",
-        "Se arriva la seconda voce, non rispondere.",
-        "Kommt die zweite Stimme, antworte nicht.",
-        "Si llega la segunda voz, no contestes.",
-        "Услышишь второй голос — не отвечай."
+        "Vericim bozuldu. Benden bir çağrı daha alırsan, gemimin önceden kaydettiği tuzaktır.",
+        "My transmitter is broken. Any call you hear from me now is a trap my ship recorded earlier.",
+        "Il trasmettitore è guasto. Se mi senti ancora, è una trappola registrata dalla mia nave.",
+        "Mein Sender ist kaputt. Jeder weitere Ruf von mir ist eine aufgezeichnete Falle meines Schiffs.",
+        "Mi transmisor se rompió. Si me vuelves a oír, es una trampa que grabó mi nave.",
+        "Мой передатчик сломан. Если снова услышишь меня, это ловушка, записанная кораблём."
       ]
     },
     "XENYA": {
@@ -1979,20 +1979,20 @@
       "ship": "Pale Orchard",
       "sector": "Zeygrove",
       "opening": [
-        "Gemi izlerini meyve bahçesinde saymayı öğrendim. Beşinci iz seninki.",
-        "I learned to count ship trails in an orchard. The fifth is yours.",
-        "Ho imparato a contare le scie in un frutteto. La quinta è tua.",
-        "In einem Obstgarten lernte ich, Schiffsspuren zu zählen. Die fünfte ist deine.",
-        "Aprendí a contar estelas en un huerto. La quinta es tuya.",
-        "Я научился считать следы кораблей в саду. Пятый — твой."
+        "Koloninin bahçeleri bu yörüngenin altında. Atlas'a ateş açıyorum. Topçular, yeryüzüne nişan almayın.",
+        "The colony's orchards lie below this orbit. I'm engaging Atlas. Gunners, keep fire off the surface.",
+        "Sotto quest'orbita ci sono i frutteti della colonia. Attacco Atlas. Cannonieri, non mirate al suolo.",
+        "Unter dieser Umlaufbahn liegen Obstgärten. Ich greife Atlas an. Kanoniere, haltet das Feuer vom Boden fern.",
+        "Bajo esta órbita hay huertos de la colonia. Ataco a Atlas. Artilleros, no apuntéis a la superficie.",
+        "Под этой орбитой сады колонии. Атакую «Атлас». Артиллеристы, не цельтесь в поверхность."
       ],
       "farewell": [
-        "Altıncı iz bahçeye dönüyor.",
-        "The sixth trail leads back to the orchard.",
-        "La sesta scia torna al frutteto.",
-        "Die sechste Spur führt zurück zum Obstgarten.",
-        "La sexta estela vuelve al huerto.",
-        "Шестой след ведёт обратно в сад."
+        "Yörünge savunmamız düştü. Atlas, konvoyunu geçir ama koloninin bahçelerini koru.",
+        "Our orbital defense has fallen. Atlas, take your convoy through. Protect the colony's orchards.",
+        "La difesa orbitale è caduta. Atlas, fai passare il convoglio e proteggi i frutteti della colonia.",
+        "Unsere Orbitalverteidigung ist gefallen. Atlas, bring deinen Konvoi durch. Schütze die Gärten der Kolonie.",
+        "Cayó la defensa orbital. Atlas, pasa con tu convoy. Protege los huertos de la colonia.",
+        "Орбитальная оборона пала. «Атлас», веди конвой. Береги сады колонии."
       ]
     },
     "TELVAK": {
@@ -2105,1050 +2105,1050 @@
     "broker": {
       "arrival": [
         [
-          "{sector} için yeni fiyatım var. Silahlarını indir, konuşalım.",
-          "New price for {sector}. Power down your guns and we'll talk.",
-          "Nuovo prezzo per {sector}. Abbassa le armi e parliamo.",
-          "Neuer Preis für {sector}. Waffen runter, dann reden wir.",
-          "Nuevo precio para {sector}. Baja las armas y hablamos.",
-          "На {sector} новая цена. Опусти оружие — поговорим."
+          "{sector} sektöründen geçmenin bedeli arttı. Silahlarını indir de konuşalım.",
+          "The toll for crossing the {sector} sector just went up. Power down your guns and we'll talk.",
+          "Il pedaggio per attraversare il settore {sector} è aumentato. Abbassa le armi e parliamo.",
+          "Die Durchfluggebühr im Sektor {sector} ist gestiegen. Waffen runter, dann reden wir.",
+          "Subió el peaje para cruzar el sector {sector}. Baja las armas y hablamos.",
+          "Плата за проход через сектор «{sector}» выросла. Опусти оружие — поговорим."
         ],
         [
-          "Kargoyu gördüm. {ship} gemisinin boş ambarı var.",
-          "I've seen the cargo. The {ship} has room in its hold.",
-          "Ho visto il carico. La {ship} ha spazio in stiva.",
-          "Ich habe die Fracht gesehen. Auf der {ship} ist Platz im Laderaum.",
-          "He visto la carga. En la {ship} hay sitio en la bodega.",
-          "Груз я видел. В трюме «{ship}» есть место."
+          "Sancak gemim {ship} kargonu taradı. Yükün yarısını verirsen geçidi açarım.",
+          "My flagship, {ship}, scanned your cargo. Hand over half and I'll open the gate.",
+          "La mia ammiraglia, {ship}, ha scansionato il carico. Dammene metà e aprirò il varco.",
+          "Mein Flaggschiff {ship} hat deine Fracht gescannt. Gib mir die Hälfte, dann öffne ich das Tor.",
+          "Mi nave insignia, {ship}, escaneó tu carga. Dame la mitad y abriré el paso.",
+          "Мой флагман «{ship}» просканировал груз. Отдай половину, и я открою ворота."
         ],
         [
-          "{sector} rotalarını ucuza satmışım. Bir daha olmaz.",
-          "I sold the {sector} routes cheap. Won't make that mistake again.",
-          "Ho svenduto le rotte di {sector}. Non succederà più.",
-          "Die Routen von {sector} waren zu billig. Das passiert mir nicht noch mal.",
-          "Vendí baratas las rutas de {sector}. No volverá a pasar.",
-          "Дёшево я отдал маршруты {sector}. Больше не повторю."
+          "{sector} sektörünün rotalarını ucuza sattım. Aynı hatayı bir daha yapmam.",
+          "I sold the {sector} sector routes cheap. Won't make that mistake again.",
+          "Ho svenduto le rotte del settore {sector}. Non succederà più.",
+          "Die Routen vom Sektor {sector} waren zu billig. Das passiert mir nicht noch mal.",
+          "Vendí baratas las rutas del sector {sector}. No volverá a pasar.",
+          "Дёшево я отдал маршруты сектора «{sector}». Больше не повторю."
         ],
         [
-          "Kârı bölelim. {ship} filoyu alır, sen yoluna gidersin.",
-          "Split the profit. The {ship} takes the fleet, you go free.",
-          "Dividiamo il guadagno. La {ship} prende la flotta, tu vai.",
-          "Teilen wir den Gewinn. Die {ship} nimmt die Flotte, du darfst gehen.",
-          "Repartamos las ganancias. La {ship} se queda con la flota y tú te vas.",
-          "Разделим прибыль. «{ship}» забирает флот, ты летишь дальше."
+          "Bir teklifim var. Nakil gemilerini sancak gemim {ship} denetleyecek. Sonra geçişine izin veririm.",
+          "I have an offer. My flagship, {ship}, searches the transports, then you may pass.",
+          "Ti faccio un'offerta. La mia ammiraglia, {ship}, ispeziona i trasporti, poi potrai passare.",
+          "Ein Angebot: Mein Flaggschiff {ship} durchsucht die Frachter. Danach darfst du passieren.",
+          "Tengo una oferta. Mi insignia, {ship}, registra los transportes y luego te dejo pasar.",
+          "Предлагаю сделку. Мой флагман «{ship}» досмотрит транспорты, а затем пропустит тебя."
         ],
         [
-          "{ship} hurdacıları seni görür görmez ihaleye çıktı.",
-          "My scrappers on the {ship} started bidding when they saw you.",
-          "I rottamatori della {ship} hanno aperto le offerte appena ti hanno visto.",
-          "Die Schrotthändler auf der {ship} bieten, seit sie dich sahen.",
-          "Los chatarreros de la {ship} pujan desde que te vieron.",
-          "Скупщики на «{ship}» начали торг, едва тебя увидели."
+          "Sancak gemim {ship} emrindeki hurdacılar gemini almak istiyor. Teklifleri sen sağken daha düşük.",
+          "The scrappers aboard my flagship, {ship}, want your hull. They're offering less for it intact.",
+          "I rottamatori della mia ammiraglia, {ship}, vogliono il tuo scafo. Lo pagano meno se è ancora intero.",
+          "Die Schrotthändler auf meinem Flaggschiff {ship} wollen deinen Rumpf. Unbeschädigt bieten sie weniger.",
+          "Los chatarreros de mi insignia, {ship}, quieren tu casco. Ofrecen menos si sigue entero.",
+          "Скупщики на моём флагмане «{ship}» хотят твой корпус. За целый предлагают меньше."
         ],
         [
-          "{sector} borçlarını başkasına sattım. Benim payım senin reaktörün.",
-          "I sold the debts at {sector}. My cut is your reactor.",
-          "Ho ceduto i crediti di {sector}. La mia parte è il tuo reattore.",
-          "Die Schulden von {sector} sind verkauft. Mein Anteil ist dein Reaktor.",
-          "Vendí las deudas de {sector}. Mi parte es tu reactor.",
-          "Долги {sector} я продал. Моя доля — твой реактор."
+          "{sector} sektöründeki alacaklarımı sattım. Senden alacağım pay reaktörün.",
+          "I sold the debts at the {sector} sector. My cut is your reactor.",
+          "Ho ceduto i crediti del settore {sector}. La mia parte è il tuo reattore.",
+          "Die Schulden vom Sektor {sector} sind verkauft. Mein Anteil ist dein Reaktor.",
+          "Vendí las deudas del sector {sector}. Mi parte es tu reactor.",
+          "Долги сектора «{sector}» я продал. Моя доля — твой реактор."
         ],
         [
-          "{ship} için yedek parça buldum. Seninkiler de uyar.",
-          "I found parts for the {ship}. Yours will fit too.",
-          "Ho trovato ricambi per la {ship}. Andranno bene anche i tuoi.",
-          "Ersatzteile für die {ship} sind da. Deine passen auch.",
-          "Encontré repuestos para la {ship}. Los tuyos también sirven.",
-          "Я нашёл запчасти для «{ship}». Твои тоже подойдут."
+          "Sancak gemim {ship} için bir itici lazım. Gemindeki sağlam olanı bana bırak.",
+          "My flagship, {ship}, needs a thruster. Leave me the working one from your ship.",
+          "Alla mia ammiraglia, {ship}, serve un propulsore. Lasciami quello funzionante della tua nave.",
+          "Mein Flaggschiff {ship} braucht ein Triebwerk. Lass mir das funktionierende von deinem Schiff.",
+          "A mi insignia, {ship}, le falta un propulsor. Déjame el que aún funciona en tu nave.",
+          "Моему флагману «{ship}» нужен двигатель. Оставь мне исправный с твоего корабля."
         ],
         [
-          "{sector} pazarında adın var. Kimse canlı diye yazmamış.",
-          "You're listed on the {sector} market. Nobody listed you alive.",
-          "Il tuo nome è al mercato di {sector}. Nessuno ti vende vivo.",
-          "Dein Name steht am Markt von {sector}. Angeboten wirst du tot.",
-          "Figuras en el mercado de {sector}. Nadie te ofrece con vida.",
-          "На рынке {sector} есть твоё имя. Живым не числишься."
+          "{sector} sektörünün pazarında gemine fiyat biçiyorlar. Seni sağ teslim etmek için teklif veren çıkmadı.",
+          "You're listed on the {sector} sector market. Nobody listed you alive.",
+          "Il tuo nome è al mercato del settore {sector}. Nessuno ti vende vivo.",
+          "Dein Name steht am Markt vom Sektor {sector}. Angeboten wirst du tot.",
+          "Figuras en el mercado del sector {sector}. Nadie te ofrece con vida.",
+          "На рынке сектора «{sector}» есть твоё имя. Живым не числишься."
         ],
         [
-          "Açık artırma bitti. {ship} gemisini almaya şahsen gel.",
-          "Auction's over. Come claim the {ship} yourself.",
-          "L'asta è finita. Vieni a prendere la {ship} di persona.",
-          "Die Auktion ist vorbei. Hol dir die {ship} persönlich.",
-          "Terminó la subasta. Ven a reclamar la {ship} en persona.",
-          "Торги окончены. За «{ship}» придётся прийти самому."
+          "Geçidin açık artırması bitti. Son anahtar sancak gemim {ship} güvertesinde. Gel de al.",
+          "The auction for this gate is over. The last key is aboard my flagship, {ship}. Come take it.",
+          "L'asta per il varco è finita. L'ultima chiave è sulla mia ammiraglia, {ship}. Vieni a prenderla.",
+          "Die Auktion um das Tor ist vorbei. Der letzte Schlüssel ist auf meinem Flaggschiff {ship}. Hol ihn dir.",
+          "La subasta del paso terminó. La última llave está en mi insignia, {ship}. Ven a por ella.",
+          "Торги за ворота закончились. Последний ключ на моём флагмане «{ship}». Попробуй его забрать."
         ]
       ],
       "departure": [
         [
-          "{sector} hesabına bunu avans yaz.",
-          "Put that down as a deposit on {sector}.",
-          "Segnalo come anticipo su {sector}.",
-          "Buch das als Anzahlung auf {sector}.",
-          "Apúntalo como anticipo de {sector}.",
-          "Запиши это авансом за {sector}."
+          "{sector} sektöründe geçiş ücretini ben toplarım. Bu çatışmayı kazandın ama geçit hâlâ filomda.",
+          "I collect tolls in the {sector} sector. You won this fight, but my ships still hold the gate.",
+          "Riscuoto i pedaggi nel settore {sector}. Hai vinto lo scontro, ma le mie navi tengono ancora il varco.",
+          "Ich erhebe Zoll im Sektor {sector}. Du hast gesiegt, aber meine Schiffe halten noch das Tor.",
+          "Yo cobro el peaje en el sector {sector}. Ganaste el combate, pero mis naves aún controlan el portal.",
+          "Я собираю пошлину в секторе «{sector}». Ты выиграл бой, но врата ещё за моими кораблями."
         ],
         [
-          "{ship} hâlâ benim. Sözleşmenin küçük yazısını oku.",
-          "The {ship} is still mine. Read the fine print.",
-          "La {ship} è ancora mia. Leggi le clausole in piccolo.",
-          "Die {ship} gehört noch mir. Lies das Kleingedruckte.",
-          "La {ship} sigue siendo mía. Lee la letra pequeña.",
-          "«{ship}» ещё мой. Читай мелкий шрифт."
+          "Sancak gemim {ship} delinmiş. Onarıma çekiliyorum ama geçiş ücretinden vazgeçmedim.",
+          "My flagship, {ship}, has a hull breach. I'm withdrawing for repairs, but you still owe the toll.",
+          "La mia ammiraglia, {ship}, ha una breccia. Mi ritiro per ripararla, ma mi devi ancora il pedaggio.",
+          "Mein Flaggschiff {ship} hat ein Leck. Ich ziehe mich zur Reparatur zurück. Die Gebühr steht noch aus.",
+          "Mi insignia, {ship}, tiene el casco perforado. Me retiro a reparar, pero sigues debiendo el peaje.",
+          "У моего флагмана «{ship}» пробоина. Отхожу на ремонт, но плата за проход всё ещё за тобой."
         ],
         [
-          "{sector} fiyatından bir sıfır sildin. İki tane daha var.",
-          "You knocked one zero off {sector}. There are two left.",
-          "Hai tolto uno zero al prezzo di {sector}. Ne restano due.",
-          "Du hast bei {sector} eine Null gestrichen. Zwei sind noch da.",
-          "Quitaste un cero al precio de {sector}. Quedan dos.",
-          "У цены {sector} ты убрал один ноль. Осталось два."
+          "{sector} sektöründen geçiş ücretinden bir sıfır sildin. İki sıfır daha var.",
+          "You knocked one zero off the {sector} sector. There are two left.",
+          "Hai tolto uno zero al prezzo del settore {sector}. Ne restano due.",
+          "Du hast im Sektor {sector} eine Null gestrichen. Zwei sind noch da.",
+          "Quitaste un cero al precio del sector {sector}. Quedan dos.",
+          "У цены сектора «{sector}» ты убрал один ноль. Осталось два."
         ],
         [
-          "{ship} teknisyenine fazla mesai çıktı. Faturayı sana keserim.",
-          "My engineer on the {ship} gets overtime. You're paying.",
-          "Al tecnico della {ship} toccano gli straordinari. Paghi tu.",
-          "Mein Techniker auf der {ship} macht Überstunden. Du zahlst.",
-          "Al técnico de la {ship} le esperan horas extra. Pagas tú.",
-          "Техник «{ship}» остаётся сверхурочно. Платишь ты."
+          "Sancak gemim {ship} kalkanını kaybetti. Bu hasarı tersanede onaracağız. Faturayı sana keserim.",
+          "My flagship, {ship}, lost its shield. The shipyard will fix it. I'll send you the bill.",
+          "La mia ammiraglia, {ship}, ha perso lo scudo. Lo ripareremo in cantiere. Il conto sarà tuo.",
+          "Mein Flaggschiff {ship} hat den Schild verloren. Die Werft repariert ihn. Die Rechnung geht an dich.",
+          "Mi insignia, {ship}, perdió el escudo. El astillero lo reparará. Te mandaré la factura.",
+          "Мой флагман «{ship}» потерял щит. На верфи починят. Счёт пришлю тебе."
         ],
         [
-          "{sector} alıcıları dağıldı. Güzel. Komisyon da ödemem.",
-          "The buyers at {sector} scattered. Good. No commission to pay.",
-          "I compratori a {sector} si sono dispersi. Bene, niente commissione.",
-          "Die Käufer in {sector} sind weg. Gut, keine Provision.",
-          "Los compradores de {sector} se dispersaron. Bien, sin comisión.",
-          "Покупатели в {sector} разбежались. Отлично, без комиссионных."
+          "{sector} sektöründeki alıcılar dağıldı. Güzel, komisyon da ödemem.",
+          "The buyers at the {sector} sector scattered. Good. No commission to pay.",
+          "I compratori nel settore {sector} si sono dispersi. Bene, niente commissione.",
+          "Die Käufer im Sektor {sector} sind weg. Gut, keine Provision.",
+          "Los compradores del sector {sector} se dispersaron. Bien, sin comisión.",
+          "Покупатели в секторе «{sector}» разбежались. Отлично, без комиссионных."
         ],
         [
-          "{ship} gemisini rehin veririm ama dümeni bırakmam.",
-          "I'll pawn the {ship} before I give up the helm.",
-          "Impegno la {ship} prima di cedere il timone.",
-          "Ich verpfände die {ship}, ehe ich das Steuer abgebe.",
-          "Empeñaré la {ship} antes de soltar el timón.",
-          "Заложу «{ship}», но штурвал не отдам."
+          "Sancak gemim {ship} için kredi çekmem gerekecek. Pilot, bu onarımın bedelini ödemeden gitmeyeceksin.",
+          "I'll have to borrow to repair my flagship, {ship}. Pilot, I won't let you leave without paying for this.",
+          "Dovrò indebitarmi per riparare la mia ammiraglia, {ship}. Pilota, non partirai senza pagare.",
+          "Für die Reparatur meines Flaggschiffs {ship} muss ich Geld leihen. Pilot, du fliegst nicht fort, ohne zu zahlen.",
+          "Tendré que pedir un préstamo para reparar mi insignia, {ship}. Piloto, no te irás sin pagar.",
+          "На ремонт флагмана «{ship}» придётся занять. Пилот, ты не уйдёшь, пока не заплатишь."
         ],
         [
-          "{sector} sözleşmesinde tahliye maddesi var. Şimdi kullanıyorum.",
-          "My {sector} contract has an evacuation clause. I'm invoking it.",
-          "Il contratto di {sector} prevede l'evacuazione. La esercito ora.",
-          "Der Vertrag für {sector} hat eine Evakuierungsklausel. Ich ziehe sie.",
-          "El contrato de {sector} tiene cláusula de evacuación. La activo ya.",
-          "В договоре {sector} есть пункт об эвакуации. Воспользуюсь."
+          "{sector} sektörü için imzaladığım anlaşmada tahliye hakkım var. Şimdi o hakkı kullanıyorum.",
+          "My {sector} sector contract has an evacuation clause. I'm invoking it.",
+          "Il contratto del settore {sector} prevede l'evacuazione. La esercito ora.",
+          "Der Vertrag für den Sektor {sector} hat eine Evakuierungsklausel. Ich ziehe sie.",
+          "El contrato del sector {sector} tiene cláusula de evacuación. La activo ya.",
+          "В договоре сектора «{sector}» есть пункт об эвакуации. Воспользуюсь."
         ],
         [
-          "{ship} için artık sigorta yok. Kalanı kendim cebimden öderim.",
-          "The {ship} is uninsured now. The rest comes from my pocket.",
-          "La {ship} non è più assicurata. Il resto lo pago di tasca mia.",
-          "Die {ship} ist nicht mehr versichert. Den Rest zahle ich selbst.",
-          "La {ship} ya no tiene seguro. Pagaré lo demás de mi bolsillo.",
-          "«{ship}» больше не застрахован. Остальное оплачу сам."
+          "Sancak gemim {ship} sigortasız kaldı. Mürettebatı kurtarmak için gemiyi onarıma çekiyorum.",
+          "My flagship, {ship}, is uninsured. I'm pulling back for repairs to save the crew.",
+          "La mia ammiraglia, {ship}, è senza assicurazione. Mi ritiro per ripararla e salvare l'equipaggio.",
+          "Mein Flaggschiff {ship} ist nicht versichert. Ich bringe die Besatzung zur Reparaturwerft in Sicherheit.",
+          "Mi insignia, {ship}, se quedó sin seguro. Me retiro a reparar para salvar a la tripulación.",
+          "Мой флагман «{ship}» остался без страховки. Увожу его на ремонт, чтобы спасти экипаж."
         ],
         [
-          "{sector} dosyasını masada bırak. Son teklifimi daha vermedim.",
-          "Leave the {sector} file on the table. I've one offer left.",
-          "Lascia il fascicolo di {sector} sul tavolo. Ho ancora un'offerta.",
-          "Lass die Akte {sector} auf dem Tisch. Ein Angebot habe ich noch.",
-          "Deja el expediente de {sector} en la mesa. Aún me queda una oferta.",
-          "Дело {sector} оставь на столе. У меня есть последнее предложение."
+          "{sector} sektörünün dosyasını kapatma. Sana daha son teklifimi yapmadım.",
+          "Leave the {sector} sector file on the table. I've one offer left.",
+          "Lascia il fascicolo del settore {sector} sul tavolo. Ho ancora un'offerta.",
+          "Lass die Akte für den Sektor {sector} auf dem Tisch. Ein Angebot habe ich noch.",
+          "Deja el expediente del sector {sector} en la mesa. Aún me queda una oferta.",
+          "Дело сектора «{sector}» оставь на столе. У меня есть последнее предложение."
         ]
       ]
     },
     "warden": {
       "arrival": [
         [
-          "{sector} bekleme emri yineleniyor. Rotanı değiştir.",
-          "{sector} hold order repeated. Alter your course.",
-          "Ripeto l'ordine di attesa a {sector}. Cambia rotta.",
-          "Wartebefehl für {sector} wiederholt. Kurs ändern.",
-          "Reitero la orden de espera en {sector}. Cambia de rumbo.",
-          "Повторяю приказ для {sector}: ожидать. Сменить курс."
+          "{sector} sektöründe bekleme emri yürürlükte. Rotanı değiştir.",
+          "The {sector} sector: hold order repeated. Alter your course.",
+          "Ripeto l'ordine di attesa nel settore {sector}. Cambia rotta.",
+          "Wartebefehl für den Sektor {sector} wiederholt. Kurs ändern.",
+          "Reitero la orden de espera en el sector {sector}. Cambia de rumbo.",
+          "Повторяю приказ для сектора «{sector}»: ожидать. Сменить курс."
         ],
         [
-          "{ship} ikinci taramayı tamamladı. İhlal kayda alındı.",
-          "The {ship} completed its second scan. Infraction logged.",
-          "Seconda scansione della {ship} completata. Infrazione registrata.",
-          "Zweiter Scan der {ship} abgeschlossen. Verstoß erfasst.",
-          "La {ship} completó el segundo escaneo. Infracción registrada.",
-          "«{ship}» завершил второй досмотр. Нарушение внесено в журнал."
+          "Komuta gemim {ship} ikinci taramayı bitirdi. Karantina hattında izinsizsin. Rotanı değiştir.",
+          "My command ship, {ship}, completed its second scan. You're inside quarantine without clearance. Turn back.",
+          "La mia nave comando, {ship}, ha finito la seconda scansione. Sei in quarantena senza permesso. Torna indietro.",
+          "Mein Kommandoschiff {ship} hat den zweiten Scan beendet. Du bist ohne Freigabe in der Quarantänezone. Kehr um.",
+          "Mi nave de mando, {ship}, completó el segundo escaneo. Estás en cuarentena sin permiso. Da media vuelta.",
+          "Мой командный корабль «{ship}» завершил повторное сканирование. Ты в зоне карантина без допуска. Разворачивайся."
         ],
         [
-          "{sector} sınır işaretlerini aştın. Tüm izinler askıda.",
-          "You crossed the {sector} markers. All permissions suspended.",
-          "Hai superato i segnali di {sector}. Permessi sospesi.",
-          "Du hast die Marken von {sector} passiert. Alle Freigaben ausgesetzt.",
-          "Rebasaste las balizas de {sector}. Permisos suspendidos.",
-          "Ты пересёк буйки {sector}. Все допуски приостановлены."
+          "{sector} sektörünün sınır şamandıralarını geçtin. Tüm izinlerini askıya aldım.",
+          "You crossed the {sector} sector markers. All permissions suspended.",
+          "Hai superato i segnali del settore {sector}. Permessi sospesi.",
+          "Du hast die Marken vom Sektor {sector} passiert. Alle Freigaben ausgesetzt.",
+          "Rebasaste las balizas del sector {sector}. Permisos suspendidos.",
+          "Ты пересёк буйки сектора «{sector}». Все допуски приостановлены."
         ],
         [
-          "{ship} komuta kanalı devrede. Filon ayrı ayrı sorgulanacak.",
-          "Command channel of the {ship} online. Your fleet will be queried one by one.",
-          "Canale di comando della {ship} attivo. La tua flotta risponderà nave per nave.",
-          "Kommandokanal der {ship} aktiv. Deine Flotte wird einzeln abgefragt.",
-          "Canal de mando de la {ship} activo. Interrogaré tu flota nave por nave.",
-          "Командный канал «{ship}» активен. Флот опросят по одному кораблю."
+          "Komuta gemim {ship} filonun çağrısını aldı. Her nakil gemisi için geçiş belgesi istiyorum.",
+          "My command ship, {ship}, received your fleet's call. Show a transit permit for each transport.",
+          "La mia nave comando, {ship}, ha ricevuto la chiamata. Mostra un permesso per ogni trasporto.",
+          "Mein Kommandoschiff {ship} hat euren Ruf empfangen. Ich verlange für jeden Frachter eine Freigabe.",
+          "Mi nave de mando, {ship}, recibió la llamada. Exijo un permiso de paso por cada transporte.",
+          "Мой командный корабль «{ship}» принял вызов. Предъяви пропуск на каждый транспорт."
         ],
         [
-          "{sector} için tahliye isteğin reddedildi. İşlemi durdur.",
-          "Evacuation request for {sector} denied. Abort the operation.",
-          "Evacuazione di {sector} negata. Interrompi l'operazione.",
-          "Evakuierung von {sector} abgelehnt. Vorgang abbrechen.",
-          "Evacuación de {sector} denegada. Cancela la operación.",
-          "Эвакуация {sector} отклонена. Прекратить операцию."
+          "{sector} sektörü için tahliye isteğini reddettim. İşlemi durdur.",
+          "Evacuation request for the {sector} sector denied. Abort the operation.",
+          "Evacuazione del settore {sector} negata. Interrompi l'operazione.",
+          "Evakuierung vom Sektor {sector} abgelehnt. Vorgang abbrechen.",
+          "Evacuación del sector {sector} denegada. Cancela la operación.",
+          "Эвакуация сектора «{sector}» отклонена. Прекратить операцию."
         ],
         [
-          "{ship} yedek kumandada. Komuta boşluğu yok.",
-          "The {ship} is on backup control. Command is uninterrupted.",
-          "La {ship} passa al controllo di riserva. Comando ininterrotto.",
-          "Die {ship} läuft mit Ersatzsteuerung. Das Kommando bleibt bestehen.",
-          "La {ship} usa el mando de reserva. No hay vacío de mando.",
-          "«{ship}» на резервном управлении. Командование непрерывно."
+          "Komuta gemim {ship} yedek kumandaya geçti. Geçidi kapatma emri yürürlükte.",
+          "My command ship, {ship}, is on backup controls. The order to keep the gate sealed still stands.",
+          "La mia nave comando, {ship}, usa i comandi di riserva. L'ordine di tenere chiuso il varco resta valido.",
+          "Mein Kommandoschiff {ship} nutzt die Reservesteuerung. Das Tor bleibt auf Befehl geschlossen.",
+          "Mi nave de mando, {ship}, usa los mandos de respaldo. Sigue vigente la orden de cerrar el paso.",
+          "Мой командный корабль «{ship}» перешёл на резервное управление. Приказ держать ворота закрытыми остаётся в силе."
         ],
         [
-          "{sector} geçici kapatma talebini aldım. Yetkin yetersiz.",
-          "I received the suspension request for {sector}. Clearance insufficient.",
-          "Ricevuta la sospensione per {sector}. Autorizzazione insufficiente.",
-          "Antrag auf Aussetzung für {sector} erhalten. Berechtigung unzureichend.",
-          "Recibida la suspensión de {sector}. Autorización insuficiente.",
-          "Запрос о приостановке в {sector} получен. Допуск недостаточен."
+          "{sector} sektörünü geçici olarak kapatma talebini aldım. Bunun için yetkin yok.",
+          "I received the suspension request for the {sector} sector. Clearance insufficient.",
+          "Ricevuta la sospensione per il settore {sector}. Autorizzazione insufficiente.",
+          "Antrag auf Aussetzung für den Sektor {sector} erhalten. Berechtigung unzureichend.",
+          "Recibida la suspensión del sector {sector}. Autorización insuficiente.",
+          "Запрос о приостановке в секторе «{sector}» получен. Допуск недостаточен."
         ],
         [
-          "{ship} için üst makam aranıyor. Yanıt yok. Emir geçerli.",
-          "Seeking higher authority for the {ship}. No reply. Orders stand.",
-          "La {ship} cerca il comando superiore. Nessuna risposta. Ordini validi.",
-          "Die {ship} ruft die höhere Instanz. Keine Antwort. Befehle gelten.",
-          "La {ship} busca a la autoridad superior. Sin respuesta. Orden vigente.",
-          "«{ship}» запрашивает старшего. Ответа нет. Приказ действует."
+          "Komuta gemim {ship} karargâha ulaşıp geçiş izni istedi. Yanıt gelene kadar geçit kapalı.",
+          "My command ship, {ship}, asked headquarters for clearance. The gate stays shut until they answer.",
+          "La mia nave comando, {ship}, ha chiesto l'autorizzazione al comando. Il varco resta chiuso fino alla risposta.",
+          "Mein Kommandoschiff {ship} bat das Hauptquartier um Freigabe. Bis zur Antwort bleibt das Tor zu.",
+          "Mi nave de mando, {ship}, pidió permiso al cuartel general. El paso seguirá cerrado hasta que respondan.",
+          "Мой командный корабль «{ship}» запросил разрешение у штаба. Ворота закрыты до ответа."
         ],
         [
-          "{sector} son savunma yetkisini açtı. Geri dönüş çizgisini geçtin.",
-          "{sector} final defense authorized. You've crossed the point of no return.",
-          "Ultima difesa di {sector} autorizzata. Hai superato il punto di non ritorno.",
-          "Letzte Verteidigung für {sector} freigegeben. Du bist zu weit vorgerückt.",
-          "Defensa final de {sector} autorizada. Cruzaste el punto de no retorno.",
-          "Последняя оборона {sector} разрешена. Рубеж возврата пройден."
+          "{sector} sektörünün son savunma hattını devreye aldım. Geri dönüş sınırını geçtin.",
+          "The {sector} sector: final defense authorized. You've crossed the point of no return.",
+          "Ultima difesa del settore {sector} autorizzata. Hai superato il punto di non ritorno.",
+          "Letzte Verteidigung für den Sektor {sector} freigegeben. Du bist zu weit vorgerückt.",
+          "Defensa final del sector {sector} autorizada. Cruzaste el punto de no retorno.",
+          "Последняя оборона сектора «{sector}» разрешена. Рубеж возврата пройден."
         ]
       ],
       "departure": [
         [
-          "{ship} geri manevrada. Engelleme emri yürürlükte.",
-          "The {ship} is reversing. Interdiction order remains active.",
-          "La {ship} arretra. Ordine di interdizione in vigore.",
-          "{ship} weicht zurück. Sperrbefehl bleibt aktiv.",
-          "La {ship} retrocede. La orden de bloqueo sigue activa.",
-          "«{ship}» отходит. Приказ о блокировании в силе."
+          "Komuta gemim {ship} hasar aldı. Gemiyi geri çekiyorum. Karantina devriyeleri görevde kalacak.",
+          "My command ship, {ship}, took damage. I'm withdrawing. The quarantine patrols remain on duty.",
+          "La mia nave comando, {ship}, è danneggiata. Mi ritiro. Le pattuglie di quarantena restano di guardia.",
+          "Mein Kommandoschiff {ship} hat Schaden genommen. Ich ziehe mich zurück. Die Quarantänepatrouillen bleiben im Einsatz.",
+          "Mi nave de mando, {ship}, recibió daños. Me retiro. Las patrullas de cuarentena siguen en servicio.",
+          "Мой командный корабль «{ship}» повреждён. Отхожу. Карантинные патрули остаются на постах."
         ],
         [
-          "{sector} birinci çevre hattı düştü. İkinci hatta geç.",
-          "First perimeter of {sector} lost. Move to the second.",
-          "Primo perimetro di {sector} perso. Passate al secondo.",
-          "Erster Ring von {sector} verloren. In den zweiten Ring.",
-          "Primer perímetro de {sector} perdido. Pasad al segundo.",
-          "Первый периметр {sector} потерян. Отойти ко второму."
+          "{sector} sektöründeki ilk savunma hattı düştü. İkinci hatta çekilin.",
+          "First perimeter of the {sector} sector lost. Move to the second.",
+          "Primo perimetro del settore {sector} perso. Passate al secondo.",
+          "Erster Ring vom Sektor {sector} verloren. In den zweiten Ring.",
+          "Primer perímetro del sector {sector} perdido. Pasad al segundo.",
+          "Первый периметр сектора «{sector}» потерян. Отойти ко второму."
         ],
         [
-          "{ship} taramayı kaybetti. Konum kaydı yedek kanalda.",
-          "The {ship} lost its scan. Position logged on the backup channel.",
-          "La {ship} ha perso la scansione. Posizione sul canale di riserva.",
-          "Scan der {ship} verloren. Position auf Ersatzkanal gespeichert.",
-          "La {ship} perdió el escaneo. Posición en el canal de reserva.",
-          "«{ship}» потерял сканирование. Позиция хранится на резервном канале."
+          "Komuta gemim {ship} tarayıcısını kaybetti. Kalan devriyelere koordinatını gönderip çekiliyorum.",
+          "My command ship, {ship}, lost its scanner. I'm sending your coordinates to the patrols and pulling back.",
+          "La mia nave comando, {ship}, ha perso lo scanner. Invio le tue coordinate alle pattuglie e mi ritiro.",
+          "Mein Kommandoschiff {ship} hat den Scanner verloren. Ich sende deine Koordinaten an die Patrouillen und ziehe mich zurück.",
+          "Mi nave de mando, {ship}, perdió el escáner. Envío tus coordenadas a las patrullas y me retiro.",
+          "Мой командный корабль «{ship}» потерял сканер. Передаю твои координаты патрулям и отхожу."
         ],
         [
-          "{sector} nöbeti yeniden düzenlensin. Hasarlı birimler ayrılsın.",
-          "Reorganize the {sector} watch. Damaged units detach.",
-          "Riorganizzate la guardia di {sector}. Le unità danneggiate si separino.",
-          "Wache von {sector} neu ordnen. Beschädigte Einheiten lösen.",
-          "Reorganizad la guardia de {sector}. Separad unidades dañadas.",
-          "Перестроить дозор {sector}. Повреждённым звеньям отойти."
+          "{sector} sektöründeki devriyeleri yeniden düzenleyin. Hasarlı gemiler hattan ayrılsın.",
+          "Reorganize the {sector} sector watch. Damaged units detach.",
+          "Riorganizzate la guardia del settore {sector}. Le unità danneggiate si separino.",
+          "Wache vom Sektor {sector} neu ordnen. Beschädigte Einheiten lösen.",
+          "Reorganizad la guardia del sector {sector}. Separad unidades dañadas.",
+          "Перестроить дозор сектора «{sector}». Повреждённым звеньям отойти."
         ],
         [
-          "{ship} güç kaybı bildiriyor. Yedek kapı mühürlendi.",
-          "The {ship} reports power loss. Backup gate sealed.",
-          "La {ship} segnala un calo. Varco di riserva sigillato.",
-          "{ship} meldet Leistungsverlust. Ersatztor versiegelt.",
-          "La {ship} informa de una pérdida de energía. Paso de reserva sellado.",
-          "«{ship}» сообщает о потере мощности. Резервный шлюз запечатан."
+          "Komuta gemim {ship} güç kaybediyor. Mürettebatı korumak için ikinci hatta çekiliyorum.",
+          "My command ship, {ship}, is losing power. I'm pulling back to the second line to protect the crew.",
+          "La mia nave comando, {ship}, perde energia. Ripiego sulla seconda linea per proteggere l'equipaggio.",
+          "Mein Kommandoschiff {ship} verliert Energie. Ich ziehe mich zum Schutz der Besatzung auf die zweite Linie zurück.",
+          "Mi nave de mando, {ship}, pierde energía. Retrocedo a la segunda línea para proteger a la tripulación.",
+          "Мой командный корабль «{ship}» теряет питание. Отхожу ко второму рубежу ради экипажа."
         ],
         [
-          "{sector} kanalındaki sesler giderek azalıyor. Rapor bekliyorum.",
-          "Voices on the {sector} channel are fading. Report in.",
-          "Le voci sul canale di {sector} svaniscono. Fate rapporto.",
-          "Die Stimmen auf dem {sector}-Kanal verstummen. Meldung erbeten.",
-          "Las voces del canal de {sector} se apagan. Informad.",
-          "Голоса на канале {sector} стихают. Жду доклада."
+          "{sector} sektörünün telsiz kanalında sesler birer birer kesiliyor. Rapor verin.",
+          "Voices on the {sector} sector channel are fading. Report in.",
+          "Le voci sul canale del settore {sector} svaniscono. Fate rapporto.",
+          "Die Stimmen auf dem Funkkanal vom Sektor {sector} verstummen. Meldung erbeten.",
+          "Las voces del canal del sector {sector} se apagan. Informad.",
+          "Голоса на канале сектора «{sector}» стихают. Жду доклада."
         ],
         [
-          "{ship} kaybı tahmin eşiğini aştı. Emir tamamlanmadı.",
-          "Losses aboard the {ship} exceed estimates. Order incomplete.",
-          "Perdite della {ship} oltre le stime. Ordine incompleto.",
-          "Verluste der {ship} über der Prognose. Befehl unerfüllt.",
-          "Las pérdidas de la {ship} superan la estimación. Orden incompleta.",
-          "Потери «{ship}» выше расчётных. Приказ не выполнен."
+          "Komuta gemim {ship} ağır hasar aldı. Yaralıları çıkarın. Savunma görevi kalan devriyelere devredildi.",
+          "My command ship, {ship}, is badly damaged. Evacuate the wounded. The remaining patrols take over defense.",
+          "La mia nave comando, {ship}, è gravemente danneggiata. Evacuate i feriti. Le pattuglie rimaste prendono la difesa.",
+          "Mein Kommandoschiff {ship} ist schwer beschädigt. Verwundete evakuieren. Die restlichen Patrouillen übernehmen die Verteidigung.",
+          "Mi nave de mando, {ship}, tiene daños graves. Evacuad a los heridos. Las patrullas restantes asumen la defensa.",
+          "Мой командный корабль «{ship}» тяжело повреждён. Эвакуируйте раненых. Оборону принимают оставшиеся патрули."
         ],
         [
-          "{sector} son istasyonuna çekiliyoruz. Yedek emir kalmadı.",
-          "Retreat to the last station at {sector}. No reserve orders remaining.",
-          "Ripieghiamo all'ultima stazione di {sector}. Nessun ordine di riserva.",
-          "Rückzug zur letzten Station von {sector}. Keine Reservebefehle.",
-          "Retirada a la última estación de {sector}. Sin órdenes de reserva.",
-          "Отходим к последней станции {sector}. Запасных приказов нет."
+          "{sector} sektöründeki son istasyona çekiliyoruz. Komutadan başka emir gelmedi.",
+          "Retreat to the last station at the {sector} sector. No reserve orders remaining.",
+          "Ripieghiamo all'ultima stazione del settore {sector}. Nessun ordine di riserva.",
+          "Rückzug zur letzten Station vom Sektor {sector}. Keine Reservebefehle.",
+          "Retirada a la última estación del sector {sector}. Sin órdenes de reserva.",
+          "Отходим к последней станции сектора «{sector}». Запасных приказов нет."
         ],
         [
-          "{ship} üst makama son çağrıyı yaptı. Bir sonraki kararı ben vereceğim.",
-          "The {ship} made its last call to command. The next decision is mine.",
-          "Ultima chiamata della {ship} al comando. Deciderò io la prossima mossa.",
-          "Letzter Ruf der {ship} ans Kommando. Die nächste Entscheidung treffe ich.",
-          "Última llamada de la {ship} al mando. La próxima decisión es mía.",
-          "Последний вызов «{ship}» командованию. Дальше решаю я."
+          "Komuta gemim {ship} karargâha son çağrısını yaptı. Kimse yanıt vermedi. Bir sonraki kararı ben vereceğim.",
+          "My command ship, {ship}, sent its last call to headquarters. No reply. The next decision is mine.",
+          "La mia nave comando, {ship}, ha inviato l'ultimo appello al comando. Nessuna risposta. La prossima decisione spetta a me.",
+          "Mein Kommandoschiff {ship} hat den letzten Ruf ans Hauptquartier gesendet. Keine Antwort. Die nächste Entscheidung treffe ich.",
+          "Mi nave de mando, {ship}, lanzó su última llamada al cuartel general. Sin respuesta. La próxima decisión la tomaré yo.",
+          "Мой командный корабль «{ship}» в последний раз вызвал штаб. Ответа нет. Следующее решение за мной."
         ]
       ]
     },
     "oracle": {
       "arrival": [
         [
-          "{sector} duvarları bugünkü yankını tanıdı.",
-          "The walls of {sector} recognize your echo today.",
-          "Le pareti di {sector} hanno riconosciuto la tua eco.",
-          "Die Wände von {sector} erkennen heute dein Echo.",
-          "Los muros de {sector} han reconocido hoy tu eco.",
-          "Стены {sector} сегодня узнали твоё эхо."
+          "{sector} sektöründeki kayalar Atlas motorunun sesini bana taşıdı. Geldiğini bu yüzden biliyorum.",
+          "The rocks in the {sector} sector carried the sound of the Atlas engine. That's how I knew you were coming.",
+          "Le rocce del settore {sector} mi hanno portato il suono del motore Atlas. Così sapevo che arrivavi.",
+          "Die Felsen im Sektor {sector} trugen den Klang deines Atlas-Antriebs zu mir. So wusste ich, dass du kommst.",
+          "Las rocas del sector {sector} me trajeron el sonido del motor de Atlas. Así supe que venías.",
+          "Скалы сектора «{sector}» донесли звук двигателя «Атласа». Так я узнал о твоём приближении."
         ],
         [
-          "{ship} içinde bir ışık yanıp söndü. O ışık sensin.",
-          "A light flickered aboard the {ship}. That light was you.",
-          "Una luce ha tremato sulla {ship}. Quella luce eri tu.",
-          "Ein Licht flackerte auf der {ship}. Dieses Licht warst du.",
-          "Una luz parpadeó en la {ship}. Esa luz eras tú.",
-          "На «{ship}» мигнул огонёк. Это был ты."
+          "Sancak gemim {ship} boşlukta bir yankı duydu. Yankı, nakil gemilerine açtığın rotadan geliyor.",
+          "My flagship, {ship}, heard an echo in the void. It comes from the route you cleared for the transports.",
+          "La mia ammiraglia, {ship}, ha udito un'eco nel vuoto. Arriva dalla rotta che hai aperto ai trasporti.",
+          "Mein Flaggschiff {ship} hörte ein Echo im All. Es kommt von der Route, die du für die Frachter geöffnet hast.",
+          "Mi nave insignia, {ship}, oyó un eco en el vacío. Viene de la ruta que abriste a los transportes.",
+          "Мой флагман «{ship}» услышал эхо в пустоте. Оно идёт с маршрута, который ты открыл транспортам."
         ],
         [
-          "{sector} sessizleşince soruyu yeniden sor. Yanıt bende.",
-          "Ask again when {sector} falls quiet. I have the answer.",
-          "Chiedilo di nuovo quando {sector} tace. Ho la risposta.",
-          "Frag erneut, wenn {sector} still wird. Ich habe die Antwort.",
-          "Vuelve a preguntar cuando calle {sector}. Yo tengo la respuesta.",
-          "Когда {sector} стихнет, спроси снова. Ответ у меня."
+          "{sector} sektörünün telsizi fırtınada kesiliyor. Sana yol gösterecek işaretleri artık ben okuyorum.",
+          "The storm cuts radio in the {sector} sector. I'm the one reading the signs that can guide you.",
+          "La tempesta interrompe la radio nel settore {sector}. Ora sono io a leggere i segni che possono guidarti.",
+          "Im Sektor {sector} stört der Sturm den Funk. Jetzt lese ich die Zeichen, die dir den Weg weisen.",
+          "La tormenta corta la radio en el sector {sector}. Yo leo las señales que pueden guiarte.",
+          "Буря глушит связь в секторе «{sector}». Теперь лишь я читаю знаки, которые укажут путь."
         ],
         [
-          "{ship} düşlerinde bir tünel var. Ucu sana çıkıyor.",
-          "The {ship} dreams of a tunnel. It ends with you.",
-          "La {ship} sogna un tunnel. Alla fine ci sei tu.",
-          "Die {ship} träumt von einem Tunnel. Am Ende stehst du.",
-          "La {ship} sueña con un túnel. Tú estás al final.",
-          "«{ship}» снится туннель. В конце туннеля ты."
+          "Sancak gemim {ship} için gördüğüm düşte bu geçit kapanıyordu. Nakil gemilerini zamanında geçirebilecek misin?",
+          "In my vision, the gate closed on my flagship, {ship}. Can you get your transports through in time?",
+          "Nella mia visione il varco si chiudeva sulla mia ammiraglia, {ship}. Farai passare i tuoi trasporti in tempo?",
+          "In meiner Vision schloss sich das Tor vor meinem Flaggschiff {ship}. Bringst du deine Frachter rechtzeitig hindurch?",
+          "En mi visión, el paso se cerraba ante mi insignia, {ship}. ¿Lograrás que crucen tus transportes a tiempo?",
+          "В моём видении ворота закрылись перед флагманом «{ship}». Успеешь провести свои транспорты?"
         ],
         [
-          "{sector} yıldızları tersine doğdu. Bu sefer işareti kaçırmadım.",
-          "The stars over {sector} rose backward. This time I saw the sign.",
-          "Le stelle di {sector} sono sorte al contrario. Stavolta ho visto il segno.",
-          "Über {sector} gingen die Sterne rückwärts auf. Diesmal sah ich das Zeichen.",
-          "Las estrellas de {sector} salieron al revés. Esta vez vi la señal.",
-          "Звёзды над {sector} взошли вспять. На этот раз я заметил знак."
+          "Görümde {sector} sektörünün geçidi karardı. Atlas'ın o geçidi açmasını engellemeye geldim.",
+          "In my vision, the gate of the {sector} sector went dark. I came to stop Atlas from opening it.",
+          "Nella mia visione, il varco del settore {sector} si è spento. Sono qui per impedire ad Atlas di aprirlo.",
+          "In meiner Vision erlosch das Tor im Sektor {sector}. Ich hindere Atlas daran, es zu öffnen.",
+          "En mi visión se apagó el portal del sector {sector}. Vine a impedir que Atlas lo abra.",
+          "В моём видении врата сектора «{sector}» погасли. Я пришёл помешать «Атласу» открыть их."
         ],
         [
-          "{ship} gemisinin yankısı sesinden önce geliyor. Dinle.",
-          "The echo of the {ship} comes before its voice. Listen.",
-          "L'eco della {ship} arriva prima della voce. Ascolta.",
-          "Das Echo der {ship} kommt vor ihrer Stimme. Hör hin.",
-          "El eco de la {ship} llega antes que su voz. Escucha.",
-          "Эхо «{ship}» опережает голос. Прислушайся."
+          "Sancak gemim {ship} kalkanının yankısını dinle. Her salvo arasında güç kaybediyor. Yine de sana geçit vermeyeceğim.",
+          "Listen to the shield echo from my flagship, {ship}. It weakens between salvos. I still won't let you through.",
+          "Ascolta l'eco dello scudo della mia ammiraglia, {ship}. Si indebolisce tra le salve. Eppure non ti lascerò passare.",
+          "Hör auf das Echo des Schilds meines Flaggschiffs {ship}. Zwischen Salven wird es schwächer. Ich lasse dich trotzdem nicht durch.",
+          "Escucha el eco del escudo de mi insignia, {ship}. Se debilita entre salvas. Aun así no te dejaré pasar.",
+          "Прислушайся к эху щита моего флагмана «{ship}». Между залпами он слабеет. Но я тебя не пропущу."
         ],
         [
-          "{sector} karnında fırtına var. Yoluna ses etmeden devam et.",
-          "A storm lives inside {sector}. Fly onward without a sound.",
-          "Dentro {sector} vive una tempesta. Prosegui senza fare rumore.",
-          "In {sector} lebt ein Sturm. Flieg lautlos weiter.",
-          "Dentro de {sector} vive una tormenta. Sigue sin hacer ruido.",
-          "Внутри {sector} живёт буря. Продолжай путь без звука."
+          "{sector} sektöründe plazma fırtınası büyüyor. Bu yüzden geçide giden yolu kapatıyorum.",
+          "A plasma storm is growing in the {sector} sector. That's why I'm blocking the route to the gate.",
+          "Una tempesta di plasma cresce nel settore {sector}. Per questo blocco la rotta verso il varco.",
+          "Im Sektor {sector} wächst ein Plasmasturm. Deshalb sperre ich den Weg zum Tor.",
+          "Crece una tormenta de plasma en el sector {sector}. Por eso bloqueo la ruta al portal.",
+          "В секторе «{sector}» нарастает плазменная буря. Поэтому я перекрываю путь к вратам."
         ],
         [
-          "{ship} gemisine üç çıkış görünüyordu. Birini sen kararttın.",
-          "The {ship} could see three ways out. You darkened one.",
-          "La {ship} vedeva tre vie d'uscita. Tu ne hai oscurata una.",
-          "Die {ship} sah drei Auswege. Einen hast du verdunkelt.",
-          "La {ship} veía tres salidas. Tú has oscurecido una.",
-          "«{ship}» видел три выхода. Один ты погасил."
+          "Sancak gemim {ship} geçitten üç rota ölçtü. Birini sizin enkazınız kapattı. Kalan ikisi için buradayım.",
+          "My flagship, {ship}, charted three routes through the gate. Your debris blocked one. I'm here for the other two.",
+          "La mia ammiraglia, {ship}, ha tracciato tre rotte nel varco. I vostri detriti ne hanno chiusa una. Sono qui per le altre due.",
+          "Mein Flaggschiff {ship} hat drei Routen durchs Tor vermessen. Eure Trümmer versperren eine. Ich bin wegen der anderen hier.",
+          "Mi insignia, {ship}, trazó tres rutas por el paso. Vuestros restos bloquearon una. He venido por las otras dos.",
+          "Мой флагман «{ship}» нанёс на карту три маршрута через ворота. Ваши обломки перекрыли один. Я здесь ради двух оставшихся."
         ],
         [
-          "{sector} için gördüğüm son düş bu. Gerisini ikimiz yazacağız.",
-          "This is my last dream of {sector}. We write the rest together.",
-          "È il mio ultimo sogno di {sector}. Il resto lo scriviamo insieme.",
-          "Der letzte Traum von {sector}. Den Rest schreiben wir gemeinsam.",
-          "Es mi último sueño de {sector}. El resto lo escribimos juntos.",
-          "Это мой последний сон о {sector}. Остальное напишем вместе."
+          "{sector} sektöründe bir konvoyun yok olduğunu gördüm. Atlas'ın yolunu bu yüzden kestim.",
+          "I saw a convoy perish in the {sector} sector. That's why I cut off the Atlas route.",
+          "Ho visto un convoglio distrutto nel settore {sector}. Per questo ho sbarrato la rotta ad Atlas.",
+          "Ich sah einen Konvoi im Sektor {sector} untergehen. Deshalb habe ich Atlas den Weg versperrt.",
+          "Vi perecer a un convoy en el sector {sector}. Por eso corté la ruta de Atlas.",
+          "Я видел гибель конвоя в секторе «{sector}». Потому я преградил путь «Атласу»."
         ]
       ],
       "departure": [
         [
-          "{ship} ilk notayı yanlış çaldı. Şimdi melodiyi duydum.",
-          "The {ship} played the wrong first note. Now I hear the melody.",
-          "La {ship} ha sbagliato la prima nota. Ora sento la melodia.",
-          "Die {ship} spielte den ersten Ton falsch. Jetzt höre ich die Melodie.",
-          "La {ship} erró la primera nota. Ahora oigo la melodía.",
-          "«{ship}» взял неверную ноту. Теперь я слышу мелодию."
+          "Sancak gemim {ship} ilk saldırını kestiremedi. Şimdi onarıma çekiliyorum. Dönüşte aynı rotada olmayacağım.",
+          "My flagship, {ship}, didn't foresee your first attack. I'm pulling back for repairs. I'll return by a different route.",
+          "La mia ammiraglia, {ship}, non ha previsto il tuo primo attacco. Mi ritiro per le riparazioni. Tornerò per un'altra rotta.",
+          "Mein Flaggschiff {ship} hat deinen ersten Angriff nicht vorausgesehen. Ich ziehe mich zur Reparatur zurück. Ich komme auf anderer Route wieder.",
+          "Mi insignia, {ship}, no previó tu primer ataque. Me retiro a reparar. Volveré por otra ruta.",
+          "Мой флагман «{ship}» не предвидел твою первую атаку. Ухожу на ремонт. Вернусь другим путём."
         ],
         [
-          "{sector} gördüğümü geri aldı. Önümü karanlıkta bulacağım.",
-          "{sector} took back my sight. I'll find my way in the dark.",
-          "{sector} mi ha ripreso la vista. Troverò la via al buio.",
-          "{sector} nahm mir die Sicht. Ich finde den Weg im Dunkeln.",
-          "{sector} me arrebató la vista. Hallaré el camino a oscuras.",
-          "{sector} отнял зрение. Найду путь в темноте."
+          "{sector} sektörünü gösteren tarayıcım söndü. Kör uçmadan önce onu onarmalıyım.",
+          "My scanner of the {sector} sector went dark. I must repair it before I fly blind.",
+          "Il mio scanner del settore {sector} si è spento. Devo ripararlo prima di volare alla cieca.",
+          "Mein Scanner für den Sektor {sector} ist ausgefallen. Ich repariere ihn, bevor ich blind fliege.",
+          "Se apagó mi escáner del sector {sector}. Debo repararlo antes de volar a ciegas.",
+          "Сканер сектора «{sector}» погас. Починю его, прежде чем лететь вслепую."
         ],
         [
-          "{ship} ateşin sesini kaydetti. Sonrasını rüyamda arayacağım.",
-          "The {ship} recorded the fire. I'll look for what follows in my dreams.",
-          "La {ship} ha registrato gli spari. Cercherò il seguito nei sogni.",
-          "Die {ship} hat das Feuer aufgezeichnet. Den Rest suche ich im Traum.",
-          "La {ship} grabó los disparos. Buscaré lo que sigue en mis sueños.",
-          "«{ship}» записал выстрелы. Продолжение поищу во сне."
+          "Sancak gemim {ship} atışlarını kaydetti. Geri çekilip hangi savunma hattını aştığını inceleyeceğim.",
+          "My flagship, {ship}, recorded your fire. I'll pull back and see which line you broke through.",
+          "La mia ammiraglia, {ship}, ha registrato il tuo fuoco. Mi ritiro per capire quale linea hai superato.",
+          "Mein Flaggschiff {ship} hat dein Feuer aufgezeichnet. Beim Rückzug prüfe ich, welche Linie du durchbrochen hast.",
+          "Mi insignia, {ship}, registró tus disparos. Me retiro para ver qué línea lograste atravesar.",
+          "Мой флагман «{ship}» записал твои выстрелы. На отходе выясню, какой рубеж ты прорвал."
         ],
         [
-          "{sector} sessizliğe döndü. Onda dinlenebilirim.",
-          "{sector} has gone quiet. I can rest in it.",
-          "{sector} è tornato al silenzio. Posso riposarci.",
-          "{sector} ist wieder still. Darin kann ich ruhen.",
-          "{sector} ha vuelto al silencio. Puedo descansar en él.",
-          "{sector} снова затих. Там я отдохну."
+          "{sector} sektöründe bildiğim sessiz bir yörünge var. Hasarlı gemimi oraya çekeceğim.",
+          "I know a quiet orbit in the {sector} sector. I'll take my damaged ship there.",
+          "Conosco un'orbita tranquilla nel settore {sector}. Ci porterò la mia nave danneggiata.",
+          "Ich kenne einen ruhigen Orbit im Sektor {sector}. Dorthin bringe ich mein beschädigtes Schiff.",
+          "Conozco una órbita tranquila en el sector {sector}. Llevaré allí mi nave averiada.",
+          "Знаю тихую орбиту в секторе «{sector}». Туда я отведу повреждённый корабль."
         ],
         [
-          "{ship} gemisinin camında bir çizgi var. Önce onu okuyayım.",
-          "There's a line in the glass of the {ship}. Let me read it first.",
-          "C'è un segno sul vetro della {ship}. Lascia che lo legga.",
-          "Im Glas der {ship} ist ein Strich. Lass mich ihn zuerst lesen.",
-          "Hay una marca en el cristal de la {ship}. Déjame leerla.",
-          "На стекле «{ship}» появилась черта. Дай я её прочту."
+          "Sancak gemim {ship} köprü camından darbe aldı. Mürettebatı kurtarmak için görüş hattından çıkıyorum.",
+          "My flagship, {ship}, took a hit to the bridge glass. I'm breaking line of sight to save the crew.",
+          "Il vetro del ponte della mia ammiraglia, {ship}, è stato colpito. Esco dalla linea di tiro per salvare l'equipaggio.",
+          "Die Brücke meines Flaggschiffs {ship} wurde getroffen. Ich verlasse die Schusslinie, um die Besatzung zu retten.",
+          "Mi insignia, {ship}, recibió un golpe en el cristal del puente. Salgo de tu línea de tiro para salvar a la tripulación.",
+          "На флагмане «{ship}» выбито стекло мостика. Ухожу из-под огня, чтобы спасти экипаж."
         ],
         [
-          "{sector} için gördüğüm geleceklerden biri kapandı.",
-          "One of the futures I saw for {sector} has closed.",
-          "Uno dei futuri che ho visto per {sector} si è chiuso.",
-          "Eine der Zukünfte von {sector}, die ich sah, ist versperrt.",
-          "Se cerró uno de los futuros que vi para {sector}.",
-          "Одно из будущих {sector}, которые я видел, закрылось."
+          "Görümde Atlas {sector} sektöründe yok oluyordu. Bugünkü zaferin o geleceği değiştirdi.",
+          "In my vision, Atlas perished in the {sector} sector. Your victory today changed that future.",
+          "Nella mia visione Atlas periva nel settore {sector}. La tua vittoria ha cambiato quel futuro.",
+          "In meiner Vision ging Atlas im Sektor {sector} unter. Dein Sieg hat diese Zukunft geändert.",
+          "En mi visión Atlas perecía en el sector {sector}. Tu victoria cambió ese futuro.",
+          "В моём видении «Атлас» погибал в секторе «{sector}». Твоя победа изменила это будущее."
         ],
         [
-          "{ship} gemisini yankılarla onardım. Bu kez yetmeyecek.",
-          "I repaired the {ship} with echoes. This time it won't be enough.",
-          "Ho riparato la {ship} con echi. Stavolta non basterà.",
-          "Ich flickte die {ship} mit Echos. Diesmal reicht das nicht.",
-          "Reparé la {ship} con ecos. Esta vez no bastará.",
-          "Я чинил «{ship}» отголосками. На этот раз их не хватит."
+          "Sancak gemim {ship} son onarımdan beri sızıntı yapıyor. Onu daha güvenli bir tersaneye götüreceğim.",
+          "My flagship, {ship}, has leaked since the last repair. I'll take it to a safer shipyard.",
+          "La mia ammiraglia, {ship}, perde dalla scorsa riparazione. La porterò in un cantiere più sicuro.",
+          "Mein Flaggschiff {ship} hat seit der letzten Reparatur ein Leck. Ich bringe es in eine sicherere Werft.",
+          "Mi insignia, {ship}, tiene una fuga desde la última reparación. La llevaré a un astillero más seguro.",
+          "Мой флагман «{ship}» течёт с прошлого ремонта. Отведу его на более безопасную верфь."
         ],
         [
-          "{sector} karanlığında hâlâ bir kapı görüyorum. Oraya dönüyorum.",
-          "I still see a door in the dark of {sector}. I'm going back there.",
-          "Nel buio di {sector} vedo ancora una porta. Torno lì.",
-          "Im Dunkel von {sector} sehe ich noch eine Tür. Dorthin kehre ich um.",
-          "Aún veo una puerta en la oscuridad de {sector}. Regreso allí.",
-          "Во тьме {sector} я всё ещё вижу дверь. Возвращаюсь туда."
+          "{sector} sektöründe eski bir geçit gördüm. Gemimi kurtarmak için oraya çekiliyorum.",
+          "I saw an old gate in the {sector} sector. I'm retreating there to save my ship.",
+          "Ho visto un vecchio varco nel settore {sector}. Mi ritiro lì per salvare la mia nave.",
+          "Ich sah ein altes Tor im Sektor {sector}. Dorthin ziehe ich mich zurück, um mein Schiff zu retten.",
+          "Vi un portal antiguo en el sector {sector}. Me retiro allí para salvar mi nave.",
+          "Я видел старые врата в секторе «{sector}». Отступаю туда, чтобы спасти корабль."
         ],
         [
-          "{ship} son resmi gördü. Sabahı ben göremeyebilirim.",
-          "The {ship} has seen the last image. I may not see the morning.",
-          "La {ship} ha visto l'ultima immagine. Io potrei non vedere il mattino.",
-          "Die {ship} sah das letzte Bild. Den Morgen sehe ich vielleicht nicht.",
-          "La {ship} vio la última imagen. Quizá yo no vea la mañana.",
-          "«{ship}» увидел последний образ. Утра я могу не увидеть."
+          "Sancak gemim {ship} geçidin kapanacağını gösteren son sinyali aldı. Şimdi çekiliyorum. Orada son kez karşılaşacağız.",
+          "My flagship, {ship}, caught the last signal before the gate closes. I'm withdrawing. We'll meet there one last time.",
+          "La mia ammiraglia, {ship}, ha captato l'ultimo segnale prima della chiusura. Mi ritiro. Lì ci incontreremo un'ultima volta.",
+          "Mein Flaggschiff {ship} hat das letzte Signal vor der Torschließung aufgefangen. Ich ziehe mich zurück. Dort sehen wir uns ein letztes Mal.",
+          "Mi insignia, {ship}, captó la última señal antes del cierre. Me retiro. Nos veremos allí por última vez.",
+          "Мой флагман «{ship}» поймал последний сигнал перед закрытием ворот. Отхожу. Там мы встретимся в последний раз."
         ]
       ]
     },
     "duelist": {
       "arrival": [
         [
-          "{ship} gölgesinden çık. Ustalığını görelim.",
-          "Out of the {ship}'s shadow. Show me your skill.",
-          "Esci dall'ombra della {ship}. Mostrami la tua abilità.",
-          "Raus aus dem Schatten der {ship}. Zeig, was du kannst.",
-          "Sal de la sombra de la {ship}. Enséñame tu destreza.",
-          "Выйди из тени «{ship}». Покажи своё мастерство."
+          "Sancak gemim {ship} düelloya hazır. Nakil gemilerini ateş hattından çıkar, pilot.",
+          "My flagship, {ship}, is ready to duel. Keep the transport ships out of the line of fire, pilot.",
+          "La mia ammiraglia, {ship}, è pronta al duello. Tieni i trasporti fuori dalla linea di tiro, pilota.",
+          "Mein Flaggschiff {ship} ist bereit für das Duell. Halte die Transportschiffe aus der Schusslinie.",
+          "Mi nave insignia, {ship}, está lista para el duelo. Mantén los transportes fuera de la línea de fuego.",
+          "Мой флагман «{ship}» готов к дуэли. Пилот, убери транспортные суда с линии огня."
         ],
         [
-          "{sector} hakem istemez. Kimin döndüğü yeter.",
-          "{sector} needs no referee. We'll see who returns.",
-          "A {sector} non serve un arbitro. Vedremo chi torna.",
-          "{sector} braucht keinen Schiedsrichter. Wir sehen, wer zurückkehrt.",
-          "{sector} no necesita árbitro. Veremos quién vuelve.",
-          "В {sector} судья не нужен. Увидим, кто вернётся."
+          "{sector} sektöründeki düellomuzun hakeme ihtiyacı yok. Kimin döndüğü yeter.",
+          "The {sector} sector needs no referee. We'll see who returns.",
+          "Nel settore {sector} non serve un arbitro. Vedremo chi torna.",
+          "Der Sektor {sector} braucht keinen Schiedsrichter. Wir sehen, wer zurückkehrt.",
+          "El sector {sector} no necesita árbitro. Veremos quién vuelve.",
+          "В секторе «{sector}» судья не нужен. Увидим, кто вернётся."
         ],
         [
-          "{ship} bu kez önden geliyor. Siperin ardından çık.",
-          "The {ship} is coming head-on. Step out of cover.",
-          "La {ship} viene di fronte. Esci dal riparo.",
-          "Die {ship} kommt frontal. Raus aus der Deckung.",
-          "La {ship} viene de frente. Sal de la cobertura.",
-          "«{ship}» идёт в лоб. Выходи из укрытия."
+          "Bu kez sancak gemim {ship} doğrudan karşına çıkıyor. Geçide önce hangimizin ulaşacağını görelim.",
+          "This time my flagship, {ship}, is coming straight at you. Let's see who reaches the gate first.",
+          "Stavolta la mia ammiraglia, {ship}, ti viene incontro. Vediamo chi arriva prima al varco.",
+          "Diesmal kommt mein Flaggschiff {ship} direkt auf dich zu. Mal sehen, wer das Tor zuerst erreicht.",
+          "Esta vez mi insignia, {ship}, va de frente. Veamos quién llega primero al paso.",
+          "На этот раз мой флагман «{ship}» идёт прямо на тебя. Посмотрим, кто первым достигнет ворот."
         ],
         [
-          "{sector} için savaşanlara gıpta ederdim. Şimdi sıra bende.",
-          "I used to envy those who fought for {sector}. Now it's my turn.",
-          "Invidiavo chi lottava per {sector}. Ora tocca a me.",
-          "Ich beneidete die, die für {sector} kämpften. Jetzt bin ich dran.",
-          "Envidiaba a quienes luchaban por {sector}. Ahora me toca.",
-          "Я завидовал тем, кто сражался за {sector}. Теперь мой черёд."
+          "{sector} sektörü için dövüşenlere gıpta ederdim. Şimdi sıra bende.",
+          "I used to envy those who fought for the {sector} sector. Now it's my turn.",
+          "Invidiavo chi lottava per il settore {sector}. Ora tocca a me.",
+          "Ich beneidete die, die für den Sektor {sector} kämpften. Jetzt bin ich dran.",
+          "Envidiaba a quienes luchaban por el sector {sector}. Ahora me toca.",
+          "Я завидовал тем, кто сражался за сектор «{sector}». Теперь мой черёд."
         ],
         [
-          "{ship} silahlarını gördün. Nişan alırken bana bak.",
-          "You've seen the {ship}'s weapons. Look at me when you aim.",
-          "Hai visto le armi della {ship}. Guardami mentre miri.",
-          "Du kennst die Waffen der {ship}. Sieh mich beim Zielen an.",
-          "Has visto las armas de la {ship}. Mírame al apuntar.",
-          "Орудия «{ship}» ты видел. Целясь, смотри на меня."
+          "Sancak gemim {ship} silahlarını sana çevirdi. Mürettebatım hazır. Düelloyu ben başlatıyorum.",
+          "My flagship, {ship}, has trained its guns on you. My crew is ready. I'll start the duel.",
+          "La mia ammiraglia, {ship}, ti ha puntato le armi. L'equipaggio è pronto. Comincio io il duello.",
+          "Mein Flaggschiff {ship} hat die Geschütze auf dich gerichtet. Die Besatzung ist bereit. Ich beginne das Duell.",
+          "Mi insignia, {ship}, te tiene en la mira. Mi tripulación está lista. Yo empiezo el duelo.",
+          "Мой флагман «{ship}» навёл на тебя орудия. Экипаж готов. Начинаю поединок."
         ],
         [
-          "{sector} rotasında daha hızlısın. Ben daha sabırlıyım.",
-          "You're faster on the {sector} run. I'm more patient.",
-          "Sulla rotta di {sector} sei più veloce. Io ho più pazienza.",
-          "Auf der Route von {sector} bist du schneller. Ich bin geduldiger.",
-          "En la ruta de {sector} eres más rápido. Yo tengo más paciencia.",
-          "На маршруте {sector} ты быстрее. Зато у меня больше терпения."
+          "{sector} sektörünün rotasında benden hızlısın. Ben de daha sabırlıyım.",
+          "You're faster on the {sector} sector run. I'm more patient.",
+          "Sulla rotta del settore {sector} sei più veloce. Io ho più pazienza.",
+          "Auf der Route vom Sektor {sector} bist du schneller. Ich bin geduldiger.",
+          "En la ruta del sector {sector} eres más rápido. Yo tengo más paciencia.",
+          "На маршруте сектора «{sector}» ты быстрее. Зато у меня больше терпения."
         ],
         [
-          "{ship} kalkanlarını açtı. Bu fırsatı iki kez vermem.",
-          "The {ship} dropped its shields. I won't give you two chances.",
-          "La {ship} ha abbassato gli scudi. Non ti darò due occasioni.",
-          "Die {ship} senkt die Schilde. Ein zweites Mal kriegst du diese Chance nicht.",
-          "La {ship} bajó los escudos. No tendrás dos oportunidades.",
-          "«{ship}» снял щиты. Второй возможности не дам."
+          "Sancak gemim {ship} kalkanlarını kaldırdı. Bu kez gemimi hasara uğratmak için savunmamı aşacaksın.",
+          "My flagship, {ship}, has raised shields. This time you'll have to break my defense to damage the ship.",
+          "La mia ammiraglia, {ship}, ha alzato gli scudi. Stavolta dovrai superare la difesa per danneggiarla.",
+          "Mein Flaggschiff {ship} hat die Schilde hochgefahren. Diesmal musst du meine Verteidigung durchbrechen, um es zu beschädigen.",
+          "Mi insignia, {ship}, alzó los escudos. Esta vez tendrás que superar mi defensa para dañarla.",
+          "Мой флагман «{ship}» поднял щиты. На этот раз придётся пробить оборону, чтобы повредить корабль."
         ],
         [
-          "{sector} meydanını boşalttım. Atış çizgimiz açık.",
-          "I cleared the arena at {sector}. We have a clean line.",
-          "Ho sgomberato l'arena di {sector}. La linea di tiro è libera.",
-          "Die Arena von {sector} ist geräumt. Freie Schusslinie.",
-          "Vacié la arena de {sector}. Tenemos línea de tiro.",
-          "Я очистил арену {sector}. Линия огня открыта."
+          "{sector} sektöründeki arenayı boşalttım. Atış hattımız açık.",
+          "I cleared the arena at the {sector} sector. We have a clean line.",
+          "Ho sgomberato l'arena del settore {sector}. La linea di tiro è libera.",
+          "Die Arena vom Sektor {sector} ist geräumt. Freie Schusslinie.",
+          "Vacié la arena del sector {sector}. Tenemos línea de tiro.",
+          "Я очистил арену сектора «{sector}». Линия огня открыта."
         ],
         [
-          "{ship} ile son selamımı verdim. Artık ikimiziz.",
-          "I've given my last salute aboard the {ship}. Now it's just us.",
-          "Ho dato l'ultimo saluto sulla {ship}. Ora siamo soli.",
-          "An Bord der {ship} habe ich zum letzten Mal salutiert. Jetzt sind wir allein.",
-          "Di mi último saludo en la {ship}. Ahora solo estamos tú y yo.",
-          "На «{ship}» я отдал последний салют. Теперь только мы."
+          "Sancak gemim {ship} mürettebatına son emrimi verdim. Geçitten kimin filosunun geçeceğini bu düello belirleyecek.",
+          "I gave the crew of my flagship, {ship}, their final orders. This duel decides whose fleet gets through the gate.",
+          "Ho dato gli ultimi ordini all'equipaggio della mia ammiraglia, {ship}. Il duello decide quale flotta attraversa il varco.",
+          "Ich gab der Besatzung meines Flaggschiffs {ship} den letzten Befehl. Dieses Duell entscheidet, welche Flotte das Tor passiert.",
+          "Di mi última orden a la tripulación de mi insignia, {ship}. Este duelo decide qué flota cruza el paso.",
+          "Я отдал последний приказ экипажу флагмана «{ship}». Поединок решит, чей флот пройдёт через ворота."
         ]
       ],
       "departure": [
         [
-          "{ship} puanı kaydetti. İlk vuruş senin.",
-          "The {ship} kept score. First hit to you.",
-          "La {ship} ha segnato il punto. Il primo colpo è tuo.",
-          "Die {ship} hat mitgezählt. Der erste Treffer geht an dich.",
-          "La {ship} anotó el punto. El primer golpe es tuyo.",
-          "«{ship}» ведёт счёт. Первый удар твой."
+          "Sancak gemim {ship} hasar aldı. Düelloyu kazandın. Gemimi onarım için geri çekiyorum.",
+          "My flagship, {ship}, took damage. You won the duel. I'm pulling my ship back for repairs.",
+          "La mia ammiraglia, {ship}, ha subito danni. Hai vinto il duello. Porto la nave a riparare.",
+          "Mein Flaggschiff {ship} ist beschädigt. Du hast das Duell gewonnen. Ich ziehe das Schiff zur Reparatur ab.",
+          "Mi nave insignia, {ship}, sufrió daños. Ganaste el duelo. Retiro mi nave para repararla.",
+          "Мой флагман «{ship}» повреждён. Ты выиграл дуэль. Отвожу корабль на ремонт."
         ],
         [
-          "{sector} için çalışma yapacağım. Temiz bir vuruştu.",
-          "I'll train for {sector}. That was a clean hit.",
-          "Mi allenerò per {sector}. È stato un colpo pulito.",
-          "Ich trainiere für {sector}. Das war ein sauberer Treffer.",
-          "Entrenaré para {sector}. Fue un golpe limpio.",
-          "Потренируюсь к {sector}. Удар был чистый."
+          "Temiz bir vuruştu. {sector} sektöründe yeniden karşılaşmadan önce çalışacağım.",
+          "I'll train for the {sector} sector. That was a clean hit.",
+          "Mi allenerò per il settore {sector}. È stato un colpo pulito.",
+          "Ich trainiere für den Sektor {sector}. Das war ein sauberer Treffer.",
+          "Entrenaré para el sector {sector}. Fue un golpe limpio.",
+          "Потренируюсь к сектору «{sector}». Удар был чистый."
         ],
         [
-          "{ship} fazlasıyla açıldı. Bunu sen öğrettin.",
-          "The {ship} left itself open. You taught me that.",
-          "La {ship} si è scoperta troppo. Me l'hai insegnato tu.",
-          "Die {ship} hat sich geöffnet. Das hast du mir beigebracht.",
-          "La {ship} se descubrió demasiado. Tú me lo has enseñado.",
-          "«{ship}» слишком открылся. Ты меня этому научил."
+          "Sancak gemim {ship} fazla öne çıktı. Açığımı iyi değerlendirdin. Savunmayı toparlamak için çekiliyorum.",
+          "My flagship, {ship}, overextended. You used the opening well. I'm withdrawing to rebuild my defense.",
+          "La mia ammiraglia, {ship}, si è esposta troppo. Hai sfruttato bene il varco. Mi ritiro per riorganizzare la difesa.",
+          "Mein Flaggschiff {ship} ging zu weit vor. Die Lücke hast du gut genutzt. Ich ziehe mich zurück und ordne die Verteidigung neu.",
+          "Mi insignia, {ship}, se expuso demasiado. Aprovechaste bien la abertura. Me retiro a reorganizar la defensa.",
+          "Мой флагман «{ship}» вышел слишком далеко вперёд. Ты воспользовался брешью. Отхожу, чтобы восстановить оборону."
         ],
         [
-          "{sector} meydanını bugün sana bırakıyorum. Başını dik tut.",
-          "The {sector} arena is yours today. Keep your head high.",
-          "Oggi l'arena di {sector} è tua. Tieni la testa alta.",
-          "Heute gehört dir die Arena von {sector}. Kopf hoch.",
-          "Hoy la arena de {sector} es tuya. Mantén la cabeza alta.",
-          "Сегодня арена {sector} твоя. Держи голову выше."
+          "{sector} sektöründeki arenayı bugün sana bırakıyorum. Başını dik tut.",
+          "The {sector} sector arena is yours today. Keep your head high.",
+          "Oggi l'arena del settore {sector} è tua. Tieni la testa alta.",
+          "Heute gehört dir die Arena vom Sektor {sector}. Kopf hoch.",
+          "Hoy la arena del sector {sector} es tuya. Mantén la cabeza alta.",
+          "Сегодня арена сектора «{sector}» твоя. Держи голову выше."
         ],
         [
-          "{ship} ikinci silahını kaybetti. İlkini saklayacağım.",
-          "The {ship} lost its second weapon. I'll save the first.",
-          "La {ship} ha perso la seconda arma. Salverò la prima.",
-          "Die {ship} hat die zweite Waffe verloren. Die erste hebe ich auf.",
-          "La {ship} perdió su segunda arma. Guardaré la primera.",
-          "«{ship}» потерял второе орудие. Первое сберегу."
+          "Sancak gemim {ship} yan silahını kaybetti. Kalan topu korumak için ateşi kesip dönüyorum.",
+          "My flagship, {ship}, lost a side gun. I'm ceasing fire and turning back to save the other cannon.",
+          "La mia ammiraglia, {ship}, ha perso un cannone laterale. Cesso il fuoco e ripiego per salvare l'altro.",
+          "Mein Flaggschiff {ship} hat ein Seitengeschütz verloren. Ich stelle das Feuer ein und rette die andere Kanone.",
+          "Mi insignia, {ship}, perdió un cañón lateral. Ceso el fuego y me retiro para salvar el otro.",
+          "Мой флагман «{ship}» потерял бортовое орудие. Прекращаю огонь и отхожу, чтобы спасти второе."
         ],
         [
-          "{sector} için kazanmaktan çok seni yenmek istediğimi fark ettim.",
-          "I realized beating you matters more to me than winning {sector}.",
-          "Ho capito che batterti conta più che conquistare {sector}.",
-          "Dich zu schlagen bedeutet mir mehr als der Sieg um {sector}.",
-          "Vencerte me importa más que ganar {sector}.",
-          "Победить тебя для меня важнее, чем выиграть {sector}."
+          "Seni yenmek benim için {sector} sektörünü kazanmaktan daha önemliymiş.",
+          "I realized beating you matters more to me than winning the {sector} sector.",
+          "Ho capito che batterti conta più che conquistare il settore {sector}.",
+          "Dich zu schlagen bedeutet mir mehr als der Sieg um den Sektor {sector}.",
+          "Vencerte me importa más que conquistar el sector {sector}.",
+          "Победить тебя для меня важнее, чем захватить сектор «{sector}»."
         ],
         [
-          "{ship} ile çekiliyorum. Ekip arkadaşlarımın hakkı var.",
-          "I'm pulling the {ship} back. I owe it to my crew.",
-          "Ritiro la {ship}. Lo devo all'equipaggio.",
-          "Ich ziehe die {ship} zurück. Das schulde ich meiner Besatzung.",
-          "Retiro la {ship}. Se lo debo a mi tripulación.",
-          "Отвожу «{ship}». Я в долгу перед экипажем."
+          "Sancak gemim {ship} ile geri çekiliyorum. Yaralılar bekleyemez. Düellomuz bir sonraki karşılaşmada sürecek.",
+          "I'm withdrawing with my flagship, {ship}. The wounded can't wait. We'll continue the duel when we meet next.",
+          "Mi ritiro con la mia ammiraglia, {ship}. I feriti non possono aspettare. Continueremo il duello al prossimo incontro.",
+          "Ich ziehe mich mit meinem Flaggschiff {ship} zurück. Die Verwundeten können nicht warten. Beim nächsten Treffen geht das Duell weiter.",
+          "Me retiro con mi insignia, {ship}. Los heridos no pueden esperar. Continuaremos el duelo la próxima vez.",
+          "Отхожу на флагмане «{ship}». Раненые ждать не могут. Продолжим поединок при следующей встрече."
         ],
         [
-          "{sector} için bir silah daha sakladım. Onu senden gizlemeyeceğim.",
-          "I kept one weapon for {sector}. I won't hide it from you.",
-          "Ho tenuto un'arma per {sector}. Non te la nasconderò.",
-          "Eine Waffe sparte ich für {sector}. Ich werde sie dir nicht verbergen.",
-          "Guardé un arma para {sector}. No te la ocultaré.",
-          "Для {sector} я сберёг одно орудие. Прятать его не буду."
+          "{sector} sektöründeki son düellomuz için bir silah daha sakladım. Onu senden gizlemeyeceğim.",
+          "I kept one weapon for the {sector} sector. I won't hide it from you.",
+          "Ho tenuto un'arma per il settore {sector}. Non te la nasconderò.",
+          "Eine Waffe sparte ich für den Sektor {sector}. Ich werde sie dir nicht verbergen.",
+          "Guardé un arma para el sector {sector}. No te la ocultaré.",
+          "Для сектора «{sector}» я сберёг одно орудие. Прятать его не буду."
         ],
         [
-          "{ship} son kez limana gidiyor. Bir daha geri çekilmeyeceğim.",
-          "The {ship} is heading to port for the last time. No more retreats.",
-          "La {ship} rientra in porto per l'ultima volta. Niente più ritirate.",
-          "Die {ship} läuft zum letzten Mal den Hafen an. Kein Rückzug mehr.",
-          "La {ship} vuelve a puerto por última vez. Se acabaron las retiradas.",
-          "«{ship}» в последний раз идёт в порт. Больше не отступлю."
+          "Sancak gemim {ship} son kez onarım iskelesine dönüyor. Geçitte karşılaştığımızda geri çekilmeyeceğim.",
+          "My flagship, {ship}, is returning to the repair dock one last time. At the gate I won't withdraw.",
+          "La mia ammiraglia, {ship}, torna al bacino un'ultima volta. Al varco non mi ritirerò.",
+          "Mein Flaggschiff {ship} kehrt ein letztes Mal zur Werft zurück. Am Tor werde ich nicht weichen.",
+          "Mi insignia, {ship}, regresa al muelle de reparación por última vez. En el paso no me retiraré.",
+          "Мой флагман «{ship}» в последний раз возвращается в док. У ворот я не отступлю."
         ]
       ]
     },
     "hunter": {
       "arrival": [
         [
-          "{ship} motorlarını kesti. Biraz daha yaklaş.",
-          "The {ship} cut its engines. Come a little closer.",
-          "La {ship} ha spento i motori. Avvicinati ancora.",
-          "Die {ship} hat die Triebwerke aus. Komm näher.",
-          "La {ship} apagó los motores. Acércate un poco más.",
-          "«{ship}» выключил двигатели. Подойди поближе."
+          "Av gemim {ship} motorlarını susturdu. Atlas kargosunu ele geçirmek için seni bekliyorum.",
+          "My hunter ship, {ship}, cut its engines. I'm waiting to seize your Atlas cargo.",
+          "La mia nave da caccia, {ship}, ha spento i motori. Aspetto di prendere il tuo carico Atlas.",
+          "Mein Jagdschiff {ship} hat die Triebwerke abgeschaltet. Ich warte auf deine Atlas-Fracht.",
+          "Mi nave de caza, {ship}, ha apagado los motores. Estoy esperando para tomar tu carga de Atlas.",
+          "Мой перехватчик «{ship}» заглушил двигатели. Я жду, чтобы захватить груз «Атласа»."
         ],
         [
-          "{sector} izlerinle dolu. Üçü sahte, biri gerçek.",
-          "{sector} is full of your tracks. Three false, one real.",
-          "{sector} è pieno delle tue tracce. Tre false, una vera.",
-          "{sector} ist voller Spuren von dir. Drei falsch, eine echt.",
-          "{sector} está lleno de tus rastros. Tres falsos, uno real.",
-          "{sector} полон твоих следов. Три ложных, один верный."
+          "{sector} sektörü izlerinle dolu. Üçü sahte, biri gerçek.",
+          "The {sector} sector is full of your tracks. Three false, one real.",
+          "Il settore {sector} è pieno delle tue tracce. Tre false, una vera.",
+          "Der Sektor {sector} ist voller Spuren von dir. Drei falsch, eine echt.",
+          "El sector {sector} está lleno de tus rastros. Tres falsos, uno real.",
+          "Сектор «{sector}» полон твоих следов. Три ложных, один верный."
         ],
         [
-          "{ship} için far yakmayın. Hedef bizi kendisi bulsun.",
-          "Keep the lights off on the {ship}. Let the target find us.",
-          "Tenete spente le luci della {ship}. Il bersaglio ci troverà.",
-          "Auf der {ship} bleibt das Licht aus. Das Ziel findet uns.",
-          "Luces apagadas en la {ship}. Que el blanco nos encuentre.",
-          "На «{ship}» огни не включать. Цель сама нас найдёт."
+          "Av gemim {ship} karanlıkta pusuya yattı. Kargo rotanı buradan kesiyorum.",
+          "My hunter ship, {ship}, lay in wait in the dark. I'm cutting off your cargo route here.",
+          "La mia nave da caccia, {ship}, ti aspettava al buio. Qui blocco la tua rotta cargo.",
+          "Mein Jagdschiff {ship} lag im Dunkeln auf der Lauer. Hier sperre ich deine Frachtroute.",
+          "Mi nave de caza, {ship}, acechaba en la oscuridad. Aquí corto tu ruta de carga.",
+          "Мой перехватчик «{ship}» ждал в темноте. Здесь я перекрываю твой грузовой маршрут."
         ],
         [
-          "{sector} sürüsü yoldan çekildi. Sessizliği fark ettin mi?",
-          "The pack in {sector} gave us room. Notice the silence?",
-          "Il branco di {sector} si è fatto da parte. Hai notato il silenzio?",
-          "Das Rudel in {sector} macht Platz. Hörst du die Stille?",
-          "La manada de {sector} se apartó. ¿Has notado el silencio?",
-          "Стая {sector} расступилась. Замечаешь тишину?"
+          "{sector} sektöründeki sürü çekildi. Etrafın nasıl sessizleştiğini duydun mu?",
+          "The pack in the {sector} sector gave us room. Notice the silence?",
+          "Il branco del settore {sector} si è fatto da parte. Hai notato il silenzio?",
+          "Das Rudel im Sektor {sector} macht Platz. Hörst du die Stille?",
+          "La manada del sector {sector} se apartó. ¿Has notado el silencio?",
+          "Стая сектора «{sector}» расступилась. Замечаешь тишину?"
         ],
         [
-          "{ship} gideceğin yerde seni bekliyor.",
-          "The {ship} is already waiting at your destination.",
-          "La {ship} ti aspetta già a destinazione.",
-          "Die {ship} wartet schon an deinem Ziel.",
-          "La {ship} ya te espera en tu destino.",
-          "«{ship}» уже ждёт тебя в конце маршрута."
+          "Rotanı taradım. Av gemim {ship} geçide senden önce ulaştı.",
+          "I scanned your route. My hunter ship, {ship}, reached the gate ahead of you.",
+          "Ho scandagliato la tua rotta. La mia nave da caccia, {ship}, ti ha preceduto al varco.",
+          "Ich habe deine Route gescannt. Mein Jagdschiff {ship} war vor dir am Tor.",
+          "Escaneé tu ruta. Mi nave de caza, {ship}, llegó al portal antes que tú.",
+          "Я просканировал твой маршрут. Мой перехватчик «{ship}» добрался до врат раньше тебя."
         ],
         [
-          "{sector} karanlığında en çok yanan motoru ararım.",
-          "In the dark of {sector}, I look for the engine burning hottest.",
-          "Nel buio di {sector} cerco il motore che brucia di più.",
-          "Im Dunkel von {sector} suche ich das heißeste Triebwerk.",
-          "En la oscuridad de {sector} busco el motor que más arde.",
-          "Во тьме {sector} я ищу самый горячий двигатель."
+          "{sector} sektörünün karanlığında en sıcak çalışan motoru ararım.",
+          "In the dark of the {sector} sector, I look for the engine burning hottest.",
+          "Nel buio del settore {sector} cerco il motore che brucia di più.",
+          "Im Dunkel vom Sektor {sector} suche ich das heißeste Triebwerk.",
+          "En la oscuridad del sector {sector} busco el motor que más arde.",
+          "Во тьме сектора «{sector}» я ищу самый горячий двигатель."
         ],
         [
-          "{ship} bugün sustu. Geriye sadece senin nefesin kaldı.",
-          "The {ship} went quiet today. Only your breathing is left.",
-          "Oggi la {ship} tace. È rimasto solo il tuo respiro.",
-          "Die {ship} schweigt heute. Nur dein Atem bleibt.",
-          "Hoy la {ship} calla. Solo queda tu respiración.",
-          "«{ship}» сегодня затих. Осталось лишь твоё дыхание."
+          "İz sürücülerim Atlas motorunu tanıdı. Av gemim {ship} şimdi ateş açıyor.",
+          "My trackers recognized the Atlas drive. My hunter ship, {ship}, is opening fire.",
+          "I miei sensori hanno riconosciuto il motore Atlas. La mia nave da caccia, {ship}, apre il fuoco.",
+          "Meine Sensoren erkannten den Atlas-Antrieb. Mein Jagdschiff {ship} eröffnet das Feuer.",
+          "Mis sensores reconocieron el motor de Atlas. Mi nave de caza, {ship}, abre fuego.",
+          "Датчики узнали двигатель «Атласа». Мой перехватчик «{ship}» открывает огонь."
         ],
         [
-          "{sector} dönüş yoluna bak. İzini ben kapattım.",
-          "Look at the way back through {sector}. I covered your tracks.",
-          "Guarda la via del ritorno da {sector}. Ho cancellato le tue tracce.",
-          "Sieh zum Rückweg durch {sector}. Ich habe deine Spur verwischt.",
-          "Mira la vuelta por {sector}. Yo borré tu rastro.",
-          "Посмотри на обратный путь через {sector}. Я замёл твои следы."
+          "{sector} sektöründen döndüğün rotaya bak. Arkanda iz bırakmadım.",
+          "Look at the way back through the {sector} sector. I covered your tracks.",
+          "Guarda la via del ritorno dal settore {sector}. Ho cancellato le tue tracce.",
+          "Sieh zum Rückweg durch den Sektor {sector}. Ich habe deine Spur verwischt.",
+          "Mira la vuelta por el sector {sector}. Yo borré tu rastro.",
+          "Посмотри на обратный путь через сектор «{sector}». Я замёл твои следы."
         ],
         [
-          "{ship} yemi bıraktı. Yem bu sefer benim.",
-          "The {ship} set the bait. This time, it's me.",
-          "La {ship} ha posato l'esca. Stavolta sono io.",
-          "Die {ship} hat den Köder ausgelegt. Diesmal bin ich es.",
-          "La {ship} puso el cebo. Esta vez soy yo.",
-          "«{ship}» выставил приманку. На этот раз это я."
+          "Zayıf sinyali ben gönderdim. Av gemim {ship} seni bu rotaya çekmek için onu yayınladı.",
+          "I sent that faint signal. My hunter ship, {ship}, broadcast it to lure you onto this route.",
+          "Ho mandato io quel debole segnale. La mia nave da caccia, {ship}, ti ha attirato su questa rotta.",
+          "Das schwache Signal kam von mir. Mein Jagdschiff {ship} hat dich damit auf diese Route gelockt.",
+          "Yo envié esa señal débil. Mi nave de caza, {ship}, la usó para atraerte a esta ruta.",
+          "Слабый сигнал послал я. Так мой перехватчик «{ship}» заманил тебя на этот маршрут."
         ]
       ],
       "departure": [
         [
-          "{sector} kokuna karıştı. Şimdi izini ayırabilirim.",
-          "{sector} mixed with your scent. Now I can tell it apart.",
-          "{sector} si è mescolato al tuo odore. Ora lo distinguo.",
-          "{sector} mischte sich in deinen Geruch. Jetzt erkenne ich ihn.",
-          "{sector} se mezcló con tu olor. Ahora sé distinguirlo.",
-          "{sector} смешался с твоим запахом. Теперь его различаю."
+          "{sector} sektörünün kokusu izine karışmış. Artık ikisini ayırabiliyorum.",
+          "The {sector} sector mixed with your scent. Now I can tell it apart.",
+          "Il settore {sector} si è mescolato al tuo odore. Ora lo distinguo.",
+          "Der Sektor {sector} mischte sich in deinen Geruch. Jetzt erkenne ich ihn.",
+          "El sector {sector} se mezcló con tu olor. Ahora sé distinguirlo.",
+          "Сектор «{sector}» смешался с твоим запахом. Теперь его различаю."
         ],
         [
-          "{ship} yaralı. Ateşimi izle, beni bulamazsın.",
-          "The {ship} is wounded. Follow the fire. You won't find me.",
-          "La {ship} è ferita. Segui il fuoco. Non mi troverai.",
-          "Die {ship} ist verwundet. Folge dem Feuer. Mich findest du nicht.",
-          "La {ship} está herida. Sigue el fuego. No me encontrarás.",
-          "«{ship}» ранен. Иди на огонь — меня не найдёшь."
+          "Av gemim {ship} hedef kilidini kaybetti. Sensörleri onarmak için geri çekiliyorum.",
+          "My hunter ship, {ship}, lost target lock. I'm pulling back to repair the sensors.",
+          "La mia nave da caccia, {ship}, ha perso l'aggancio. Mi ritiro per riparare i sensori.",
+          "Mein Jagdschiff {ship} hat die Zielerfassung verloren. Ich ziehe mich zur Sensorreparatur zurück.",
+          "Mi nave de caza, {ship}, te perdió de vista. Me retiro a reparar los sensores.",
+          "Мой перехватчик «{ship}» потерял захват цели. Отступаю, чтобы починить датчики."
         ],
         [
-          "{sector} izini sildi. Bir dahakine çevrene bak.",
-          "{sector} erased your trail. Next time look around you.",
-          "{sector} ha cancellato le tue tracce. La prossima volta guarda intorno.",
-          "{sector} hat deine Spur getilgt. Sieh dich nächstes Mal um.",
-          "{sector} borró tu rastro. La próxima vez, mira a tu alrededor.",
-          "{sector} стёр твой след. В следующий раз оглянись."
+          "{sector} sektöründeki akıntı izini sildi. Bir dahakine çevrene bak.",
+          "The {sector} sector erased your trail. Next time look around you.",
+          "Il settore {sector} ha cancellato le tue tracce. La prossima volta guarda intorno.",
+          "Der Sektor {sector} hat deine Spur getilgt. Sieh dich nächstes Mal um.",
+          "El sector {sector} borró tu rastro. La próxima vez, mira a tu alrededor.",
+          "Сектор «{sector}» стёр твой след. В следующий раз оглянись."
         ],
         [
-          "{ship} iki pençesini de kaybetmedi. Bu sonuncusuydu sanma.",
-          "The {ship} hasn't lost both claws. That wasn't the last.",
-          "La {ship} ha ancora un artiglio. Non hai visto l'ultimo.",
-          "Die {ship} hat noch eine Klaue. Die letzte war das nicht.",
-          "A la {ship} le queda una garra. Aún no has visto la última.",
-          "У «{ship}» остался коготь. Это был не последний."
+          "Av gemim {ship} bir topunu kaybetti. Bir sonraki pusuda kalanını kullanacağım.",
+          "My hunter ship, {ship}, lost a cannon. I'll use the other one in the next ambush.",
+          "La mia nave da caccia, {ship}, ha perso un cannone. Userò l'altro alla prossima imboscata.",
+          "Mein Jagdschiff {ship} hat eine Kanone verloren. Beim nächsten Hinterhalt nutze ich die andere.",
+          "Mi nave de caza, {ship}, perdió un cañón. Usaré el otro en la próxima emboscada.",
+          "Мой перехватчик «{ship}» потерял пушку. В следующей засаде пойдёт в ход вторая."
         ],
         [
-          "{sector} sürüsü geri döner. Ben yaralı yürürüm.",
-          "The pack will return to {sector}. I move even when wounded.",
-          "Il branco tornerà a {sector}. Mi muovo anche da ferito.",
-          "Das Rudel kehrt nach {sector} zurück. Ich bewege mich auch verwundet.",
-          "La manada volverá a {sector}. Yo sigo moviéndome aunque me hieran.",
-          "Стая вернётся в {sector}. Я и раненым могу идти."
+          "Sürü {sector} sektörüne döner. Ben yaralıyken de avlanırım.",
+          "The pack will return to the {sector} sector. I move even when wounded.",
+          "Il branco tornerà nel settore {sector}. Mi muovo anche da ferito.",
+          "Das Rudel kehrt in den Sektor {sector} zurück. Ich bewege mich auch verwundet.",
+          "La manada volverá al sector {sector}. Yo sigo moviéndome aunque me hieran.",
+          "Стая вернётся в сектор «{sector}». Я и раненым могу идти."
         ],
         [
-          "{ship} gölgesi çok uzadı. Onu kısaltmam gerek.",
-          "The {ship}'s shadow has grown too long. I need to shorten it.",
-          "L'ombra della {ship} si è allungata troppo. Devo accorciarla.",
-          "Der Schatten der {ship} ist zu lang geworden. Ich muss ihn kürzen.",
-          "La sombra de la {ship} se alargó demasiado. Tengo que acortarla.",
-          "Тень «{ship}» стала слишком длинной. Надо укоротить её."
+          "Av gemim {ship} soğutucu sızdırıyor. İzimi bulmadan enkaza sığınmalıyım.",
+          "My hunter ship, {ship}, is leaking coolant. I need cover in the wreckage before you track me.",
+          "La mia nave da caccia, {ship}, perde refrigerante. Mi nascondo tra i relitti prima che mi trovi.",
+          "Mein Jagdschiff {ship} verliert Kühlmittel. Ich muss in die Trümmer, bevor du mich ortest.",
+          "Mi nave de caza, {ship}, pierde refrigerante. Me ocultaré entre los restos antes de que me rastrees.",
+          "Мой перехватчик «{ship}» теряет хладагент. Уйду в обломки, пока ты не выследил меня."
         ],
         [
-          "{sector} avında yer değiştirdik. Ben bunu sevmiyorum.",
-          "We switched places in the hunt at {sector}. I don't like it.",
-          "Nella caccia a {sector} ci siamo scambiati i ruoli. Non mi piace.",
-          "Bei der Jagd in {sector} haben wir die Rollen getauscht. Das gefällt mir nicht.",
-          "En la caza en {sector} cambiamos de papel. No me gusta.",
-          "На охоте в {sector} мы поменялись местами. Мне это не нравится."
+          "{sector} sektöründeki avda rollerimiz değişti. Av olmak hoşuma gitmiyor.",
+          "We switched places in the hunt at the {sector} sector. I don't like it.",
+          "Nella caccia nel settore {sector} ci siamo scambiati i ruoli. Non mi piace.",
+          "Bei der Jagd im Sektor {sector} haben wir die Rollen getauscht. Das gefällt mir nicht.",
+          "En la caza en el sector {sector} cambiamos de papel. No me gusta.",
+          "На охоте в секторе «{sector}» мы поменялись местами. Мне это не нравится."
         ],
         [
-          "{ship} ışığını söndürdüm. Bir daha iz bırakmayacağım.",
-          "I killed the {ship}'s light. I won't leave a trail again.",
-          "Ho spento la luce della {ship}. Non lascerò più tracce.",
-          "Das Licht der {ship} ist aus. Ich hinterlasse keine Spur mehr.",
-          "Apagué la luz de la {ship}. No volveré a dejar rastro.",
-          "Огни «{ship}» погасил. Больше следа не оставлю."
+          "Av gemim {ship} hasarlı. Beni takip edemeyesin diye vericisini kapatıyorum.",
+          "My hunter ship, {ship}, is damaged. I'm killing its beacon so you can't follow me.",
+          "La mia nave da caccia, {ship}, è danneggiata. Spengo il trasmettitore perché tu non mi segua.",
+          "Mein Jagdschiff {ship} ist beschädigt. Ich schalte das Notsignal ab, damit du mir nicht folgst.",
+          "Mi nave de caza, {ship}, está dañada. Apago su baliza para que no puedas seguirme.",
+          "Мой перехватчик «{ship}» повреждён. Отключаю маяк, чтобы ты не смог меня отследить."
         ],
         [
-          "{sector} son yuvam. Orada kaçacak yol aramayacağım.",
-          "{sector} is my last den. I won't look for an escape there.",
-          "{sector} è la mia ultima tana. Lì non cercherò una via di fuga.",
-          "{sector} ist mein letzter Bau. Dort suche ich keinen Fluchtweg.",
-          "{sector} es mi última guarida. Allí no buscaré salida.",
-          "{sector} — моё последнее логово. Там я не стану искать выход."
+          "{sector} sektörü son yuvam. Oraya çekildiğimde artık kaçmayacağım.",
+          "The {sector} sector is my last den. I won't look for an escape there.",
+          "Il settore {sector} è la mia ultima tana. Lì non cercherò una via di fuga.",
+          "Der Sektor {sector} ist mein letzter Bau. Dort suche ich keinen Fluchtweg.",
+          "El sector {sector} es mi última guarida. Allí no buscaré salida.",
+          "Сектор «{sector}» — моё последнее логово. Там я не стану искать выход."
         ]
       ]
     },
     "exile": {
       "arrival": [
         [
-          "{sector} feneri sana da aynı şeyi mi söyledi? Eve dön.",
-          "Did the beacon at {sector} tell you the same thing? Go home.",
-          "Il faro di {sector} ha detto lo stesso anche a te? Torna a casa.",
-          "Sagte dir das Signal von {sector} dasselbe? Kehr heim.",
-          "¿Te dijo lo mismo el faro de {sector}? Vuelve a casa.",
-          "Маяк {sector} сказал тебе то же? Возвращайся домой."
+          "{sector} sektöründeki seyir feneri, koloni gemilerini eve çağırıyor. Bırak bu rotayı kullanalım.",
+          "The beacon in the {sector} sector is calling the colony ships home. Let us use this route.",
+          "Il faro del settore {sector} richiama a casa le navi della colonia. Lasciaci usare questa rotta.",
+          "Das Leuchtfeuer im Sektor {sector} ruft die Kolonieschiffe heim. Lass uns diese Route nutzen.",
+          "La baliza del sector {sector} llama a casa a las naves de la colonia. Déjanos usar esta ruta.",
+          "Маяк сектора «{sector}» зовёт суда колонии домой. Дай нам пройти этим маршрутом."
         ],
         [
-          "{ship} gemisindekilere bir gün dinlenme sözü verdim.",
-          "I promised the people aboard the {ship} a day of rest.",
-          "Ho promesso un giorno di riposo a chi è sulla {ship}.",
-          "Den Leuten auf der {ship} habe ich einen Ruhetag versprochen.",
-          "Prometí un día de descanso a quienes van en la {ship}.",
-          "Я обещал людям на «{ship}» день отдыха."
+          "Tahliye gemim {ship} ailelerle dolu. Onlara güvenli bir geçit sözü verdim.",
+          "My evacuation ship, {ship}, is full of families. I promised them safe passage.",
+          "La mia nave di evacuazione, {ship}, è piena di famiglie. Ho promesso loro un passaggio sicuro.",
+          "Mein Evakuierungsschiff {ship} ist voller Familien. Ich habe ihnen sichere Passage versprochen.",
+          "Mi nave de evacuación, {ship}, va llena de familias. Les prometí un paso seguro.",
+          "На моём эвакуационном судне «{ship}» семьи. Я обещал им безопасный проход."
         ],
         [
-          "{sector} iskelesi boş. Bir gemi daha kaybetmek istemiyorum.",
-          "The dock at {sector} is empty. I can't lose another ship.",
-          "Il molo di {sector} è vuoto. Non voglio perdere un'altra nave.",
-          "Das Dock von {sector} ist leer. Ich will kein Schiff mehr verlieren.",
-          "El muelle de {sector} está vacío. No quiero perder otra nave.",
-          "Причал {sector} пуст. Не хочу потерять ещё один корабль."
+          "{sector} sektöründeki iskele boş. Bir gemi daha kaybetmek istemiyorum.",
+          "The dock at the {sector} sector is empty. I can't lose another ship.",
+          "Il molo del settore {sector} è vuoto. Non voglio perdere un'altra nave.",
+          "Das Dock vom Sektor {sector} ist leer. Ich will kein Schiff mehr verlieren.",
+          "El muelle del sector {sector} está vacío. No quiero perder otra nave.",
+          "Причал сектора «{sector}» пуст. Не хочу потерять ещё один корабль."
         ],
         [
-          "{ship} yaralı taşıyor. Burada durursak onları çıkarabiliriz.",
-          "The {ship} carries wounded. If we stop, we can get them out.",
-          "La {ship} ha feriti a bordo. Se ci fermiamo, possiamo evacuarli.",
-          "Die {ship} hat Verletzte an Bord. Wenn wir anhalten, holen wir sie heraus.",
-          "La {ship} lleva heridos. Si paramos, podremos sacarlos.",
-          "На «{ship}» раненые. Остановимся — сможем их вывести."
+          "Tahliye gemim {ship} yaralıları taşıyor. Bu geçidi onlara açmak için geldim.",
+          "My evacuation ship, {ship}, carries the wounded. I came to open this passage for them.",
+          "La mia nave di evacuazione, {ship}, porta dei feriti. Sono qui per aprire loro il varco.",
+          "Mein Evakuierungsschiff {ship} trägt Verwundete. Für sie bin ich hier, um das Tor zu öffnen.",
+          "Mi nave de evacuación, {ship}, lleva heridos. Vine para abrirles este paso.",
+          "Моё эвакуационное судно «{ship}» везёт раненых. Я пришёл открыть им этот проход."
         ],
         [
-          "{sector} rotasını paylaşamam. Arkasında sığınanlar var.",
-          "I can't share the route through {sector}. People hide beyond it.",
-          "Non posso rivelare la rotta di {sector}. Dietro c'è chi si nasconde.",
-          "Ich kann die Route durch {sector} nicht verraten. Dahinter verstecken sich Leute.",
-          "No puedo revelar la ruta de {sector}. Hay gente refugiada detrás.",
-          "Я не могу открыть маршрут через {sector}. За ним скрываются люди."
+          "{sector} sektöründen geçen rotayı veremem. Rotanın sonunda sığınan insanlar var.",
+          "I can't share the route through the {sector} sector. People hide beyond it.",
+          "Non posso rivelare la rotta del settore {sector}. Dietro c'è chi si nasconde.",
+          "Ich kann die Route durch den Sektor {sector} nicht verraten. Dahinter verstecken sich Leute.",
+          "No puedo revelar la ruta del sector {sector}. Hay gente refugiada detrás.",
+          "Я не могу открыть маршрут через сектор «{sector}». За ним скрываются люди."
         ],
         [
-          "{ship} gemisinde boş yataklar var. Hepsinin bir sahibi vardı.",
-          "The {ship} has empty bunks. Each once had a name.",
-          "Sulla {ship} ci sono cuccette vuote. Ognuna aveva un nome.",
-          "Auf der {ship} sind Kojen leer. Jede hatte einst einen Namen.",
-          "En la {ship} hay literas vacías. Todas tuvieron nombre.",
-          "На «{ship}» пустые койки. У каждой когда-то было имя."
+          "Tahliye gemim {ship} son koloniden sağ çıkanları arıyor. Geçitte bizi durdurma.",
+          "My evacuation ship, {ship}, is looking for survivors of the last colony. Don't stop us at the gate.",
+          "La mia nave di evacuazione, {ship}, cerca i superstiti dell'ultima colonia. Non fermarci al varco.",
+          "Mein Evakuierungsschiff {ship} sucht Überlebende der letzten Kolonie. Halte uns am Tor nicht auf.",
+          "Mi nave de evacuación, {ship}, busca a los supervivientes de la última colonia. No nos pares en el portal.",
+          "Моё эвакуационное судно «{ship}» ищет выживших из последней колонии. Не задерживай нас у врат."
         ],
         [
-          "{sector} bir şarkı gönderdi. Onu yarıda kesme.",
-          "A song came from {sector}. Let it finish.",
-          "Da {sector} è arrivata una canzone. Lasciala finire.",
-          "Aus {sector} kam ein Lied. Lass es zu Ende spielen.",
-          "Llegó una canción de {sector}. Deja que termine.",
-          "Из {sector} пришла песня. Дай ей прозвучать до конца."
+          "{sector} sektöründen yayınlanan şarkı, kayıp tahliye gemimizin işareti. Sinyali kesme.",
+          "That song from the {sector} sector is a signal from our missing evacuation ship. Don't cut it off.",
+          "La canzone dal settore {sector} è il segnale della nave di evacuazione dispersa. Non interromperlo.",
+          "Das Lied aus dem Sektor {sector} ist das Signal unseres vermissten Evakuierungsschiffs. Lass es funken.",
+          "Esa canción del sector {sector} viene de nuestra nave de evacuación perdida. No cortes la señal.",
+          "Песня из сектора «{sector}» — сигнал нашего пропавшего эвакуационного судна. Не глуши её."
         ],
         [
-          "{ship} ambarı son malzemeyi aldı. Bize bir rota gerek.",
-          "The {ship} took the last supplies aboard. We need a route.",
-          "La {ship} ha caricato le ultime scorte. Ci serve una rotta.",
-          "Die {ship} nahm die letzten Vorräte an Bord. Wir brauchen einen Kurs.",
-          "La {ship} embarcó las últimas provisiones. Necesitamos una ruta.",
-          "«{ship}» принял последние припасы. Нам нужен маршрут."
+          "Tahliye gemim {ship} son erzakımızı taşıyor. Bu geçit kapanırsa yardım kolonimize ulaşmaz.",
+          "My evacuation ship, {ship}, carries our last supplies. Close this gate and aid won't reach our colony.",
+          "La mia nave di evacuazione, {ship}, porta le ultime scorte. Se il varco chiude, la colonia non riceverà aiuti.",
+          "Mein Evakuierungsschiff {ship} trägt die letzten Vorräte. Schließt das Tor, bekommt die Kolonie keine Hilfe.",
+          "Mi nave de evacuación, {ship}, lleva las últimas provisiones. Si el portal se cierra, no llegarán a la colonia.",
+          "Моё эвакуационное судно «{ship}» везёт последние припасы. Закроешь врата — колония останется без помощи."
         ],
         [
-          "{sector} arkamda kaldı. Pilot, ben başka bir yol bilmiyorum.",
-          "{sector} is behind me. Pilot, I know no other way.",
-          "{sector} è alle mie spalle. Pilota, non conosco altra via.",
-          "{sector} liegt hinter mir. Pilot, ich kenne keinen anderen Weg.",
-          "{sector} queda atrás. Piloto, no conozco otro camino.",
-          "{sector} позади. Пилот, другого пути я не знаю."
+          "{sector} sektörü arkamda kaldı. Pilot, bildiğim tek rota bu.",
+          "The {sector} sector is behind me. Pilot, I know no other way.",
+          "Il settore {sector} è alle mie spalle. Pilota, non conosco altra via.",
+          "Der Sektor {sector} liegt hinter mir. Pilot, ich kenne keinen anderen Weg.",
+          "El sector {sector} queda atrás. Piloto, no conozco otro camino.",
+          "Сектор «{sector}» позади. Пилот, другого пути я не знаю."
         ]
       ],
       "departure": [
         [
-          "{ship} geri çekiliyor. Biri feneri açık bıraksın.",
-          "The {ship} is falling back. Someone leave the light on.",
-          "La {ship} si ritira. Qualcuno lasci acceso il faro.",
-          "Die {ship} zieht sich zurück. Lasst das Licht an.",
-          "La {ship} se retira. Que alguien deje la luz encendida.",
-          "«{ship}» отступает. Кто-нибудь, оставьте свет."
+          "Tahliye gemim {ship} gövdesinden hasar aldı. Sivilleri güvene almak için çekiliyorum.",
+          "My evacuation ship, {ship}, took hull damage. I'm pulling back to get the civilians to safety.",
+          "La mia nave di evacuazione, {ship}, ha danni allo scafo. Mi ritiro per mettere in salvo i civili.",
+          "Mein Evakuierungsschiff {ship} hat einen Hüllenschaden. Ich ziehe mich zurück, um die Zivilisten zu retten.",
+          "Mi nave de evacuación, {ship}, tiene daños en el casco. Me retiro para poner a salvo a los civiles.",
+          "Корпус судна «{ship}» пробит. Отступаю, чтобы спасти мирных пассажиров."
         ],
         [
-          "{sector} sesimi duymadı. Bir daha ararım.",
-          "{sector} didn't hear me. I'll try them again.",
-          "{sector} non mi ha sentito. Li richiamerò.",
-          "{sector} hat mich nicht gehört. Ich rufe noch mal.",
-          "{sector} no me oyó. Volveré a llamar.",
-          "{sector} меня не услышал. Вызову ещё раз."
+          "{sector} sektöründeki sığınak çağrımı duymadı. Bir daha arayacağım.",
+          "The {sector} sector didn't hear me. I'll try them again.",
+          "Il settore {sector} non mi ha sentito. Li richiamerò.",
+          "Der Sektor {sector} hat mich nicht gehört. Ich rufe noch mal.",
+          "El sector {sector} no me oyó. Volveré a llamar.",
+          "Сектор «{sector}» меня не услышал. Вызову ещё раз."
         ],
         [
-          "{ship} tek motorla dönebilir. Daha kötüsünü gördük.",
-          "The {ship} can return on one engine. We've seen worse.",
-          "La {ship} può rientrare con un motore. Abbiamo visto di peggio.",
-          "Die {ship} kommt mit einem Triebwerk zurück. Wir kennen Schlimmeres.",
-          "La {ship} puede volver con un motor. Hemos visto cosas peores.",
-          "«{ship}» вернётся на одном двигателе. Бывало и хуже."
+          "Tahliye gemim {ship} tek motorla kaldı. Yolcuları yakındaki limana indiriyorum.",
+          "My evacuation ship, {ship}, is down to one engine. I'll land the passengers at the nearest port.",
+          "La mia nave di evacuazione, {ship}, ha un solo motore. Farò scendere i passeggeri al porto più vicino.",
+          "Mein Evakuierungsschiff {ship} hat nur noch ein Triebwerk. Ich bringe die Passagiere zum nächsten Hafen.",
+          "Mi nave de evacuación, {ship}, está con un solo motor. Dejaré a los pasajeros en el puerto más cercano.",
+          "Моё судно «{ship}» осталось на одном двигателе. Высажу пассажиров в ближайшем порту."
         ],
         [
-          "{sector} için götürdüğüm battaniyeleri bırakın. Ağırlık yapıyor.",
-          "Leave the blankets I brought for {sector}. They're weighing us down.",
-          "Lasciate le coperte per {sector}. Ci appesantiscono.",
-          "Lasst die Decken für {sector} zurück. Sie machen uns zu schwer.",
-          "Dejad las mantas para {sector}. Nos pesan demasiado.",
-          "Оставьте одеяла для {sector}. Они нас отяжеляют."
+          "{sector} sektöründeki sığınaklara götürdüğüm battaniyeleri bırakın. Ağırlık yapıyorlar.",
+          "Leave the blankets I brought for the {sector} sector. They're weighing us down.",
+          "Lasciate le coperte per il settore {sector}. Ci appesantiscono.",
+          "Lasst die Decken für den Sektor {sector} zurück. Sie machen uns zu schwer.",
+          "Dejad las mantas para el sector {sector}. Nos pesan demasiado.",
+          "Оставьте одеяла для сектора «{sector}». Они нас отяжеляют."
         ],
         [
-          "{ship} hâlâ nakil yapabilir. Yolcuları saymayı bırakmayın.",
-          "The {ship} can still carry people. Keep counting passengers.",
-          "La {ship} può ancora portare gente. Continuate a contare i passeggeri.",
-          "Die {ship} kann noch Leute mitnehmen. Zählt die Passagiere weiter.",
-          "La {ship} aún puede llevar gente. Seguid contando pasajeros.",
-          "«{ship}» ещё может везти людей. Продолжайте считать пассажиров."
+          "Tahliye gemim {ship} hâlâ uçuyor. Dövüşü bırakıp yolcuları çıkaracağım.",
+          "My evacuation ship, {ship}, can still fly. I'm breaking off to get my passengers out.",
+          "La mia nave di evacuazione, {ship}, vola ancora. Lascio la battaglia per salvare i passeggeri.",
+          "Mein Evakuierungsschiff {ship} fliegt noch. Ich breche den Kampf ab und bringe die Passagiere fort.",
+          "Mi nave de evacuación, {ship}, aún vuela. Dejo el combate para sacar a mis pasajeros.",
+          "Моё судно «{ship}» ещё летит. Выхожу из боя, чтобы вывезти пассажиров."
         ],
         [
-          "{sector} duman altında. Yine de bir kez daha uğrayacağım.",
-          "There's smoke over {sector}. I'll call there one more time.",
-          "{sector} è sotto il fumo. Ci passerò ancora una volta.",
-          "Über {sector} liegt Rauch. Ich fliege trotzdem noch einmal hin.",
-          "{sector} está cubierto de humo. Aun así pasaré otra vez.",
-          "Над {sector} дым. Я всё равно зайду туда ещё раз."
+          "{sector} sektörü duman altında. Yine de oraya bir kez daha uğrayacağım.",
+          "There's smoke over the {sector} sector. I'll call there one more time.",
+          "Il settore {sector} è sotto il fumo. Ci passerò ancora una volta.",
+          "Über dem Sektor {sector} liegt Rauch. Ich fliege trotzdem noch einmal hin.",
+          "El sector {sector} está cubierto de humo. Aun así pasaré otra vez.",
+          "Над сектором «{sector}» дым. Я всё равно зайду туда ещё раз."
         ],
         [
-          "{ship} acil rota istiyor. Tahliye ışıklarını bana göster.",
-          "The {ship} needs an emergency route. Show me the evacuation lights.",
-          "Alla {ship} serve una rotta d'emergenza. Mostrami le luci d'evacuazione.",
-          "Die {ship} braucht einen Notkurs. Zeig mir die Evakuierungslichter.",
-          "La {ship} necesita ruta de emergencia. Muéstrame las luces de evacuación.",
-          "«{ship}» нужен аварийный курс. Покажи мне эвакуационные огни."
+          "Tahliye gemim {ship} bu hasarla geçide ulaşamaz. Yaralıları kurtarma noktasına götürüyorum.",
+          "My evacuation ship, {ship}, won't reach the gate in this state. I'm taking the wounded to a rescue point.",
+          "La mia nave di evacuazione, {ship}, non arriverà al varco così. Porto i feriti al punto di soccorso.",
+          "Mein Evakuierungsschiff {ship} schafft es so nicht zum Tor. Ich bringe die Verwundeten zur Rettungsstation.",
+          "Mi nave de evacuación, {ship}, no llegará al portal así. Llevo a los heridos al punto de rescate.",
+          "Моему судну «{ship}» не дойти до врат. Везу раненых на спасательный пункт."
         ],
         [
-          "{sector} adını artık fısıltıyla söylüyorum. Yine de duyarlar.",
-          "I only whisper {sector} now. They'll hear it anyway.",
-          "Ora sussurro il nome di {sector}. Lo sentiranno comunque.",
-          "Ich flüstere nur noch {sector}. Sie hören es trotzdem.",
-          "Ya solo susurro {sector}. Lo oirán de todos modos.",
-          "Имя {sector} я теперь шепчу. Они всё равно услышат."
+          "{sector} sektörünün adını artık fısıldıyorum. Orada kalanlar yine duyar.",
+          "I only whisper the {sector} sector now. They'll hear it anyway.",
+          "Ora sussurro il nome del settore {sector}. Lo sentiranno comunque.",
+          "Ich flüstere nur noch den Namen des Sektors {sector}. Sie hören es trotzdem.",
+          "Ya solo susurro el nombre del sector {sector}. Lo oirán de todos modos.",
+          "Имя сектора «{sector}» я теперь шепчу. Они всё равно услышат."
         ],
         [
-          "{ship} son kez yuvasını arıyor. Sinyal geri dönmedi.",
-          "The {ship} is calling home one last time. No answer.",
-          "La {ship} chiama casa per l'ultima volta. Nessuna risposta.",
-          "Die {ship} ruft ein letztes Mal die Heimat. Keine Antwort.",
-          "La {ship} llama a casa por última vez. No hay respuesta.",
-          "«{ship}» в последний раз зовёт дом. Ответа нет."
+          "Tahliye gemim {ship} dönüş sinyalini alamıyor. Yolcular için başka bir iniş yeri arayacağım.",
+          "My evacuation ship, {ship}, lost the signal from home. I'll find another landing site for the passengers.",
+          "La mia nave di evacuazione, {ship}, ha perso il segnale da casa. Troverò un altro approdo per i passeggeri.",
+          "Mein Evakuierungsschiff {ship} hat das Signal von zu Hause verloren. Ich suche einen Landeplatz für die Passagiere.",
+          "Mi nave de evacuación, {ship}, perdió la señal de casa. Buscaré otro lugar para bajar a los pasajeros.",
+          "Моё судно «{ship}» потеряло сигнал дома. Я найду для пассажиров другое место посадки."
         ]
       ]
     },
     "sovereign": {
       "arrival": [
         [
-          "{sector} geçidinde kapıyı benim adımla açarlar. Senin adını bilmiyorlar.",
-          "At {sector}, my name opens the gate. Yours is unknown.",
-          "A {sector} il mio nome apre il varco. Il tuo è sconosciuto.",
-          "In {sector} öffnet mein Name das Tor. Deinen kennt man nicht.",
-          "En {sector} mi nombre abre el paso. El tuyo no lo conocen.",
-          "У ворот {sector} моё имя открывает проход. Твоего не знают."
+          "{sector} sektörünün geçidi benim adımla açılır. Orada senin adını bilmiyorlar.",
+          "At the {sector} sector, my name opens the gate. Yours is unknown.",
+          "Nel settore {sector} il mio nome apre il varco. Il tuo è sconosciuto.",
+          "Im Sektor {sector} öffnet mein Name das Tor. Deinen kennt man nicht.",
+          "En el sector {sector} mi nombre abre el paso. El tuyo no lo conocen.",
+          "У ворот сектора «{sector}» моё имя открывает проход. Твоего не знают."
         ],
         [
-          "{ship} selam verdi. Bunu alçak bir eğilme sanma.",
-          "The {ship} saluted. Don't mistake it for a bow.",
-          "La {ship} ha salutato. Non scambiarlo per un inchino.",
-          "Die {ship} hat salutiert. Verwechsle das nicht mit einer Verbeugung.",
-          "La {ship} saludó. No lo confundas con una reverencia.",
-          "«{ship}» салютовал. Не спутай салют с поклоном."
+          "Sancak gemim {ship} geçidi koruyor. Selam verdim çünkü saray usulü bunu gerektirir.",
+          "My flagship, {ship}, guards the gate. I saluted because court protocol requires it.",
+          "La mia ammiraglia, {ship}, presidia il varco. Ho salutato come esige il protocollo di corte.",
+          "Mein Flaggschiff {ship} bewacht das Tor. Ich habe gegrüßt, weil das Hofprotokoll es verlangt.",
+          "Mi nave insignia, {ship}, guarda el portal. Te saludé porque lo exige el protocolo de la corte.",
+          "Мой флагман «{ship}» охраняет врата. Я приветствовал тебя по дворцовому протоколу."
         ],
         [
-          "{sector} yeminini bozacak bir pilot beklemiyordum. Yine de geldin.",
-          "I didn't expect a pilot to break the oath of {sector}. Yet here you are.",
-          "Non aspettavo un pilota che infrangesse il giuramento di {sector}. Eccoti.",
-          "Ich erwartete keinen Piloten, der den Eid von {sector} bricht. Und doch bist du hier.",
-          "No esperaba a quien rompiera el juramento de {sector}. Y aquí estás.",
-          "Я не ждал пилота, готового нарушить клятву {sector}. Но ты пришёл."
+          "{sector} sektörünün yeminini bozacak bir pilot beklemiyordum. Yine de geldin.",
+          "I didn't expect a pilot to break the oath of the {sector} sector. Yet here you are.",
+          "Non aspettavo un pilota che infrangesse il giuramento del settore {sector}. Eccoti.",
+          "Ich erwartete keinen Piloten, der den Eid vom Sektor {sector} bricht. Und doch bist du hier.",
+          "No esperaba a quien rompiera el juramento del sector {sector}. Y aquí estás.",
+          "Я не ждал пилота, готового нарушить клятву сектора «{sector}». Но ты пришёл."
         ],
         [
-          "{ship} konseyimi taşıyor. Onlara bir hüküm borçluyum.",
-          "The {ship} carries my council. I owe them a verdict.",
-          "La {ship} porta il mio consiglio. Gli devo una sentenza.",
-          "Die {ship} trägt meinen Rat. Ich schulde ihm ein Urteil.",
-          "La {ship} lleva a mi consejo. Le debo un veredicto.",
-          "На «{ship}» мой совет. Я должен вынести решение."
+          "Konseyim sancak gemim {ship} üzerinden izliyor. Geçidi kimin yönettiğini görecekler.",
+          "My council is watching from my flagship, {ship}. They'll see who controls the gate.",
+          "Il consiglio osserva dalla mia ammiraglia, {ship}. Vedrà chi comanda al varco.",
+          "Mein Rat schaut vom Flaggschiff {ship} zu. Er wird sehen, wer das Tor kontrolliert.",
+          "Mi consejo observa desde mi nave insignia, {ship}. Verá quién controla el portal.",
+          "Мой совет наблюдает с флагмана «{ship}». Они увидят, кто распоряжается вратами."
         ],
         [
-          "{sector} defterlerini açın. Az sonra bir hanedan eksilecek.",
-          "Open the books of {sector}. A dynasty is about to fall.",
-          "Aprite i registri di {sector}. Una dinastia sta per cadere.",
-          "Öffnet die Bücher von {sector}. Gleich fällt eine Dynastie.",
-          "Abrid los libros de {sector}. Está a punto de caer una dinastía.",
-          "Откройте книги {sector}. Скоро падёт одна династия."
+          "{sector} sektörünün kayıtlarını açın. Az sonra bir hanedan yıkılacak.",
+          "Open the books of the {sector} sector. A dynasty is about to fall.",
+          "Aprite i registri del settore {sector}. Una dinastia sta per cadere.",
+          "Öffnet die Bücher vom Sektor {sector}. Gleich fällt eine Dynastie.",
+          "Abrid los libros del sector {sector}. Está a punto de caer una dinastía.",
+          "Откройте книги сектора «{sector}». Скоро падёт одна династия."
         ],
         [
-          "{ship} tacımı taşıyor. Bu sefer onu kendim savunacağım.",
-          "The {ship} carries my crown. This time I defend it myself.",
-          "La {ship} porta la mia corona. Stavolta la difendo in persona.",
-          "Die {ship} trägt meine Krone. Diesmal verteidige ich sie selbst.",
-          "La {ship} lleva mi corona. Esta vez la defenderé en persona.",
-          "«{ship}» несёт мою корону. На этот раз я защищу её сам."
+          "Sancak gemim {ship} geçidin önünde. Tahtımın yetkisini burada savaşarak savunacağım.",
+          "My flagship, {ship}, is at the gate. I'll defend the authority of my throne here in battle.",
+          "La mia ammiraglia, {ship}, è al varco. Difenderò in battaglia l'autorità del mio trono.",
+          "Mein Flaggschiff {ship} steht am Tor. Hier verteidige ich den Anspruch meines Throns im Kampf.",
+          "Mi nave insignia, {ship}, está en el portal. Defenderé aquí en combate la autoridad de mi trono.",
+          "Мой флагман «{ship}» у врат. Я отстою власть своего трона в бою."
         ],
         [
-          "{sector} savaşına tek mühür vuracağım. Ondan sonra söz hakkın var.",
-          "I'll stamp one decree on the war for {sector}. Then you may speak.",
-          "Metterò un sigillo sulla guerra di {sector}. Poi potrai parlare.",
-          "Ein Siegel für den Krieg um {sector}. Danach darfst du sprechen.",
-          "Pondré un sello a la guerra de {sector}. Luego podrás hablar.",
-          "На войну за {sector} я поставлю одну печать. Потом можешь говорить."
+          "{sector} sektörü için verilen savaşa son emri ben vereceğim. Sonra söz senin.",
+          "I'll stamp one decree on the war for the {sector} sector. Then you may speak.",
+          "Metterò un sigillo sulla guerra del settore {sector}. Poi potrai parlare.",
+          "Ein Siegel für den Krieg um den Sektor {sector}. Danach darfst du sprechen.",
+          "Pondré un sello a la guerra del sector {sector}. Luego podrás hablar.",
+          "На войну за сектор «{sector}» я поставлю одну печать. Потом можешь говорить."
         ],
         [
-          "{ship} önünde mazeret dinlemem. Sadece tanıkları çağır.",
-          "I hear no excuses before the {ship}. Call only the witnesses.",
-          "Davanti alla {ship} non ascolto scuse. Chiamate solo i testimoni.",
-          "Vor der {ship} höre ich keine Ausreden. Ruft nur die Zeugen.",
-          "Ante la {ship} no oigo excusas. Llamad solo a los testigos.",
-          "Перед «{ship}» оправданий не слушаю. Зовите только свидетелей."
+          "Sancak gemim {ship} geçiş kayıtlarını tutuyor. Atlas'a bu geçit için izin verilmedi.",
+          "My flagship, {ship}, keeps the transit records. Atlas was denied entry at this gate.",
+          "La mia ammiraglia, {ship}, tiene i registri di transito. Ad Atlas è stato negato il passaggio.",
+          "Mein Flaggschiff {ship} führt das Transitregister. Atlas hat keine Erlaubnis für dieses Tor.",
+          "Mi nave insignia, {ship}, guarda el registro de tránsito. Atlas no tiene permiso en este portal.",
+          "Мой флагман «{ship}» ведёт журнал пропусков. У «Атласа» нет разрешения на проход."
         ],
         [
-          "{sector} kapısı için tahta oturdum. Kapanana dek burada kalacağım.",
-          "I took the throne for the gate of {sector}. I'll stay until it closes.",
-          "Ho preso il trono per il varco di {sector}. Resterò finché si chiude.",
-          "Für das Tor von {sector} bestieg ich den Thron. Ich bleibe, bis es schließt.",
-          "Tomé el trono por el paso de {sector}. Me quedaré hasta que se cierre.",
-          "Я взошёл на трон ради ворот {sector}. Останусь, пока не закроются."
+          "{sector} sektörünün geçidini korumak için tahta çıktım. Geçit kapanana kadar kalacağım.",
+          "I took the throne for the gate of the {sector} sector. I'll stay until it closes.",
+          "Ho preso il trono per il varco del settore {sector}. Resterò finché si chiude.",
+          "Für das Tor vom Sektor {sector} bestieg ich den Thron. Ich bleibe, bis es schließt.",
+          "Tomé el trono por el paso del sector {sector}. Me quedaré hasta que se cierre.",
+          "Я взошёл на трон ради ворот сектора «{sector}». Останусь, пока не закроются."
         ]
       ],
       "departure": [
         [
-          "{ship} geri çekilebilir. Kraliyet buyruğu geçerli.",
-          "The {ship} may withdraw. The royal decree stands.",
-          "La {ship} può ritirarsi. Il decreto reale resta valido.",
-          "Die {ship} darf zurückweichen. Der Erlass gilt.",
-          "La {ship} puede retirarse. El decreto sigue en pie.",
-          "«{ship}» может отойти. Королевский указ в силе."
+          "Sancak gemim {ship} hasar aldı. Tahtıma bağlı filoyu korumak için çekiliyorum.",
+          "My flagship, {ship}, took damage. I withdraw to protect the fleet sworn to my throne.",
+          "La mia ammiraglia, {ship}, ha subito danni. Mi ritiro per difendere la flotta fedele al trono.",
+          "Mein Flaggschiff {ship} ist beschädigt. Ich ziehe mich zurück, um die Flotte des Throns zu schützen.",
+          "Mi nave insignia, {ship}, sufrió daños. Me retiro para proteger a la flota leal al trono.",
+          "Мой флагман «{ship}» повреждён. Отступаю, чтобы сберечь верный трону флот."
         ],
         [
-          "{sector} boyunca bu küçük yenilgiyi ilan edecek habercim yok.",
-          "I have no herald to announce this little defeat across {sector}.",
-          "Non ho un araldo per annunciare questa piccola sconfitta a {sector}.",
-          "Kein Herold wird diese kleine Niederlage in {sector} ausrufen.",
-          "No tengo heraldo para anunciar esta pequeña derrota en {sector}.",
-          "Нет у меня глашатая, чтобы объявить эту малую неудачу в {sector}."
+          "Bu küçük yenilgiyi {sector} sektörüne duyuracak habercim kalmadı.",
+          "I have no herald to announce this little defeat across the {sector} sector.",
+          "Non ho un araldo per annunciare questa piccola sconfitta nel settore {sector}.",
+          "Kein Herold wird diese kleine Niederlage im Sektor {sector} ausrufen.",
+          "No tengo heraldo para anunciar esta pequeña derrota en el sector {sector}.",
+          "Нет у меня глашатая, чтобы объявить эту малую неудачу в секторе «{sector}»."
         ],
         [
-          "{ship} sancak odasını kapatın. Bu görüşme sona erdi.",
-          "Seal the flag room on the {ship}. This audience is over.",
-          "Chiudete la sala delle bandiere sulla {ship}. L'udienza è finita.",
-          "Versiegelt den Flaggenraum der {ship}. Die Audienz ist beendet.",
-          "Cerrad la sala de banderas de la {ship}. Terminó la audiencia.",
-          "Опечатать флаговый зал «{ship}». Аудиенция окончена."
+          "Sancak gemim {ship} geçidi tutamıyor. Mürettebata onarım limanına dönme emri verdim.",
+          "My flagship, {ship}, can't hold the gate. I've ordered the crew back to the repair dock.",
+          "La mia ammiraglia, {ship}, non può tenere il varco. Ho ordinato all'equipaggio di tornare al cantiere.",
+          "Mein Flaggschiff {ship} kann das Tor nicht halten. Die Besatzung hat Befehl, ins Reparaturdock zurückzukehren.",
+          "Mi nave insignia, {ship}, no puede sostener el portal. Ordené a la tripulación volver al dique.",
+          "Мой флагман «{ship}» не удержит врата. Приказываю экипажу вернуться на ремонт."
         ],
         [
-          "{sector} seçimini açıkça yaptı. Benimki biraz zaman alacak.",
-          "{sector} made its choice clear. Mine will take a little longer.",
-          "{sector} ha fatto la sua scelta. La mia richiederà più tempo.",
-          "{sector} hat entschieden. Meine Wahl braucht etwas länger.",
-          "{sector} se decidió. Mi decisión tardará un poco más.",
-          "{sector} сделал выбор. Мне потребуется чуть больше времени."
+          "{sector} sektöründeki karakol Atlas'a yol verdi. Filomu geri çekip geçidi yeniden savunacağım.",
+          "The outpost in the {sector} sector gave Atlas passage. I'll withdraw my fleet and defend the gate again.",
+          "L'avamposto del settore {sector} ha fatto passare Atlas. Ritirerò la flotta per difendere ancora il varco.",
+          "Der Außenposten im Sektor {sector} hat Atlas durchgelassen. Ich sammle meine Flotte und verteidige das Tor erneut.",
+          "El puesto del sector {sector} dejó pasar a Atlas. Retiraré mi flota para defender el portal de nuevo.",
+          "Форпост сектора «{sector}» пропустил «Атлас». Я отведу флот и вновь встану у врат."
         ],
         [
-          "{ship} limana dönüyor. Kimse merdivenlerde alkışlamasın.",
-          "The {ship} is returning to port. No applause on the stairs.",
-          "La {ship} torna al porto. Nessun applauso sulle scale.",
-          "Die {ship} kehrt zum Hafen zurück. Kein Beifall auf der Treppe.",
-          "La {ship} vuelve a puerto. Sin aplausos en la escalera.",
-          "«{ship}» возвращается в порт. На лестнице не рукоплескать."
+          "Sancak gemim {ship} onarım için limana dönüyor. Bu yenilgiyi konseye ben açıklayacağım.",
+          "My flagship, {ship}, returns to port for repairs. I'll explain this defeat to the council myself.",
+          "La mia ammiraglia, {ship}, torna al porto per le riparazioni. Spiegherò io la sconfitta al consiglio.",
+          "Mein Flaggschiff {ship} kehrt zur Reparatur in den Hafen zurück. Ich erkläre dem Rat diese Niederlage selbst.",
+          "Mi nave insignia, {ship}, regresa al puerto para reparaciones. Yo explicaré la derrota al consejo.",
+          "Мой флагман «{ship}» возвращается в порт на ремонт. Я лично объясню поражение совету."
         ],
         [
-          "{sector} mühürlerine kendi elimle baktım. Biri eksik.",
-          "I checked the seals of {sector} myself. One is missing.",
-          "Ho controllato di persona i sigilli di {sector}. Ne manca uno.",
-          "Ich prüfte die Siegel von {sector} selbst. Eines fehlt.",
-          "Revisé en persona los sellos de {sector}. Falta uno.",
-          "Я сам проверил печати {sector}. Одной не хватает."
+          "{sector} sektöründeki geçidin kilidini vurdun. Ben çekilirken muhafızlar onu onaracak.",
+          "You hit the gate lock in the {sector} sector. My guards will repair it while I withdraw.",
+          "Hai colpito la serratura nel settore {sector}. Le guardie la ripareranno mentre mi ritiro.",
+          "Du hast den Torverschluss im Sektor {sector} getroffen. Meine Wachen reparieren ihn, während ich mich zurückziehe.",
+          "Diste en el cierre del portal del sector {sector}. Mis guardias lo repararán mientras me retiro.",
+          "Ты повредил замок врат сектора «{sector}». Стража починит его, пока я отхожу."
         ],
         [
-          "{ship} filosu andını tutmadı. Bundan sonra kendime kefilim.",
-          "The {ship}'s escort broke its oath. From now on I answer for myself.",
-          "La scorta della {ship} ha infranto il giuramento. Ora rispondo per me.",
-          "Die Eskorte der {ship} brach den Eid. Jetzt stehe ich für mich ein.",
-          "La escolta de la {ship} rompió su juramento. Ahora respondo por mí.",
-          "Эскорт «{ship}» нарушил клятву. Отныне отвечаю только за себя."
+          "Sancak gemim {ship} korumasız kaldı. Düzeni yeniden kurmak için filoyu geri çağırıyorum.",
+          "My flagship, {ship}, was left exposed. I'm recalling the fleet to restore its formation.",
+          "La mia ammiraglia, {ship}, è rimasta esposta. Richiamo la flotta per ricomporre la formazione.",
+          "Mein Flaggschiff {ship} steht ungeschützt da. Ich rufe die Flotte zurück, um die Formation zu erneuern.",
+          "Mi nave insignia, {ship}, quedó expuesta. Llamo a la flota para reagruparnos.",
+          "Мой флагман «{ship}» остался без прикрытия. Отзываю флот, чтобы восстановить строй."
         ],
         [
-          "{sector} için hâlâ bir taç var. Kaç kişi altında durur, göreceğiz.",
-          "There's still a crown for {sector}. We'll see who stands beneath it.",
-          "Resta una corona per {sector}. Vedremo chi le resterà accanto.",
-          "Für {sector} gibt es noch eine Krone. Wer darunter steht, wird sich zeigen.",
-          "Aún queda corona para {sector}. Veremos quién se queda bajo ella.",
-          "У {sector} ещё есть корона. Посмотрим, кто встанет под ней."
+          "{sector} sektöründeki garnizon hâlâ tahta bağlı. Gemimi onarmak için onların limanına dönüyorum.",
+          "The garrison in the {sector} sector remains loyal to my throne. I'll dock with them to repair my ship.",
+          "La guarnigione del settore {sector} è ancora fedele al trono. Torno al suo porto per riparare la nave.",
+          "Die Garnison im Sektor {sector} hält noch zum Thron. Ich nutze ihren Hafen, um mein Schiff zu reparieren.",
+          "La guarnición del sector {sector} sigue fiel al trono. Volveré a su puerto para reparar mi nave.",
+          "Гарнизон сектора «{sector}» верен трону. Вернусь к ним в порт для ремонта."
         ],
         [
-          "{ship} taht salonunu boşalttı. Son emri kendim vereceğim.",
-          "The {ship} cleared the throne room. I'll give the final order myself.",
-          "La {ship} ha sgomberato la sala del trono. L'ultimo ordine lo darò io.",
-          "Die {ship} hat den Thronsaal geräumt. Den letzten Befehl gebe ich selbst.",
-          "La {ship} vació la sala del trono. Daré personalmente la última orden.",
-          "«{ship}» очистил тронный зал. Последний приказ я отдам сам."
+          "Sancak gemim {ship} komuta merkezini kaybetti. Geçidi savunma emrini son kez ben vereceğim.",
+          "My flagship, {ship}, lost its command center. I'll give the final order to defend the gate myself.",
+          "La mia ammiraglia, {ship}, ha perso il centro di comando. Darò io l'ultimo ordine di difendere il varco.",
+          "Mein Flaggschiff {ship} hat die Zentrale verloren. Den letzten Befehl zur Torverteidigung gebe ich selbst.",
+          "Mi nave insignia, {ship}, perdió su centro de mando. Yo daré la última orden de defender el portal.",
+          "Мой флагман «{ship}» потерял командный центр. Последний приказ защищать врата отдам я."
         ]
       ]
     }
@@ -3164,12 +3164,12 @@
         "Капсулу ты услышал. Теперь услышишь мою цену."
       ],
       "a5": [
-        "Konvoyun arıtma parçaları pahalı. Meridyen bunu öğrenmek üzere.",
-        "Those filters on the convoy cost plenty. Meridian's about to find out.",
-        "I filtri del convoglio costano cari. Meridian sta per scoprirlo.",
-        "Die Filter im Konvoi sind teuer. Meridian wird es gleich erfahren.",
-        "Los filtros del convoy son caros. Meridian está a punto de saberlo.",
-        "Фильтры в конвое недёшевы. Меридиан скоро это узнает."
+        "Konvoydaki filtreler pahalı. Meridyen sığınağına faturayı ben çıkaracağım.",
+        "Those filters on the convoy cost plenty. I'll send the bill to the Meridian shelter.",
+        "I filtri del convoglio costano cari. Manderò il conto al rifugio Meridian.",
+        "Die Filter im Konvoi sind teuer. Ich schicke die Rechnung an den Meridian-Bunker.",
+        "Los filtros del convoy son caros. Le pasaré la factura al refugio Meridian.",
+        "Фильтры в конвое недёшевы. Я выставлю счёт убежищу «Меридиан»."
       ],
       "d5": [
         "Atlas'a o konvoyu borç yaz. Tek kuruşunu unutmam.",

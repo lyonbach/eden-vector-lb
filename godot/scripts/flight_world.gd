@@ -25,6 +25,8 @@ const FIRST_GATE_DELAY := 13.0
 const GATE_INTERVAL := 16.0
 const GATE_SPEED := 145.0
 const ENEMY_CRUISE_SPEED := 120.0
+const RELAY_RADIUS := 120.0
+const RELAY_LINK_SECONDS := 4.0
 
 var obstacles=Obstacles.new()
 var obstacle_fx_cooldown=0.0
@@ -67,6 +69,11 @@ var damage_to_hull := false
 var next_id: int = 1
 var fire_timer: float = 0.0
 var missile_timer: float = 1.0
+var auto_fire := true
+var fire_held := false
+var missile_held := false
+var fire_requested := false
+var missile_requested := false
 var side_timer: float = 0.5
 var spawn_timer: float = 1.0
 var drone_timer: float = 22.0
@@ -111,6 +118,7 @@ func reset_field() -> void:
 	player = Vector2(285, bounds().y * 0.5)
 	belt_gap = .5
 	cancel_drag()
+	clear_fire_input()
 	invulnerable = 2.0
 	fire_timer = 0.0
 	missile_timer = 1.0
@@ -128,6 +136,20 @@ func reset_field() -> void:
 func cancel_drag() -> void:
 	dragging = false
 	drag_index = -1
+
+func set_weapon_trigger(missile: bool, held: bool) -> void:
+	if missile:
+		missile_requested = missile_requested or (held and not missile_held)
+		missile_held = held
+	else:
+		fire_requested = fire_requested or (held and not fire_held)
+		fire_held = held
+
+func clear_fire_input() -> void:
+	fire_held = false
+	missile_held = false
+	fire_requested = false
+	missile_requested = false
 
 func _input(event: InputEvent) -> void:
 	# Release even when a finger ends over a GUI button instead of the flight area.
@@ -544,13 +566,8 @@ func tick(dt: float) -> void:
 	if not active:return
 	ExpeditionFlight.gear_tick(self,dt)
 	bank = lerpf(bank, clampf(movement.y, -1, 1) * 0.11, minf(1.0, dt * 9))
-	fire_timer -= dt; missile_timer -= dt; side_timer -= dt; pickup_sound_timer -= dt
-	if fire_timer <= 0:
-		fire_weapon(); fire_timer += run.weapon_stats().interval
-	if run.missile_level > 0 and missile_timer <= 0:
-		fire_missiles()
-	if run.side_level > 0 and side_timer <= 0:
-		fire_side_weapons(); side_timer = run.side_weapon().intervals[run.side_level - 1]
+	tick_weapons(dt)
+	pickup_sound_timer -= dt
 	spawn_timer -= dt; drone_timer -= dt; special_delay -= dt; hazard_timer -= dt; repair_cooldown = maxf(0, repair_cooldown - dt)
 	tick_hazards(dt,previous_player); tick_gates(dt,previous_player)
 	obstacles.refresh(self,dt)
@@ -773,7 +790,7 @@ func restore(state: RunState, data: Dictionary) -> void:
 	spawn_timer = data.get("spawn_timer", 1.0); drone_timer = data.get("drone_timer", 10.0); boss_spawned = data.get("boss_spawned", false)
 	rng.state = data.get("rng_state", 17813)
 	escape_actor = data.get("escape_actor", {}).duplicate(true)
-	particles.clear(); floaters.clear(); explosions.clear(); cancel_drag(); active = false; shock = -1; flash = 0; shake = 0
+	particles.clear(); floaters.clear(); explosions.clear(); cancel_drag(); clear_fire_input(); active = false; shock = -1; flash = 0; shake = 0
 	damage_pulse = 0.0
 	obstacles.refresh(self);obstacle_fx_cooldown=0
 
@@ -878,8 +895,9 @@ func tick_mission(dt: float) -> void:
 			mission.p.x -= dt * 30
 			if player.distance_to(mission.p) < 68: complete_mission()
 		"relay":
-			mission.progress = clampf(mission.progress + (dt if player.distance_to(mission.p) < 120 else -dt * 0.2), 0, 4)
-			if mission.progress >= 4: complete_mission()
+			var in_range: bool = player.distance_to(mission.p) < RELAY_RADIUS
+			mission.progress = clampf(mission.progress + (dt if in_range else -dt * 0.2), 0, RELAY_LINK_SECONDS)
+			if mission.progress >= RELAY_LINK_SECONDS: complete_mission()
 		"escort":
 			mission.p.y = bounds().y * 0.5 + sin(mission.age * 0.3) * 70
 			for e in entities:
@@ -1017,6 +1035,26 @@ func weapons_can_fire() -> bool:
 	if not defeated_boss.is_empty():return entities.any(func(e):return not e.dead)
 	return not (boss_spawned and run.stage_resolved)
 
+func tick_weapons(dt: float) -> void:
+	var guns_wanted := auto_fire or fire_held or fire_requested
+	var missiles_wanted := auto_fire or missile_held or missile_requested
+	fire_requested = false
+	missile_requested = false
+	fire_timer -= dt
+	missile_timer = maxf(0, missile_timer - dt)
+	side_timer = maxf(0, side_timer - dt)
+	if fire_timer <= 0:
+		if guns_wanted:
+			fire_weapon()
+			fire_timer = maxf(0, fire_timer + run.weapon_stats().interval)
+		else:
+			fire_timer = 0
+	if missiles_wanted and run.missile_level > 0 and missile_timer <= 0:
+		fire_missiles()
+	if guns_wanted and run.side_level > 0 and side_timer <= 0:
+		fire_side_weapons()
+		side_timer = run.side_weapon().intervals[run.side_level - 1]
+
 func calm_ordnance() -> void:
 	shots.clear();missiles.clear();player_mines.clear();status_effects.clear()
 
@@ -1045,10 +1083,8 @@ func finish_transition_if_clear() -> void:
 	if salvage_left>0 and not remaining.is_empty():return
 	if not defeated_boss.is_empty():
 		var actor = defeated_boss.duplicate(true); defeated_boss.clear()
-		var spec = Campaign.boss(run.galaxy)
 		if run.stage < Campaign.STAGES - 1:
 			escape_actor = actor; escape_actor.retreating=true; escape_actor.dead = false; escape_actor.age = 0.0
-		comms.emit(spec.name, BossDialogue.departure(run.galaxy, run.stage))
 		active = false; cancel_drag(); victory.emit()
 	elif run.route == Campaign.LEGS - 1 and not run.in_belt and not ExpeditionLog.active(run):
 		salvage_left=-1;spawn_boss()

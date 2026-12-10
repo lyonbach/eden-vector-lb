@@ -1,6 +1,6 @@
 extends SceneTree
 func _initialize():
- SaveStore.directory_override="user://galaxy_miner_flow13_test"
+ SaveStore.directory_override=SaveStore.FLOW_TEST_DIR
  call_deferred("launch")
 func launch():
  var main=load("res://scenes/main.tscn").instantiate()

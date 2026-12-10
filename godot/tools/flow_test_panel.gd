@@ -12,7 +12,7 @@ var skip_button:Button
 var test_button:Button
 
 func _ready():
-	if SaveStore.directory_override!="user://galaxy_miner_flow13_test" and not SaveStore.directory_override.begins_with("res://tests/.tmp/"):
+	if SaveStore.directory_override!=SaveStore.FLOW_TEST_DIR and not SaveStore.directory_override.begins_with("res://tests/.tmp/"):
 		queue_free();return
 	main.postgame_preview=true;main.ui.update_difficulty_profile(main.profile,true)
 	layer=90;model.calibrate(get_tree())

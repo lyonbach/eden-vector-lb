@@ -8,7 +8,7 @@ Galaksi ilerledikçe uzak panoramanın kadrajı ve ışığı değişir. Gezegen
 
 Yeni dört canlı ve iki yörünge görseli yerleşik ImageGen ile üretildi. Kaynaklar ve üretim istemleri [görsel kaydında](assets/revision196/prompts.json). Yerleşik Godot önizlemesi altı yüzey biyomunun erken ve geç karelerini, altı uzay canlısını ve farklı galaksi aşamalarındaki katmanları gösterir.
 
-Geri dönüş için 1.9.5 dalı korunur. 1.9.6 bilgisayarda normal ve F6 modlarında aynı kodu kullanır. Android dosyası `exports/android/GalaxyMiner-1.9.6-test.apk`, iOS derleme numarası 41.
+Geri dönüş için 1.9.5 dalı korunur. 1.9.6 bilgisayarda normal ve F6 modlarında aynı kodu kullanır. Android dosyası `exports/android/EdenVector-1.9.6-test.apk`, iOS derleme numarası 41.
 
 On otomatik test grubunda 20.147 kontrol, her mobil pakette 889 içerik kontrolü geçti. Altı yüzey biyomunun üçer fonu iki ekran oranında gerçek görüntüyle birleştirme noktalarından karşılaştırıldı. Android v2/v3 imzaları geçerli. Android donanımında oynanış ölçümü yapılmadı.
 

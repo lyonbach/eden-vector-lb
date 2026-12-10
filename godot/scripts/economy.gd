@@ -1,6 +1,37 @@
 class_name Economy
 extends RefCounted
 
+# Guaranteed fabrication stock at the three ordinary maintenance stops.
+# Steeper early attrition receives more support before a build has tools to absorb it.
+const EARLY_RESUPPLY := {
+	"explorer": Vector2i(10, 5), "standard": Vector2i(6, 4),
+	"veteran": Vector2i(6, 4), "hardest": Vector2i(10, 5),
+	"extreme": Vector2i(12, 5), "insane": Vector2i(15, 6),
+	"hell": Vector2i(17, 6), "impossible": Vector2i(19, 7),
+}
+
+static func maintenance_resupply(state) -> Dictionary:
+	var early: Vector2i = EARLY_RESUPPLY[Difficulty.valid(state.difficulty_id)]
+	var taper := 1.0 - smoothstep(5.0, 300.0, state.galaxy * Campaign.STAGES + state.stage)
+	var sustained_ferrite := maxf(2.0, early.x * .34)
+	return {"ferrite": roundi(lerpf(sustained_ferrite, early.x, taper)), "crystal": roundi(lerpf(2.0, early.y, taper))}
+
+static func award_maintenance_resupply(state) -> Dictionary:
+	var resupply := maintenance_resupply(state)
+	for mineral in resupply:
+		state.cargo[mineral] += resupply[mineral]
+	return resupply
+
+static func award_stage_salvage(state) -> void:
+	var yield_scale: int = state.mineral_yield()
+	var progress: int = state.galaxy * Campaign.STAGES + state.stage
+	var late := smoothstep(80.0, 240.0, progress)
+	state.collect("ferrite", 16 * yield_scale)
+	state.collect("crystal", roundi(lerpf(8.0, 9.0, late) * yield_scale))
+	state.collect("iridium", roundi(lerpf(2.0, 1.0, late) * yield_scale))
+	if state.stage == Campaign.STAGES - 1:
+		state.collect("cobalt", roundi(lerpf(3.0, 2.0, late) * yield_scale))
+
 static func asteroid_loot(world,entity: Dictionary) -> void:
 	var grade = int(entity.get("vein",1))
 	if entity.get("motherlode",false):
@@ -50,7 +81,9 @@ static func mean_enemy(state,kind:String="") -> Dictionary:
 
 static func ore_weights(state) -> Dictionary:
 	var scarce=clampf(state.galaxy/15.0,0,1)*.08
-	return {"ferrite":.50+scarce*.6,"crystal":.33+scarce*.4,"iridium":.14-scarce,"cobalt":.03}
+	var late := smoothstep(8.0, 32.0, float(state.galaxy))
+	return {"ferrite":.50 + scarce*.6 + .002*late, "crystal":.33 + scarce*.4 + .029*late,
+		"iridium":.14 - scarce - .015*late, "cobalt":.03 - .016*late}
 
 static func ore_type(state,random:RandomNumberGenerator) -> String:
 	var roll=random.randf();var weights=ore_weights(state)

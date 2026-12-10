@@ -25,6 +25,7 @@ func _draw() -> void:
 	var strength = .30 + .35 * (.5 + .5 * sin(clock * TAU * .75))
 	var inset := 3.0
 	var rect = Rect2(Vector2.ONE * inset, size - Vector2.ONE * inset * 2)
+	draw_rect(rect, Color(tint, strength * .38), false, 1.0, true)
 	var length = minf(13, rect.size.y * .25)
 	for corner in [rect.position, Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y)]:
 		var direction = Vector2(1 if corner.x == rect.position.x else -1, 1 if corner.y == rect.position.y else -1)

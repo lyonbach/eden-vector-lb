@@ -1,6 +1,6 @@
 # Eden Vector — Arkadaşlarla deneme
 
-Güncel yerel deneme Eden Vector 1.9.27, build 62. GitHub deposu özel. Android denemesi için yerel APK kullanılabilir.
+Eden Vector iPhone denemesi 1.9.28, build 63. Paylaşılabilir yerel Android denemesi 1.9.27, build 62. GitHub deposu özel.
 
 ## Android
 

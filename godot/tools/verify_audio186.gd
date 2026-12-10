@@ -52,6 +52,6 @@ func validate():
   if not phone:
    var motion=InputEventMouseMotion.new();motion.position=main.ui.widgets.difficulty_extreme.get_global_transform_with_canvas()*(main.ui.widgets.difficulty_extreme.size*.5);root.push_input(motion,true);await create_timer(.75).timeout
   await capture(("phone" if phone else "desktop")+"-locked-"+locale)
-  main.profile.difficulty_records.standard={"completed":true};main.ui.update_difficulty_profile(main.profile);main.ui.show_new_game("impossible",main.profile.ships,"kestrel");await capture(("phone" if phone else "desktop")+"-unlocked-"+locale)
+  main.profile.difficulty_records.hardest={"completed":true};main.ui.update_difficulty_profile(main.profile);main.ui.show_new_game("impossible",main.profile.ships,"kestrel");await capture(("phone" if phone else "desktop")+"-unlocked-"+locale)
  main.audio.stop_all();await create_timer(.15).timeout;main.queue_free();await process_frame;Catalog.ship_cache.clear();SignatureArsenal.cache.clear();HumanFleet.clear_cache();await process_frame
  print("NATIVE186: %d passed, %d failed"%[passed,failed]);quit(1 if failed else 0)

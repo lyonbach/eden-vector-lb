@@ -703,14 +703,24 @@ func draw_mission() -> void:
 		if art!=null:draw_texture_rect(art,Rect2(-48,-30,96,60),false)
 		draw_arc(Vector2.ZERO, 68, clock, clock + 4, 40, Color(color, 0.35), 1.5, true)
 	elif m.type == "relay":
-		poly([Vector2(-20, 0), Vector2.ZERO + Vector2(0, -27), Vector2(20, 0), Vector2(0, 27)], Color("405972"), color, 2)
-		draw_arc(Vector2.ZERO, 120, 0, TAU, 70, Color(color, 0.2), 1, true)
-		draw_arc(Vector2.ZERO, 34, -PI / 2, -PI / 2 + maxf(0.01, TAU * m.progress / 4), 40, color, 4, true)
+		var relay := preload("res://assets/ships/atlas_relay.png")
+		draw_texture_rect(relay, Rect2(-48, -48, 96, 96), false)
+		var linked := world.player.distance_to(p) < FlightWorld.RELAY_RADIUS
+		var guide := Color(color, .45 if linked else .23)
+		draw_arc(Vector2.ZERO, FlightWorld.RELAY_RADIUS, 0, TAU, 64, guide, 1.5, true)
+		if m.progress > 0:
+			draw_arc(Vector2.ZERO, FlightWorld.RELAY_RADIUS, -PI / 2, -PI / 2 + TAU * m.progress / FlightWorld.RELAY_LINK_SECONDS, 64, color, 3, true)
 	else:
 		var art=HumanFleet.support("atlas_escort")
 		if art!=null:draw_texture_rect(art,Rect2(-76,-46,152,92),false)
 		draw_rect(Rect2(-58, 41, 116, 5), Color("172d36")); draw_rect(Rect2(-58, 41, 116 * maxf(0, m.hp / 180), 5), color)
-	draw_string(font, Vector2(-65, -45), Loc.t("KURTARMA KAPSÜLÜ" if m.type == "rescue" else "RÖLE / YAKININDA KAL" if m.type == "relay" else "ATLAS KONVOYU"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, color)
+	if m.type == "relay":
+		var label := Loc.t("RÖLE / YAKININDA KAL")
+		var label_width := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, ViewportLayout.flight_label_size(14)).x
+		draw_set_transform(Vector2.ZERO)
+		flight_label(p + Vector2(-label_width * .5, -59), label, 14, color)
+	else:
+		draw_string(font, Vector2(-65, -45), Loc.t("KURTARMA KAPSÜLÜ" if m.type == "rescue" else "ATLAS KONVOYU"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, color)
 	draw_set_transform(Vector2.ZERO)
 
 func support_ship(kind: String, at: Vector2, scale_factor: float=1.0, rotation: float=0.0, alpha: float=1.0) -> void:

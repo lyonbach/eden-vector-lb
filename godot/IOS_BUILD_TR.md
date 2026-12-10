@@ -2,6 +2,8 @@
 
 ## Sürüm durumu
 
+**1.9.28 / build 63** fiziksel iPhone’a kuruldu ve açıldı. Yeni röle, boss diyalogları, ekonomi güncellemesi ve En Zor bitirme kilidi pakette. Güncelleme öncesi ve ilk açılış sonrası 18 kayıt ve profil dosyası SHA-256 ile eşleşti. [Sürüm notu](../DEVAM_NOTU_TR.md).
+
 **1.8.2 / build 30**: daha görünür magnet çekim çizgileri, ışık darbeleri ve renk yansımalarıyla iPhone’a kuruldu ve başlatıldı. Kurulu sürüm cihazdan doğrulandı. Güncelleme öncesinde mevcut kayıtlar yedeklendi ve kurulum sonrasında 10 profil/kayıt dosyasının aynı kaldığı SHA-256 ile doğrulandı. Telefon paketi kontrolleri hatasız geçti ve uygulama imzası doğrulandı. Keşif madenleri ve meteor kuşağı düzenlemeleri de bu pakette bulunur. Uzun süreli fiziksel oynanış değerlendirmesi oyuncu geri bildirimini gerektirir. [1.8.2 notları](REVISION_1_8_2_TR.md).
 
 ## Bilgisayarda dene

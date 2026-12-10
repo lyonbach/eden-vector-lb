@@ -17,5 +17,5 @@ func audit():
    if g>=2:
     var fans=w.enemy_shots.filter(func(p):return p.get("look","")=="orb" and is_equal_approx(float(p.get("delay",0)),.95))
     if fans.size()<4:failures+=1
- print("BOSS PRESSURE 13: 300 final-phase loadouts; failures=%d; peak=%d/160; warned phase beams=%d"%[failures,peak,warned])
+ print("BOSS PRESSURE 13: %d final-phase loadouts; failures=%d; peak=%d/160; warned phase beams=%d"%[Difficulty.ORDER.size()*Campaign.GALAXIES,failures,peak,warned])
  w.queue_free();await process_frame;quit(1 if failures else 0)

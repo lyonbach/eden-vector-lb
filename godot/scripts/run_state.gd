@@ -130,7 +130,7 @@ func magnet_radius() -> float:
 	return minf(420, ship().magnet + magnet_level * 35)
 
 func mineral_yield() -> int:
-	return 1 + galaxy / 16
+	return 1 + galaxy / 17
 
 func next_weapon_id() -> String:
 	var available = available_weapons()
@@ -220,7 +220,8 @@ func upgrade_shield() -> bool:
 	return true
 
 func repair_cost() -> Dictionary:
-	return {"ferrite": ceili(maxf(0.0, max_hull() - hull) * 0.6) + weapon_fault * 6, "crystal": weapon_fault * 3}
+	var ferrite_rate := float(Difficulty.rules(difficulty_id).get("repair_ferrite", .60))
+	return {"ferrite": ceili(maxf(0.0, max_hull() - hull) * ferrite_rate) + weapon_fault * 6, "crystal": weapon_fault * 3}
 
 func repair() -> bool:
 	if (hull >= max_hull() and weapon_fault == 0) or not pay(repair_cost()):

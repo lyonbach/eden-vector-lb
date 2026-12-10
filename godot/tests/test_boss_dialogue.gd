@@ -35,6 +35,12 @@ func test() -> void:
 	var appearances := {}
 	for locale in Loc.LANGUAGES:
 		Loc.configure(locale)
+		var sector_name: String = ["Meral sektörü", "Meral sector", "settore Meral", "Sektor Meral", "sector Meral", "секторе «Meral»"][BossDialogue.LOCALES.find(locale)]
+		check(BossDialogue.departure(0, 0).contains(sector_name), locale + " identifies Meral as a named sector")
+		var flagship: String = ["sancak gemim", "my flagship", "la mia ammiraglia", "mein flaggschiff", "mi nave insignia", "мой флагман"][BossDialogue.LOCALES.find(locale)]
+		var thalen := BossDialogue.departure(BossRoster.NAMES.find("THALEN"), 0)
+		check(thalen.contains("Veteran's Oath") and thalen.to_lower().contains(flagship),
+			locale + " identifies Veteran's Oath as Thalen's flagship")
 		var observed := {}
 		for galaxy in Campaign.GALAXIES:
 			for stage in Campaign.STAGES:
@@ -98,4 +104,9 @@ func fight(game, galaxy: int, stage: int) -> void:
 		BossCollapse.tick(game.world, BossCollapse.DURATION)
 	check(game.phase == "boss_exit" and game.ui.widgets.comms_line.text == BossDialogue.departure(galaxy, stage),
 		"Real boss defeat plays the matching retreat or final line")
+	var spoken: String = game.ui.widgets.comms_name.text + " " + BossDialogue.departure(galaxy, stage)
+	var departure_time: float = game.ui.reading_time(spoken, 8.0, 16.0) + 2.0
+	check(game.outcome_left >= 10.0 and game.outcome_left <= 18.0 and is_equal_approx(game.outcome_left, departure_time)
+		and is_equal_approx(game.outcome_left, game.ui.comms_left),
+		"The encounter waits for the full, longer departure message")
 	game.finish_boss_exit()

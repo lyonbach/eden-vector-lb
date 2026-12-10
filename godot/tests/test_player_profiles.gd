@@ -35,7 +35,63 @@ func open_game() -> void:
 	root.add_child(game)
 	game.world.set_physics_process(false)
 
+func check_renamed_save_paths(base: String) -> void:
+	var new_root := base.path_join("Eden Vector")
+	var previous_root := base.path_join(SaveStore.LEGACY_ROOT)
+	DirAccess.make_dir_recursive_absolute(new_root)
+	var desktop_source := previous_root.path_join(SaveStore.LEGACY_DATA_FOLDER)
+	var pilot_id := "100000000000000000000001"
+	SaveStore.directory_override = desktop_source
+	SaveStore.write("players", {"players": [{"id": pilot_id, "name": "Migration"}]})
+	SaveStore.write("active", {"galaxy": 17}, pilot_id)
+	SaveStore.write("active", {"galaxy": 18}, pilot_id)
+	SaveSlots.write(1, "Migration checkpoint", {"run": {"galaxy": 12}, "world": {}}, pilot_id)
+	var backup := "players/".path_join(pilot_id).path_join("active.sav.bak")
+	var digest := FileAccess.get_sha256(desktop_source.path_join(backup))
+	var desktop_target := SaveStore.resolve_data_directory(new_root, SaveStore.DATA_FOLDER, SaveStore.LEGACY_DATA_FOLDER, true)
+	SaveStore.directory_override = desktop_target
+	check(desktop_target == new_root.path_join(SaveStore.DATA_FOLDER) and not DirAccess.dir_exists_absolute(desktop_source)
+		and PlayerProfiles.rows().size() == 1 and SaveStore.read("active", pilot_id).galaxy == 18
+		and SaveSlots.rows(pilot_id)[1].name == "Migration checkpoint"
+		and not digest.is_empty() and FileAccess.get_sha256(desktop_target.path_join(backup)) == digest,
+		"Renamed desktop store keeps the profile index, active run, named save and backup bytes")
+
+	# A sandboxed platform upgrades only the directory inside its own app data root.
+	var app_root := base.path_join("mobile")
+	var mobile_source := app_root.path_join(SaveStore.LEGACY_DATA_FOLDER)
+	SaveStore.directory_override = mobile_source
+	SaveStore.write("preferences", {"language": "en"})
+	var mobile_target := SaveStore.resolve_data_directory(app_root, SaveStore.DATA_FOLDER, SaveStore.LEGACY_DATA_FOLDER, false)
+	SaveStore.directory_override = mobile_target
+	check(mobile_target == app_root.path_join(SaveStore.DATA_FOLDER) and SaveStore.read("preferences").language == "en",
+		"Mobile-style directory migration works inside the original app container")
+
+	var flow_source := previous_root.path_join(SaveStore.LEGACY_FLOW_TEST_FOLDER)
+	SaveStore.directory_override = flow_source
+	SaveStore.write("active", {"galaxy": 51})
+	var flow_target := SaveStore.resolve_data_directory(new_root, SaveStore.FLOW_TEST_FOLDER, SaveStore.LEGACY_FLOW_TEST_FOLDER, true)
+	SaveStore.directory_override = flow_target
+	check(flow_target == new_root.path_join(SaveStore.FLOW_TEST_FOLDER) and SaveStore.read("active").galaxy == 51,
+		"The F6 store migrates independently from the normal profiles")
+
+	SaveStore.directory_override = desktop_source
+	SaveStore.write("profile", {"old_copy": true})
+	check(SaveStore.resolve_data_directory(new_root, SaveStore.DATA_FOLDER, SaveStore.LEGACY_DATA_FOLDER, true) == desktop_target
+		and SaveStore.read("profile").get("old_copy", false), "An existing Eden Vector store takes priority over a separate legacy copy")
+
+	var blocked_root := base.path_join("blocked")
+	var blocked_source := blocked_root.path_join(SaveStore.LEGACY_DATA_FOLDER)
+	SaveStore.directory_override = blocked_source
+	SaveStore.write("preferences", {"language": "tr"})
+	var blocker := FileAccess.open(blocked_root.path_join(SaveStore.DATA_FOLDER), FileAccess.WRITE)
+	blocker.close()
+	check(SaveStore.resolve_data_directory(blocked_root, SaveStore.DATA_FOLDER, SaveStore.LEGACY_DATA_FOLDER, false) == blocked_source
+		and SaveStore.read("preferences").language == "tr", "A blocked move leaves the old store available")
+	SaveStore.directory_override = ""
+	PlayerProfiles.remove_directory(base)
+
 func tests() -> void:
+	check_renamed_save_paths(ProjectSettings.globalize_path("res://tests/.tmp/eden-vector-paths-%d" % Time.get_ticks_usec()))
 	SaveStore.directory_override = "res://tests/.tmp/pilots-%d" % Time.get_ticks_usec()
 	var legacy = RunState.create("aegis")
 	legacy.score = 275

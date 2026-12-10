@@ -8,7 +8,11 @@ const $ = id => document.getElementById(id);
 const canvas = $('space'), ctx = canvas.getContext('2d', { alpha: false });
 const audio = new AudioBus(), art = new SpaceArt(), rng = new Random(), fxRng = new Random(7813);
 const keys = new Set(), reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const SAVE_KEY = 'galaxy-miner-save-v1', CHECKPOINT_KEY = 'galaxy-miner-checkpoint-v1';
+const SAVE_KEY = 'eden-vector-save-v1', CHECKPOINT_KEY = 'eden-vector-checkpoint-v1';
+const legacyStorageKeys = {
+  [SAVE_KEY]: 'galaxy-miner-save-v1',
+  [CHECKPOINT_KEY]: 'galaxy-miner-checkpoint-v1',
+};
 const resourceNodes = [...document.querySelectorAll('[data-resource]')];
 let scene = 'menu', selectedShip = 'kestrel', run = null;
 let W = 1600, H = 900, pixelScale = 1, clock = 0, lastFrame = 0, uiTimer = 0, saveTimer = 0;
@@ -78,8 +82,17 @@ function writeStorage(key, value) {
   catch { $('storage-warning').hidden = false; return false; }
 }
 function readStorage(key) {
-  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : key === SAVE_KEY ? memorySave : memoryCheckpoint; }
-  catch { return key === SAVE_KEY ? memorySave : memoryCheckpoint; }
+  const memory = key === SAVE_KEY ? memorySave : memoryCheckpoint;
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw !== null) return JSON.parse(raw);
+    const legacyKey = legacyStorageKeys[key];
+    const previous = localStorage.getItem(legacyKey);
+    if (previous === null) return memory;
+    const data = JSON.parse(previous);
+    if (writeStorage(key, data)) localStorage.removeItem(legacyKey);
+    return data;
+  } catch { return key === SAVE_KEY ? memorySave : memoryCheckpoint; }
 }
 function snapshot() {
   return { version: SAVE_VERSION, run: structuredClone(run), scene: scene === 'paused' ? 'playing' : scene,

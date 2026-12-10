@@ -29,6 +29,6 @@ Bu sürümde maden gelirleri, ücretli tamir, geliştirme fiyatları, düşman h
 
 ## Açma ve geri dönüş
 
-Bilgisayarda normal oyun `play-godot.command`, ayrı deneme kayıtlı F6 modu `GalaxyMiner-F6-Test.command` ile açılır. Windows F6 başlatıcısı `GalaxyMiner-F6-Test.bat`. Normal, test ve mobil sürümler aynı oyun değişikliklerini kullanır. Test araçları mobilde bulunmaz. Android dosyası `exports/android/GalaxyMiner-1.9.2-test.apk`.
+Bilgisayarda normal oyun `play-godot.command`, ayrı deneme kayıtlı F6 modu `GalaxyMiner-F6-Test.command` ile açılır. Windows F6 başlatıcısı `GalaxyMiner-F6-Test.bat`. Normal, test ve mobil sürümler aynı oyun değişikliklerini kullanır. Test araçları mobilde bulunmaz. Android dosyası `exports/android/EdenVector-1.9.2-test.apk`.
 
 Yeni dal `codex/economy-transitions-1-9-2`. Önceki `codex/alien-hulls-1-9-1` dalı ve 1.9.1 paketleri korunur. Kayıt şeması değişmedi. iPhone kurulum öncesi/sonrası yedekleri yalnızca yerelde `artifacts/backups` altında saklanır.

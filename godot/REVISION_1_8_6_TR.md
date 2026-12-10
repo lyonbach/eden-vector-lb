@@ -39,7 +39,7 @@ Tekrar çalıştırılabilir kaynak kontrolleri: `tests/test_audio_layout186.gd`
 
 ## Paketler
 
-Android test APK'si `exports/android/GalaxyMiner-1.8.6-test.apk`, versionCode 34 olarak hazırlandı; v2/v3 imzaları geçerlidir. Bu revizyon fiziksel Android cihazda denenmedi.
+Android test APK'si `exports/android/EdenVector-1.8.6-test.apk`, versionCode 34 olarak hazırlandı; v2/v3 imzaları geçerlidir. Bu revizyon fiziksel Android cihazda denenmedi.
 
 iPhone uygulaması 1.8.6/build 34 olarak derlendi ve imzası doğrulandı. Uygulamanın içindeki veri paketi, kontrol edilen PCK ile SHA-256 üzerinden aynıdır. Telefon güncellendi; kurulum öncesi ve oyun açılmadan sonra alınan kopyaların 16 profil/kayıt dosyası SHA-256 üzerinden birebir aynıdır. Yedekler yerel `artifacts/backups` altında korunur.
 

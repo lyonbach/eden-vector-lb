@@ -17,8 +17,98 @@ func tap(control: Control, index: int = 1) -> void:
 	var at = control.get_global_transform_with_canvas() * (control.size * 0.5)
 	touch(index, true, at); touch(index, false, at)
 
+func key_event(code: Key, down: bool) -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = code
+	event.pressed = down
+	root.push_input(event, true)
+
+func manual_weapons(main) -> void:
+	var world: FlightWorld = main.world
+	var ui: GameUI = main.ui
+	main.run = RunState.create()
+	main.run.missile_level = 1
+	main.run.side_level = 1
+	world.begin(main.run)
+	main.set_phase("flight")
+	check(world.auto_fire and (not ui.phone or not ui.widgets.fire_button.visible),
+		"Existing saves keep automatic fire and a clear touchscreen")
+	main.pause_game()
+	main._on_action("settings", "")
+	tap(ui.widgets.auto_fire)
+	check(not world.auto_fire and not SaveStore.read("preferences").auto_fire,
+		"Auto Fire can be disabled in Settings and is saved")
+	if not ui.phone:
+		main._on_action("bind_weapon_key", "fire_key")
+		key_event(KEY_W, true)
+		check(main.binding_weapon_key == "fire_key" and main.preferences.fire_key == KEY_J,
+			"Reserved movement keys cannot replace a weapon binding")
+		key_event(KEY_U, true)
+		main._on_action("bind_weapon_key", "missile_key")
+		key_event(KEY_I, true)
+		var prefs = SaveStore.read("preferences")
+		check(prefs.fire_key == KEY_U and prefs.missile_key == KEY_I, "Both manual key assignments persist")
+	main._on_action("settings_close", "")
+	main.resume_game()
+	world.fire_timer = 0; world.side_timer = 0; world.missile_timer = 0
+	world.spawn_asteroid(world.player.x + 260, {"y": world.player.y, "r": 28})
+	world.tick_weapons(.02)
+	check(world.shots.is_empty() and world.missiles.is_empty(), "Idle manual mode emits no gunfire or missiles")
+	if ui.phone:
+		check(ui.widgets.fire_button.visible and ui.widgets.missile_button.visible, "Both mobile firing controls appear with a launcher fitted")
+		var pilot_at := world.bounds() * Vector2(.28, .55)
+		var fire_at: Vector2 = ui.widgets.fire_button.get_global_transform_with_canvas() * (ui.widgets.fire_button.size * .5)
+		touch(10, true, pilot_at)
+		touch(11, true, fire_at)
+		check(world.drag_index == 10 and world.fire_held, "A second finger holds Fire while the first steers")
+		world.tick_weapons(.02)
+		touch(11, false, fire_at)
+		touch(10, false, pilot_at)
+		tap(ui.widgets.missile_button, 12)
+	else:
+		key_event(KEY_U, true)
+		world.tick_weapons(.02)
+		key_event(KEY_U, false)
+		key_event(KEY_I, true)
+		key_event(KEY_I, false)
+	check(world.shots.size() > 1 and not world.fire_held and world.missiles.is_empty(),
+		"Manual Fire drives primary and side weapons independently from the launcher")
+	world.tick_weapons(.02)
+	check(world.missiles.size() == 1 and not world.missile_held, "A quick missile tap is kept until the next physics tick")
+	world.set_weapon_trigger(false, true)
+	main.pause_game()
+	check(not world.fire_held and not world.missile_requested and (not ui.phone or not ui.widgets.fire_button.visible),
+		"Pausing releases both triggers and hides the firing HUD")
+	main.resume_game()
+	if ui.phone:
+		main.run.missile_level = 0
+		ui.update_hud(main.run, world)
+		check(ui.widgets.fire_button.visible and not ui.widgets.missile_button.visible, "The missile control requires an installed launcher")
+	main.run.in_belt = true
+	ui.update_hud(main.run, world)
+	var shots_before := world.shots.size()
+	world.fire_timer = 0
+	world.set_weapon_trigger(false, true)
+	world.tick_weapons(.02)
+	check(world.shots.size() == shots_before and (not ui.phone or not ui.widgets.fire_button.visible),
+		"Manual fire cannot bypass the weapons restriction in the belt")
+
+func relay_appearance_and_range(world: FlightWorld) -> void:
+	var image := preload("res://assets/ships/atlas_relay.png").get_image()
+	check(image.get_size() == Vector2i(320, 320) and image.get_pixel(0, 0).a < .01
+		and image.get_pixel(160, 160).a > .96, "The relay imports as a compact, transparent mission sprite")
+	world.run.in_belt = false
+	var relay_at := Vector2(600, 400)
+	world.mission = {"type": "relay", "p": relay_at, "done": false, "failed": false, "age": 0.0, "progress": 0.0}
+	world.player = relay_at + Vector2(FlightWorld.RELAY_RADIUS + 1, 0)
+	world.tick_mission(1)
+	check(is_zero_approx(world.mission.progress), "Position outside the relay's visible guide does not connect")
+	world.player = relay_at + Vector2(FlightWorld.RELAY_RADIUS - 1, 0)
+	world.tick_mission(FlightWorld.RELAY_LINK_SECONDS)
+	check(world.mission.done, "Staying inside the same visible radius completes the relay link")
+
 func tests() -> void:
-	SaveStore.directory_override = "res://tests/.tmp/revision10"
+	SaveStore.directory_override = "res://tests/.tmp/revision10-phone" if ViewportLayout.phone_mode() else "res://tests/.tmp/revision10"
 	SaveStore.write("preferences", {}); SaveStore.write("profile", {})
 	var main = load("res://scenes/main.tscn").instantiate(); root.add_child(main)
 	await process_frame; await process_frame
@@ -147,6 +237,8 @@ func tests() -> void:
 	var cfg = ConfigFile.new(); cfg.load("res://export_presets.cfg")
 	check(cfg.get_value("preset.1.options","permissions/vibrate",false), "Android export requests the vibration permission")
 	check(FileAccess.file_exists("res://exports/.gdignore"), "Generated native builds are excluded from Godot resource imports")
+	manual_weapons(main)
+	relay_appearance_and_range(main.world)
 	main.queue_free(); feedback.queue_free(); await process_frame
 	print("REVISION 10 TESTS: %d passed, %d failed" % [passed,failed])
 	quit(1 if failed else 0)

@@ -28,10 +28,11 @@ func tests():
    Loc.configure(locale)
    for unlocked in [false,true]:
     main.profile=CampaignProfile.normalize({})
-    if unlocked:main.profile.difficulty_records.standard={"completed":true}
+    if unlocked:main.profile.difficulty_records.hardest={"completed":true}
     main.ui.rebuild();main.set_phase("menu");main.ui.show_new_game("standard",main.profile.ships,"kestrel");main.ui.shift_difficulty_page(1);main.ui.localize_visible();await process_frame
     var info:Label=main.ui.widgets.difficulty_info;var info_rect=info.get_global_rect()
     check(not info_rect.intersects(main.ui.widgets.new_game_start.get_global_rect()),"Description stays above Start "+locale+str(size)+str(unlocked))
+    check(info.get_visible_line_count()==info.get_line_count(),"Whole difficulty explanation fits "+locale+str(size)+str(unlocked))
     check(info.get_theme_font_size("font_size")>=14,"Explanation remains readable "+locale+str(size))
     for mode in Difficulty.POSTGAME:
      var choice:Button=main.ui.widgets["difficulty_"+mode]

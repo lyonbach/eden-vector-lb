@@ -21,9 +21,10 @@ func tests():
  for key in mean:sum+=mean[key]
  check(panel.model.samples==4096 and sum>1.8 and sum<2.3,"Fast estimator samples actual parent/fragment loot")
  setup();var before=main.run.cargo.duplicate();var hull=main.run.hull;var expected=panel.model.estimate(main.world)
+ var resupply=Economy.maintenance_resupply(main.run)
  var f6=InputEventKey.new();f6.physical_keycode=KEY_F6;f6.pressed=true;root.push_input(f6,true)
  check(main.phase=="hangar" and main.run.route==1,"One native F6 press reaches the actual first hangar")
- for key in before:check(main.run.cargo[key]==before[key]+floori(expected.ore[key]),"Skip grants sampled ordinary average: "+key)
+ for key in before:check(main.run.cargo[key]==before[key]+floori(expected.ore[key])+resupply.get(key,0),"Skip grants the sampled flight average plus ordinary maintenance resupply: "+key)
  check(main.run.hull<hull and main.run.level==1 and main.run.credits==3 and main.run.discoveries.is_empty(),"Skip keeps real build and credits; modeled wear replaces free invulnerability")
  var after=main.run.cargo.duplicate();check(Model.award(main.run,expected).is_empty() and main.run.cargo==after,"Repeated callback cannot credit the same flight twice")
  main.save_game(true);check(main.load_game(),"Fast test campaign restores")

@@ -29,7 +29,7 @@ Kaya geometrisi bir fizik adımında bir kez hazırlanır. Uzak nesneler basit k
 
 ## Paketler ve geri dönüş
 
-Normal ve F6 aynı 1.9.4 oyun değişikliklerini kullanır. Android paketi `exports/android/GalaxyMiner-1.9.4-test.apk`, versionCode39. iPhone sürümü 1.9.4/build39. Yeni dal `codex/solid-obstacles-1-9-4`; önceki `codex/surface-framing-1-9-3` dalı ve paketleri korunur.
+Normal ve F6 aynı 1.9.4 oyun değişikliklerini kullanır. Android paketi `exports/android/EdenVector-1.9.4-test.apk`, versionCode39. iPhone sürümü 1.9.4/build39. Yeni dal `codex/solid-obstacles-1-9-4`; önceki `codex/surface-framing-1-9-3` dalı ve paketleri korunur.
 
 Mobil paketlerde ayrı ayrı 874 başarılı, 0 başarısız kontrol tamamlandı. Yeni fizik sınıfı paket içinde gerçek hızlı atışı durdurur ve açık koridoru kapatmaz. Android imzaları v2/v3 ile doğrulandı; fiziksel Android cihazda test edilmedi. iPhone derleme imzası ve uygulamanın içindeki PCK’nin kontrol edilen paketle SHA-256 eşliği doğrulandı.
 

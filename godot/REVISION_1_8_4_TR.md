@@ -65,7 +65,7 @@ Bu ölçümler kontrollü regresyon ve hedefli savaş örnekleridir. Denge örne
 
 iPhone ve Android paketlerinde ayrı ayrı **451 başarılı, 0 başarısız** içerik kontrolü alındı: 103 oyuncu gövdesi, üç görev gemisi, 100 boss gemisi/portresi, yeni QOA efektleri, müzikler, diller, sinematik, ana sahnenin yüklenmesi ve son boss hedef yazısı doğrulandı. Geliştirici/test betikleri mobil paketlerin dışında tutulur. Android APK kaynakları arşivden çıkarılarak aynı Godot kaynak yükleyicisiyle denetlendi; bu denetim fiziksel Android denemesi değildir.
 
-Android test APK'si `exports/android/GalaxyMiner-1.8.4-test.apk`, yaklaşık 268,6 MiB'dir. Kimlik `com.setamod.galaxyminer`, versionCode 32; APK v2/v3 imzaları geçerlidir. Fiziksel Android cihazda bu revizyon denenmedi.
+Android test APK'si `exports/android/EdenVector-1.8.4-test.apk`, yaklaşık 268,6 MiB'dir. Kimlik `com.setamod.galaxyminer`, versionCode 32; APK v2/v3 imzaları geçerlidir. Fiziksel Android cihazda bu revizyon denenmedi.
 
 iPhone uygulaması 1.8.4/build 32 olarak derlendi, Apple imzası doğrulandı. İçindeki yaklaşık 215,4 MiB PCK, denetlenen paketle SHA-256 üzerinden aynıdır. iPhone'a kuruldu ve başlatıldı; kurulu sürüm cihazdan doğrulandı. Kurulumdan önce ve oyun açılmadan hemen sonra alınan kopyalardaki 10 profil/kayıt dosyasının tümü SHA-256 üzerinden birebir aynıdır. Yedekler yerel `artifacts/backups` klasöründe korunur.
 

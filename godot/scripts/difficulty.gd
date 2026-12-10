@@ -3,9 +3,9 @@ extends RefCounted
 
 const ORDER = ["explorer", "standard", "veteran", "hardest", "extreme", "insane", "hell", "impossible"]
 const POSTGAME = ["extreme", "insane", "hell", "impossible"]
-const LOCK_HELP = "Extreme ve üstü için 100 galaksilik kampanyayı tamamla. Deneme seferleri bu kilidi açmaz."
+const LOCK_HELP = "Dört ek zorluk için 100 galaksiyi En Zor’da bitir. Deneme seferleri sayılmaz."
 const MODES = {
-	"explorer": {"title":"KOLAY", "damage":0.75, "health":0.85, "tempo":0.90, "projectile":0.90, "score":0.80, "belt_speed":0.95, "fleet_risk":false, "description":"Düşmanlar daha zayıf, darbeler daha hafif. Kaybedilen gemiler krediyle geri alınabilir."},
+	"explorer": {"title":"KOLAY", "damage":0.75, "health":0.85, "tempo":0.90, "projectile":0.90, "score":0.80, "belt_speed":0.95, "repair_ferrite":0.52, "fleet_risk":false, "description":"Düşmanlar daha zayıf, darbeler daha hafif. Kaybedilen gemiler krediyle geri alınabilir."},
 	"standard": {"title":"NORMAL", "damage":1.0, "health":1.0, "tempo":1.0, "projectile":1.0, "score":1.0, "belt_speed":1.0, "fleet_risk":false, "description":"Dengeli bir sefer. Kaybedilen gemiler krediyle geri alınabilir."},
 	"veteran": {"title":"ZOR", "damage":1.20, "health":1.15, "tempo":1.10, "projectile":1.08, "score":1.25, "belt_speed":1.06, "fleet_risk":true, "description":"Düşmanlar daha dayanıklı ve daha sık ateş eder. Yok edilen gemi bu seferde filodan çıkar."},
 	"hardest": {"title":"EN ZOR", "damage":1.68, "health":1.55, "tempo":1.38, "projectile":1.25, "score":1.65, "belt_speed":1.17, "fleet_risk":true, "description":"Darbeler çok daha sert ve ateş çok daha hızlı. Yok edilen gemi bu seferde filodan çıkar."},
@@ -32,8 +32,12 @@ static func completed(profile: Dictionary) -> bool:
 		if record is Dictionary and bool(record.get("completed",false)):return true
 	return false
 
+static func postgame_unlocked(profile: Dictionary) -> bool:
+	var record = profile.get("difficulty_records", {}).get("hardest", {})
+	return record is Dictionary and bool(record.get("completed", false))
+
 static func available(id: String, profile: Dictionary) -> bool:
-	return MODES.has(id) and (not id in POSTGAME or completed(profile))
+	return MODES.has(id) and (not id in POSTGAME or postgame_unlocked(profile))
 
 static func allowed(id: String, profile: Dictionary) -> String:
 	return valid(id) if available(id,profile) else "hardest"

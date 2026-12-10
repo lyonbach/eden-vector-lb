@@ -41,7 +41,7 @@ Bu düğme ayrı bir güçlendirme veya indirim değildi. O anda açık bütün 
 
 ## Sürümler ve geri dönüş
 
-Normal ve F6 aynı 1.9.5 kodunu kullanır. Yeni dal `codex/salvage-aliens-1-9-5`. Önceki `codex/solid-obstacles-1-9-4` dalı ve Android paketi korunur. Yeni Android dosyası `exports/android/GalaxyMiner-1.9.5-test.apk` (versionCode40); iPhone sürümü 1.9.5/build40.
+Normal ve F6 aynı 1.9.5 kodunu kullanır. Yeni dal `codex/salvage-aliens-1-9-5`. Önceki `codex/solid-obstacles-1-9-4` dalı ve Android paketi korunur. Yeni Android dosyası `exports/android/EdenVector-1.9.5-test.apk` (versionCode40); iPhone sürümü 1.9.5/build40.
 
 Android ve iPhone kaynak paketlerinin her birinde 879 başarılı, 0 başarısız içerik kontrolü tamamlandı. Yeni saydam canlılar yüklenir ve kalibrasyon düğmesi paket arayüzünde yoktur. Android v2/v3 imzaları geçerli; fiziksel Android cihazda test edilmedi. iPhone imzası ve uygulama içindeki PCK’nin doğrulanan paketle SHA-256 eşliği kontrol edildi.
 

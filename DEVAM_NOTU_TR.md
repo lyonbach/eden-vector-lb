@@ -1,14 +1,76 @@
 # Eden Vector — Devam notu
 
+## 11 Aralık 2026 — Mac disk temizliği
+
+Eski 17 Xcode derleme önbelleği ve bir Godot içe aktarma önbelleği kaldırıldı. Bayt düzeyinde aynı 32 Godot kütüphane kopyası mevcut yollarında APFS bloklarını paylaşıyor. Mac’te 7,7 GB alan açıldı. Güncel iPhone, Android ve masaüstü paketleriyle son telefon kayıt yedeği sağlama toplamlarıyla doğrulandı. Temizlikten sonra F6 regresyon testi 7.155 kontrolde geçti.
+
+Bu işlem, **Galaxy Miner boyut farkını bul** sohbetinde tamamlanan 2,49 GB’lık önceki geçici dosya temizliğinden ayrıydı. Eski Xcode `DerivedData` klasörleri, ilgili derlemelerin önbellek ürünlerini ve varsa o klasörlerdeki hata ayıklama sembollerini içeriyordu.
+
+İkinci kontrolde 1.9.11 dışa aktarımı için kullanılan geçici kaynak kopyasındaki 2.131 dosya arşivlenmiş Git ağacıyla birebir eşleşti. Bu kopya ve 14 otomatik test kaydı kaldırılınca 0,53 GB daha yer açıldı. [Korunan kaynak geçmişi](https://github.com/setamod/Eden-Vector/commit/336efd5fb8f2589b9cdcd7f1a4d80b6ec189528a).
+
+## 11 Aralık 2026 — iPhone 1.9.28 build 63
+
+Güncel boss replikleri ve daha uzun yenilgi mesajları, yeni Atlas röle görseli, zorluğa göre maden ikmali ve ekonomi dengesi iPhone paketinde. En Zor zaferi dört ek zorluğu açıyor. Hangar vurguları, modül durumları ve isteğe bağlı manuel ateş de bu sürümde.
+
+Boss diyalogu, kampanya, F6, mobil ekipman, hangar bildirimleri, profil, sinematik ve yerelleştirme testleri geçti. İmzalı [iPhone paketi](godot/exports/iphone1928/EdenVector.app) cihazdaki mevcut uygulamanın üzerine kuruldu ve açıldı. [Kayıt yedeğindeki](artifacts/backups/iphone-pre-eden-vector-1.9.28.gppyaA) 18 dosya, kurulumdan sonra ve ilk açılışta yeni `eden_vector` dizinine taşındıktan sonra SHA-256 ile eşleşti.
+
+## 6 Aralık 2026 — Röle, hangar ve ateş kontrolleri
+
+Haberleşme rölesi yeni antenli çizimini ve bağlantının gerçek menzilini gösteren halkayı kullanıyor. Boss telsizi metnin uzunluğuna göre 8–16 saniye açık kalıyor. Sektör adları altı dilde yer belirteciyle yazılıyor. Hangar sekmeleri açık geliştirme kademesi varken, maden yetersiz olsa bile vurgulanıyor. Silah modülünün AÇIK, KAPALI veya TAKILI DEĞİL durumu işlem düğmesinin yanında gösteriliyor.
+
+Otomatik ateş varsayılan olarak açık. Ayarlardan kapatıldığında telefonda Ateş ve takılıysa Füze düğmesi kullanılıyor. Bilgisayar varsayılanları J ve K. İki tuş da Ayarlar’da değiştirilebiliyor. Revizyonlar yerel Godot kaynağında.
+
+## 5 Aralık 2026 — 1.9.27 build 62
+
+Game Over sahnesinde anlatım video oynatıcısından, Dark Caves ise oyunun müzik oynatıcısından geliyor. Film bittiğinde veya atlandığında sonuç seçenekleri açılıyor ve müzik aynı noktadan devam ediyor. Parça kendi sonunda duruyor. Müzik ve anlatım ayarları, atlama ve bitmiş seferi yeniden yükleme Godot testlerinde doğrulandı.
+
+Onaylı yerel paketler [Mac ve Windows](godot/exports/desktop/EdenVector-1.9.27-Mac-Windows.zip), [Android](godot/exports/android/EdenVector-1.9.27-test.apk) ve [iPhone](godot/exports/iphone1927/EdenVector.app). Paketlenmiş Game Over geçişi doğal bitişte doğrulandı. Android ve iPhone paketleri ilgili yedi kaynakla eşleşti. [GitHub main](https://github.com/setamod/Eden-Vector/commit/cba5bb128e6e644b461e0314c47ab0989a8f5f14) 1.9.27’ye güncellendi. iPhone’da 1.9.27 build 62 kuruldu ve açıldı. Kurulum öncesi ve sonrası 18 kayıt ve profil dosyası SHA-256 ile birebir eşleşti. [Kayıt yedeği](artifacts/backups/iphone-pre-eden-vector-1.9.27.vcUVcf)
+
+## 4 Aralık 2026 — 1.9.26 build 61
+
+Bölüm açılışı, telsiz, uyarı ve görev sonu mesajları daha büyük yazıyla gösteriliyor. İlk Atlas brifingi en az 10 saniye ekranda kalıyor. Görev teşekkürleri ve ödülleri uçuş uyarısıyla birlikte ve gerekirse hangarda okunabiliyor. Telefon görünümü, altı dil, F6 ve paket doğrulamaları geçti. [GitHub main](https://github.com/setamod/Eden-Vector/commit/72ae54f256eec35c2444fe6af6be99d164246c35)
+
+[Android APK](godot/exports/android/EdenVector-1.9.26-test.apk), [Mac/Windows arşivi](godot/exports/desktop/EdenVector-1.9.26-Mac-Windows.zip) ve [iPhone uygulaması](godot/exports/iphone1926/EdenVector.app) hazır. iPhone uygulaması kuruldu ve açıldı. Güncelleme öncesi ve sonrası 18 kayıt ve profil dosyası birebir eşleşti. [Kayıt yedeği](artifacts/backups/iphone-pre-eden-vector-1.9.26.oMNiKr)
+
+## 4 Aralık 2026 — 1.9.25 build 60
+
+Onaylı açılış sesi, G080 ve G090 sinematikleri, İlk Günün Şafağı ve güncel Light Years Away kapanışı, Game Over sahnesi ve yeni Atlas brifingi [GitHub main](https://github.com/setamod/Eden-Vector/commit/1d2dc83787e880e55184ed1bb2103a11aad186be) dalında. Sinematik, kampanya, F6 ve mobil testleri geçti. İmzalı [iPhone paketindeki](godot/exports/iphone1925/EdenVector.app) 43 sinematik ve altyazı dosyasının SHA-256 değerleri oyunun kaynaklarıyla ve yayımlanan commit’le eşleşti.
+
+iPhone kurulu sürümü 1.9.25 build 60 olarak doğrulandı. [Yedekteki](artifacts/backups/iphone-pre-eden-vector-1.9.25.93YgGB) 17 kayıt ve profil dosyasının SHA-256 değerleri güncelleme öncesi ve sonrası birebir eşleşti. Ekran kilidi açıldığında oyun başlatıldı ve cihazda çalıştığı doğrulandı.
+
+## 4 Aralık 2026 — Game Over
+
+Son keşif gemisi kaybedildiğinde 23 saniyelik [Game Over sahnesi](<Videolar ve Animasyonlar/Eden Vector - Game Over.mp4>) oynuyor. Açılıştaki anlatıcıyı referans alan seslendirme, enkazı ve Meridyen sığınağını üç sabit kareyle bağlıyor. Eden Vector’ün Barlow Condensed başlık fontuyla yazılan GAME OVER, üç kare boyunca sol üstte duruyor. Oynatıcı, ses ayarlarına göre tam miks, yalnızca anlatım veya yalnızca Dark Caves kanalını seçiyor. Sahne bittiğinde veya atlandığında kayıt yükleme ve yeni sefer seçenekleri açılıyor. Bitmiş bir seferi yüklemek doğrudan sonuç ekranını açıyor.
+
+Oyun kaynağı [game_over.ogv](godot/assets/cinematics/game_over.ogv) dosyasını ve [altı dilde altyazısını](godot/data/cinematics/game_over_subtitles.json) içeriyor. Bu değişiklik yerel oyun projesine eklendi.
+
+Dark Caves’in kapanışı son anlatım cümlesinden sonraki vuruşa oturtuldu. Hafif müzik yankısı, sonuç ekranına geçmeden önce sönüyor. Önizleme ve oyun sürümü aynı kapanış miksini kullanıyor.
+
+Açılıştan sonraki ilk görev bandında Atlas, ilk keşif filolarının başka uygarlıklarla temas ettiğini ve bazılarının sinyalinin kesildiğini bildiriyor. Altı dildeki brifing sekiz saniye sürüyor. Hikâye filmi, yazı kartlarıyla birlikte ayrı paylaşım videosu olarak duruyor.
+
+## 2 Aralık 2026 — Açılış repliği
+
+Açılışın yaklaşık 00:41’inde duyulan “the mission Eden Vector” repliğinin geç stereo yankısı yaklaşık 12 dB azaltıldı. Doğrudan konuşma seviyesi korundu. Güncel ses [açılış MP4’ünde](<Videolar ve Animasyonlar/01 - Acilis/Eden Vector - Acilis V3.mp4>) ve [oyun kaynağındaki açılışta](godot/assets/cinematics/opening.ogv) bulunur.
+
+Onaylanan açılış Godot’ta altı dilde altyazısıyla oynatıldı. Geçici deneme paketiyle oyun dosyasının açılışı içerdiği doğrulandı. Ara ses ve doğrulama dosyaları temizlendi. Önceki açılışın [geri dönüş kopyası](artifacts/backups/eden-vector-acilis-ses-oncesi.yzmxve_c) saklandı.
+
+## 2 Aralık 2026 — 1.9.24 build 59
+
+ImageGen ile fırçalanmış titanyum yazı, turkuaz motor ışığı ve kehribar hedef yıldızı olan yeni logo üretildi. Aynı amblem oyun menüsü, tarayıcı, açılış görseli ve mobil ikonlarda kullanılır. Türkçe ve İngilizce Escape fragmanlarında kapanış logosu yenilendi. Ses paketleri ve kapanıştan önceki 4.247 kare özgün fragmanlarla eşleşti.
+
+Özel GitHub deposunun `main` dalı `5692702` commit’ine güncellendi. [Android APK](godot/exports/android/EdenVector-1.9.24-test.apk), [Mac/Windows arşivi](godot/exports/desktop/EdenVector-1.9.24-Mac-Windows.zip) ve [imzalı iPhone paketi](godot/exports/iphone1924/EdenVector.app) doğrulandı. iPhone’da Eden Vector 1.9.24 build 59 kuruldu ve açıldı. Eski uygulama üzerinden alınan 17 kayıt ve profil dosyası kurulumdan sonra birebir eşleşti. [iPhone yedeği](artifacts/backups/iphone-pre-eden-vector-1.9.24.7vwJ0W)
+
 ## 2 Aralık 2026 — 1.9.23 build 58
 
 Eden Vector adı, rota amblemi, logo ve uygulama ikonları normal oyun, F6 ve tarayıcı prototipinde kullanılıyor. Onaylı açılış sinematiği üç ses kanalı ve altı dilde güncellenmiş altyazılarıyla pakette. Mobil uygulama kimliği ve masaüstündeki kayıt klasörü mevcut kayıtlarla uyumlu.
+
+Özel GitHub deposu [setamod/Eden-Vector](https://github.com/setamod/Eden-Vector) olarak yeniden adlandırıldı. Bu sürümün `main` commit’i `7a3e71e`. [Android test APK’si](godot/exports/android/EdenVector-1.9.23-test.apk), [Mac/Windows kaynak arşivi](godot/exports/desktop/EdenVector-1.9.23-Mac-Windows.zip) ve [imzalı iPhone paketi](godot/exports/iphone1923/EdenVector.app) hazırlandı.
 
 ## 2 Aralık 2026 — 1.9.22 build 57
 
 Hangardaki **Ana Menü** düğmesi seferi etkin profile kaydedip ana menüye döner. Kayıt başarısız olursa oyuncu hangarda kalır. Profil değiştirme ve aynı hangara geri dönüş testleri geçti.
 
-İmzalı [iPhone uygulaması](godot/exports/iphone1922/GalaxyMiner.app) mevcut uygulamanın üzerine kuruldu ve cihazda 1.9.22 build 57 olarak başlatıldı. Açılıştan önce güncelleme öncesi ve sonrası 17 kayıt ve profil dosyasının SHA-256 değerleri eşleşti. [Yerel kayıt yedeği](artifacts/backups/iphone-pre-1.9.22.RMq7IS) saklandı.
+İmzalı [iPhone uygulaması](godot/exports/iphone1922/EdenVector.app) mevcut uygulamanın üzerine kuruldu ve cihazda 1.9.22 build 57 olarak başlatıldı. Açılıştan önce güncelleme öncesi ve sonrası 17 kayıt ve profil dosyasının SHA-256 değerleri eşleşti. [Yerel kayıt yedeği](artifacts/backups/iphone-pre-1.9.22.RMq7IS) saklandı.
 
 ## 1 Aralık 2026 — 1.9.21 build 56
 
@@ -27,7 +89,7 @@ Atlas Endüstriyel ana menü ve hangar, altı dilli silah değiştirme düğmele
 Bu sürüm, açılış dahil 15 sinematikle G050 finaline kadar gelen yeni hikâye sahnelerini içerir. G010, G020, G030, G040 ve G050’de son boss karşılaşmasının ardından film oynar. Doğal bitiş ve atlama, kişisel yardım raporuna ve sonraki galaksiye giden mevcut akışa döner.
 
 - Sinematik, kampanya, müzik, mobil ekipman, kaptan diyalogları ve dalga temizliği testleri geçti. İmzalı iOS paketinde 15 video ve altı dil içeren 15 altyazı dosyası kaynaklarıyla karşılaştırıldı.
-- GitHub dalı `codex/cinematics-1-9-20`. Bilgisayarda normal oyun ve F6 akış testi için [test rehberi](TEST_MODU_TR.md) kullanılabilir. Yerel imzalı iOS çıktısı `godot/exports/iphone1920/GalaxyMiner.app`.
+- GitHub dalı `codex/cinematics-1-9-20`. Bilgisayarda normal oyun ve F6 akış testi için [test rehberi](TEST_MODU_TR.md) kullanılabilir. Yerel imzalı iOS çıktısı `godot/exports/iphone1920/EdenVector.app`.
 
 ## 30 Kasım 2026 — Elli Galaksi Sonra
 
@@ -56,7 +118,7 @@ Platform paketleri animasyon grubu tamamlandığında topluca hazırlanacak. Son
 **Yerel sürüm 1.9.19 build 54.** *Koloninin Işıkları* (`colony_lights`), G005’te ilk Atlas Konvoyu ile Haberleşme Rölesi arasındaki 2→3 geçişinde oynar. Waiting for the Signal’lı 45 saniyelik film, yaklaşık 3,5 MB OGV’de üç ses kanalı ve altı dilde altyazı taşır.
 
 - Sinematik testi G005 geçişini, atlamayı, doğal bitişi, kayıttan dönüşü, yazılı hikâye ekranını, altyazı zamanını ve ses seçeneklerini doğruladı. 72 müzik ve 127 mobil/ekipman kontrolü geçti.
-- [Mac/Windows ZIP](godot/exports/desktop/GalaxyMiner-1.9.19-Mac-Windows.zip), [Android APK](godot/exports/android/GalaxyMiner-1.9.19-test.apk) ve [imzalı iOS uygulaması](godot/exports/iphone1919/GalaxyMiner.app) hazır. iPhone’da son doğrulanan kurulum 1.9.17 build 52.
+- [Mac/Windows ZIP](godot/exports/desktop/EdenVector-1.9.19-Mac-Windows.zip), [Android APK](godot/exports/android/EdenVector-1.9.19-test.apk) ve [imzalı iOS uygulaması](godot/exports/iphone1919/EdenVector.app) hazır. iPhone’da son doğrulanan kurulum 1.9.17 build 52.
 - [Onaylı MP4](<Videolar ve Animasyonlar/10 - Koloninin Isiklari/Koloninin-Isiklari-Waiting-for-the-Signal.mp4>) ve oyun kopyası projede. Ham klipler, müzik kaynağı ve eski denemeler Çöp Kutusu’nda. Star Dust’ın ana kaydı kullanılabilir durumda.
 
 ## 28 Kasım 2026 — Ortak durum
@@ -64,7 +126,7 @@ Platform paketleri animasyon grubu tamamlandığında topluca hazırlanacak. Son
 **Yerel sürüm 1.9.18 build 53.** *Damarın Bedeli* (`mining_cost`), G004’te ilk Zengin Damar tamamlanınca, Maden Karteli’nden önce oynar. Sub-Hazard’lı 40 saniyelik film, 5,2 MB OGV’de üç ses kanalı ve altı dilde altyazı taşır.
 
 - Doğal bitiş, atlama, kayıttan dönüş, yazılı hikâye ekranı, altyazılar ve ses seçenekleri doğrulandı. Oyuncu 3. bölüme mevcut yüküyle giriyor. 72 müzik ve 127 mobil/ekipman kontrolü geçti.
-- [Mac/Windows ZIP](godot/exports/desktop/GalaxyMiner-1.9.18-Mac-Windows.zip), [Android APK](godot/exports/android/GalaxyMiner-1.9.18-test.apk) ve [imzalı iOS uygulaması](godot/exports/iphone1918/GalaxyMiner.app) hazır. Paketlerde yeni sinematik, altyazılar ve 1.9.17 kaptan diyalogları doğrulandı.
+- [Mac/Windows ZIP](godot/exports/desktop/EdenVector-1.9.18-Mac-Windows.zip), [Android APK](godot/exports/android/EdenVector-1.9.18-test.apk) ve [imzalı iOS uygulaması](godot/exports/iphone1918/EdenVector.app) hazır. Paketlerde yeni sinematik, altyazılar ve 1.9.17 kaptan diyalogları doğrulandı.
 - [Onaylı MP4](<Videolar ve Animasyonlar/09 - Damarin Bedeli/Damarin-Bedeli-Sub-Hazard.mp4>) ile oyun kopyası projede. Dört ham klip, Sub-Hazard kaynağı ve eski ön montaj Çöp Kutusu’nda. iPhone’da son doğrulanan kurulum 1.9.17 build 52.
 
 ### 1.9.17 build 52
@@ -79,7 +141,7 @@ Platform paketleri animasyon grubu tamamlandığında topluca hazırlanacak. Son
 **Yerel sürüm 1.9.16 build 51.** *Canlı Bulutsu* (`living_nebula`), G002 sonrası asteroid kuşağı tamamlanınca G003 hangarından önceki varış geçişinde oynar. Dense Nebula’lı 40 saniyelik kurgu, 4,1 MB’lık OGV’de üç ses kanalı ve altı dilde altyazı taşır.
 
 - Sinematik testi G003’e giriş, altı dil, ses seçenekleri, yazılı varış ekranı, sahne sırasında kaydedilmiş seferi yükleme, atlama ve doğal bitiş yollarını doğruladı. 72 müzik ve 127 mobil/ekipman kontrolü geçti.
-- Yerel [Mac/Windows ZIP](godot/exports/desktop/GalaxyMiner-1.9.16-Mac-Windows.zip), [Android APK](godot/exports/android/GalaxyMiner-1.9.16-test.apk) ve [imzalı iOS uygulaması](godot/exports/iphone1916/GalaxyMiner.app) hazır. Üç pakette de sinematik ve altyazı dosyaları doğrulandı.
+- Yerel [Mac/Windows ZIP](godot/exports/desktop/EdenVector-1.9.16-Mac-Windows.zip), [Android APK](godot/exports/android/EdenVector-1.9.16-test.apk) ve [imzalı iOS uygulaması](godot/exports/iphone1916/EdenVector.app) hazır. Üç pakette de sinematik ve altyazı dosyaları doğrulandı.
 - Canlı Bulutsu’nun onaylı MP4’ü yerel video çalışma klasöründe. Oyun dosyası [living_nebula.ogv](godot/assets/cinematics/living_nebula.ogv).
 - USB üzerinden bağlı iPhone’da iOS **27.2.1 (24B156)** ve Galaxy Miner **1.9.15 build 50** doğrulandı. Ana proje ve hazır iOS paketi **1.9.16 build 51** ile eşleşiyor.
 
@@ -97,7 +159,7 @@ Platform paketleri animasyon grubu tamamlandığında topluca hazırlanacak. Son
 - **Uzakta Bir Koloni** (`distant_colony`), ikinci galakside Atlas Konvoyu tamamlandığında, 6. bölüm Canlı İzler’den önce oynar. The Lone Miner’lı 18,5 saniyelik kurgu 1,8 MB OGV, üç ses kanalı ve altı dilde altyazı içerir.
 - **Karantina Kodu** (`quarantine_code`), ikinci galakside son Haberleşme Rölesi tamamlanınca Geçit Kuşatması’ndan önce oynar. Cold Reveal’lı 22,25 saniyelik kurgu 2,9 MB OGV, üç ses kanalı ve altı dilde altyazı taşır. Orvex yenilince galaksi tamamlama ekranında koloninin 3,54 saniyelik telsiz cevabı bir kez çalar. Hangar müziği replik boyunca alçakta kalır ve metin altı dilde görünür.
 - Sinematik geçiş, altyazı, ses seçeneği, atlama, kayıttan devam, zafer telsizi ve yeniden yüklemede ödül koruması testleri geçti. 72 müzik, 127 mobil ve ekipman, 23 düşman dalgası temizliği kontrolü de geçti. Masaüstü ZIP, Android ve iOS imzaları doğrulandı. iOS PCK’sinde yedi video, yedi altyazı dosyası ve koloni telsizi kontrol edildi.
-- Yerel çıktılar [Mac/Windows ZIP](godot/exports/desktop/GalaxyMiner-1.9.15-Mac-Windows.zip), [Android APK](godot/exports/android/GalaxyMiner-1.9.15-test.apk) ve [imzalı iOS uygulaması](godot/exports/iphone1915/GalaxyMiner.app).
+- Yerel çıktılar [Mac/Windows ZIP](godot/exports/desktop/EdenVector-1.9.15-Mac-Windows.zip), [Android APK](godot/exports/android/EdenVector-1.9.15-test.apk) ve [imzalı iOS uygulaması](godot/exports/iphone1915/EdenVector.app).
 - iPhone’da **1.9.15 build 50** mevcut uygulamanın üzerine kuruldu ve başlatıldı. Açılıştan önce 17 kayıt ve profil dosyasının güncelleme öncesi ve sonrası SHA-256 değerleri birebir eşleşti. Yerel yedek `artifacts/backups/iphone-pre-1.9.15-g3TcXn` klasöründe.
 
 ## Tarihsel kayıtlar
@@ -126,7 +188,7 @@ Loc:TR/EN/IT/DE/ES/RU;670çeviri+226özelad/teknikbiçim; frozen locale_sources.
 
 Doğrulama:820eski+722yeni=1542Godotkontrol,4PCM;162ekonomisenaryosu/162000stage/16200checkpoint,repairshortfall0;hiççiftmax100öncesiyok.300bosscleanup0hata,tepe66/160;60fire0hata,min.949model,80/200.47nativeekranaltıdil/galaksiler;PCK200boss+sonscene+5localeJSON+testtoolshariç. Android147106344bayt;SHA256 0ed7d706631db972f725dd9766504e85c43ca1d643496d2efb3f1dec2f4163d5;v2/v3,CRC,16KB,ARM7/64,API24/36,VIBRATEonly. GerçekAndroidcihaztestiyok;insan80saatturuveFPSölçümüiddiasıyok.
 
-MobilçıktılarGitdışı:godot/exports/iphone-final veexports/android/GalaxyMiner-1.0.0-test.apk. Yerelaraçlarartifacts/toolchain,keystore/cihaz/imzabilgileriniGit'ealma. Artifacts/final-*.png görselkanıt; /tmp/gmf-* günlükleri. ReleaseAPKekidir,kaynakGitblobunadeğil.
+MobilçıktılarGitdışı:godot/exports/iphone-final veexports/android/EdenVector-1.0.0-test.apk. Yerelaraçlarartifacts/toolchain,keystore/cihaz/imzabilgileriniGit'ealma. Artifacts/final-*.png görselkanıt; /tmp/gmf-* günlükleri. ReleaseAPKekidir,kaynakGitblobunadeğil.
 
 ## Önce okunacaklar
 

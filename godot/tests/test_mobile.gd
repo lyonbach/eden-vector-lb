@@ -134,6 +134,18 @@ func run_tests() -> void:
 				for tab in main.ui.hangar_pages:
 					main.ui.select_hangar_tab(tab); check_buttons(main.ui, "%s %s %s" % [size, phase, tab])
 			else: check_buttons(main.ui, "%s %s" % [size, phase])
+		if main.ui.phone:
+			main.run.missile_level = 1
+			main.world.auto_fire = false
+			main.set_phase("flight")
+			var fire: Control = main.ui.widgets.fire_button
+			var missile: Control = main.ui.widgets.missile_button
+			check(fire.visible and missile.visible and not fire.get_global_rect().intersects(missile.get_global_rect())
+				and not fire.get_global_rect().intersects(main.ui.widgets.nova_button.get_global_rect()),
+				"%s manual firing controls have independent touch targets" % size)
+			check_buttons(main.ui, "%s manual flight" % size)
+			main.world.auto_fire = true
+		main.set_phase("menu"); main.ui.show_settings(); check_buttons(main.ui, "%s settings" % size); main.ui.screens.settings.hide()
 		main.set_phase("hangar"); main.ui.show_operations(main.run); check_buttons(main.ui,"%s Earth operations" % size); main.ui.screens.operations.hide()
 		main.set_phase("menu"); main.ui.screens.help.show(); check_buttons(main.ui, "%s help" % size)
 		main.ui.screens.help.hide(); main.ui.show_fleet(["kestrel", "relic_100"], 1); check_buttons(main.ui, "%s fleet" % size)

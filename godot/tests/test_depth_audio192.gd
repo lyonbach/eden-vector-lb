@@ -41,10 +41,13 @@ func tests():
  Catalog.ship_cache.clear();SignatureArsenal.cache.clear();HumanFleet.clear_cache();print("DEPTH AUDIO ECONOMY192: %d passed, %d failed"%[passed,failed]);quit(1 if failed else 0)
 
 func audit_checks():
- for name in ["economy-baseline","combat-baseline"]:
-  if not FileAccess.file_exists("res://../artifacts/revision192/"+name+".json"):
+ var args := OS.get_cmdline_user_args()
+ var option := args.find("--audit-dir")
+ var dir := args[option + 1] if option >= 0 and option + 1 < args.size() else "res://../artifacts/revision192"
+ for name in ["economy-balance","combat-balance"]:
+  if not FileAccess.file_exists(dir.path_join(name+".json")):
    check(false,"Run tools/audit_campaign192.gd and tools/audit_combat192.gd before --with-audit");return
- var rows=JSON.parse_string(FileAccess.get_file_as_string("res://../artifacts/revision192/economy-baseline.json")).rows
+ var rows=JSON.parse_string(FileAccess.get_file_as_string(dir.path_join("economy-balance.json"))).rows
  check(rows.size()==144,"Audit spans8difficulties,3resource/damage assumptions,6build choices")
  var normal=rows.filter(func(r):return r.difficulty=="standard" and r.style=="regular")
  check(normal.size()==6 and normal.all(func(r):return r.stages==1000 and r.result=="complete"),"All six reference normal builds can fund their100galaxy stress trajectory")
@@ -52,8 +55,9 @@ func audit_checks():
   check(row.ending_cargo.values().all(func(v):return float(v)>=0),"Modeled campaigns never receive an unpaid negative inventory")
   for mark in row.checkpoints:
    if mark.galaxy==50:check(mark.power<Armory.MAX_POWER and mark.speed<Armory.MAX_SPEED,"Research is not exhausted halfway through the campaign")
- var combat=JSON.parse_string(FileAccess.get_file_as_string("res://../artifacts/revision192/combat-baseline.json")).rows
+ var combat=JSON.parse_string(FileAccess.get_file_as_string(dir.path_join("combat-balance.json"))).rows
  var bosses=combat.filter(func(r):return r.type=="actual_boss_offense")
  check(combat.size()==48 and bosses.size()==24,"Separate reference trials execute48actual engine encounters")
- check(bosses.all(func(r):return r.defeated and r.seconds<=180),"Paid reference builds can defeat the sampled bosses with actual shots")
+ check(bosses.all(func(r):return r.defeated and r.seconds<=300),"Paid reference builds can defeat the sampled bosses with actual shots")
+ check(bosses.filter(func(r):return r.mode in ["explorer","standard","veteran","hardest"]).all(func(r):return r.seconds<=120),"The base modes stay within a shorter boss window")
  check(bosses.filter(func(r):return r.galaxy>=10).all(func(r):return r.seconds>=8),"Paid late builds do not erase the sampled galaxy bosses on entry")

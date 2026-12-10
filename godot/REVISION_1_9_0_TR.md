@@ -38,7 +38,7 @@ Yüzey görevlerinde her üç dalganın ikisinde iki canlı gelir: ortalama yoğ
 
 ## Çalıştırma ve geri dönüş
 
-Bilgisayarda `play-godot.command`, F6 hızlı ilerleme için `GalaxyMiner-F6-Test.command` kullanılır. İkisi de aynı güncel oynanış kodunu çalıştırır. Android test paketi: `exports/android/GalaxyMiner-1.9.0-test.apk`.
+Bilgisayarda `play-godot.command`, F6 hızlı ilerleme için `GalaxyMiner-F6-Test.command` kullanılır. İkisi de aynı güncel oynanış kodunu çalıştırır. Android test paketi: `exports/android/EdenVector-1.9.0-test.apk`.
 
 Önceki 1.8.6 kaynak dalı `codex/audio-layout-1-8-6` ve eski paketler korunur. Telefonun kurulum öncesi kayıt yedekleri yerel `artifacts/backups` altındadır. Kayıt şeması değiştirilmedi. iPhone güncellendi ve yeni uygulama başlatıldı. Kurulum öncesi ve uygulama açılmadan sonraki 16 profil/kayıt dosyası SHA-256 üzerinden birebir aynıdır.
 

@@ -49,17 +49,36 @@ func test() -> void:
 	check(ui.widgets.ops_title.text == Loc.t(Story.CHAPTER_TITLES[CampaignStory.chapter(run)]) and ui.widgets.ops_count.text.begins_with("AID SHIPMENTS TO EARTH"), "Earth operations open with translated briefing and cargo count")
 	Loc.configure("tr")
 	ui.screens.operations.hide(); ui.select_hangar_tab("support")
-	check(not ui.notice_cues.support.active, "Visiting a research tab stops its pulse")
+	check(ui.notice_cues.support.active and not Notices.pending(run).support,
+		"Visiting support clears its unread marker but leaves its upgrade cue")
 	check(ui.widgets.hangar_schematic.ship == run.ship() and ui.widgets.station_ship.text == run.ship().title, "The pier shows the active voyage ship")
 	check(ui.widgets.hangar_schematic.regions == ["missile", "magnet"], "Support highlights both fittings")
 	ui.widgets.upgrade_missile.mouse_entered.emit()
 	check(ui.widgets.hangar_schematic.regions == ["missile"], "Previewing a missile upgrade highlights only its launcher")
 	ui.select_hangar_tab("maneuver")
 	check(ui.widgets.hangar_schematic.regions == ["engine"], "Maneuver highlights the ship's engines")
+	run.cargo = Catalog.inventory()
+	ui.update_hangar(run)
+	ui.select_hangar_tab("weapons")
+	check(ui.notice_cues.maneuver.active and ui.widgets.upgrade_engine.disabled,
+		"An unlocked engine tier pulses even after visiting it and without the minerals to buy it")
 	ui.select_hangar_tab("support")
 	ui.rebuild(); ui.update_hangar(run)
 	check(ui.widgets.hangar_schematic.regions == ["missile", "magnet"] and ui.widgets.hangar_schematic.mouse_filter == Control.MOUSE_FILTER_IGNORE, "Rebuilding restores the current tab schematic without intercepting taps")
-	check(not ui.notice_cues.support.active, "Resizing or rebuilding the menu keeps read state")
+	check(ui.notice_cues.support.active and not Notices.pending(run).support,
+		"Rebuilding keeps the upgrade cue as well as the separate read state")
+	run.missile_level = 3
+	run.magnet_level = 5
+	ui.update_hangar(run)
+	check(not ui.notice_cues.support.active, "The support cue goes quiet when no tiers are left")
+	ui.select_hangar_tab("modules")
+	check(ui.widgets.mod_state.text == "TAKILI DEĞİL", "An empty module slot identifies its current state")
+	run.weapon_mods[run.weapon_key()] = true
+	ui.update_hangar(run)
+	check(ui.widgets.mod_state.text == "AÇIK", "An installed active module shows OPEN separately from its action")
+	run.toggle_mod()
+	ui.update_hangar(run)
+	check(ui.widgets.mod_state.text == "KAPALI", "A disabled module shows OFF separately from its action")
 	ui.queue_free(); await process_frame
 	var main = load("res://scenes/main.tscn").instantiate()
 	main.cinematic_enabled = false; main.animate_transitions = false

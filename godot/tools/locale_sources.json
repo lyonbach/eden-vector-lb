@@ -6970,5 +6970,375 @@
     "at": [
       "godot/scripts/cinematic_archive.gd"
     ]
+  },
+  {
+    "id": 987,
+    "source": "ATEŞ",
+    "at": [
+      "godot/scripts/game_ui.gd"
+    ]
+  },
+  {
+    "id": 988,
+    "source": "FÜZE",
+    "at": [
+      "godot/scripts/game_ui.gd"
+    ]
+  },
+  {
+    "id": 989,
+    "source": "OTOMATİK ATEŞ",
+    "at": [
+      "godot/scripts/game_ui.gd"
+    ]
+  },
+  {
+    "id": 990,
+    "source": "ATEŞ TUŞU",
+    "at": [
+      "godot/scripts/game_ui.gd"
+    ]
+  },
+  {
+    "id": 991,
+    "source": "FÜZE TUŞU",
+    "at": [
+      "godot/scripts/game_ui.gd"
+    ]
+  },
+  {
+    "id": 992,
+    "source": "TUŞA BAS",
+    "at": [
+      "godot/scripts/game_ui.gd"
+    ]
+  },
+  {
+    "id": 993,
+    "source": "BAŞKA TUŞA BAS",
+    "at": [
+      "godot/scripts/game_ui.gd"
+    ]
+  },
+  {
+    "id": 994,
+    "source": "TAKILI DEĞİL",
+    "at": [
+      "godot/scripts/game_ui.gd"
+    ]
+  },
+  {
+    "id": 995,
+    "source": "Ayarlardan otomatik ateşi kapatabilirsin. Sağdaki Ateş düğmesine basılı tut; takılıysa güdümlü füze için Füze düğmesini kullan.",
+    "at": [
+      "godot/scripts/game_ui.gd"
+    ]
+  },
+  {
+    "id": 996,
+    "source": "Ayarlardan otomatik ateşi kapatabilirsin. Ateş ve füze tuşlarını oradan değiştir. Varsayılan tuşlar J ve K.",
+    "at": [
+      "godot/scripts/game_ui.gd"
+    ]
+  },
+  {
+    "id": 997,
+    "source": "Atlas, ilk nakil gemimiz geçti.",
+    "at": [
+      "godot/scripts/story.gd:16"
+    ]
+  },
+  {
+    "id": 998,
+    "source": "MERİDYEN",
+    "at": [
+      "godot/scripts/game_ui.gd:840"
+    ]
+  },
+  {
+    "id": 999,
+    "source": "Koloni karakolu, burası Meridyen. Koordinatlarınızı aldık.",
+    "at": [
+      "godot/scripts/story.gd:101"
+    ]
+  },
+  {
+    "id": 1000,
+    "source": "Karakolun rölesinden bağlantı kurulamayınca Atlas, koordinatları kendi vericisiyle Dünya’ya aktardı.",
+    "at": [
+      "godot/scripts/campaign_story.gd:41"
+    ]
+  },
+  {
+    "id": 1001,
+    "source": "Meridyen, karakolun koordinatlarını Atlas’ın rotasına işledi. Koloniye artık düzenli ikmal ulaştırabileceğiz. Dünya’daki aileler de bu hattı kullanabilir. Atlas, sivil nakil gemisini yola çıkarmadan önce önümüzdeki geçitleri güvene almak istiyor.",
+    "at": [
+      "godot/scripts/campaign_story.gd:7"
+    ]
+  },
+  {
+    "id": 1002,
+    "source": "Açtığın koridordan artık sivil nakil gemileri geçebilir. Meridyen’deki ilk aileler yola çıkmaya hazır. Atlas onlara açık hat boyunca eşlik ederken keşif filosu bir sonraki geçidi tarayacak.",
+    "at": [
+      "godot/data/locales"
+    ]
+  },
+  {
+    "id": 1003,
+    "source": "Orvex’in koruduğu geçidi aştık. İlerideki devriyeler hâlâ aynı karantina emriyle çalışıyor ve sivil nakilleri tehdit ediyor. Komuta rölelerini dinleyerek emrin niçin yürürlükte kaldığını ve ağı nereden durdurabileceğimizi öğreneceğiz.",
+    "at": [
+      "godot/data/locales"
+    ]
+  },
+  {
+    "id": 1004,
+    "source": "Atlas karantina ağının kalan kollarını susturdu. Sivil nakil gemileri devriye aralıklarını beklemeden geçebiliyor. Bulutsudaki canlı sürülerin sinyalleri yolumuzun ilerisinde yoğunlaşıyor. Konvoy için sürünün göç yoluna girmeyen bir rota bulmalıyız.",
+    "at": [
+      "godot/scripts/campaign_story.gd:8"
+    ]
+  },
+  {
+    "id": 1005,
+    "source": "Meridyen’den gelen son kayıtta sığınak ekranları artık tahliye sırasını gösteriyor. Tek bir röleyle başlayan hat, Dünya’dan çıkan nakil gemilerine elli galaksi boyunca yol gösteriyor. Ağır filo fırtına koridorundan geçip yeniden bize katıldı. Kartel gemileri çıkışta bekliyor. Atlas sıradaki nakilleri geçirmeden önce hattı açık tutmamızı istiyor.",
+    "at": [
+      "godot/scripts/campaign_story.gd:11"
+    ]
+  },
+  {
+    "id": 1006,
+    "source": "DAMARIN BEDELİ",
+    "at": [
+      "godot/scripts/story.gd:112"
+    ]
+  },
+  {
+    "id": 1007,
+    "source": "KOLONİNİN IŞIKLARI",
+    "at": [
+      "godot/scripts/story.gd:113"
+    ]
+  },
+  {
+    "id": 1008,
+    "source": "Atlas güç ünitesini koloninin karakoluna ulaştırdı. Yerleşim aydınlandı ve verici yeniden çalışıyor. Koloninin sesinin Dünya’ya ulaşması için yörünge rölesini devreye almalıyız.",
+    "at": [
+      "godot/scripts/story.gd:113"
+    ]
+  },
+  {
+    "id": 1009,
+    "source": "Atlas, koloni gemilerinin onarımı için bir yük ayırdı. Kartel gemileri madenleri çalıp Varkon’un eski nakliye hattına yöneldi. Gemileri durdurursan çaldıkları madenleri geri alabilirsin.",
+    "at": [
+      "godot/scripts/story.gd:112"
+    ]
+  },
+  {
+    "id": 1010,
+    "source": "EN ZOR",
+    "at": [
+      "godot/scripts/difficulty.gd:11"
+    ]
+  },
+  {
+    "id": 1011,
+    "source": "ÇILGIN",
+    "at": [
+      "godot/scripts/pilot_log.gd:34",
+      "godot/scripts/difficulty.gd:13"
+    ]
+  },
+  {
+    "id": 1012,
+    "source": "CEHENNEM",
+    "at": [
+      "godot/scripts/pilot_log.gd:35",
+      "godot/scripts/difficulty.gd:14"
+    ]
+  },
+  {
+    "id": 1013,
+    "source": "İMKÂNSIZ",
+    "at": [
+      "godot/scripts/pilot_log.gd:36",
+      "godot/scripts/difficulty.gd:15"
+    ]
+  },
+  {
+    "id": 1014,
+    "source": "BİTİRME SONRASI",
+    "at": [
+      "godot/scripts/game_ui.gd:1402"
+    ]
+  },
+  {
+    "id": 1015,
+    "source": "Dört ek zorluk için 100 galaksiyi En Zor’da bitir. Deneme seferleri sayılmaz.",
+    "at": [
+      "godot/scripts/difficulty.gd:6"
+    ]
+  },
+  {
+    "id": 1016,
+    "source": "Bitirme sonrası: daha yoğun asteroidler ve devriyeler, daha dayanıklı bosslar. Yok edilen gemi filodan çıkar.",
+    "at": [
+      "godot/scripts/difficulty.gd:12"
+    ]
+  },
+  {
+    "id": 1017,
+    "source": "Bitirme sonrası: kalabalık devriyeler, daha hızlı salvo ve daha dar geçişler. Yok edilen gemi filodan çıkar.",
+    "at": [
+      "godot/scripts/difficulty.gd:13"
+    ]
+  },
+  {
+    "id": 1018,
+    "source": "Bitirme sonrası: sert darbeler, sık takviyeler ve kesintisiz manevra baskısı. Yok edilen gemi filodan çıkar.",
+    "at": [
+      "godot/scripts/difficulty.gd:14"
+    ]
+  },
+  {
+    "id": 1019,
+    "source": "Bitirme sonrası: en yoğun filolar, en güçlü bosslar ve en dar güvenli koridorlar. Yok edilen gemi filodan çıkar.",
+    "at": [
+      "godot/scripts/difficulty.gd:15"
+    ]
+  },
+  {
+    "id": 1020,
+    "source": "YENİDEN DOĞUŞ",
+    "at": [
+      "godot/scripts/pilot_log.gd:33"
+    ]
+  },
+  {
+    "id": 1021,
+    "source": "ÇILGIN YÖRÜNGE",
+    "at": [
+      "godot/scripts/pilot_log.gd:34"
+    ]
+  },
+  {
+    "id": 1022,
+    "source": "CEHENNEMDEN DÖNÜŞ",
+    "at": [
+      "godot/scripts/pilot_log.gd:35"
+    ]
+  },
+  {
+    "id": 1023,
+    "source": "İMKÂNSIZIN ÖTESİ",
+    "at": [
+      "godot/scripts/pilot_log.gd:36"
+    ]
+  },
+  {
+    "id": 1024,
+    "source": "100 galaksiyi En Zor zorlukta bitir.",
+    "at": [
+      "godot/scripts/pilot_log.gd:32"
+    ]
+  },
+  {
+    "id": 1025,
+    "source": "100 galaksiyi Çılgın zorlukta bitir.",
+    "at": [
+      "godot/scripts/pilot_log.gd:34"
+    ]
+  },
+  {
+    "id": 1026,
+    "source": "100 galaksiyi Cehennem zorlukta bitir.",
+    "at": [
+      "godot/scripts/pilot_log.gd:35"
+    ]
+  },
+  {
+    "id": 1027,
+    "source": "100 galaksiyi İmkânsız zorlukta bitir.",
+    "at": [
+      "godot/scripts/pilot_log.gd:36"
+    ]
+  },
+  {
+    "id": 1028,
+    "source": "Zorluğu yeni seferde seç. Kolay ve Normal’de kaybettiğin gemiyi krediyle geri alabilirsin. Zor ve üstünde yok edilen gemi seferin filosundan çıkar. 100 galaksiyi bitirince dört ek zorluk açılır. Kayıtlı sefer kendi kurallarını korur.",
+    "at": [
+      "godot/scripts/game_ui.gd:757"
+    ]
+  },
+  {
+    "id": 1029,
+    "source": "Dev kaya sütunlarının açık aralığından geç. Kayalar yok edilemez; dar geçitte manevra yap.",
+    "at": [
+      "godot/data/locales"
+    ]
+  },
+  {
+    "id": 1030,
+    "source": "KAYA GEÇİDİ · AÇIK KORİDORU İZLE",
+    "at": [
+      "godot/data/locales"
+    ]
+  },
+  {
+    "id": 1031,
+    "source": "DEV ASTEROİDLER · ARADAN GEÇ",
+    "at": [
+      "godot/scripts/flight_world.gd:1007"
+    ]
+  },
+  {
+    "id": 1032,
+    "source": "Birbirine yakın geçen iki dev asteroidin arasından geç. Dev kütleler yok edilemez; açık aralıkta manevra yap.",
+    "at": [
+      "godot/scripts/scenario.gd:52"
+    ]
+  },
+  {
+    "id": 1033,
+    "source": "ARŞİV İZİ · %s",
+    "at": [
+      "godot/data/locales"
+    ]
+  },
+  {
+    "id": 1034,
+    "source": "ALAN GÜVENDE · MADENLERİ TOPLA",
+    "at": [
+      "godot/scripts/flight_world.gd:1082",
+      "godot/scripts/game_ui.gd:968"
+    ]
+  },
+  {
+    "id": 1035,
+    "source": "GANİMET TOPLA · %d sn",
+    "at": [
+      "godot/scripts/game_ui.gd:969"
+    ]
+  },
+  {
+    "id": 1036,
+    "source": "DEVAM →",
+    "at": [
+      "godot/scripts/game_ui.gd:432",
+      "godot/scripts/game_ui.gd:462",
+      "godot/scripts/game_ui.gd:794"
+    ]
+  },
+  {
+    "id": 1037,
+    "source": "Güç: hasar ve yayılım.\nHız: daha sık atış.\nKademeleri tek tek geliştir.",
+    "at": [
+      "godot/scripts/game_ui.gd:1011"
+    ]
+  },
+  {
+    "id": 1038,
+    "source": "BAKIM İKMALİ · %s",
+    "at": [
+      "godot/scripts/main.gd:322"
+    ]
   }
 ]

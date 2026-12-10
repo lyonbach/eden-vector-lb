@@ -6,7 +6,7 @@
 
 Başlangıçta Easy / Normal / Hard / Hardest seçilebilir; adlar altı dilde çevrilir. Önceden Extreme adıyla oynanan son seçenek artık Hardest'tır. Bu dört seçeneğin sayısal kuralları korunur.
 
-Bir oyuncu 100 galaksilik kampanyayı gerçek bir seferde tamamlayınca Extreme, Insane, Hell ve Impossible seçeneklerinin dördü de açılır. Dört ayrı tam kampanyayı sırayla bitirme zorunluluğu yoktur. Kilit oyuncu profiline bağlıdır. Açılan gemi sayısı, birikmiş puan, yalnızca stage sayısı veya F6 denemesi bu koşulun yerine geçmez.
+Güncel oyunda bir oyuncu 100 galaksilik kampanyayı En Zor (Hardest) zorlukta tamamlayınca Extreme, Insane, Hell ve Impossible seçeneklerinin dördü de birlikte açılır. Kilit oyuncu profiline bağlıdır. Açılan gemi sayısı, birikmiş puan, yalnızca stage sayısı veya F6 denemesi bu koşulun yerine geçmez.
 
 İleri bir ödül gemisiyle Normal'e dönmek hâlâ başlangıç gemisinden daha rahattır. Kazanılmış gemi teknolojisi korunur. Düşmanlar seçtiğin geminin seviyesine gizlice uyarlanmaz; seçilen zorluğun sabit kampanya eğrisi kullanılır. Daha güçlü gemilerle yeniden mücadele etmek için bitirme sonrası seçenekler vardır. Zorluk yalnızca yeni seferde seçilir; yüklenen sefer kendi kurallarıyla devam eder.
 
