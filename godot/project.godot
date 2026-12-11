@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Eden Vector"
-config/version="1.9.28"
+config/version="1.9.29"
 config/description="İnsanlığın son keşif görevi."
 config/use_custom_user_dir.macos=true
 config/use_custom_user_dir.windows=true

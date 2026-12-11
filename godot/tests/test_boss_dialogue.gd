@@ -104,9 +104,11 @@ func fight(game, galaxy: int, stage: int) -> void:
 		BossCollapse.tick(game.world, BossCollapse.DURATION)
 	check(game.phase == "boss_exit" and game.ui.widgets.comms_line.text == BossDialogue.departure(galaxy, stage),
 		"Real boss defeat plays the matching retreat or final line")
-	var spoken: String = game.ui.widgets.comms_name.text + " " + BossDialogue.departure(galaxy, stage)
-	var departure_time: float = game.ui.reading_time(spoken, 8.0, 16.0) + 2.0
-	check(game.outcome_left >= 10.0 and game.outcome_left <= 18.0 and is_equal_approx(game.outcome_left, departure_time)
+	var line := BossDialogue.departure(galaxy, stage)
+	var departure_time: float = game.ui.reading_time(line, 5.5, 10.0)
+	check(game.outcome_left >= 5.5 and game.outcome_left <= 10.0 and is_equal_approx(game.outcome_left, departure_time)
 		and is_equal_approx(game.outcome_left, game.ui.comms_left),
-		"The encounter waits for the full, longer departure message")
-	game.finish_boss_exit()
+		"The encounter and radio use the same shorter, length-based departure timer")
+	game._process(departure_time - 0.1)
+	check(game.phase == "boss_exit", "The result waits until the departure line has had time to be read")
+	game._process(0.2)

@@ -2,7 +2,7 @@
 
 ## Sürüm durumu
 
-**1.9.27 / build 62** için yerel çıktı `exports/android/EdenVector-1.9.27-test.apk`. Mevcut Android kurulumu üzerine güncellemek için önceki imza ve uygulama kimliği kullanılır.
+**1.9.29 / build 64** için yerel çıktı `exports/android/EdenVector-1.9.29-test.apk`. Daha sade uçuş ekranı ve daha kısa boss yenilgi konuşmaları bu pakette. Mevcut Android kurulumu üzerine güncellemek için önceki imza ve uygulama kimliği kullanılır.
 
 Bilgisayarda hızlı test **EdenVector-F6-Test.command** (Mac) veya **EdenVector-F6-Test.bat** (Windows) ile açılır. F6 kalan uçuşu tahmini ortalama kaynak/aşınmayla ilerletir; F2 yardım/kayıt menüsüdür. Normal oyun **play-godot.command**. [1.5 değişiklikleri](REVISION_1_5_TR.md), [F6 rehberi](../TEST_MODU_TR.md).
 

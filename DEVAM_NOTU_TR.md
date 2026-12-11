@@ -8,11 +8,21 @@ Bu işlem, **Galaxy Miner boyut farkını bul** sohbetinde tamamlanan 2,49 GB’
 
 İkinci kontrolde 1.9.11 dışa aktarımı için kullanılan geçici kaynak kopyasındaki 2.131 dosya arşivlenmiş Git ağacıyla birebir eşleşti. Bu kopya ve 14 otomatik test kaydı kaldırılınca 0,53 GB daha yer açıldı. [Korunan kaynak geçmişi](https://github.com/setamod/Eden-Vector/commit/336efd5fb8f2589b9cdcd7f1a4d80b6ec189528a).
 
+## 11 Aralık 2026 — 1.9.29 build 64
+
+Telefon uçuş ekranındaki sabit silah, füze ve magnet özeti kaldırıldı. Donanım ayrıntılarına hangardan bakılabilir. Boss yenilgi replikleri uzunluğa göre 5,5–10 saniye gösterilir ve sonuç ekranında tekrar okunabilir.
+
+Yerel paketler [Mac ve Windows](godot/exports/desktop/EdenVector-1.9.29-Mac-Windows.zip), [Android](godot/exports/android/EdenVector-1.9.29-test.apk) ve [iPhone](godot/exports/iphone1929/EdenVector.app). iPhone’da sürümün kurulduğu ve açıldığı görüldü. Kurulum öncesi ve sonrası 18 kayıt ve profil dosyasının SHA-256 değeri eşleşti. [iPhone kayıt yedeği](artifacts/backups/iphone-pre-eden-vector-1.9.29.szVNdl)
+
+Godot telefon önizlemesi, masaüstü, boss diyalogları, dalga temizliği, imza silahı ve F6 testleri geçti. Mobil paketlerde güncel arayüz betiği ile 43 sinematik ve altyazı kaynağı doğrulandı. Android APK önceki imzayı ve uygulama kimliğini koruyor. Bu güncellemede fiziksel Android cihaz bağlı değildi.
+
 ## 11 Aralık 2026 — iPhone 1.9.28 build 63
 
 Güncel boss replikleri ve daha uzun yenilgi mesajları, yeni Atlas röle görseli, zorluğa göre maden ikmali ve ekonomi dengesi iPhone paketinde. En Zor zaferi dört ek zorluğu açıyor. Hangar vurguları, modül durumları ve isteğe bağlı manuel ateş de bu sürümde.
 
 Boss diyalogu, kampanya, F6, mobil ekipman, hangar bildirimleri, profil, sinematik ve yerelleştirme testleri geçti. İmzalı [iPhone paketi](godot/exports/iphone1928/EdenVector.app) cihazdaki mevcut uygulamanın üzerine kuruldu ve açıldı. [Kayıt yedeğindeki](artifacts/backups/iphone-pre-eden-vector-1.9.28.gppyaA) 18 dosya, kurulumdan sonra ve ilk açılışta yeni `eden_vector` dizinine taşındıktan sonra SHA-256 ile eşleşti.
+
+Ortak kaynak sürümü 1.9.28. Windows ve Mac F6 başlatıcıları `3b3803d` commit’inde doğrulandı. Mac/Windows ve Android için yereldeki son hazır paketler 1.9.27 build 62. [GitHub main](https://github.com/setamod/Eden-Vector/commit/3b3803d795b92c17bfe400a20c68b48e33b76e0b)
 
 ## 6 Aralık 2026 — Röle, hangar ve ateş kontrolleri
 

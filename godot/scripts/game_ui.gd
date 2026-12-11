@@ -451,12 +451,8 @@ func build_phone_hud(s: Vector2) -> void:
 	widgets.boss_title = text(hud, "MADENCİLİK MUHAFIZI", Rect2(s.x * 0.39, 71, s.x * 0.34, 24), 11, Color("eeb482"))
 	widgets.boss_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	widgets.boss_bar = meter(hud, Rect2(s.x * 0.39, 105, s.x * 0.34, 4), Color("eeb482"))
-	widgets.weapon = text(hud, "", Rect2(18, s.y - 64, 195, 46), 14, TEXT, true)
-	for i in 5:
-		var pip = ColorRect.new(); pip.position = Vector2(18 + i * 29, s.y - 16); pip.size = Vector2(24, 4); pip.mouse_filter = Control.MOUSE_FILTER_IGNORE; hud.add_child(pip); widgets["pip_%d" % i] = pip
-	widgets.missile_hud = text(hud, "", Rect2(220, s.y - 70, 200, 60), 12, MUTED)
-	widgets.progress_label = text(hud, "", Rect2(18, s.y - 100, 360, 24), 11, MUTED)
-	widgets.progress = meter(hud, Rect2(18, s.y - 72, 165, 3), MINT)
+	widgets.progress_label = text(hud, "", Rect2(18, s.y - 61, 360, 24), 11, MUTED)
+	widgets.progress = meter(hud, Rect2(18, s.y - 33, 165, 3), MINT)
 	widgets.repair_button = button(hud, "", Rect2(s.x - 224, s.y - 80, 96, 68), "repair_kit")
 	widgets.nova_button = button(hud, "", Rect2(s.x - 114, s.y - 80, 96, 68), "nova")
 	widgets.salvage_finish=button(hud,"DEVAM →",Rect2(s.x-190,s.y-139,172,48),"finish_salvage");widgets.salvage_finish.hide()
@@ -874,8 +870,7 @@ func build_comms(parent: Control, s: Vector2) -> void:
 
 func show_comms(spec: Dictionary, speaker: String, line: String, departure := false) -> void:
 	widgets.comms_portrait.configure(spec); widgets.comms_name.text = Loc.t(speaker); widgets.comms_line.text = line
-	comms_left = reading_time(widgets.comms_name.text + " " + line, 8.0, 16.0)
-	if departure: comms_left += 2.0
+	comms_left = reading_time(line, 5.5, 10.0) if departure else reading_time(widgets.comms_name.text + " " + line, 8.0, 16.0)
 	fit_comms()
 	layout_notifications()
 
@@ -936,8 +931,12 @@ func update_hud(run: RunState, world: FlightWorld) -> void:
 	widgets.shield_bar.value = run.shield / run.max_shield() * 100
 	widgets.hull_bar.value = run.hull / run.max_hull() * 100
 	widgets.shield_value.text = str(ceili(run.shield)); widgets.hull_value.text = str(ceili(run.hull))
-	widgets.weapon.text = "%s\n%sG%d / H%d" % [SignatureArsenal.FORMS[SignatureArsenal.profile(run.ship().generation).form] if run.weapon_id == "hybrid" else run.weapon().title, SignatureArsenal.TRAITS[SignatureArsenal.profile(run.ship().generation).trait] + " · " if run.weapon_id == "hybrid" else "", run.level, run.speed_level]
-	for i in 5: widgets["pip_%d" % i].color = MINT if i < ceili(run.level / 24.0) else Color("61848a3b")
+	if not phone:
+		widgets.weapon.text = "%s\n%sG%d / H%d" % [SignatureArsenal.FORMS[SignatureArsenal.profile(run.ship().generation).form] if run.weapon_id == "hybrid" else run.weapon().title, SignatureArsenal.TRAITS[SignatureArsenal.profile(run.ship().generation).trait] + " · " if run.weapon_id == "hybrid" else "", run.level, run.speed_level]
+		for i in 5: widgets["pip_%d" % i].color = MINT if i < ceili(run.level / 24.0) else Color("61848a3b")
+		var side = "%s %s" % [run.side_weapon().title, Catalog.ROMAN[run.side_level]] if run.side_level > 0 else "YAN SİLAH / BOŞ"
+		var missile = "GÜDÜMLÜ FÜZE %s" % Catalog.ROMAN[run.missile_level] if run.missile_level > 0 else "FÜZE YUVASI / BOŞ"
+		widgets.missile_hud.text = side + "\n" + missile + "\nMAGNET %s / %dm" % [Catalog.ROMAN[run.magnet_level] if run.magnet_level > 0 else "BAZ", int(run.magnet_radius())]
 	var boss = world.get_boss()
 	var boss_defeated = world.boss_spawned and (not world.defeated_boss.is_empty() or not world.escape_actor.is_empty() or run.stage_resolved)
 	widgets.boss_bar.visible = not boss.is_empty() or boss_defeated; widgets.boss_title.visible = widgets.boss_bar.visible
@@ -970,9 +969,6 @@ func update_hud(run: RunState, world: FlightWorld) -> void:
 		widgets.progress_label.text="GANİMET TOPLA · %d sn"%ceili(world.salvage_left)
 	widgets.repair_button.text = "TAMİR %d KİT\n%s" % [run.kits, Catalog.cost_text(run.field_repair_cost())]; widgets.repair_button.disabled = run.in_belt or world.repair_cooldown > 0 or run.kits == 0 or run.hull >= run.max_hull() or not run.affordable(run.field_repair_cost())
 	widgets.nova_button.text = ("✧ NOVA\n%d HAK" if phone else "✧ NOVA  %d\nN / BOŞLUK") % run.novas; widgets.nova_button.disabled = run.novas == 0 or run.in_belt or world.salvage_left>=0
-	var side = "%s %s" % [run.side_weapon().title, Catalog.ROMAN[run.side_level]] if run.side_level > 0 else "YAN SİLAH / BOŞ"
-	var missile = "GÜDÜMLÜ FÜZE %s" % Catalog.ROMAN[run.missile_level] if run.missile_level > 0 else "FÜZE YUVASI / BOŞ"
-	widgets.missile_hud.text = side + "\n" + missile + "\nMAGNET %s / %dm" % [Catalog.ROMAN[run.magnet_level] if run.magnet_level > 0 else "BAZ", int(run.magnet_radius())]
 
 func purchase_button(key: String, label: String, cost: Dictionary, allowed: bool) -> void:
 	var price := Catalog.cost_text(cost)

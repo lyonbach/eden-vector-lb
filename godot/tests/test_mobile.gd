@@ -90,6 +90,13 @@ func run_tests() -> void:
 	var main = load("res://scenes/main.tscn").instantiate(); root.add_child(main)
 	await process_frame; await process_frame
 	main.start_run(); main.finish_story(); main.run.hull -= 25; main.ui.update_hud(main.run, main.world)
+	var hud: Dictionary = main.ui.widgets
+	if main.ui.phone:
+		check(not hud.has("weapon") and not hud.has("missile_hud") and not hud.has("pip_0"), "Phone flight omits the persistent equipment strip")
+	else:
+		check(not hud.weapon.text.is_empty() and not hud.missile_hud.text.is_empty() and hud.has("pip_0"), "Desktop flight keeps its equipment strip")
+	check(hud.progress.is_visible_in_tree() and not hud.progress_label.text.is_empty() and hud.cargo_ferrite.is_visible_in_tree(),
+		"Flight still shows route progress and minerals")
 	var at = Vector2(400, 400)
 	touch(0, true, at)
 	check(main.world.dragging and main.world.drag_index == 0, "First finger owns relative ship movement")

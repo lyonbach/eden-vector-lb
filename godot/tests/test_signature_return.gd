@@ -70,7 +70,14 @@ func tests() -> void:
 	tap(main.ui.widgets.fleet_select); tap(main.ui.widgets.replacement)
 	check(main.phase == "flight" and main.run.ship_id == "relic_001" and main.run.weapon_id == "hybrid" and main.run.level == 9 and main.run.speed_level == 6 and main.run.signature_tier() == 2 and main.run.spent.crystal == 52 and main.run.credits == 1, "Touch return to the unlocked reward hull restores its special core and upgrades")
 	var identity = SignatureArsenal.profile(main.run.ship().generation)
-	check(main.ui.widgets.weapon.text.contains(SignatureArsenal.FORMS[identity.form]) and main.ui.widgets.weapon.text.contains(SignatureArsenal.TRAITS[identity.trait]), "HUD names the restored signature's emitter and effect")
+	var equipment_label: Label
+	if main.ui.phone:
+		main.ui.update_hangar(main.run)
+		equipment_label = main.ui.widgets.card_title_0
+	else:
+		equipment_label = main.ui.widgets.weapon
+	check(equipment_label.text.contains(SignatureArsenal.FORMS[identity.form]) and equipment_label.text.contains(SignatureArsenal.TRAITS[identity.trait]),
+		"The phone hangar or desktop HUD names the restored signature's emitter and effect")
 	main.save_game()
 	check(main.load_game() and main.run.weapon_id == "hybrid" and main.run.level == 9 and main.run.signature_tier() == 2, "A resumed session retains the restored special weapon")
 	main.run.hull = 0; main.run.weapon_id = "laser"; main.run.load_weapon()

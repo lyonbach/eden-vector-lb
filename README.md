@@ -4,7 +4,9 @@
 
 Godot 4.7.2 / GDScript. Mobil yatay arcade uzay keşfi:100 galaksi ×10 stage, madencilik, gemiye özel silahlar, ücretli geliştirme/tamir, bosslar ve isteğe bağlı yüzey/mağara/kurtarma görevleri.
 
-**1.9.28 röle, diyalog ve sefer dengesi.** Haberleşme rölesinin yeni çizimi ve bağlantı menzili oyunda görünür. Boss telsizi altı dilde daha açık, yenilgi konuşmaları iki saniye daha uzun. Bakım ikmali zorluğa göre değişir. Extreme, Insane, Hell ve Impossible, En Zor tamamlanınca birlikte açılır. Otomatik ateş kapatılabilir. Profil ve F6 kayıtları yeni Eden Vector dizinlerine taşınır. iPhone kurulumu ve kayıt geçişi fiziksel cihazda doğrulandı. [Ekonomi ve zorluk ölçümleri](godot/ECONOMY_1_9_2_TR.md).
+**1.9.29 sade mobil uçuş ekranı ve daha kısa boss geçişleri.** Uçuş ekranında rota, madenler ve eylem düğmeleri görünür. Silah ve destek modüllerinin ayrıntıları hangarda yer alır. Yenilgi replikleri 5,5–10 saniye gösterilir ve sonuç ekranından yeniden okunabilir.
+
+**1.9.28 röle, diyalog ve sefer dengesi.** Haberleşme rölesinin yeni çizimi ve bağlantı menzili oyunda görünür. Boss telsizi altı dilde daha açık. Bakım ikmali zorluğa göre değişir. Extreme, Insane, Hell ve Impossible, En Zor tamamlanınca birlikte açılır. Otomatik ateş kapatılabilir. Profil ve F6 kayıtları yeni Eden Vector dizinlerine taşınır. iPhone kurulumu ve kayıt geçişi fiziksel cihazda doğrulandı. [Ekonomi ve zorluk ölçümleri](godot/ECONOMY_1_9_2_TR.md).
 
 **1.9.27 Game Over sesi.** Dark Caves, sinematikten sonuç ekranına aynı noktadan devam eder ve kendi sonunda durur.
 
